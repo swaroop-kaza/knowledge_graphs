@@ -26,11 +26,11 @@ def _decorate(text, source):
 def test_every_page_starts_with_the_atlas_header_and_its_section_in_bold():
     page = _decorate("# Commands\n\nText.\n", "docs/commands.md")
     first = page.split("\n\n")[1]
-    assert first.startswith("[Home](../README.md) · [Findings](../catalog/generated/findings.md) · ")
-    assert "**[Guide](README.md)**" in first and first.count("**") == 2
-    assert "**[Home](README.md)**" in _decorate("# Repo\n", "README.md")
-    assert "**[Concepts & techniques](../landscape.md)**" in _decorate("# GraphRAG\n", "catalog/generated/capabilities/graphrag.md")
-    assert "**[Findings](../../../../catalog/generated/findings.md)**" in _decorate(
+    assert first.startswith("[🏠 Home](../README.md) · [💡 Findings](../catalog/generated/findings.md) · ")
+    assert "**[📖 Guide](README.md)**" in first and first.count("**") == 2
+    assert "**[🏠 Home](README.md)**" in _decorate("# Repo\n", "README.md")
+    assert "**[🧩 Concepts & techniques](../landscape.md)**" in _decorate("# GraphRAG\n", "catalog/generated/capabilities/graphrag.md")
+    assert "**[💡 Findings](../../../../catalog/generated/findings.md)**" in _decorate(
         "# Report\n", "reports/benchmarks/b1/2026_test/report.md")
 
 
@@ -44,7 +44,7 @@ def test_a_menu_page_links_to_its_neighbours_and_its_section_home():
 def test_a_page_outside_the_menus_links_one_level_up_by_its_full_title():
     report = _decorate("# Report\n", "reports/benchmarks/b1/2026_test/report.md")
     assert "↑ [Benchmark runs: b1](../README.md)" in report
-    assert "↑ [Concepts & techniques](../landscape.md)" in _decorate("# GraphRAG\n", "catalog/generated/capabilities/graphrag.md")
+    assert "↑ [🧩 Concepts & techniques](../landscape.md)" in _decorate("# GraphRAG\n", "catalog/generated/capabilities/graphrag.md")
     assert "<!-- pager -->" not in _decorate("# Findings\n", "catalog/generated/findings.md"), "a view's home has no pager"
 
 

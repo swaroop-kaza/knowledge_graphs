@@ -122,7 +122,7 @@ def load_split(card: DatasetCard, split: Split, root: Path) -> Sequence[Any]:
     rule = card.split
     if rule.dev + rule.test > len(items):
         raise ValueError(f"{card.id}: split needs {rule.dev + rule.test} items, the files hold {len(items)}")
-    random.Random(rule.seed).shuffle(items)
+    random.Random(rule.seed).shuffle(items)  # noqa: S311 (seeded, for a reproducible sample; never a secret)
     return items[: rule.dev] if split == "dev" else items[rule.dev : rule.dev + rule.test]
 
 

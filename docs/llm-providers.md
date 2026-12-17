@@ -1,10 +1,10 @@
 <!-- nav -->
 
-[Home](../README.md) · [Findings](../catalog/generated/findings.md) · [Concepts & techniques](../catalog/generated/landscape.md) · [Sources](../catalog/generated/sources.md) · [Plan](../catalog/generated/plan.md) · **[Guide](README.md)**
+[🏠 Home](../README.md) · [💡 Findings](../catalog/generated/findings.md) · [🧩 Concepts & techniques](../catalog/generated/landscape.md) · [📚 Sources](../catalog/generated/sources.md) · [🗺️ Plan](../catalog/generated/plan.md) · **[📖 Guide](README.md)**
 
 <!-- /nav -->
 
-# Calling LLMs: providers, model families and single-answer prompts
+# 🤖 Calling LLMs: providers, model families and single-answer prompts
 
 Every call to a language model in this repository goes through one client, `knowledge_graphs.llm.LLM`.
 
@@ -38,7 +38,7 @@ kg-llm plan --provider anthropic --model claude-sonnet-4-5 relation_type text="A
 kg-llm list
 ```
 
-## Three kinds of YAML decide every call
+## 📄 Three kinds of YAML decide every call
 
 - **Where:** `src/knowledge_graphs/resources/llm/`.
 - **No repetition:** each kind holds only what varies along its own axis.
@@ -126,7 +126,7 @@ Then:
 | Installs | Ollama, MLX (on Apple Silicon), Transformers and every HTTP API work with the base install; Bedrock also needs `pip install boto3`, and in-process llama.cpp needs `pip install llama-cpp-python` |
 | API keys | read from the environment variable named in the provider YAML (`OPENAI_API_KEY`, `ANTHROPIC_API_KEY`, `GEMINI_API_KEY`, `CO_API_KEY`, ...); never stored in YAML |
 
-## Single-answer prompts
+## 🎯 Single-answer prompts
 
 A prompt's `output` block declares the one value it asks for:
 
@@ -176,7 +176,7 @@ What follows from it:
 - **Evidence is never quoted by the model:** mentions are located in the source, and a relation's evidence is the source span from one mention to the other, so the graph cannot contain text the model invented.
 - **The trade-off** is more and smaller calls; `max_entities` and `max_pairs` bound them.
 
-## Extending
+## 🧩 Extending
 
 - **Your own directory:** everything below works from a directory of your own, passed as `LLM(config_dirs=[...])` or listed in `KG_LLM_CONFIG_PATH`.
 - **Overrides:** a file there overrides the packaged file of the same name.
@@ -187,7 +187,7 @@ What follows from it:
 - **A prompt for a family:** add `prompts/<task>/<family>.yaml` with `extends: default`, and give only what differs (usually `messages`).
 - **A new task:** add `prompts/<task>/default.yaml` with `inputs`, one `output`, `sampling` and `messages`. `tests/test_llm_providers.py` renders every prompt for every family and fails on unfilled placeholders or on requests for JSON. Add sample inputs for the new task there.
 
-## Testing without a model
+## 🧪 Testing without a model
 
 | Where | What answers | Details |
 |---|---|---|
@@ -195,7 +195,7 @@ What follows from it:
 | The payload tests | a recording transport | `tests/test_llm_providers.py` pins each API's request shape |
 | Everything else | the real model | the notebooks, the examples, the benchmarks and the real test tier (`make test-real`, default model `qwen3:1.7b-q4_K_M`, override with `KG_REAL_OLLAMA_MODEL`); if the model is not pulled, they stop with the `ollama pull` command to run |
 
-## Seeing every call
+## 👀 Seeing every call
 
 At `KG_LOG_LEVEL=DEBUG` (or `--log-level DEBUG` on any CLI) each answer is logged with its prompt ref, provider, model, attempt and seconds, and each unparseable attempt is logged before the retry:
 
@@ -211,6 +211,6 @@ At `KG_LOG_LEVEL=DEBUG` (or `--log-level DEBUG` on any CLI) each answer is logge
 
 ---
 
-← [Repository map](repo-map.md) · ↑ [Guide](README.md) · [Testing](testing.md) →
+← [🗂️ Repository map](repo-map.md) · ↑ [📖 Guide](README.md) · [🧪 Testing](testing.md) →
 
 <!-- /pager -->

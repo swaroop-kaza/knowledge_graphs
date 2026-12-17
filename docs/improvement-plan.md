@@ -1,40 +1,40 @@
 <!-- nav -->
 
-[Home](../README.md) · [Findings](../catalog/generated/findings.md) · [Concepts & techniques](../catalog/generated/landscape.md) · [Sources](../catalog/generated/sources.md) · **[Plan](../catalog/generated/plan.md)** · [Guide](README.md)
+[🏠 Home](../README.md) · [💡 Findings](../catalog/generated/findings.md) · [🧩 Concepts & techniques](../catalog/generated/landscape.md) · [📚 Sources](../catalog/generated/sources.md) · **[🗺️ Plan](../catalog/generated/plan.md)** · [📖 Guide](README.md)
 
 <!-- /nav -->
 
-# Improvement plan: what to fix, improve and build next
+# 🔧 Improvement plan: what to fix, improve and build next
 
 The plan for the next stage of the library, written on 2026-12-16 after the earlier benchmarks were removed. Every item says why (the evidence), what changes, and how we will know it is done.
 
 | Phase | Goal | State on 2026-12-17 |
 |---|---|---|
-| [0](#phase-0-remove-duplicated-code) | remove the duplicated code, so every later change has one place to go | done: all 14 items, and `make quality` now fails on a new copy |
-| [1](#phase-1-improve-what-is-implemented) | improve each implemented capability, each change judged by a benchmark | under way: the harness and the first baseline (`c2_entities`) are done |
-| [2](#phase-2-build-next) | build new capabilities, in the catalog's order | not started |
+| [0](#-phase-0-remove-duplicated-code) | remove the duplicated code, so every later change has one place to go | done: all 14 items, and `make quality` now fails on a new copy |
+| [1](#-phase-1-improve-what-is-implemented) | improve each implemented capability, each change judged by a benchmark | under way: the harness and the first baseline (`c2_entities`) are done |
+| [2](#️-phase-2-build-next) | build new capabilities, in the catalog's order | not started |
 
 - **Measuring:** [benchmarks.md](benchmarks.md) is the matching plan for measuring the results.
 - **Not a result:** nothing on this page is a measured conclusion about this repository.
 
-- [How this plan was made](#how-this-plan-was-made)
-- [Phase 0: remove duplicated code](#phase-0-remove-duplicated-code)
-- [Phase 1: improve what is implemented](#phase-1-improve-what-is-implemented)
-- [Phase 2: build next](#phase-2-build-next)
-- [Decisions for you](#decisions-for-you)
-- [Sources](#sources)
+- [How this plan was made](#-how-this-plan-was-made)
+- [Phase 0: remove duplicated code](#-phase-0-remove-duplicated-code)
+- [Phase 1: improve what is implemented](#-phase-1-improve-what-is-implemented)
+- [Phase 2: build next](#️-phase-2-build-next)
+- [Decisions for you](#-decisions-for-you)
+- [Sources](#-sources)
 
-## How this plan was made
+## 🧭 How this plan was made
 
 | Input | What it gave |
 |---|---|
 | An audit of the code | a structural clone scan of all 694 functions with six or more statements (identifiers and literals ignored), a scan for six-line blocks copied between files, and a read of every capability package. Every copy it found is in Phase 0 |
 | Your research collection (`catalog/`) | for each of the 52 capabilities: the techniques done and missing, the pitfalls the research warns about, the number of sources, the trend and the build order (`make next`) |
-| A survey of 2025–2026 work | papers, shared tasks and benchmarks for each implemented area, listed under [Sources](#sources). Numbers a vendor reports about its own product are marked as such |
+| A survey of 2025–2026 work | papers, shared tasks and benchmarks for each implemented area, listed under [Sources](#-sources). Numbers a vendor reports about its own product are marked as such |
 
 Today the library has 87 implementations in 23 of the 52 capabilities, covering 45 of the 196 techniques in the taxonomy ([techniques.md](techniques.md) has the live list).
 
-## Phase 0: remove duplicated code
+## 🧹 Phase 0: remove duplicated code
 
 - **First:** so every later improvement has exactly one place to change.
 - **Behaviour stays the same:** the existing tests (874 fast, 13 real) must pass unchanged.
@@ -52,7 +52,7 @@ Today the library has 87 implementations in 23 of the 52 capabilities, covering 
 | D9 | The orphan rate and the duplicate-node rate are computed twice | `evaluation_metrics/schema_quality.py` and `evaluation_metrics/modelling_correctness.py` | `schema_quality.py` | one implementation of each rate |
 | D10 | Two modules call `urllib` directly although `common/http.py` is the one HTTP client | `entity_linking/linking.py`, `document_ingestion/enterprise.py` | `common/http.py`, extended with a plain text or bytes fetch | no `urlopen` outside `common/http.py` |
 | D11 | "Hash this canonical JSON" is written in several ways | `provenance_versioning/manifests.py`, `ontology_schema/unstructured_governance.py`, `evaluation_metrics/graph_bound_suite.py`, `construction_pipeline/unstructured_runtime.py` | one helper beside `stable_id` in `domain/models.py` | one helper |
-| D12 | Two public names for one operation | `construct_kg` is documented as a "backward-compatible alias" of `convert` in `construction_pipeline/api.py`; nothing has been published, so there is nothing to stay compatible with | one name (see [Decisions for you](#decisions-for-you)) | one public function |
+| D12 | Two public names for one operation | `construct_kg` is documented as a "backward-compatible alias" of `convert` in `construction_pipeline/api.py`; nothing has been published, so there is nothing to stay compatible with | one name (see [Decisions for you](#-decisions-for-you)) | one public function |
 | D13 | Code the registry does not know about, so the documentation says it is missing | `capabilities/ontology_schema/` forms OWL and SHACL from a modelling policy, but no variant is registered, so the `ontology_schema` capability shows 0 of 6 techniques done | register its techniques as variants | `ontology_schema` appears in [techniques.md](techniques.md) |
 | D14 | Two different measures share the name "coverage" | `evaluation_metrics/coverage_metrics.py` counts unique entities and relations; `evaluation_metrics/extraction_coverage.py` measures how much of a source the graph captured | rename the first after what it counts | the names say what each measures |
 
@@ -108,13 +108,13 @@ Tests changed only where an interface moved:
 - `tests/test_shacl_shapes.py` is new;
 - the fast tier went from 874 to 909 tests.
 
-## Phase 1: improve what is implemented
+## 📈 Phase 1: improve what is implemented
 
 ### Phase 1 progress (2026-12-17)
 
 | Step | State |
 |---|---|
-| The measurement every improvement is judged by: the paired comparison, Holm's correction and the equivalence check in `statistics.py`, dataset cards with pinned digests, and the harness behind `make bench` ([benchmarks.md](benchmarks.md#the-harness)) | done |
+| The measurement every improvement is judged by: the paired comparison, Holm's correction and the equivalence check in `statistics.py`, dataset cards with pinned digests, and the harness behind `make bench` ([benchmarks.md](benchmarks.md#-the-harness)) | done |
 | The first baseline, `c2_entities` | done; its result is in [`reports/benchmarks/`](../reports/benchmarks/README.md) |
 | Dataset cards for the other data on disk (Loghub, the W3C case, the SEC, PubMed and NYC 311 samples) | next |
 | The C1, E1, M1 and S1 baselines | after the cards |
@@ -164,7 +164,7 @@ How to read the tables below:
 | GraphRAG (3,389 sources, trend 203, the highest priority in the catalog) | one adapter: a Neo4j vector index | community-summary, local-subgraph, LightRAG, personalised-PageRank, GNN and agentic retrieval are all missing. The two 2025 GraphRAG-Bench studies find that graphs help on some question types (multi-hop, single facts with PageRank) and not on others, and that graph RAG often underperforms plain RAG. Microsoft reports LazyGraphRAG indexing at 0.1% of the cost of full GraphRAG (vendor figure) | one retriever port with these variants: (1) plain chunk retrieval, always kept as the control; (2) entity neighbourhood (local subgraph); (3) personalised PageRank from the question's entities; (4) community summaries; (5) a query-conditioned context graph with a token budget and a choice of serialisation (triples, compact table, sentences) | Q1, T1 |
 | Evaluation metrics (444 sources) | the publication gate's evaluators, ranking metrics and confidence intervals (`statistics.py`). At 8,556 lines it is the largest area of the library | the catalog lists reproducibility as missing and warns about ties inflating ranks and about cost savings reported without a fidelity control | (1) paired tests for comparisons (paired bootstrap and a sign-flip permutation test) with a Holm correction when many techniques are compared, all in `statistics.py`; (2) a run record (machine, versions, model digests, prompts, seeds) attached to every result; (3) D8, D9 and D14 above | all |
 
-## Phase 2: build next
+## 🏗️ Phase 2: build next
 
 The order follows three things:
 
@@ -176,7 +176,7 @@ The order follows three things:
 
 | Order | Capability | Why now | First techniques | Unblocks |
 |---|---|---|---|---|
-| 1 | Benchmark datasets (priority 38.4) | the harness needs versioned loaders with checksums and fixed splits before any benchmark can run | one loader per dataset in [benchmarks.md](benchmarks.md#the-datasets); checksum, split-size and leakage tests | every benchmark |
+| 1 | Benchmark datasets (priority 38.4) | the harness needs versioned loaders with checksums and fixed splits before any benchmark can run | one loader per dataset in [benchmarks.md](benchmarks.md#️-the-datasets); checksum, split-size and leakage tests | every benchmark |
 | 2 | Graph query (priority 33.9) | six capabilities wait on it: question answering, agent tools, fact verification, access control, exploration and the virtual-KG test | SPARQL (rdflib or Oxigraph) and read-only Cypher, with result-equality tests across engines | kgqa, agent tools, virtual KG test, semantic layer |
 | 3 | Ontologies and schemas (priority 58.6) | the code already exists (D13); registering it is cheap and the semantic layer needs it | OWL, RDFS and SKOS projections of the resolved schema | semantic layer, validation, symbolic reasoning |
 | 4 | Open knowledge graphs (priority 29.5, ready now) | linking runs against live endpoints today, which makes runs unrepeatable | cached, version-pinned Wikidata slices | entity linking, fact verification |
@@ -190,7 +190,7 @@ The order follows three things:
 - **After these**, the catalog's order continues with symbolic reasoning (`owlrl` is already installed), rule mining, temporal reasoning and graph neural networks.
 - **The current order** is always what `make next` prints.
 
-## Decisions for you
+## 🙋 Decisions for you
 
 | Decision | Options | Recommendation |
 |---|---|---|
@@ -199,7 +199,7 @@ The order follows three things:
 | Downloads | models for the new variants and datasets for the benchmarks | each is asked for separately, with its name, source and size, before it is fetched |
 | Order of work | Phase 0, then Phase 1 by benchmark, then Phase 2 | Phase 0 first, because every Phase 1 item touches the duplicated code |
 
-## Sources
+## 📚 Sources
 
 - **Your research collection:** `catalog/taxonomy.yaml` (pitfalls and tests per capability) and `catalog/generated/backlog.json` (sources, trend, priority, order).
 
@@ -225,6 +225,6 @@ The survey (2024–2026):
 
 ---
 
-← [Adding new research](research-intake.md) · ↑ [Plan](../catalog/generated/plan.md) · [Benchmark plan](benchmarks.md) →
+← [📥 Adding new research](research-intake.md) · ↑ [🗺️ Plan](../catalog/generated/plan.md) · [📏 Benchmark plan](benchmarks.md) →
 
 <!-- /pager -->

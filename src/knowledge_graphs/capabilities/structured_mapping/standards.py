@@ -1272,7 +1272,7 @@ def _rml_contexts(source: SourceRecord, triples_map: TriplesMapConfig) -> list[_
 
 
 def _xml_contexts_from_text(text: str, iterator: str | None) -> list[_RMLContext]:
-    root = ET.fromstring(text)
+    root = ET.fromstring(text)  # noqa: S314 (ElementTree never fetches external entities, and expat 2.4.1+ caps entity expansion)
     path = iterator or f".//{_xml_local(root.tag)}"
     search_path = path
     if search_path.startswith("/"):

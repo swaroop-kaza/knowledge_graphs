@@ -1,14 +1,14 @@
 <!-- nav -->
 
-[Home](../README.md) · [Findings](../catalog/generated/findings.md) · [Concepts & techniques](../catalog/generated/landscape.md) · [Sources](../catalog/generated/sources.md) · [Plan](../catalog/generated/plan.md) · **[Guide](../docs/README.md)**
+[🏠 Home](../README.md) · [💡 Findings](../catalog/generated/findings.md) · [🧩 Concepts & techniques](../catalog/generated/landscape.md) · [📚 Sources](../catalog/generated/sources.md) · [🗺️ Plan](../catalog/generated/plan.md) · **[📖 Guide](../docs/README.md)**
 
 <!-- /nav -->
 
-# Notebooks
+# 📓 Notebooks
 
 Eleven notebooks, one per area. Together they run every registered technique on real models and data; `make notebook-check` fails when a technique is not used in any of them, and when a notebook is saved with outputs. Each technique is listed once, under the first notebook that runs it.
 
-[Project overview](../README.md) · [Getting started](../docs/getting-started.md) · [Testing](../docs/testing.md#running-the-notebooks)
+[Project overview](../README.md) · [Getting started](../docs/getting-started.md) · [Testing](../docs/testing.md#-running-the-notebooks)
 
 | Notebook | Needs | Techniques it runs |
 |---|---|---|
@@ -36,6 +36,6 @@ python scripts/check_notebook_coverage.py --report
 
 ---
 
-← [Examples](../examples/README.md) · ↑ [Guide](../docs/README.md) · [External Data Workspace](../data/external/README.md) →
+← [🧾 Examples](../examples/README.md) · ↑ [📖 Guide](../docs/README.md) · [🌐 External Data Workspace](../data/external/README.md) →
 
 <!-- /pager -->

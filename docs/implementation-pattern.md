@@ -1,16 +1,16 @@
 <!-- nav -->
 
-[Home](../README.md) · [Findings](../catalog/generated/findings.md) · [Concepts & techniques](../catalog/generated/landscape.md) · [Sources](../catalog/generated/sources.md) · **[Plan](../catalog/generated/plan.md)** · [Guide](README.md)
+[🏠 Home](../README.md) · [💡 Findings](../catalog/generated/findings.md) · [🧩 Concepts & techniques](../catalog/generated/landscape.md) · [📚 Sources](../catalog/generated/sources.md) · **[🗺️ Plan](../catalog/generated/plan.md)** · [📖 Guide](README.md)
 
 <!-- /nav -->
 
-# Adding a technique: the implementation pattern
+# 🧱 Adding a technique: the implementation pattern
 
 - **The research** describes thousands of methods, but most are variations on about fifty jobs.
 - **Each method is implemented in one place:** the folder of the job it does.
 - **Each method is tested** with the suite that job already has.
 
-## The model
+## 🧩 The model
 
 ![How research becomes code: a source describes a technique, a technique is a way of doing a capability, a capability exposes one port; each technique is one variant implementing the port, tested by the capability's contract suite; facets tag sources and never become code](images/implementation-model.svg)
 
@@ -24,7 +24,7 @@
 
 For example, a biomedical GraphRAG paper becomes a recipe (a plan, an ontology and a dataset) that composes the generic capabilities, not a `biomedical_graphrag.py`.
 
-## Rules
+## 📐 Rules
 
 | # | Rule | What it means |
 |---|---|---|
@@ -54,7 +54,7 @@ The one owner of each shared concern:
 
 `make quality` fails on a new copy of any of these (`scripts/check_duplication.py`).
 
-## Layout per capability
+## 📁 Layout per capability
 
 ```
 src/knowledge_graphs/capabilities/<capability_id>/
@@ -76,7 +76,7 @@ class RankingMetrics: ...
 
 `sources` are catalog ids. Find them in the atlas *Sources* view or in `catalog/generated/sources.jsonl.gz`.
 
-## From each kind of source to code
+## 🔀 From each kind of source to code
 
 | Source | Becomes | Implemented as | Tested by |
 |---|---|---|---|
@@ -87,7 +87,7 @@ class RankingMetrics: ...
 | Dataset | A benchmark or fixture loader (`benchmark_datasets`) | A versioned loader with checksum and canonical splits | Checksum, split-size and leakage tests |
 | Patent / reference | Background | Nothing | — |
 
-## Adding a variant
+## ➕ Adding a variant
 
 1. **Pick the capability.** `make next` prints the ready ones in build order, each with the techniques it still lacks (the atlas's *Plan* page shows the same order). A capability is *ready* once every capability it depends on is implemented. Search [techniques.md](techniques.md) first: if the technique is there, extend that variant instead.
 2. **Write the port, if there is none.** Take the signature from the taxonomy's `port` field and the invariants from `test`, then write `tests/capabilities/test_<capability>_contract.py`.
@@ -107,6 +107,6 @@ The worked example covers every step:
 
 ---
 
-↑ [Plan](../catalog/generated/plan.md) · [Adding new research](research-intake.md) →
+↑ [🗺️ Plan](../catalog/generated/plan.md) · [📥 Adding new research](research-intake.md) →
 
 <!-- /pager -->

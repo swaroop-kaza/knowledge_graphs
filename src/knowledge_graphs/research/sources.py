@@ -97,7 +97,7 @@ def normalise_url(url: str) -> str:
 
 
 def source_id(url: str) -> str:
-    return "s" + hashlib.sha1(normalise_url(url).encode()).hexdigest()[:11]
+    return "s" + hashlib.sha1(normalise_url(url).encode(), usedforsecurity=False).hexdigest()[:11]
 
 
 def channel_for(appendix: str, top_section: str) -> tuple[str, str]:

@@ -110,4 +110,4 @@ def _flag_quality(sources: list[Source], results: dict[str, Classification]) -> 
             if generic or (len(words) <= 3 and not res.capabilities):
                 res.flags.append("generic_title")
             if len(group) > 1 and len(words) >= 5 and len(per_channel) > 1:
-                res.work = "w" + hashlib.sha1(title.encode()).hexdigest()[:10]
+                res.work = "w" + hashlib.sha1(title.encode(), usedforsecurity=False).hexdigest()[:10]

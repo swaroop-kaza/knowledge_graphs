@@ -14,24 +14,58 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  test:
-    name: Lint and unit tests
+  quality:
+    name: Lint, types, docs and package
     runs-on: ubuntu-latest
     timeout-minutes: 45
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           python-version: "3.12"
       - name: Install
-        run: python -m pip install -e . pytest ruff --group docs  # the docs renderer at the versions docs.json was built with
-      - name: Lint
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -e . --group dev
+      - name: Lint (ruff, with the bandit security rules)
         run: python -m ruff check src tests scripts
+      - name: Types (mypy)
+        run: python -m mypy src/knowledge_graphs
+      - name: Dead code (vulture)
+        run: python -m vulture src tests
       - name: Duplicated code
         run: python scripts/check_duplication.py
       - name: Taxonomy and registry
         run: make check PYTHON=python
+      - name: Example configs
+        run: make config-check PYTHON=python
       - name: Documentation (GitHub's Markdown and the atlas show the same pages)
         run: make docs-check PYTHON=python
+      - name: Notebooks
+        run: make notebook-check PYTHON=python
+      - name: Package (build and twine check)
+        run: make package-check PYTHON=python
+
+  test:
+    name: Unit tests (Python ${{ matrix.python }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        python: ["3.11", "3.12"]  # every version pyproject.toml supports
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: ${{ matrix.python }}
+      - name: Install
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -e . --group dev
       - name: Unit tests
         run: make test PYTHON=python

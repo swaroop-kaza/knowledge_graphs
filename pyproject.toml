@@ -51,8 +51,10 @@ dependencies = [
     "igraph>=0.11,<2",
     "leidenalg>=0.10,<1",
     # Entity/relation extraction models
-    "gliner>=0.2.16,<0.3",
-    "transformers>=4.51.3,<5.7",
+    # transformers before 5.10 can write files outside the save folder (CVE-2026-9856) and fetch remote code
+    # without consent (CVE-2026-80047); GLiNER allows 5.10 from 0.2.28 on, and caps it below 5.23 from 0.2.30.
+    "gliner>=0.2.30,<0.3",
+    "transformers>=5.10,<5.23",
     # torch 2.16 removed torch.jit.script, which torch-geometric (2.8.1 and its main branch) still calls
     # when imported, so GraphSAGE and pykeen's TransE fail to load. Lift the cap once a torch-geometric
     # release supports torch 2.16.
@@ -72,11 +74,13 @@ dev = [
     { include-group = "docs" },
     "build>=1.2",
     "mypy>=1.10",
+    "pip-audit>=2.10",
     "pytest>=8.0",
     "ruff>=0.5",
     "twine>=5.0",
     "types-PyYAML>=6.0",
     "vulture>=2.11",
+    "zizmor>=1.33",
 ]
 # scripts/build_docs.py renders the docs to HTML (markdown-it-py) with highlighted code (pygments), and
 # `make docs-check` compares the result byte for byte, so every machine and CI must render with the
@@ -119,8 +123,15 @@ src = ["src", "tests"]
 target-version = "py311"
 
 [tool.ruff.lint]
-select = ["B", "E", "F", "I", "SIM", "UP"]
-ignore = ["E501"]
+# S is bandit's security rules. A finding that is safe where it occurs is kept quiet on its line, with the reason.
+select = ["B", "E", "F", "I", "S", "SIM", "UP"]
+# S603/S607: subprocess calls pass fixed argument lists (git, the docs builder), never a shell string;
+# S602 (shell=True) stays on.
+ignore = ["E501", "S603", "S607"]
+
+[tool.ruff.lint.per-file-ignores]
+# Tests assert, use fixture passwords, and parse files and pages they wrote themselves.
+"tests/**" = ["S101", "S105", "S106", "S108", "S310", "S311", "S314"]
 
 [tool.mypy]
 python_version = "3.11"

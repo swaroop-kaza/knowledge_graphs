@@ -11,6 +11,7 @@ from __future__ import annotations
 from typing import Any
 
 from .charts import fmt_int, fmt_pct, fmt_x
+from .icons import FIGURE, HEADING, LAYER, STATUS, VIEW, kind_label, status_label, with_icon
 from .markdown import (
     GENERATED_NOTE,
     KIND_LABEL,
@@ -25,10 +26,11 @@ from .markdown import (
 )
 
 FOLDER = "capabilities"  # under catalog/generated/
-SOURCE_TABS = (
-    ("papers", "Most-cited papers"), ("repositories", "Most-starred repos"), ("practice", "Practitioner"),
-    ("artefacts", "Models & datasets"), ("recent_papers", "Newest papers"), ("surveys", "Surveys"),
-    ("tutorials", "Tutorials"), ("patents", "Patents"),
+SOURCE_TABS = (  # the atlas's tabs, with the same icons (atlas/app.js)
+    ("papers", f"{FIGURE['papers']} Most-cited papers"), ("repositories", f"{FIGURE['stars']} Most-starred repos"),
+    ("practice", f"{FIGURE['practice']} Practitioner"), ("artefacts", f"{FIGURE['artefacts']} Models & datasets"),
+    ("recent_papers", f"{FIGURE['newest']} Newest papers"), ("surveys", f"{FIGURE['surveys']} Surveys"),
+    ("tutorials", f"{FIGURE['tutorials']} Tutorials"), ("patents", f"{FIGURE['patents']} Patents"),
 )
 METRICS = (("citations", "citations"), ("stars", "stars"), ("points", "points"), ("downloads", "downloads/mo"),
            ("likes", "likes"))
@@ -43,7 +45,8 @@ def detailed_source(source: dict[str, Any]) -> str:
     """A source from the atlas's featured list, with its kind, byline, year and best metric."""
     metric = next((f"{fmt_int(source[key])} {label}" for key, label in METRICS if source.get(key)), "")
     return source_item(source["title"], source["url"],
-                       (KIND_LABEL.get(source["kind"], source["kind"]), source.get("byline"), source.get("year"), metric),
+                       (kind_label(source["kind"], KIND_LABEL.get(source["kind"], source["kind"])), source.get("byline"),
+                        source.get("year"), metric),
                        source.get("description"))
 
 
@@ -52,7 +55,7 @@ def render_landscape(atlas: dict[str, Any]) -> str:
     names = {c["id"]: c["name"] for c in atlas["capabilities"]}
     layers = atlas["layers"]
     lines = [
-        "# The knowledge-graph landscape",
+        f"# {VIEW['Concepts & techniques']} The knowledge-graph landscape",
         "",
         f"{GENERATED_NOTE} It is the atlas's Concepts & techniques page (`make atlas`), written from "
         "[`catalog/taxonomy.yaml`](../taxonomy.yaml) and the research catalog.",
@@ -62,7 +65,7 @@ def render_landscape(atlas: dict[str, Any]) -> str:
         "implements once, with every technique from the research as a variant behind it. *Sources* is the evidence, "
         "and *momentum* the capability's share of papers in 2025–27 against 2019–22 (↑ growing, ↓ shrinking).",
         "",
-        "## Start here: the core ideas",
+        f"## {HEADING['core_ideas']} Start here: the core ideas",
         "",
         *table(["Idea", "What it means"], [
             (f"[{md(c['term'])}]({capability_page(c['capability'])})" if c.get("capability") in names else md(c["term"]),
@@ -74,14 +77,14 @@ def render_landscape(atlas: dict[str, Any]) -> str:
         "",
         *menu_placeholder("concepts"),
         "",
-        f"## {number_word(len(layers)).capitalize()} layers, {len(atlas['capabilities'])} capabilities",
+        f"## {HEADING['layers']} {number_word(len(layers)).capitalize()} layers, {len(atlas['capabilities'])} capabilities",
     ]
     for number, layer in enumerate(layers, 1):
         members = [c for c in atlas["capabilities"] if c["layer"] == layer["id"]]
-        lines += ["", f"### {number}. {md(layer['name'])}", "", f"*{md(layer['question'])}* {md(layer['summary'])}", "",
+        lines += ["", f"### {with_icon(LAYER.get(layer['id'], ''), str(number) + '. ' + md(layer['name']))}", "", f"*{md(layer['question'])}* {md(layer['summary'])}", "",
                   *table(["Capability", "Sources", "Momentum", "Status"], [
                       (f"[{md(c['name'])}]({capability_page(c['id'])})", fmt_int(evidence[c["id"]]["total"]),
-                       momentum(evidence[c["id"]]["trend"]), c["status"]["status"])
+                       momentum(evidence[c["id"]]["trend"]), status_label(c["status"]["status"]))
                       for c in members
                   ], "lrrl")]
     return "\n".join(lines) + "\n"
@@ -109,38 +112,40 @@ def render_capability(atlas: dict[str, Any], capability: dict[str, Any]) -> str:
     share = [(int(y), n, n / max(1, papers_per_year.get(y, 1))) for y, n in e["papers_by_year"].items()
              if 2012 <= int(y) <= 2026 and papers_per_year.get(y, 0) >= 30]
     lines = [
-        f"# {md(capability['name'])}",
+        f"# {with_icon(LAYER.get(capability['layer'], ''), md(capability['name']))}",
         "",
         f"{GENERATED_NOTE} It is this capability's atlas page (`make atlas`, then open it from Concepts & techniques).",
         "",
-        f"**Status:** {capability['status']['status']} · **Layer:** [{md(layers[capability['layer']])}](../landscape.md)",
+        f"**Status:** {status_label(capability['status']['status'])} · **Layer:** "
+        f"[{with_icon(LAYER.get(capability['layer'], ''), md(layers[capability['layer']]))}](../landscape.md)",
         "",
         md(capability.get("summary", "")),
         "",
         *table([f"**{v}**" for v in (fmt_int(e["total"]), fmt_int(groups.get("research", 0)), fmt_int(groups.get("code", 0)),
                                      fmt_int(groups.get("practice", 0)), momentum(e["trend"]), fmt_x(e["practice_index"]))],
-               [("sources", "papers", "repositories and demos", "practitioner sources", "momentum (2025–27 vs 2019–22)",
-                 "practice ÷ research share")], "llllll"),
+               [(f"{FIGURE['sources']} sources", f"{FIGURE['papers']} papers", f"{FIGURE['repositories']} repositories and demos",
+                 f"{FIGURE['practice']} practitioner sources", f"{FIGURE['momentum']} momentum (2025–27 vs 2019–22)",
+                 f"{FIGURE['practice_index']} practice ÷ research share")], "llllll"),
         "",
-        "## Why it matters",
+        f"## {HEADING['why']} Why it matters",
         "",
         md(capability.get("why", "")),
         "",
-        "## How it works",
+        f"## {HEADING['how']} How it works",
         "",
         md(capability.get("how", "")),
         "",
-        "## Techniques in the research",
+        f"## {HEADING['techniques']} Techniques in the research",
         "",
         "Each technique is one variant behind this capability's port, implemented once. *Sources* counts the sources "
         "that mention it.",
         "",
         *table(["Technique", "Sources", "Implemented"], [
-            (md(t["name"]), fmt_int(e["techniques"].get(t["id"], 0)), "done" if t["id"] in done else "")
+            (md(t["name"]), fmt_int(e["techniques"].get(t["id"], 0)), f"{STATUS['done']} done" if t["id"] in done else "")
             for t in capability["techniques"]
         ], "lrl"),
         "",
-        "## Over time and where it is applied",
+        f"## {HEADING['over_time']} Over time and where it is applied",
         "",
         *table(["Period", "Share of the KG papers"], [(md(p), fmt_pct(v)) for p, v in e["share_by_period"].items()], "lr"),
         "",
@@ -152,7 +157,7 @@ def render_capability(atlas: dict[str, Any], capability: dict[str, Any]) -> str:
               if e["domains"] else ["No domain-specific sources."])
     lines += [
         "",
-        "## How this repo implements and tests it",
+        f"## {HEADING['implements']} How this repo implements and tests it",
         "",
         *table(["", ""], [
             ("**Port**", code(capability.get("port", "")) if capability.get("port") else "—"),
@@ -165,7 +170,7 @@ def render_capability(atlas: dict[str, Any], capability: dict[str, Any]) -> str:
             ("**Registered variants**", "<br>".join(variants) or "none yet: status *planned*, see the [build order](../plan.md)"),
         ], "ll"),
         "",
-        "## Key sources",
+        f"## {HEADING['key_sources']} Key sources",
         "",
     ]
     first = True

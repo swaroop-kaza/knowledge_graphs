@@ -5,6 +5,7 @@ from __future__ import annotations
 import re
 import subprocess
 import sys
+import unicodedata
 from collections import Counter
 from html import unescape as html_unescape
 from pathlib import Path
@@ -73,8 +74,14 @@ def _heading_text(raw: str) -> str:
 
 
 def _github_slug(raw: str) -> str:
+    """The anchor GitHub gives a heading: letters, digits, marks, ``_``, ``-`` and spaces (as ``-``) are kept.
+
+    An emoji itself is dropped, but the variation selector after one such as ⚙️ is a mark and stays:
+    GitHub's anchor for "## ⚙️ Configuration" is ``#\ufe0f-configuration``.
+    """
+
     text = _heading_text(raw).strip().lower()
-    text = re.sub(r"[^\w\-\s]", "", text, flags=re.UNICODE)
+    text = re.sub(r"[^\w\-\s]", lambda m: m.group(0) if unicodedata.category(m.group(0)).startswith("M") else "", text)
     return re.sub(r"\s", "-", text)
 
 

@@ -26,6 +26,7 @@ from typing import Any
 
 from .capability_pages import capability_page, detailed_source, render_capability_pages
 from .charts import SERIES, bar_chart, diverging_bars, fmt_int, fmt_pct, fmt_x, line_chart
+from .icons import FIGURE, HEADING, LAYER, STATUS, VIEW, kind_label, status_label, with_icon
 from .markdown import (
     GENERATED_NOTE,
     KIND_LABEL,
@@ -157,12 +158,14 @@ def render_findings(atlas: dict[str, Any]) -> dict[str, str]:
     techniques = sum(len(c["techniques"]) for c in atlas["capabilities"])
     mapped = (totals["classified_text"] + totals["classified_topic"]) / max(1, totals["sources"])
     stats = [
-        (by_kind.get("paper", 0), f"papers{span}"), (by_kind.get("repository", 0), "GitHub repositories"),
-        (by_group.get("practice", 0), "posts, articles, threads and videos"),
-        (by_group.get("artefact", 0), "models and datasets"), (by_kind.get("patent", 0), "patents"),
+        (by_kind.get("paper", 0), f"{FIGURE['papers']} papers{span}"),
+        (by_kind.get("repository", 0), f"{FIGURE['repositories']} GitHub repositories"),
+        (by_group.get("practice", 0), f"{FIGURE['practice']} posts, articles, threads and videos"),
+        (by_group.get("artefact", 0), f"{FIGURE['artefacts']} models and datasets"),
+        (by_kind.get("patent", 0), f"{FIGURE['patents']} patents"),
     ]
     lines = [
-        f"# What {fmt_int(totals['sources'])} sources say about knowledge graphs",
+        f"# {VIEW['Findings']} What {fmt_int(totals['sources'])} sources say about knowledge graphs",
         "",
         f"{GENERATED_NOTE} It is the atlas's Findings page (`make atlas`), written from "
         f"[`catalog/conclusions.yaml`](../conclusions.yaml) and the research catalog.",
@@ -173,15 +176,15 @@ def render_findings(atlas: dict[str, Any]) -> dict[str, str]:
         "that catalog and refresh whenever new research is added.",
         "",
         *table([f"**{fmt_int(n)}**" for n, _ in stats] + [f"**{fmt_pct(mapped, 0)}**"],
-               [[label for _, label in stats] + ["mapped to a capability"]], "llllll"),
+               [[label for _, label in stats] + [f"{FIGURE['mapped']} mapped to a capability"]], "llllll"),
         "",
     ]
     papers, files = _papers_per_year(insights)
-    lines += [*papers, "", "## Findings", "",
+    lines += [*papers, "", f"## {HEADING['findings']} Findings", "",
               "Each finding states a claim, the live figures behind it, and the design decision it drives in this "
               "repository.", ""]
     for number, item in enumerate(atlas["conclusions"].get("conclusions", []), 1):
-        lines += [f"### Finding {number}: {md(item['title'])}", "", md(item["claim"]), ""]
+        lines += [f"### {HEADING['finding']} Finding {number}: {md(item['title'])}", "", md(item["claim"]), ""]
         lines += [*table(["Evidence", "Value"], [
             (md(ev["label"]), _evidence(_resolve(insights, ev["path"]), ev["format"])) for ev in item.get("evidence", [])
         ], "lr"), ""]
@@ -189,12 +192,13 @@ def render_findings(atlas: dict[str, Any]) -> dict[str, str]:
             chart, svg = CHARTS[item["id"]](atlas)
             files[f"charts/{item['id']}.svg"] = svg
             lines += [*chart, ""]
-        lines += [f"**What this repo does about it:** {md(item['implication'])}", ""]
+        lines += [f"**{HEADING['decision']} What this repo does about it:** {md(item['implication'])}", ""]
         sources = [atlas["sources"][sid] for sid in item.get("sources", []) if sid in atlas["sources"]]
         if sources:
-            lines += [*folded(f"Flagship sources ({len(sources)})", [detailed_source(s) for s in sources]), ""]
+            lines += [*folded(f"{FIGURE['sources']} Flagship sources ({len(sources)})", [detailed_source(s) for s in sources]),
+                      ""]
     lines += [
-        "## Measured on this machine",
+        f"## {HEADING['measured']} Measured on this machine",
         "",
         "The findings above come from the research. Measured results come from benchmarks run here by `make bench`, "
         "each decided by a rule written before it ran; one is never presented as the other.",
@@ -227,7 +231,7 @@ def render_sources(atlas: dict[str, Any], sources_table: dict[str, Any]) -> str:
 
     def item(r: list[Any]) -> str:
         kind = codes["kinds"][r[c["kind"]]]
-        meta = (KIND_LABEL.get(kind, kind), codes["channels"][r[c["channel"]]], r[c["byline"]], r[c["year"]] or "",
+        meta = (kind_label(kind, KIND_LABEL.get(kind, kind)), codes["channels"][r[c["channel"]]], r[c["byline"]], r[c["year"]] or "",
                 _row_metric(kind, r[c["metric"]]), "classified via search topic" if r[c["evidence"]] == 1 else "")
         tags = ", ".join(f"[{md(names[codes['capabilities'][i]])}]({capability_page(codes['capabilities'][i])})"
                          for i in r[c["capabilities"]])
@@ -235,7 +239,7 @@ def render_sources(atlas: dict[str, Any], sources_table: dict[str, Any]) -> str:
 
     by_kind = sorted(atlas["insights"]["totals"]["by_kind"].items(), key=lambda kv: -kv[1])
     lines = [
-        "# Every source, classified",
+        f"# {VIEW['Sources']} Every source, classified",
         "",
         f"{GENERATED_NOTE} It is the atlas's Sources page (`make atlas`), from the catalog of every source, "
         "[`sources.jsonl.gz`](sources.jsonl.gz).",
@@ -244,7 +248,7 @@ def render_sources(atlas: dict[str, Any], sources_table: dict[str, Any]) -> str:
         f"the {min(SOURCES_LISTED, len(rows))} it shows before any filter: the most-cited, most-starred and "
         "most-discussed, with spam and generic titles hidden. Each title links to the original.",
         "",
-        f"## Search all {fmt_int(total)}",
+        f"## {HEADING['search']} Search all {fmt_int(total)}",
         "",
         "- **In the atlas:** `make atlas`, then *Sources*; a capability's page opens its own sources.",
         "- **In a terminal:** the catalog is one JSON object per line, with its capabilities and techniques:",
@@ -253,11 +257,11 @@ def render_sources(atlas: dict[str, Any], sources_table: dict[str, Any]) -> str:
         'gunzip -c catalog/generated/sources.jsonl.gz | grep -i "rotate" | head',
         "```",
         "",
-        "## By type",
+        f"## {HEADING['by_type']} By type",
         "",
-        *table(["Type", "Sources"], [(KIND_LABEL.get(k, k), fmt_int(n)) for k, n in by_kind], "lr"),
+        *table(["Type", "Sources"], [(kind_label(k, KIND_LABEL.get(k, k)), fmt_int(n)) for k, n in by_kind], "lr"),
         "",
-        f"## The first {min(SOURCES_LISTED, len(rows))}",
+        f"## {HEADING['first']} The first {min(SOURCES_LISTED, len(rows))}",
         "",
         *(item(r) for r in rows[:SOURCES_LISTED]),
         "",
@@ -275,9 +279,9 @@ def render_plan(atlas: dict[str, Any]) -> str:
     rows = [
         (
             row["build_order"],
-            _capability(caps[row["capability"]]) + (" **ready**" if row["ready"] else ""),
-            md(layers[row["layer"]]),
-            row["status"],
+            _capability(caps[row["capability"]]) + (f" **{STATUS['ready']} ready**" if row["ready"] else ""),
+            with_icon(LAYER.get(row["layer"], ""), md(layers[row["layer"]])),
+            status_label(row["status"]),
             ", ".join(md(caps[d]["name"]) for d in row["depends_on"]) or "—",
             fmt_int(row["evidence"]),
             momentum(row["trend"]),
@@ -286,7 +290,7 @@ def render_plan(atlas: dict[str, Any]) -> str:
         for row in backlog
     ]
     lines = [
-        "# How every source becomes implementation, once",
+        f"# {VIEW['Plan']} How every source becomes implementation, once",
         "",
         f"{GENERATED_NOTE} It is the atlas's Plan page (`make atlas`); the build order is computed from the taxonomy, "
         "the research catalog and the techniques implemented so far.",
@@ -297,7 +301,7 @@ def render_plan(atlas: dict[str, Any]) -> str:
         "",
         *menu_placeholder("plan"),
         "",
-        "## Build order",
+        f"## {HEADING['build_order']} Build order",
         "",
         "- **Dependencies first:** a capability is **ready** once everything it builds on is implemented.",
         "- **Then priority:** √evidence × momentum, where momentum is the capability's share of papers in 2025–27 "
@@ -306,7 +310,7 @@ def render_plan(atlas: dict[str, Any]) -> str:
         "",
         *table(["#", "Capability", "Layer", "Status", "Builds on", "Evidence", "Momentum", "Priority"], rows, "rllllrrr"),
         "",
-        "## Latest intake",
+        f"## {HEADING['intake']} Latest intake",
         "",
         "[The intake report](intake_report.md) lists what the latest `make research` found: new sources per "
         "capability, new techniques mentioned, and frequent terms in sources that fit no capability. "

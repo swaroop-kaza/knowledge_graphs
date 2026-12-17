@@ -1,10 +1,10 @@
 <!-- nav -->
 
-[Home](../README.md) · [Findings](../catalog/generated/findings.md) · [Concepts & techniques](../catalog/generated/landscape.md) · [Sources](../catalog/generated/sources.md) · **[Plan](../catalog/generated/plan.md)** · [Guide](README.md)
+[🏠 Home](../README.md) · [💡 Findings](../catalog/generated/findings.md) · [🧩 Concepts & techniques](../catalog/generated/landscape.md) · [📚 Sources](../catalog/generated/sources.md) · **[🗺️ Plan](../catalog/generated/plan.md)** · [📖 Guide](README.md)
 
 <!-- /nav -->
 
-# Benchmark plan
+# 📏 Benchmark plan
 
 The plan for measuring the library and drawing conclusions about knowledge-graph concepts and techniques.
 
@@ -14,17 +14,17 @@ The plan for measuring the library and drawing conclusions about knowledge-graph
 | A conclusion is published | only after a benchmark written down on this page has run and its decision rule has been met |
 | Run so far | `c2_entities`, the entity layer of [C2](#c2-text-to-graph); its result is in [`reports/benchmarks/`](../reports/benchmarks/README.md) |
 
-- [The questions](#the-questions)
-- [From a question to a conclusion](#from-a-question-to-a-conclusion)
-- [Rules every benchmark follows](#rules-every-benchmark-follows)
-- [Statistics](#statistics)
-- [The harness](#the-harness)
-- [The benchmarks](#the-benchmarks)
-- [The datasets](#the-datasets)
-- [Build and run order](#build-and-run-order)
-- [Where results and conclusions go](#where-results-and-conclusions-go)
+- [The questions](#-the-questions)
+- [From a question to a conclusion](#-from-a-question-to-a-conclusion)
+- [Rules every benchmark follows](#-rules-every-benchmark-follows)
+- [Statistics](#-statistics)
+- [The harness](#-the-harness)
+- [The benchmarks](#-the-benchmarks)
+- [The datasets](#️-the-datasets)
+- [Build and run order](#-build-and-run-order)
+- [Where results and conclusions go](#-where-results-and-conclusions-go)
 
-## The questions
+## ❓ The questions
 
 - **One question** per benchmark.
 - **"Research expects"** is the claim from the literature that the benchmark tests on this machine, so every result also says whether that claim held here.
@@ -42,7 +42,7 @@ The plan for measuring the library and drawing conclusions about knowledge-graph
 | [S1](#s1-graph-stores) | Which graph store suits which workload on this machine? | no store wins every workload | per workload: throughput, latency and memory, after every store passes one contract suite |
 | [L1](#l1-learning-on-the-graph) | Which graph-learning method predicts missing links best? | results depend on filtered evaluation, equal tuning budgets and leakage between splits | filtered MRR and Hits@k per method, checked against published numbers first |
 
-## From a question to a conclusion
+## 🔀 From a question to a conclusion
 
 ![From a question to a conclusion in seven steps: write the spec, freeze the splits, check first with a dry run, run, analyse, decide by the rule, write the conclusion](images/benchmark-flow.svg)
 
@@ -50,11 +50,11 @@ The plan for measuring the library and drawing conclusions about knowledge-graph
 2. **Freeze the splits.** Each dataset has a development split and a test split. Prompts, thresholds and settings are tuned on development data only. The test split is used once per spec version.
 3. **Check before spending time.** A dry run confirms that every dataset is present with the recorded checksum, every model is available locally and every technique resolves in the registry. A missing model or file stops the run with the command that fixes it.
 4. **Run.** Every technique runs on the same items, so comparisons are paired. Randomised techniques run with fixed seeds (below).
-5. **Analyse.** Scores per item are stored, then aggregated with confidence intervals and paired tests (see [Statistics](#statistics)).
+5. **Analyse.** Scores per item are stored, then aggregated with confidence intervals and paired tests (see [Statistics](#-statistics)).
 6. **Decide.** The decision rule is applied as written. If it is not met, the conclusion is "no difference detected at this sample size", which is reported as a result.
 7. **Write the conclusion.** One claim, its scope (data, models, machine), the evidence (effect size, confidence interval, number of items), its limits and what would overturn it.
 
-## Rules every benchmark follows
+## 📐 Rules every benchmark follows
 
 | Rule | What it means |
 |---|---|
@@ -66,7 +66,7 @@ The plan for measuring the library and drawing conclusions about knowledge-graph
 | Nothing tuned on test | test splits are not looked at while prompts, thresholds or settings are chosen |
 | The run is recorded | machine (chip, memory, OS), Python and package versions, git commit, model ids with their digest or revision, prompt refs (`task@version/family`) with resolved sampling settings, seeds, config hash, wall time, peak memory and, for LLMs, calls and tokens in and out |
 
-## Statistics
+## 📊 Statistics
 
 All of it lives in one module, `capabilities/evaluation_metrics/statistics.py`, and no other module computes intervals or tests:
 
@@ -89,7 +89,7 @@ All of it lives in one module, `capabilities/evaluation_metrics/statistics.py`, 
 | Language models | temperature 0 where the provider supports it, and a seed where it honours one; the record says which |
 | Language-model judges | used only where exact scoring is impossible (long answers, faithfulness). The judge is never the model being tested, and it is checked first against at least 200 human labels; if agreement (Cohen's kappa) is below 0.6, the judge is not used |
 
-## The harness
+## 🧰 The harness
 
 One harness runs every benchmark, so no benchmark has its own runner, metrics or dataset code.
 
@@ -109,7 +109,7 @@ make bench BENCH=c2_entities ARGS="--split test"  # the test split, once per spe
 - **No metric or model code in the runner:** a test fails if any module of the harness imports a model library or defines a scoring function.
 - **One test run per spec version:** the runner refuses a second one.
 
-## The benchmarks
+## 🏁 The benchmarks
 
 - **Technique names** are the registered names in [techniques.md](techniques.md).
 - **"To build"** items come from [improvement-plan.md](improvement-plan.md).
@@ -221,7 +221,7 @@ make bench BENCH=c2_entities ARGS="--split test"  # the test split, once per spe
 | Sanity check | each method's result is compared with its published number first; a large gap means the setup is wrong, and the run is not used |
 | Decision rule | ranking by filtered MRR with paired bootstrap over test triples and 5 seeds; a method is named better only if it beats the others after Holm by more than the spread across seeds |
 
-## The datasets
+## 🗃️ The datasets
 
 - **Nothing is downloaded without your permission.**
 - **Each request** states the file names, the source and the size, and the licence is checked at that point.
@@ -249,12 +249,12 @@ make bench BENCH=c2_entities ARGS="--split test"  # the test split, once per spe
 | Synthetic property graphs | S1 | none needed; made by `synthetic_property_graph` | generated |
 | Governance scenarios | G1 | constructed scenarios with their answers | to build |
 
-## Build and run order
+## 🔢 Build and run order
 
 | Stage | What | Why in this order |
 |---|---|---|
 | 1 | the harness, the paired tests in `statistics.py`, and dataset loaders for what is on disk | every benchmark needs them |
-| 2 | Phase 0 of [improvement-plan.md](improvement-plan.md#phase-0-remove-duplicated-code) | so each benchmark measures one implementation per technique |
+| 2 | Phase 0 of [improvement-plan.md](improvement-plan.md#-phase-0-remove-duplicated-code) | so each benchmark measures one implementation per technique |
 | 3 | C1, C2, E1, M1, S1 on today's implementations | they need no new capability, only datasets; their results are the baselines |
 | 4 | L1, after the PyKEEN datasets are approved | uses existing methods |
 | 5 | Phase 1 improvements, each re-run against its baseline | an improvement is kept only if its benchmark shows it |
@@ -262,11 +262,11 @@ make bench BENCH=c2_entities ARGS="--split test"  # the test split, once per spe
 | 7 | Q2, after graph query, KG question answering and the semantic layer | the semantic-layer question |
 | 8 | G1, after bitemporal facts and governance records | the harness-layer question |
 
-## Where results and conclusions go
+## 📂 Where results and conclusions go
 
 | What | Where |
 |---|---|
-| Each run | `reports/benchmarks/<id>/<run-date>_<split>/`, as described in [The harness](#the-harness) |
+| Each run | `reports/benchmarks/<id>/<run-date>_<split>/`, as described in [The harness](#-the-harness) |
 | The current conclusion per question | the latest test run in [`reports/benchmarks/`](../reports/benchmarks/README.md), which the atlas shows on its Findings page |
 | What the research literature concludes | `catalog/conclusions.yaml`, also on the atlas's Findings page, but kept apart: the atlas can show "the literature says X; on this machine we measured Y", and one is never presented as the other |
 
@@ -277,6 +277,6 @@ make bench BENCH=c2_entities ARGS="--split test"  # the test split, once per spe
 
 ---
 
-← [Improvement plan](improvement-plan.md) · ↑ [Plan](../catalog/generated/plan.md)
+← [🔧 Improvement plan](improvement-plan.md) · ↑ [🗺️ Plan](../catalog/generated/plan.md)
 
 <!-- /pager -->

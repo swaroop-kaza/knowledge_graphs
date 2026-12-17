@@ -10,7 +10,7 @@ shows them from ``atlas/data/docs.json``, which this script writes:
    GitHub index and the atlas cannot disagree;
 3. every documentation page (the set ``check_markdown_docs.py`` checks) is rendered to
    HTML with GitHub's heading anchors, and its links are rewritten to atlas routes
-   (``#/guide/getting-started?at=4-get-the-models``) or to the repository file; a link
+   (``#/guide/getting-started?at=-4-get-the-models``) or to the repository file; a link
    to a capability's folder opens that capability's atlas page;
 4. the latest test run of every benchmark in ``reports/benchmarks/`` is summarised for
    the atlas's Findings page;
@@ -85,6 +85,7 @@ def techniques_markdown() -> str:
     """``docs/techniques.md``: every registered implementation, by layer and capability."""
 
     from knowledge_graphs.core.registry import discover
+    from knowledge_graphs.research.icons import LAYER, with_icon
 
     taxonomy = yaml.safe_load((ROOT / TAXONOMY).read_text(encoding="utf-8"))
     layers, capabilities = taxonomy["layers"], taxonomy["capabilities"]
@@ -99,7 +100,7 @@ def techniques_markdown() -> str:
     }
     covered = {(v.capability, v.technique) for v in variants} & set(technique_names)
     lines = [
-        "# Techniques: what is implemented",
+        "# 🛠️ Techniques: what is implemented",
         "",
         "Every technique the library implements, by the layers and capabilities of the taxonomy. `make docs` "
         "generates this page from the registry ([`scripts/build_docs.py`](../scripts/build_docs.py)), and the atlas "
@@ -117,7 +118,8 @@ def techniques_markdown() -> str:
         implemented = [c for c in members if c["id"] in by_capability]
         if not implemented:
             continue
-        lines += ["", f"## {layer['name']}", "", "| Implementation | Technique | Kind | Reads | Needs |",
+        lines += ["", f"## {with_icon(LAYER.get(layer['id'], ''), layer['name'])}", "",
+                  "| Implementation | Technique | Kind | Reads | Needs |",
                   "|---|---|---|---|---|"]
         for capability in implemented:
             # Each capability is a heading row, with its implementations under it.
@@ -157,7 +159,8 @@ def read_menus(index_text: str) -> list[dict[str, Any]]:
     for line in index_text.splitlines():
         if line.startswith("## "):
             title = line[3:].strip()
-            group = next((name for name in SECTIONS if title.startswith(name)), None)
+            plain = re.sub(r"^\W+", "", title)  # the heading's icon is not part of the menu's name
+            group = next((name for name in SECTIONS if plain.startswith(name)), None)
             if group is None:
                 raise ValueError(f"{INDEX}: section {title!r} is not one of {', '.join(SECTIONS)}")
             menus.append({"section": SECTIONS[group], "title": title, "intro": "", "pages": []})

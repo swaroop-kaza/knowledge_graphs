@@ -210,7 +210,7 @@ class PublicationGateError(RuntimeError):
         super().__init__(
             f"knowledge graph publication gates failed: {', '.join(gate.failed_gates)}"
             + "".join(f"; {item}" for item in details)
-            + f". Fix: {fix}; see docs/troubleshooting.md#publication-gate"
+            + f". Fix: {fix}; see docs/troubleshooting.md#-publication-gate"
         )
 
 

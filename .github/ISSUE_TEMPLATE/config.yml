@@ -1,1 +1,8 @@
-blank_issues_enabled: true
+blank_issues_enabled: false
+contact_links:
+  - name: 🔒 Report a security vulnerability
+    url: https://github.com/swaroop-kaza/knowledge_graphs/security/advisories/new
+    about: Please report security problems privately, never in a public issue.
+  - name: 📖 Read the documentation
+    url: https://github.com/swaroop-kaza/knowledge_graphs/blob/main/docs/README.md
+    about: Installing, building a graph, every command, and fixing an error.

@@ -156,16 +156,21 @@ def _obda_sql_for_pattern(mapping: OBDAPredicateMapping, subject: str, obj: str)
     if subject.startswith("?"):
         selects.append(f"{_template_sql(mapping.subject_template)} AS {subject[1:]}")
     else:
-        where.append(f"{_template_sql(mapping.subject_template)} = '{subject.strip('<>')}'")
+        where.append(f"{_template_sql(mapping.subject_template)} = {_sql_string(subject.strip('<>'))}")
     object_sql = _template_sql(mapping.object_template) if mapping.object_template else mapping.object_column or "NULL"
     if obj.startswith("?"):
         selects.append(f"{object_sql} AS {obj[1:]}")
     else:
         object_value = obj.strip("<>\"")
-        where.append(f"{object_sql} = '{object_value}'")
+        where.append(f"{object_sql} = {_sql_string(object_value)}")
     select_clause = ", ".join(selects) if selects else "1"
     where_clause = f" WHERE {' AND '.join(where)}" if where else ""
-    return f"SELECT {select_clause} FROM {mapping.table}{where_clause}"
+    return f"SELECT {select_clause} FROM {mapping.table}{where_clause}"  # noqa: S608 (values go through _sql_string)
+
+
+def _sql_string(value: str) -> str:
+    """A value as an SQL string literal: a quote inside it is doubled, so a query cannot end the string early."""
+    return "'" + value.replace("'", "''") + "'"
 
 
 def _template_sql(template: str | None) -> str:
@@ -176,13 +181,13 @@ def _template_sql(template: str | None) -> str:
     for match in re.finditer(r"{([^{}]+)}", template):
         literal = template[last : match.start()]
         if literal:
-            pieces.append(f"'{literal}'")
+            pieces.append(_sql_string(literal))
         pieces.append(str(match.group(1)))
         last = match.end()
     tail = template[last:]
     if tail:
-        pieces.append(f"'{tail}'")
-    return " || ".join(pieces) if pieces else f"'{template}'"
+        pieces.append(_sql_string(tail))
+    return " || ".join(pieces) if pieces else _sql_string(template)
 
 
 __all__ = [

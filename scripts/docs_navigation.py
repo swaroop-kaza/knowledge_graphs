@@ -24,6 +24,8 @@ from collections.abc import Mapping, Sequence
 from pathlib import Path
 from typing import Any
 
+from knowledge_graphs.research.icons import VIEW as ICON
+
 HOME = Path("README.md")
 GUIDE = Path("docs/README.md")
 GENERATED = Path("catalog/generated")
@@ -43,6 +45,12 @@ _NAV = re.compile(r"\A<!-- nav -->\n.*?<!-- /nav -->\n+", re.S)
 _PAGER = re.compile(r"\n*<!-- pager -->\n.*?<!-- /pager -->\n*\Z", re.S)
 _MENU = re.compile(r"<!-- menu: (\w+) -->\n.*?<!-- /menu -->", re.S)
 _LINK = re.compile(r"\[([^\]]+)\]\([^)]+\)")
+
+
+def named(view: str) -> str:
+    """A view's name with its icon, as the atlas's header shows it (``Home`` included)."""
+
+    return f"{ICON[view]} {view}" if view in ICON else view
 
 
 def view_copy_route(source: Path) -> str | None:
@@ -70,10 +78,10 @@ def label_of(source: Path, text: str, *, full: bool = False) -> str:
     """A page's short name: its view's name, else its title up to a colon, as the atlas labels it (``full``: all of it)."""
 
     if source == HOME:
-        return "Home"
+        return named("Home")
     for label, page, _ in VIEWS:
         if source == page:
-            return label
+            return named(label)
     title = next((line[2:] for line in text.splitlines() if line.startswith("# ")), source.stem)
     plain = re.sub(r"[`*]", "", _LINK.sub(r"\1", title))
     return plain.strip() if full else plain.split(":")[0].strip()
@@ -95,7 +103,7 @@ def bar(source: Path, sections: Mapping[Path, str]) -> str:
 
     current = _current(source, sections)
     items = [("Home", HOME), *((label, page) for label, page, _ in VIEWS)]
-    links = [f"[{label}]({_href(source, page)})" for label, page in items]
+    links = [f"[{named(label)}]({_href(source, page)})" for label, page in items]
     return " · ".join(f"**{link}**" if label == current else link for (label, _), link in zip(items, links, strict=True))
 
 
@@ -127,19 +135,19 @@ def pager(source: Path, menus: Sequence[Mapping[str, Any]], labels: Mapping[Path
             parts = []
             if at > 0:
                 parts.append("← " + link(order[at - 1], labels[order[at - 1]]))
-            parts.append("↑ " + link(home, labels.get(home, VIEW_OF_SECTION[menu["section"]])))
+            parts.append("↑ " + link(home, labels.get(home, named(VIEW_OF_SECTION[menu["section"]]))))
             if at + 1 < len(order):
                 parts.append(link(order[at + 1], labels[order[at + 1]]) + " →")
             return " · ".join(parts)
     if source == HOME or any(source == page for _, page, _ in VIEWS):
         return None
     if source.parent == CAPABILITY_PAGES:
-        return "↑ " + link(GENERATED / "landscape.md", "Concepts & techniques")
+        return "↑ " + link(GENERATED / "landscape.md", named("Concepts & techniques"))
     parent = source.parent if source.name != "README.md" else source.parent.parent
     while parent != Path(".") and (parent / "README.md") not in labels:
         parent = parent.parent
     up = parent / "README.md" if parent != Path(".") else HOME
-    return "↑ " + link(up, titles.get(up, "Home"))
+    return "↑ " + link(up, titles.get(up, named("Home")))
 
 
 def decorate(text: str, source: Path, *, sections: Mapping[Path, str], menus: Sequence[Mapping[str, Any]],

@@ -1,10 +1,10 @@
 <!-- nav -->
 
-[Home](../../README.md) · **[Findings](../../catalog/generated/findings.md)** · [Concepts & techniques](../../catalog/generated/landscape.md) · [Sources](../../catalog/generated/sources.md) · [Plan](../../catalog/generated/plan.md) · [Guide](../../docs/README.md)
+[🏠 Home](../../README.md) · **[💡 Findings](../../catalog/generated/findings.md)** · [🧩 Concepts & techniques](../../catalog/generated/landscape.md) · [📚 Sources](../../catalog/generated/sources.md) · [🗺️ Plan](../../catalog/generated/plan.md) · [📖 Guide](../../docs/README.md)
 
 <!-- /nav -->
 
-# Benchmark runs
+# 🏁 Benchmark runs
 
 Written by `make bench`. Each benchmark lists its runs; a conclusion comes only from a test run.
 
@@ -16,6 +16,6 @@ Written by `make bench`. Each benchmark lists its runs; a conclusion comes only 
 
 ---
 
-↑ [Reports](../README.md)
+↑ [📑 Reports](../README.md)
 
 <!-- /pager -->

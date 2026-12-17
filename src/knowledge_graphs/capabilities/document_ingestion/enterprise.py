@@ -333,7 +333,6 @@ class APIResponseLoader:
         source_name = str(self.endpoint_url or path)
         if self.endpoint_url or str(path).startswith(("http://", "https://")):
             url = self.endpoint_url or str(path)
-            assert url is not None
             payload = self._fetch(url)
             location = {"kind": "api_response", "url": url}
         else:
@@ -400,7 +399,7 @@ class XMLLoader:
 
     def load(self, path: str | Path) -> list[SourceRecord]:
         xml_path = Path(path)
-        tree = ET.parse(xml_path)
+        tree = ET.parse(xml_path)  # noqa: S314 (ElementTree never fetches external entities, and expat 2.4.1+ caps entity expansion)
         root = tree.getroot()
         record_elements = self._record_elements(root)
         row_paths: list[str] = []
@@ -965,7 +964,7 @@ class ScientificPaperLoader:
         return [source]
 
     def _load_xml_paper(self, path: Path) -> SourceRecord:
-        root = ET.parse(path).getroot()
+        root = ET.parse(path).getroot()  # noqa: S314 (ElementTree never fetches external entities, and expat 2.4.1+ caps entity expansion)
         metadata = self._paper_metadata_from_xml(root)
         text = self._paper_text(metadata)
         source = SourceRecord.from_text(

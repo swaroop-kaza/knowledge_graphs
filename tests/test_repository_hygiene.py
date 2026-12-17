@@ -1,0 +1,90 @@
+"""The repository's own safety rules (SECURITY.md): pinned actions, least-privilege workflows, the policy files."""
+
+import re
+import tomllib
+from pathlib import Path
+
+import pytest
+import yaml
+
+from knowledge_graphs.common.http import request
+
+ROOT = Path(__file__).resolve().parents[1]
+WORKFLOWS = sorted((ROOT / ".github" / "workflows").glob("*.yml"))
+_USES = re.compile(r"^\s*(?:-\s+)?uses:\s*(\S+)(.*)$", re.M)
+_PINNED = re.compile(r"^[\w.-]+/[\w./-]+@[0-9a-f]{40}$")
+
+
+def _workflow(path: Path) -> dict:
+    data = yaml.safe_load(path.read_text(encoding="utf-8"))
+    data["on"] = data.pop(True, data.get("on"))  # YAML 1.1 reads the key `on` as true
+    return data
+
+
+def test_there_are_workflows_to_check():
+    assert {path.name for path in WORKFLOWS} >= {"ci.yml", "codeql.yml", "security.yml"}
+
+
+@pytest.mark.parametrize("path", WORKFLOWS, ids=lambda path: path.name)
+def test_every_action_is_pinned_to_a_full_commit_with_its_version_beside_it(path):
+    """A tag can be moved to other code after a review; a commit cannot. The comment says which release it is."""
+
+    for target, rest in _USES.findall(path.read_text(encoding="utf-8")):
+        if target.startswith("./"):
+            continue
+        assert _PINNED.match(target), f"{path.name}: {target} is not pinned to a full commit"
+        assert re.match(r"\s+#\s*v\d+(\.\d+)*\s*$", rest), f"{path.name}: {target} has no `# vX.Y.Z` comment"
+
+
+@pytest.mark.parametrize("path", WORKFLOWS, ids=lambda path: path.name)
+def test_every_workflow_starts_read_only_and_widens_permissions_per_job(path):
+    workflow = _workflow(path)
+    assert workflow.get("permissions") == {"contents": "read"}, f"{path.name}: set `permissions: contents: read`"
+    for name, job in workflow["jobs"].items():
+        assert "write-all" not in str(job.get("permissions", "")), f"{path.name}: job {name} asks for write-all"
+
+
+@pytest.mark.parametrize("path", WORKFLOWS, ids=lambda path: path.name)
+def test_no_workflow_keeps_the_checkout_token_or_runs_untrusted_pull_request_code(path):
+    workflow = _workflow(path)
+    assert "pull_request_target" not in (workflow["on"] or {}), f"{path.name}: pull_request_target runs with secrets"
+    for name, job in workflow["jobs"].items():
+        for step in job.get("steps", []):
+            if str(step.get("uses", "")).startswith("actions/checkout@"):
+                assert (step.get("with") or {}).get("persist-credentials") is False, (
+                    f"{path.name}: job {name} leaves the token in .git/config; set persist-credentials: false"
+                )
+
+
+def test_no_bot_opens_pull_requests():
+    """Updates are listed in one issue and made by hand (dependency-updates.yml), so every commit has a person behind it."""
+
+    assert not (ROOT / ".github" / "dependabot.yml").exists()
+    assert not (ROOT / "renovate.json").exists()
+
+
+@pytest.mark.parametrize("name", ["LICENSE", "SECURITY.md", "CONTRIBUTING.md", "CODE_OF_CONDUCT.md"])
+def test_the_files_an_open_source_project_needs_exist(name):
+    assert (ROOT / name).is_file(), f"{name} is missing"
+
+
+def test_the_licence_file_is_the_licence_pyproject_declares():
+    declared = tomllib.loads((ROOT / "pyproject.toml").read_text(encoding="utf-8"))["project"]["license"]
+    assert declared == "Apache-2.0"
+    assert "Apache License" in (ROOT / "LICENSE").read_text(encoding="utf-8").splitlines()[0]
+
+
+def test_the_code_owner_is_the_account_that_owns_the_repository():
+    """A code owner that is not a GitHub account is silently ignored, and nobody is asked to review."""
+
+    owners = {match for line in (ROOT / ".github" / "CODEOWNERS").read_text(encoding="utf-8").splitlines()
+              if line.strip() and not line.startswith("#") for match in re.findall(r"@([\w-]+)", line)}
+    repository = re.search(r"github\.com/([\w-]+)/knowledge_graphs/security",
+                           (ROOT / "SECURITY.md").read_text(encoding="utf-8"))
+    assert repository and owners == {repository.group(1)}
+
+
+@pytest.mark.parametrize("url", ["file:///etc/passwd", "ftp://example.org/x", "/etc/passwd"])
+def test_the_http_helper_only_requests_web_addresses(url):
+    with pytest.raises(ValueError, match="only http and https"):
+        request(url)

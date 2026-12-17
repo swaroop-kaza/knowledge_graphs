@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import json
+import sqlite3
 import tempfile
 import unittest
 from pathlib import Path
@@ -211,6 +212,22 @@ class NextStageUpgradeTests(unittest.TestCase):
 
         self.assertEqual(len(plans), 1)
         self.assertIn("FROM people", plans[0].sql)
+
+    def test_obda_quotes_a_query_literal_so_it_cannot_change_the_sql(self) -> None:
+        mapper = OBDAVirtualGraphMapper(
+            [OBDAPredicateMapping(predicate_iri="urn:kg:name", table="people", subject_template="urn:person:{id}",
+                                  object_column="name")]
+        )
+        connection = sqlite3.connect(":memory:")
+        connection.execute("CREATE TABLE people (id TEXT, name TEXT)")
+        connection.executemany("INSERT INTO people VALUES (?, ?)", [("1", "Ada"), ("2", "O'Brien")])
+
+        def subjects(literal: str) -> list[str]:
+            (plan,) = mapper.rewrite_select(f'SELECT ?s WHERE {{ ?s <urn:kg:name> "{literal}" . }}')
+            return sorted(row[0] for row in connection.execute(plan.sql))
+
+        self.assertEqual(subjects("x' OR '1'='1"), [])  # without quoting, this matched every row
+        self.assertEqual(subjects("O'Brien"), ["urn:person:2"])
 
     def test_event_payload_loader_mapper_trace_span_and_log_templates(self) -> None:
         with tempfile.TemporaryDirectory() as tmpdir:

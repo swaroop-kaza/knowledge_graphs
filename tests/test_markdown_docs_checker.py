@@ -134,6 +134,13 @@ class MarkdownDocsCheckerTests(unittest.TestCase):
             },
         )
 
+    def test_an_emoji_is_dropped_from_an_anchor_but_its_variation_selector_is_kept_as_on_github(self) -> None:
+        # Checked against github.com: "⚡️ Requirements" links as #\ufe0f-requirements, "🔱 Info" as #-info.
+        self.assertEqual(check_markdown_docs._github_slug("⚙️ Configuration"), "\ufe0f-configuration")
+        self.assertEqual(check_markdown_docs._github_slug("🤖 Call a model"), "-call-a-model")
+        self.assertEqual(check_markdown_docs._github_slug("📦 1. Install"), "-1-install")
+        self.assertEqual(check_markdown_docs._github_slug("Café"), "café")
+
     def test_valid_duplicate_and_punctuation_anchors_resolve(self) -> None:
         self._write(
             "guide.md",

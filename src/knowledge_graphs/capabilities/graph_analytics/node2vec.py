@@ -66,7 +66,7 @@ class Node2VecEmbedder:
 
         adjacency = {node: sorted(neighbours) for node, neighbours in _undirected_adjacency(graph).items()}
         neighbour_sets = {node: set(neighbours) for node, neighbours in adjacency.items()}
-        rng = random.Random(self.config.seed)
+        rng = random.Random(self.config.seed)  # noqa: S311 (seeded, for a reproducible sample; never a secret)
         p, q = self.config.p, self.config.q
         walks: list[list[str]] = []
         for _ in range(self.config.walks_per_node):

@@ -1,16 +1,16 @@
 <!-- nav -->
 
-[Home](../README.md) · [Findings](../catalog/generated/findings.md) · **[Concepts & techniques](../catalog/generated/landscape.md)** · [Sources](../catalog/generated/sources.md) · [Plan](../catalog/generated/plan.md) · [Guide](README.md)
+[🏠 Home](../README.md) · [💡 Findings](../catalog/generated/findings.md) · **[🧩 Concepts & techniques](../catalog/generated/landscape.md)** · [📚 Sources](../catalog/generated/sources.md) · [🗺️ Plan](../catalog/generated/plan.md) · [📖 Guide](README.md)
 
 <!-- /nav -->
 
-# Techniques: what is implemented
+# 🛠️ Techniques: what is implemented
 
 Every technique the library implements, by the layers and capabilities of the taxonomy. `make docs` generates this page from the registry ([`scripts/build_docs.py`](../scripts/build_docs.py)), and the atlas shows the same page, so do not edit it by hand. A capability's name (the heading rows) opens its folder; in the atlas it opens the capability's page, with the research behind it. [glossary.md](glossary.md) has the words and [implementation-pattern.md](implementation-pattern.md) the rules.
 
 In total: **88 implementations** in **24 of 52 capabilities**, covering **46 of the 196 techniques** in [`catalog/taxonomy.yaml`](../catalog/taxonomy.yaml). *Kind* says how a technique works, *Reads* is the input it accepts and *Needs* the models or services it loads (`hf:` is a model in the Hugging Face cache).
 
-## Model & represent
+## 📐 Model & represent
 
 | Implementation | Technique | Kind | Reads | Needs |
 |---|---|---|---|---|
@@ -20,7 +20,7 @@ In total: **88 implementations** in **24 of 52 capabilities**, covering **46 of 
 | **[Ontologies & schemas](../src/knowledge_graphs/capabilities/ontology_schema/)** | | | | |
 | [`structured_ontology_proposal`](../src/knowledge_graphs/capabilities/ontology_schema/structured_ontology.py) | OWL ontologies | deterministic | csv, sql, excel | nothing |
 
-## Construct
+## 🏗️ Construct
 
 | Implementation | Technique | Kind | Reads | Needs |
 |---|---|---|---|---|
@@ -82,7 +82,7 @@ In total: **88 implementations** in **24 of 52 capabilities**, covering **46 of 
 
 Not implemented yet in this layer: Events, causality & temporal facts from text, Code knowledge graphs.
 
-## Integrate & curate
+## 🔗 Integrate & curate
 
 | Implementation | Technique | Kind | Reads | Needs |
 |---|---|---|---|---|
@@ -109,7 +109,7 @@ Not implemented yet in this layer: Events, causality & temporal facts from text,
 
 Not implemented yet in this layer: Entity alignment across KGs, Quality assessment & refinement.
 
-## Store & query
+## 🗄️ Store & query
 
 | Implementation | Technique | Kind | Reads | Needs |
 |---|---|---|---|---|
@@ -130,7 +130,7 @@ Not implemented yet in this layer: Entity alignment across KGs, Quality assessme
 
 Not implemented yet in this layer: Graph query languages, Visualisation & exploration.
 
-## Reason & learn
+## 🧠 Reason & learn
 
 | Implementation | Technique | Kind | Reads | Needs |
 |---|---|---|---|---|
@@ -142,7 +142,7 @@ Not implemented yet in this layer: Graph query languages, Visualisation & explor
 
 Not implemented yet in this layer: Symbolic reasoning & rules, Rule mining & learning, Graph neural networks on KGs, Temporal KG reasoning, Multi-hop & complex logical query answering, Neuro-symbolic integration, KG & graph foundation models.
 
-## Retrieve & generate
+## ✨ Retrieve & generate
 
 | Implementation | Technique | Kind | Reads | Needs |
 |---|---|---|---|---|
@@ -151,7 +151,7 @@ Not implemented yet in this layer: Symbolic reasoning & rules, Rule mining & lea
 
 Not implemented yet in this layer: KG question answering & text-to-query, LLM reasoning on graphs, Knowledge-enhanced & knowledge-edited LLMs, Hallucination detection & fact verification, Agent memory & context graphs, Graph tools for agents (MCP & frameworks), Graph-to-text generation.
 
-## Evaluate
+## 📊 Evaluate
 
 | Implementation | Technique | Kind | Reads | Needs |
 |---|---|---|---|---|
@@ -165,7 +165,7 @@ Not implemented yet in this layer: KG question answering & text-to-query, LLM re
 
 Not implemented yet in this layer: Open & reference knowledge graphs, Benchmarks & datasets.
 
-## Operate & govern
+## 🏛️ Operate & govern
 
 | Implementation | Technique | Kind | Reads | Needs |
 |---|---|---|---|---|
@@ -180,6 +180,6 @@ Not implemented yet in this layer: Semantic layer, enterprise KG & governance.
 
 ---
 
-← [Glossary](glossary.md) · ↑ [Concepts & techniques](../catalog/generated/landscape.md)
+← [🔤 Glossary](glossary.md) · ↑ [🧩 Concepts & techniques](../catalog/generated/landscape.md)
 
 <!-- /pager -->

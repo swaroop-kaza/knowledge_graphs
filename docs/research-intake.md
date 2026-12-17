@@ -1,10 +1,10 @@
 <!-- nav -->
 
-[Home](../README.md) · [Findings](../catalog/generated/findings.md) · [Concepts & techniques](../catalog/generated/landscape.md) · [Sources](../catalog/generated/sources.md) · **[Plan](../catalog/generated/plan.md)** · [Guide](README.md)
+[🏠 Home](../README.md) · [💡 Findings](../catalog/generated/findings.md) · [🧩 Concepts & techniques](../catalog/generated/landscape.md) · [📚 Sources](../catalog/generated/sources.md) · **[🗺️ Plan](../catalog/generated/plan.md)** · [📖 Guide](README.md)
 
 <!-- /nav -->
 
-# Adding new research: the intake loop
+# 📥 Adding new research: the intake loop
 
 New research should turn into implementation work automatically, without anyone re-reading everything. The intake loop gets it there, and repeats with every new appendix.
 
@@ -12,16 +12,16 @@ New research should turn into implementation work automatically, without anyone 
 
 | Step | Command or file | Who |
 |---|---|---|
-| [1. Add the research](#1-add-the-research) | `research/*.docx` | you |
-| [2. Rebuild](#2-rebuild) | `make research` | automatic |
-| [3. Read the intake report](#3-read-the-intake-report) | `catalog/generated/intake_report.md` | you |
-| [4. Extend the taxonomy, rarely and on purpose](#4-extend-the-taxonomy-rarely-and-on-purpose) | `catalog/taxonomy.yaml` | a person, never automatic |
-| [5. Implement](#5-implement) | `@variant(...)` | you |
-| [6. Commit the catalog](#6-commit-the-catalog) | `catalog/generated/`, `atlas/data/` | you |
+| [1. Add the research](#-1-add-the-research) | `research/*.docx` | you |
+| [2. Rebuild](#-2-rebuild) | `make research` | automatic |
+| [3. Read the intake report](#-3-read-the-intake-report) | `catalog/generated/intake_report.md` | you |
+| [4. Extend the taxonomy, rarely and on purpose](#-4-extend-the-taxonomy-rarely-and-on-purpose) | `catalog/taxonomy.yaml` | a person, never automatic |
+| [5. Implement](#️-5-implement) | `@variant(...)` | you |
+| [6. Commit the catalog](#-6-commit-the-catalog) | `catalog/generated/`, `atlas/data/` | you |
 
-[Keeping the conclusions honest](#keeping-the-conclusions-honest) covers the findings the atlas leads with.
+[Keeping the conclusions honest](#️-keeping-the-conclusions-honest) covers the findings the atlas leads with.
 
-## 1. Add the research
+## ➕ 1. Add the research
 
 Put the new appendix in `research/`. Any `.docx` with the same shape as the existing appendices is read without code changes:
 
@@ -35,7 +35,7 @@ Put the new appendix in `research/`. Any `.docx` with the same shape as the exis
 - **A new section family** gets a proper source type from a row in `CHANNELS` (`src/knowledge_graphs/research/sources.py`).
 - **Unmapped sections** are listed in the intake report.
 
-## 2. Rebuild
+## 🔄 2. Rebuild
 
 ```bash
 make research
@@ -57,7 +57,7 @@ The build fails, and writes nothing misleading, when:
 - a registered variant names something that is not in the taxonomy;
 - a conclusion in `catalog/conclusions.yaml` cites evidence or sources that no longer exist.
 
-## 3. Read the intake report
+## 📋 3. Read the intake report
 
 `catalog/generated/intake_report.md` (its figures are also on the atlas's *Plan* page) lists:
 
@@ -70,7 +70,7 @@ The build fails, and writes nothing misleading, when:
 | Sections with no channel mapping | Add a `CHANNELS` row (step 1). |
 | Next to implement | The ready capabilities, ranked by √evidence × momentum. |
 
-## 4. Extend the taxonomy, rarely and on purpose
+## 🌳 4. Extend the taxonomy, rarely and on purpose
 
 A person reviews the unclassified terms; the taxonomy is never extended automatically. Prefer, in this order:
 
@@ -84,7 +84,7 @@ A person reviews the unclassified terms; the taxonomy is never extended automati
 - **Quoting:** quote any value that contains a comma inside `{…}`, such as `name: 'Ranking metrics (MRR, Hits@k)'`; `make check` rejects the junk key an unquoted comma produces.
 - **Then:** run `make check`, then `make research` again. The report counts the sources each change re-tags.
 
-## 5. Implement
+## 🛠️ 5. Implement
 
 Follow [implementation-pattern.md](implementation-pattern.md). New research usually lands in one of three ways:
 
@@ -94,13 +94,13 @@ Follow [implementation-pattern.md](implementation-pattern.md). New research usua
 | a new pitfall | a regression test on the existing variant | the test itself |
 | a library or model to wrap | an adapter variant | the contract suite and a smoke test |
 
-## 6. Commit the catalog
+## 💾 6. Commit the catalog
 
 - **What:** commit `catalog/generated/` and `atlas/data/` together with the taxonomy and code changes.
 - **Why:** the committed `sources.jsonl.gz` becomes the baseline for the next intake.
 - **Clean diffs:** outputs are deterministic, so unchanged inputs give byte-identical files.
 
-## Keeping the conclusions honest
+## ⚖️ Keeping the conclusions honest
 
 `catalog/conclusions.yaml` holds the findings the atlas leads with.
 
@@ -112,6 +112,6 @@ Follow [implementation-pattern.md](implementation-pattern.md). New research usua
 
 ---
 
-← [Adding a technique](implementation-pattern.md) · ↑ [Plan](../catalog/generated/plan.md) · [Improvement plan](improvement-plan.md) →
+← [🧱 Adding a technique](implementation-pattern.md) · ↑ [🗺️ Plan](../catalog/generated/plan.md) · [🔧 Improvement plan](improvement-plan.md) →
 
 <!-- /pager -->

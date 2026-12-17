@@ -1,6 +1,6 @@
 <!-- nav -->
 
-[Home](../../../../README.md) · **[Findings](../../../../catalog/generated/findings.md)** · [Concepts & techniques](../../../../catalog/generated/landscape.md) · [Sources](../../../../catalog/generated/sources.md) · [Plan](../../../../catalog/generated/plan.md) · [Guide](../../../../docs/README.md)
+[🏠 Home](../../../../README.md) · **[💡 Findings](../../../../catalog/generated/findings.md)** · [🧩 Concepts & techniques](../../../../catalog/generated/landscape.md) · [📚 Sources](../../../../catalog/generated/sources.md) · [🗺️ Plan](../../../../catalog/generated/plan.md) · [📖 Guide](../../../../docs/README.md)
 
 <!-- /nav -->
 
@@ -41,6 +41,6 @@ Limits:
 
 ---
 
-↑ [Benchmark runs: c2_entities](../README.md)
+↑ [🏁 Benchmark runs: c2_entities](../README.md)
 
 <!-- /pager -->

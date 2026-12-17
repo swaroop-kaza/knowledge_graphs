@@ -68,13 +68,15 @@ def request(
     ``params`` are URL-encoded onto the query string.
     """
 
+    if urllib.parse.urlsplit(url).scheme not in ("http", "https"):
+        raise ValueError(f"only http and https addresses can be requested, not {url!r}")
     target = url
     if params:
         separator = "&" if "?" in target else "?"
         target = f"{target}{separator}{urllib.parse.urlencode(params)}"
-    outgoing = urllib.request.Request(target, data=data, headers=dict(headers or {}), method=method)
+    outgoing = urllib.request.Request(target, data=data, headers=dict(headers or {}), method=method)  # noqa: S310 (checked above)
     try:
-        with urllib.request.urlopen(outgoing, timeout=timeout, context=tls_context) as response:
+        with urllib.request.urlopen(outgoing, timeout=timeout, context=tls_context) as response:  # noqa: S310
             return Response(
                 url=response.geturl(),
                 status=getattr(response, "status", None),

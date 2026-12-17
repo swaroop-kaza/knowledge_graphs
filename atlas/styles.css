@@ -167,12 +167,13 @@ table.data td.num, table.data th.num { text-align: right; font-variant-numeric: 
 .arrow-down::before { content: "▼"; color: var(--div-neg); font-size: .7em; margin-right: 3px; }
 
 /* status pills */
+/* An icon beside a word (the same icons as the Markdown pages); a pill spaces its own with its gap. */
+.ico { display: inline-block; margin-right: .4em; font-style: normal; font-weight: normal; line-height: 1;
+  font-family: "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", "Twemoji Mozilla", sans-serif; }
+.pill .ico { margin-right: 0; }
 .pill { display: inline-flex; align-items: center; gap: 5px; font-size: .74rem; font-weight: 600; border-radius: 999px; padding: 2px 9px; border: 1px solid var(--border); color: var(--text-secondary); white-space: nowrap; }
 .pill.implemented { border-color: var(--good); color: var(--good-text); }
-.pill.implemented::before { content: "✓"; }
 .pill.partial { border-color: var(--warning); color: var(--warning-text); }
-.pill.partial::before { content: "◐"; }
-.pill.planned::before { content: "○"; }
 .pill.ready { border-color: var(--series-1); color: var(--link); }
 .tag { display: inline-block; font-size: .76rem; padding: 1px 8px; border-radius: 999px; background: var(--surface-2); color: var(--text-secondary); margin: 2px 4px 2px 0; text-decoration: none; border: 1px solid transparent; }
 a.tag:hover { border-color: var(--border); color: var(--text-primary); }

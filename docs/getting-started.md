@@ -1,10 +1,10 @@
 <!-- nav -->
 
-[Home](../README.md) · [Findings](../catalog/generated/findings.md) · [Concepts & techniques](../catalog/generated/landscape.md) · [Sources](../catalog/generated/sources.md) · [Plan](../catalog/generated/plan.md) · **[Guide](README.md)**
+[🏠 Home](../README.md) · [💡 Findings](../catalog/generated/findings.md) · [🧩 Concepts & techniques](../catalog/generated/landscape.md) · [📚 Sources](../catalog/generated/sources.md) · [🗺️ Plan](../catalog/generated/plan.md) · **[📖 Guide](README.md)**
 
 <!-- /nav -->
 
-# Getting started
+# 🚀 Getting started
 
 This page takes you from a fresh clone to a graph you built and evaluated yourself.
 
@@ -14,15 +14,15 @@ This page takes you from a fresh clone to a graph you built and evaluated yourse
 
 ![From a fresh clone to a first graph in six steps: install, check the machine, start the services, get the models, build a first graph, explore](images/setup-path.svg)
 
-- [1. Install](#1-install)
-- [2. Check the machine](#2-check-the-machine)
-- [3. Start the services](#3-start-the-services)
-- [4. Get the models](#4-get-the-models)
-- [5. Build a first graph](#5-build-a-first-graph)
-- [6. Notebooks, examples and the atlas](#6-notebooks-examples-and-the-atlas)
-- [Environment variables](#environment-variables)
+- [1. Install](#-1-install)
+- [2. Check the machine](#-2-check-the-machine)
+- [3. Start the services](#-3-start-the-services)
+- [4. Get the models](#-4-get-the-models)
+- [5. Build a first graph](#️-5-build-a-first-graph)
+- [6. Notebooks, examples and the atlas](#-6-notebooks-examples-and-the-atlas)
+- [Environment variables](#-environment-variables)
 
-## 1. Install
+## 📦 1. Install
 
 You need:
 
@@ -48,7 +48,7 @@ make install
 - **A `kg-*` command is not found:** run `make install` again.
 - **You moved the repository folder:** run `make install` again, because an editable install records the folder's path.
 
-## 2. Check the machine
+## 🩺 2. Check the machine
 
 ```bash
 make doctor        # or: kg-doctor, kg-doctor --json
@@ -70,7 +70,7 @@ kg-doctor: 6 ok, 1 warning(s), 0 failed
 - A `fail` makes `kg-doctor` exit 1.
 - Neo4j and Memgraph are only warnings, because the library runs without them; the publishing workflow, notebook 10 and the graph-store benchmark S1 need Neo4j.
 
-## 3. Start the services
+## 🐳 3. Start the services
 
 ```bash
 docker compose up -d neo4j                          # bolt://localhost:7687, browser http://localhost:7474
@@ -84,7 +84,7 @@ docker compose down                                 # stop them (data stays in t
 | The n10s plugin | `compose.yaml` installs neosemantics for RDF import (`NEO4J_PLUGINS`); Neo4j downloads it from GitHub when it creates the container, so the first `docker compose up` needs network access |
 | Ollama | runs as its own service: `ollama serve` (the desktop app starts it for you) |
 
-## 4. Get the models
+## 🧠 4. Get the models
 
 The library never downloads a model:
 
@@ -118,7 +118,7 @@ hf download cross-encoder/stsb-roberta-base
 - **REBEL (optional):** `hf download Babelscape/rebel-large --exclude pytorch_model.bin`, about 1.6 GB; without `--exclude` it also fetches a second copy of the weights that is never loaded.
 - **More Ollama or MLX models (optional):** only for the model comparison in [benchmarks.md](benchmarks.md).
 
-## 5. Build a first graph
+## 🕸️ 5. Build a first graph
 
 From the command line, on the bundled sample CSV:
 
@@ -147,7 +147,7 @@ result.publication_gate      # what would block publishing, and why
 - **A draft:** `construct_kg` always gives you the graph and every metric. Publishing goes through a stricter workflow that replays the build and reads the graph back from Neo4j; [construction.md](construction.md) explains both.
 - **Paths:** run from the repository root with repository-relative paths. Source ids hash the source name, and the sample evaluation suites were sealed against names like `examples/data_to_kg/sample.csv`.
 
-## 6. Notebooks, examples and the atlas
+## 📓 6. Notebooks, examples and the atlas
 
 ```bash
 make quickstart                    # CSV and text samples end to end, with a summary
@@ -161,7 +161,7 @@ make atlas                         # research atlas and documentation at http://
 | [`examples/README.md`](../examples/README.md) | the example scripts and sample inputs |
 | [commands.md](commands.md) | every other command |
 
-## Environment variables
+## 🔧 Environment variables
 
 | Variable | Default | Effect |
 |---|---|---|
@@ -180,6 +180,6 @@ make atlas                         # research atlas and documentation at http://
 
 ---
 
-← [How the repository fits together](overview.md) · ↑ [Guide](README.md) · [What happens in a construction run](construction.md) →
+← [🔭 How the repository fits together](overview.md) · ↑ [📖 Guide](README.md) · [🏗️ What happens in a construction run](construction.md) →
 
 <!-- /pager -->

@@ -1,10 +1,10 @@
 <!-- nav -->
 
-[Home](../README.md) · [Findings](../catalog/generated/findings.md) · [Concepts & techniques](../catalog/generated/landscape.md) · [Sources](../catalog/generated/sources.md) · [Plan](../catalog/generated/plan.md) · **[Guide](README.md)**
+[🏠 Home](../README.md) · [💡 Findings](../catalog/generated/findings.md) · [🧩 Concepts & techniques](../catalog/generated/landscape.md) · [📚 Sources](../catalog/generated/sources.md) · [🗺️ Plan](../catalog/generated/plan.md) · **[📖 Guide](README.md)**
 
 <!-- /nav -->
 
-# Testing
+# 🧪 Testing
 
 There are two kinds of test run:
 
@@ -16,13 +16,13 @@ There are two kinds of test run:
 | Time | about 30 seconds | minutes, depending on the models |
 | A missing model or service | not needed | a failure that names its fix, never a skip |
 
-- [The tiers](#the-tiers)
-- [Where stand-ins are allowed](#where-stand-ins-are-allowed)
-- [Running the real tier](#running-the-real-tier)
-- [Running the notebooks](#running-the-notebooks)
-- [Quality checks](#quality-checks)
+- [The tiers](#-the-tiers)
+- [Where stand-ins are allowed](#-where-stand-ins-are-allowed)
+- [Running the real tier](#-running-the-real-tier)
+- [Running the notebooks](#-running-the-notebooks)
+- [Quality checks](#-quality-checks)
 
-## The tiers
+## 🪜 The tiers
 
 | Tier | Command | What it proves | Models and services |
 |---|---|---|---|
@@ -37,7 +37,7 @@ There are two kinds of test run:
 - **`make test`** runs `pytest` with `-m 'not real'` (set in `pyproject.toml`).
 - **`make test-real`** runs `pytest -m real tests/real`; every test under `tests/real/` gets the `real` marker automatically.
 
-## Where stand-ins are allowed
+## 🎭 Where stand-ins are allowed
 
 - **Only** in the fast tier, and only in `tests/`.
 - **Never** in the library, the examples, the notebooks, the scripts or the benchmarks.
@@ -55,7 +55,7 @@ Adding a stand-in:
 - keep it in `tests/`;
 - make sure a real-tier test covers the same path with the real thing.
 
-## Running the real tier
+## 🔌 Running the real tier
 
 ```bash
 ollama serve                       # if the desktop app is not running
@@ -67,10 +67,10 @@ make test-real
 | | |
 |---|---|
 | Time | about 20 seconds for 13 tests on an M4 Pro |
-| Needs | the default models from [getting-started.md](getting-started.md#4-get-the-models), the REBEL model, and the n10s plugin that `compose.yaml` installs |
+| Needs | the default models from [getting-started.md](getting-started.md#-4-get-the-models), the REBEL model, and the n10s plugin that `compose.yaml` installs |
 | Another model | set `KG_REAL_OLLAMA_MODEL` to run it against another Ollama model |
 
-## Running the notebooks
+## 📓 Running the notebooks
 
 - **Stored without outputs:** `make notebook-check` enforces it.
 - **Every technique covered:** `scripts/check_notebook_coverage.py` fails if a registered technique is not used in some notebook; it currently reports 88 of 88.
@@ -84,21 +84,23 @@ jupyter nbconvert --to notebook --execute 04_text_extraction_gliner_ollama_label
 ```
 
 
-## Quality checks
+## ✅ Quality checks
 
 ```bash
 make quality      # ruff, mypy, vulture (dead code), duplicated code, config examples, markdown links and layout, notebook hygiene and coverage
 make verify       # registry check + fast tests + product smoke (kg-construct on the CSV and text samples)
 make all-checks   # quality + verify + the research comparison smoke
+make security     # ruff's security rules, pip-audit on the installed packages, zizmor on the workflows
 ```
 
 - **`scripts/check_markdown_docs.py`** checks that every link in every Markdown file resolves (files and anchors) and that each paragraph is one line.
+- **`tests/test_repository_hygiene.py`** fails when a workflow uses an action not pinned to a full commit, starts with more than read access, or keeps the checkout's token, and when a policy file such as `SECURITY.md` is missing.
 - **`make docs-check`** also fails when `docs/techniques.md` or the atlas's copy of the pages differs from what `make docs` would write; CI runs it.
 
 <!-- pager -->
 
 ---
 
-← [Calling LLMs](llm-providers.md) · ↑ [Guide](README.md) · [Logging and troubleshooting](troubleshooting.md) →
+← [🤖 Calling LLMs](llm-providers.md) · ↑ [📖 Guide](README.md) · [🩺 Logging and troubleshooting](troubleshooting.md) →
 
 <!-- /pager -->

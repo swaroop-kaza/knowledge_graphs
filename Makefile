@@ -9,9 +9,12 @@ PYTHON = $(shell [ -x "$(VENV)/bin/python" ] && echo "$(VENV)/bin/python" || ech
 endif
 PYTHONPATH ?= src:.
 export PYTHONPATH
+# zizmor is a program, not a Python module: the project virtualenv's, else the one on PATH.
+ZIZMOR ?= $(shell [ -x "$(VENV)/bin/zizmor" ] && echo "$(VENV)/bin/zizmor" || echo zizmor)
+ZIZMOR_FORMAT ?= plain
 
 .DEFAULT_GOAL := help
-.PHONY: test-real all-checks atlas bench check clean compile config-check docs-check docs doctor help install next notebook-check package-check product-smoke quality quickstart research smoke test venv verify
+.PHONY: test-real all-checks atlas audit bench check clean compile config-check docs-check docs doctor help install next notebook-check package-check product-smoke quality quickstart research security smoke test updates venv verify workflow-check
 
 help:
 	@echo "knowledge-graphs — common tasks"
@@ -31,6 +34,12 @@ help:
 	@echo "  make product-smoke Run construction and graph-bound evaluation"
 	@echo "  make quality       Lint, types, dead code, duplicated code, configs, docs, notebooks"
 	@echo "  make doctor        Check Python, models and services, and say how to fix what is missing"
+	@echo ""
+	@echo "Security (SECURITY.md)"
+	@echo "  make security      ruff's security rules, pip-audit and zizmor together"
+	@echo "  make audit         pip-audit: installed packages with a published vulnerability"
+	@echo "  make workflow-check zizmor: mistakes in the GitHub Actions workflows"
+	@echo "  make updates       Dependency releases outside the allowed ranges, and newer pinned actions"
 	@echo ""
 	@echo "Benchmarks (docs/benchmarks.md)"
 	@echo "  make bench BENCH=<id>               Run benchmarks/<id>/spec.yaml on its development split"
@@ -133,6 +142,20 @@ quality:
 	$(PYTHON) scripts/check_notebook_coverage.py
 
 all-checks: quality verify
+
+# ---------------------------------------------------------------- security (SECURITY.md)
+security: audit workflow-check
+	@# The bandit rules (S) are in the lint config; --select on the command line would drop its ignores.
+	$(PYTHON) -m ruff check src tests scripts
+
+audit:
+	$(PYTHON) -m pip_audit --skip-editable --progress-spinner off
+
+workflow-check:
+	$(ZIZMOR) --no-progress --format $(ZIZMOR_FORMAT) .github/workflows
+
+updates:
+	$(PYTHON) scripts/check_dependency_updates.py
 
 doctor:
 	$(PYTHON) -m knowledge_graphs.cli.doctor

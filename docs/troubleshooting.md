@@ -1,26 +1,26 @@
 <!-- nav -->
 
-[Home](../README.md) · [Findings](../catalog/generated/findings.md) · [Concepts & techniques](../catalog/generated/landscape.md) · [Sources](../catalog/generated/sources.md) · [Plan](../catalog/generated/plan.md) · **[Guide](README.md)**
+[🏠 Home](../README.md) · [💡 Findings](../catalog/generated/findings.md) · [🧩 Concepts & techniques](../catalog/generated/landscape.md) · [📚 Sources](../catalog/generated/sources.md) · [🗺️ Plan](../catalog/generated/plan.md) · **[📖 Guide](README.md)**
 
 <!-- /nav -->
 
-# Logging and troubleshooting
+# 🩺 Logging and troubleshooting
 
 Every step of a run says when it starts, what it produced and how long it took, and, when it fails, why and what to do about it. When something goes wrong:
 
-1. **Read the `fix:` line** under the first `ERROR`; it names the command or change that fixes it ([Reading a run](#reading-a-run)).
-2. **Look the message up** in [Failures and their fixes](#failures-and-their-fixes).
+1. **Read the `fix:` line** under the first `ERROR`; it names the command or change that fixes it ([Reading a run](#-reading-a-run)).
+2. **Look the message up** in [Failures and their fixes](#️-failures-and-their-fixes).
 3. **Run `make doctor`**, which catches most of them before a run starts.
 4. **Run again with `--log-level DEBUG`** for every model call and the full traceback.
 
-- [Turning logging on](#turning-logging-on)
-- [Reading a run](#reading-a-run)
-- [JSON logs](#json-logs)
-- [Failures and their fixes](#failures-and-their-fixes)
-- [Publication gate](#publication-gate)
-- [When a number looks wrong](#when-a-number-looks-wrong)
+- [Turning logging on](#-turning-logging-on)
+- [Reading a run](#-reading-a-run)
+- [JSON logs](#-json-logs)
+- [Failures and their fixes](#️-failures-and-their-fixes)
+- [Publication gate](#-publication-gate)
+- [When a number looks wrong](#-when-a-number-looks-wrong)
 
-## Turning logging on
+## 🔈 Turning logging on
 
 The CLIs (`kg-construct`, `kg-llm`, `kg-replay-deadletters`) and the scripts configure logging themselves. Where each looks, in order:
 
@@ -45,7 +45,7 @@ configure_logging("INFO")              # or configure_logging() to read KG_LOG_L
 - **The library is quiet by default:** it only creates loggers under `knowledge_graphs` and never adds handlers, so importing it prints nothing until an application configures logging.
 - **`configure_logging`** writes to stderr (stdout stays free for results), can be called again to change the level, routes Python warnings into the same stream, and silences the progress bars and chatter of Hugging Face, Transformers and tokenizers.
 
-## Reading a run
+## 📖 Reading a run
 
 A step is a start line (`name ...`) and a finish line (`name done in <time>`) carrying what it counted:
 
@@ -79,7 +79,7 @@ kg-construct stopped (cause logged above)
 - **The CLI then exits** with status 1; run again with `--log-level DEBUG` for the traceback.
 - **To keep going instead:** with `production.continue_on_error: true` a failing source or component is logged as a warning (`..._skipped`), recorded in the manifest and quarantine, and the run goes on.
 
-## JSON logs
+## 🧾 JSON logs
 
 `--log-format json` (or `KG_LOG_FORMAT=json`) writes one object per line, with the same information as fields:
 
@@ -90,7 +90,7 @@ kg-construct stopped (cause logged above)
 - **`event`** is one of `step_started`, `step_completed`, `step_failed` and `step_stopped`, or a named event such as `workflow_started`, `publication_gate` or `technique_failed`.
 - **Personal data:** with `production.logging.redact_pii: true` (the default), string values are passed through the PII redaction policy; identifiers (`run_id`, `*_id`, `model`, `step` and the like) are left as they are.
 
-## Failures and their fixes
+## 🛠️ Failures and their fixes
 
 Most of these are also caught by `kg-doctor` before a run starts.
 
@@ -111,7 +111,7 @@ Most of these are also caught by `kg-doctor` before a run starts.
 | `construction_profile ... Fix: pass an evaluation suite whose construction_profile is ...` | a structured suite on text, or the reverse | use `configs/graph_evaluation_suite.sample_csv.yaml` for tables, `..._text.yaml` for text |
 | `DBpedia Lookup unreachable` | lookup.dbpedia.org is down or blocked | use the Wikidata linker, or retry later |
 
-## Publication gate
+## 🚦 Publication gate
 
 `PublicationGateError` means the publishing workflow built the graph but will not publish it. The message separates what was measured and fell short from what was never measured:
 
@@ -122,9 +122,9 @@ Most of these are also caught by `kg-doctor` before a run starts.
 | **held-out claim evaluation failed or did not run** | text only: the model-backed runtime is scored on the packaged held-out set, and it must pass | a stronger model under `llm:`, or a fix to the extraction |
 
 - **Expected on a draft:** `construct_kg` always fails `quality` on `idempotence` and `operational`, because it does not replay the build; only the publishing workflow can prove those.
-- **The five gates** are listed in [construction.md](construction.md#the-publication-gate).
+- **The five gates** are listed in [construction.md](construction.md#-the-publication-gate).
 
-## When a number looks wrong
+## 🔍 When a number looks wrong
 
 | Symptom | Likely cause |
 |---|---|
@@ -138,6 +138,6 @@ Most of these are also caught by `kg-doctor` before a run starts.
 
 ---
 
-← [Testing](testing.md) · ↑ [Guide](README.md) · [Status](status.md) →
+← [🧪 Testing](testing.md) · ↑ [📖 Guide](README.md) · [🚦 Status](status.md) →
 
 <!-- /pager -->

@@ -110,12 +110,14 @@ def open_url(
     headers: Mapping[str, str] | None = None,
     timeout_seconds: float = 60.0,
 ):
+    if not url.startswith("https://"):
+        raise ValueError(f"datasets are only downloaded over https, not from {url!r}")
     request_headers = {"User-Agent": USER_AGENT, **dict(headers or {})}
-    request = urllib.request.Request(url, headers=request_headers)
+    request = urllib.request.Request(url, headers=request_headers)  # noqa: S310 (https only, checked above)
     # Verify TLS against certifi's CA bundle (the python.org macOS build has no system CAs);
     # a certificate failure stops the download instead of retrying unverified.
     context = ssl.create_default_context(cafile=certifi.where())
-    return urllib.request.urlopen(request, timeout=timeout_seconds, context=context)
+    return urllib.request.urlopen(request, timeout=timeout_seconds, context=context)  # noqa: S310
 
 
 def download_file(
@@ -415,7 +417,7 @@ def sample_pubmed(records: list[dict[str, Any]], *, force: bool, max_articles: i
             gzip.GzipFile(fileobj=response) as gzipped,
             output.open("w", encoding="utf-8") as handle,
         ):
-            context = ET.iterparse(gzipped, events=("end",))
+            context = ET.iterparse(gzipped, events=("end",))  # noqa: S314 (ElementTree never fetches external entities, and expat 2.4.1+ caps entity expansion)
             handle.write('<?xml version="1.0" encoding="UTF-8"?>\n')
             handle.write("<PubmedArticleSet>\n")
             for _event, element in context:

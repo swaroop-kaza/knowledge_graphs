@@ -164,7 +164,7 @@ def write_indexes(root: Path) -> None:
             rows.append(f"| {folder} | v{record['spec_version']} | {record['split']} | {record['dataset']['items']} | "
                         f"{decision['statement']} | {files} |")
         (bench / "README.md").write_text("\n".join([
-            f"# Benchmark runs: {bench.name}",
+            f"# 🏁 Benchmark runs: {bench.name}",
             "",
             f"Written by `make bench BENCH={bench.name}`, one row per run, by date. The spec is "
             f"[benchmarks/{bench.name}/spec.yaml](../../../benchmarks/{bench.name}/spec.yaml), and "
@@ -177,7 +177,7 @@ def write_indexes(root: Path) -> None:
         ]), encoding="utf-8")
         summary.append(f"| [{bench.name}]({bench.name}/README.md) | {len(rows)} | {latest_test} |")
     (base / "README.md").write_text("\n".join([
-        "# Benchmark runs",
+        "# 🏁 Benchmark runs",
         "",
         "Written by `make bench`. Each benchmark lists its runs; a conclusion comes only from a test run.",
         "",

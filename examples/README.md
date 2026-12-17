@@ -1,10 +1,10 @@
 <!-- nav -->
 
-[Home](../README.md) · [Findings](../catalog/generated/findings.md) · [Concepts & techniques](../catalog/generated/landscape.md) · [Sources](../catalog/generated/sources.md) · [Plan](../catalog/generated/plan.md) · **[Guide](../docs/README.md)**
+[🏠 Home](../README.md) · [💡 Findings](../catalog/generated/findings.md) · [🧩 Concepts & techniques](../catalog/generated/landscape.md) · [📚 Sources](../catalog/generated/sources.md) · [🗺️ Plan](../catalog/generated/plan.md) · **[📖 Guide](../docs/README.md)**
 
 <!-- /nav -->
 
-# Examples
+# 🧾 Examples
 
 One script and three sample inputs. Everything here runs the real models on your machine; [getting-started.md](../docs/getting-started.md) lists what to install and pull first.
 
@@ -17,7 +17,7 @@ One script and three sample inputs. Everything here runs the real models on your
 | [`data_to_kg/sample.json`](data_to_kg/sample.json) | nested service and owner records |
 | [`data_to_kg/sample.txt`](data_to_kg/sample.txt) | four sentences about an incident, with a date, a team, an email address, a URL and a version |
 
-## Quickstart
+## 🚀 Quickstart
 
 ```bash
 make quickstart
@@ -34,9 +34,9 @@ It prints one JSON summary. On an M4 Pro it takes about 14 seconds, most of it l
 | `intended_use_passed` | true | true | every intended use (SQL-like, NoSQL, GraphRAG, vector, link prediction, recommendation, reasoning) ran on the graph and passed |
 | `publication_passed` | false | false | a draft is never published; see below |
 
-To publish, use the publishing workflow, which replays the build, reads the graph back from Neo4j and scores the held-out claims. [construction.md](../docs/construction.md#draft-or-publishing) shows the code. On this machine the CSV graph passes every gate. The text graph passes every gate except the held-out claim set, where `qwen3:1.7b` states one claim the gold does not support.
+To publish, use the publishing workflow, which replays the build, reads the graph back from Neo4j and scores the held-out claims. [construction.md](../docs/construction.md#-draft-or-publishing) shows the code. On this machine the CSV graph passes every gate. The text graph passes every gate except the held-out claim set, where `qwen3:1.7b` states one claim the gold does not support.
 
-## The same through the CLI
+## ⌨️ The same through the CLI
 
 ```bash
 make product-smoke
@@ -49,7 +49,7 @@ This runs `kg-construct` on the CSV and the text sample and writes the property 
 | [`sample.csv`](data_to_kg/sample.csv) | [`data_to_kg_complete.example.yaml`](../configs/data_to_kg_complete.example.yaml) | [`graph_evaluation_suite.sample_csv.yaml`](../configs/graph_evaluation_suite.sample_csv.yaml) |
 | [`sample.txt`](data_to_kg/sample.txt) | [`data_to_kg_complete.example.yaml`](../configs/data_to_kg_complete.example.yaml) | [`graph_evaluation_suite.sample_text.yaml`](../configs/graph_evaluation_suite.sample_text.yaml) |
 
-## Configs
+## ⚙️ Configs
 
 | Need | Config |
 |---|---|
@@ -61,12 +61,12 @@ This runs `kg-construct` on the CSV and the text sample and writes the property 
 | Integration profiles | [`integration_profiles.example.yaml`](../configs/integration_profiles.example.yaml) |
 | Graph ML | [`graph_ml.example.yaml`](../configs/graph_ml.example.yaml) |
 
-[construction.md](../docs/construction.md#configuration-reference) documents every config key. `python scripts/check_config_examples.py` loads every example config, so a stale key fails `make quality`.
+[construction.md](../docs/construction.md#️-configuration-reference) documents every config key. `python scripts/check_config_examples.py` loads every example config, so a stale key fails `make quality`.
 
 <!-- pager -->
 
 ---
 
-↑ [Guide](../docs/README.md) · [Notebooks](../notebooks/README.md) →
+↑ [📖 Guide](../docs/README.md) · [📓 Notebooks](../notebooks/README.md) →
 
 <!-- /pager -->

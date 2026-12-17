@@ -35,7 +35,7 @@ from knowledge_graphs.domain.models import (
 from knowledge_graphs.llm import LLM
 from knowledge_graphs.runtime.model_contracts import local_model_path
 
-_TOKEN = r"[A-Za-z0-9][A-Za-z0-9_.:/#@+-]*"
+_TOKEN = r"[A-Za-z0-9][A-Za-z0-9_.:/#@+-]*"  # noqa: S105 (a word pattern, not a secret)
 _ARGUMENT = rf"{_TOKEN}(?:\s+{_TOKEN}){{0,7}}?"
 _EMAIL_RE = re.compile(r"^[^@\s]+@[^@\s]+\.[^@\s]+$")
 _DATE_RE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
@@ -794,7 +794,7 @@ def _parse_rebel_triples(generated_text: str) -> list[JsonDict]:
     relation = ""
     current: str | None = None
     for token in text.split():
-        if token == "<triplet>":
+        if token == "<triplet>":  # noqa: S105 (a REBEL output marker)
             if subject and obj and relation:
                 triplets.append({"subject": subject.strip(), "object": obj.strip(), "relation": relation.strip()})
             subject = ""
@@ -802,10 +802,10 @@ def _parse_rebel_triples(generated_text: str) -> list[JsonDict]:
             relation = ""
             current = "subject"
             continue
-        if token == "<subj>":
+        if token == "<subj>":  # noqa: S105 (a REBEL output marker)
             current = "object"
             continue
-        if token == "<obj>":
+        if token == "<obj>":  # noqa: S105 (a REBEL output marker)
             current = "relation"
             continue
         if current == "subject":

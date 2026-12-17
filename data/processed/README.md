@@ -1,10 +1,10 @@
 <!-- nav -->
 
-[Home](../../README.md) · [Findings](../../catalog/generated/findings.md) · [Concepts & techniques](../../catalog/generated/landscape.md) · [Sources](../../catalog/generated/sources.md) · [Plan](../../catalog/generated/plan.md) · **[Guide](../../docs/README.md)**
+[🏠 Home](../../README.md) · [💡 Findings](../../catalog/generated/findings.md) · [🧩 Concepts & techniques](../../catalog/generated/landscape.md) · [📚 Sources](../../catalog/generated/sources.md) · [🗺️ Plan](../../catalog/generated/plan.md) · **[📖 Guide](../../docs/README.md)**
 
 <!-- /nav -->
 
-# Processed Data Workspace
+# 📦 Processed Data Workspace
 
 [Getting started](../../docs/getting-started.md) · [Testing](../../docs/testing.md) · [Reports](../../reports/README.md)
 
@@ -30,6 +30,6 @@ These files are reproducible from the source code, examples, and configs, so the
 
 ---
 
-← [External Data Workspace](../external/README.md) · ↑ [Guide](../../docs/README.md) · [Reports](../../reports/README.md) →
+← [🌐 External Data Workspace](../external/README.md) · ↑ [📖 Guide](../../docs/README.md) · [📑 Reports](../../reports/README.md) →
 
 <!-- /pager -->

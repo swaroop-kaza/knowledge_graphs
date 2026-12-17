@@ -168,6 +168,6 @@ def test_the_docs_renderer_is_pinned_and_ci_renders_with_the_same_versions():
     assert set(pins) == {"markdown-it-py", "pygments"} and all("==" in spec for spec in pins.values()), \
         "docs.json is compared byte for byte, so the renderer that writes it must be an exact version"
     assert {"include-group": "docs"} in groups["dev"]
-    assert "--group docs" in (build_docs.ROOT / ".github" / "workflows" / "ci.yml").read_text(encoding="utf-8")
+    assert "--group dev" in (build_docs.ROOT / ".github" / "workflows" / "ci.yml").read_text(encoding="utf-8")  # dev has docs
     assert pins == {"markdown-it-py": f"markdown-it-py=={markdown_it.__version__}",
                     "pygments": f"pygments=={pygments.__version__}"}, "run `make install` to get the pinned renderer"

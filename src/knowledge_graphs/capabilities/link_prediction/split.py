@@ -43,7 +43,7 @@ class GraphTrainValidationSplitter:
         self.config = config or EdgeSplitConfig()
 
     def split(self, graph: PropertyGraph) -> EdgeSplit:
-        rng = random.Random(self.config.seed)
+        rng = random.Random(self.config.seed)  # noqa: S311 (seeded, for a reproducible sample; never a secret)
         edges = sorted((edge.source_id, edge.target_id, edge.type) for edge in graph.edges)
         rng.shuffle(edges)
         validation_count = int(round(len(edges) * self.config.validation_fraction))

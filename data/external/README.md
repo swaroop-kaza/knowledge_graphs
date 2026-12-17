@@ -1,10 +1,10 @@
 <!-- nav -->
 
-[Home](../../README.md) · [Findings](../../catalog/generated/findings.md) · [Concepts & techniques](../../catalog/generated/landscape.md) · [Sources](../../catalog/generated/sources.md) · [Plan](../../catalog/generated/plan.md) · **[Guide](../../docs/README.md)**
+[🏠 Home](../../README.md) · [💡 Findings](../../catalog/generated/findings.md) · [🧩 Concepts & techniques](../../catalog/generated/landscape.md) · [📚 Sources](../../catalog/generated/sources.md) · [🗺️ Plan](../../catalog/generated/plan.md) · **[📖 Guide](../../docs/README.md)**
 
 <!-- /nav -->
 
-# External Data Workspace
+# 🌐 External Data Workspace
 
 [Project overview](../../README.md) · [Benchmarks](../../docs/benchmarks.md) · [Reports](../../reports/README.md)
 
@@ -38,6 +38,6 @@ A reviewed, redistributable fixture is committed with a manifest, provenance, li
 
 ---
 
-← [Notebooks](../../notebooks/README.md) · ↑ [Guide](../../docs/README.md) · [Processed Data Workspace](../processed/README.md) →
+← [📓 Notebooks](../../notebooks/README.md) · ↑ [📖 Guide](../../docs/README.md) · [📦 Processed Data Workspace](../processed/README.md) →
 
 <!-- /pager -->

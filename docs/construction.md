@@ -1,10 +1,10 @@
 <!-- nav -->
 
-[Home](../README.md) · [Findings](../catalog/generated/findings.md) · [Concepts & techniques](../catalog/generated/landscape.md) · [Sources](../catalog/generated/sources.md) · [Plan](../catalog/generated/plan.md) · **[Guide](README.md)**
+[🏠 Home](../README.md) · [💡 Findings](../catalog/generated/findings.md) · [🧩 Concepts & techniques](../catalog/generated/landscape.md) · [📚 Sources](../catalog/generated/sources.md) · [🗺️ Plan](../catalog/generated/plan.md) · **[📖 Guide](README.md)**
 
 <!-- /nav -->
 
-# What happens in a construction run
+# 🏗️ What happens in a construction run
 
 This page follows one run from input files to a published graph: what each step does, what it logs, which technique handles which format, how a draft differs from a publishable graph, and what every config key changes.
 
@@ -17,17 +17,17 @@ This page follows one run from input files to a published graph: what each step 
 
 ![A construction run: load, redact, map or extract, resolve, validate, build graphs, evaluate, then the publication gate](images/construction-run.svg)
 
-- [The steps of a run](#the-steps-of-a-run)
-- [Formats and techniques](#formats-and-techniques)
-- [Draft or publishing](#draft-or-publishing)
-- [The publication gate](#the-publication-gate)
-- [Evaluation suites](#evaluation-suites)
-- [Identity: how ids are made](#identity-how-ids-are-made)
-- [Configuration reference](#configuration-reference)
+- [The steps of a run](#-the-steps-of-a-run)
+- [Formats and techniques](#️-formats-and-techniques)
+- [Draft or publishing](#-draft-or-publishing)
+- [The publication gate](#-the-publication-gate)
+- [Evaluation suites](#-evaluation-suites)
+- [Identity: how ids are made](#-identity-how-ids-are-made)
+- [Configuration reference](#️-configuration-reference)
 
-## The steps of a run
+## 👣 The steps of a run
 
-Each step logs a start line and a finish line with its counts and time ([troubleshooting.md](troubleshooting.md#reading-a-run) explains how to read them). This is the real log of the sample CSV through the publishing workflow:
+Each step logs a start line and a finish line with its counts and time ([troubleshooting.md](troubleshooting.md#-reading-a-run) explains how to read them). This is the real log of the sample CSV through the publishing workflow:
 
 ```
 INFO    construction_pipeline.workflow     workflow started  run_id=run_5222b931a6f012532347 source_count=1
@@ -57,7 +57,7 @@ INFO    construction_pipeline.workflow     workflow completed  run_id=run_5222b9
 | 5 | **Validate** | every entity and relation must carry exact evidence; under `validation_policy: reject` an unsupported fact fails the run | `valid=… findings=…` |
 | 6 | **Build graphs** | a property graph, an RDF graph and an evidence graph from the same batch | `nodes=… edges=… rdf_triples=…` |
 | 7 | **Evaluate** | quality families (formation, structure, categories, NER, relations, coreference, linking, query, vector, idempotence, operational) and, when an evaluation suite is given, the seven intended uses run against the frozen graph | `evaluate intended uses …`, `Schema quality: …` |
-| 8 | **Decide** | the publication gate combines the results ([below](#the-publication-gate)) | `publication gate  passed=…` |
+| 8 | **Decide** | the publication gate combines the results ([below](#-the-publication-gate)) | `publication gate  passed=…` |
 
 How the mention ensemble in step 3 settles overlapping spans:
 
@@ -65,7 +65,7 @@ How the mention ensemble in step 3 settles overlapping spans:
 - **A nested span** is dropped when the longer span around it has at least as many detectors behind it ("Turing" inside "Alan Turing").
 - **A longer span** is dropped instead when it has fewer detectors: spaCy alone tags "INCIDENT-1042 affected Recommendation API" as one organisation, and the two entities inside it, each found by two detectors, are kept.
 
-## Formats and techniques
+## 🗂️ Formats and techniques
 
 - **`source_type`** is inferred from the file suffix when omitted.
 - **`technique`** picks among the registered converters for that format; omitted, the default (first column) is used.
@@ -89,7 +89,7 @@ The text runtime is chosen by `extraction.runtime_profile`:
 | `deterministic` | the rule pipeline | drafts, by default |
 | `model_backed` | GLiNER, GLiNER RelEx, spaCy, BERT NER and the `llm:` model together, as an ensemble | the publishing workflow, always, because the held-out claim gate scores this runtime |
 
-## Draft or publishing
+## 📝 Draft or publishing
 
 - **One assembly:** a workflow is put together in one place (`_assemble_workflow` in `construction_pipeline/api.py`).
 - **Shared parts:** so a draft and a publishing run use the same mappers, resolvers, validators, PII policy and quality thresholds.
@@ -117,9 +117,9 @@ result = workflow.run(load_sources("examples/data_to_kg/sample.csv", source_type
 ```
 
 - **It needs** Neo4j for the intended uses (`docker compose up -d neo4j`).
-- **How the samples fare:** [status.md](status.md#publishing-the-sample-graphs) has the current result for the CSV and the text sample.
+- **How the samples fare:** [status.md](status.md#-publishing-the-sample-graphs) has the current result for the CSV and the text sample.
 
-## The publication gate
+## 🚦 The publication gate
 
 `result.publication_gate` is the conjunction of five checks. `failed_gates` names the ones that failed.
 
@@ -131,10 +131,10 @@ result = workflow.run(load_sources("examples/data_to_kg/sample.csv", source_type
 | `held_out_claim` | the text runtime scores above its thresholds on held-out gold (structured-only runs pass) | the deterministic runtime has no held-out score; the model states a claim the gold does not support |
 | `graph_bound_evaluation` | the intended uses ran against one frozen graph through a backend | no evaluation suite was given |
 
-- **`PublicationGateError`** separates metrics that were measured and fell short from evidence that was never supplied, and says which fix applies ([troubleshooting.md](troubleshooting.md#publication-gate)).
+- **`PublicationGateError`** separates metrics that were measured and fell short from evidence that was never supplied, and says which fix applies ([troubleshooting.md](troubleshooting.md#-publication-gate)).
 - **The thresholds** are `VersionedQualityThresholds`; override them under `evaluation_thresholds:` (the report's `thresholds_version` then ends in `+user`).
 
-## Evaluation suites
+## 📊 Evaluation suites
 
 A suite holds the gold for one fixture. The two samples are `configs/graph_evaluation_suite.sample_csv.yaml` and `configs/graph_evaluation_suite.sample_text.yaml`.
 
@@ -148,7 +148,7 @@ A suite holds the gold for one fixture. The two samples are `configs/graph_evalu
 - **When ids change on purpose** (for example a fix to how ids are made): update the ids in the suite, then copy the `actual=` digest from the `fixture_sha256 mismatch` error into the file.
 - **The right kind:** `construction_profile` (`structured` or `unstructured`) must match the data, or the run stops with the fix.
 
-## Identity: how ids are made
+## 🆔 Identity: how ids are made
 
 Ids are content-addressed, so the same input always gives the same graph.
 
@@ -158,7 +158,7 @@ Ids are content-addressed, so the same input always gives the same graph.
 - **Undeclared tables:** scoped by the source name (`identity_scope: source`), the conservative default.
 - **Text entities:** resolved by the identity resolvers (exact key, alias, embedding, cross-encoder); unresolved mentions keep their own ids.
 
-## Configuration reference
+## ⚙️ Configuration reference
 
 - **Every section, with comments:** [`configs/data_to_kg_complete.example.yaml`](../configs/data_to_kg_complete.example.yaml).
 - **Always valid:** `scripts/check_config_examples.py` (part of `make quality`) loads every example config.
@@ -184,6 +184,6 @@ Ids are content-addressed, so the same input always gives the same graph.
 
 ---
 
-← [Getting started](getting-started.md) · ↑ [Guide](README.md) · [Commands](commands.md) →
+← [🚀 Getting started](getting-started.md) · ↑ [📖 Guide](README.md) · [⌨️ Commands](commands.md) →
 
 <!-- /pager -->

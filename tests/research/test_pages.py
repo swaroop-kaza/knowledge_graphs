@@ -16,6 +16,7 @@ from knowledge_graphs.research.charts import (
     line_chart,
     nice_ticks,
 )
+from knowledge_graphs.research.icons import HEADING, LAYER, STATUS, VIEW
 from knowledge_graphs.research.markdown import code, md
 from knowledge_graphs.research.pages import (
     SOURCES_LISTED,
@@ -87,8 +88,8 @@ def test_findings_page_holds_every_conclusion_with_its_figures_chart_and_sources
     page = files["findings.md"]
     conclusions = atlas["conclusions"]["conclusions"]
     for number, item in enumerate(conclusions, 1):
-        assert f"### Finding {number}: {md(item['title'])}" in page
-        assert f"**What this repo does about it:** {md(item['implication'])}" in page
+        assert f"### {HEADING['finding']} Finding {number}: {md(item['title'])}" in page
+        assert f"**{HEADING['decision']} What this repo does about it:** {md(item['implication'])}" in page
         for ev in item["evidence"]:
             assert f"| {md(ev['label'])} |" in page
     shown = {c["id"] for c in conclusions} & {"llm-shift", "graphrag-breakout", "practice-gap"}
@@ -97,8 +98,8 @@ def test_findings_page_holds_every_conclusion_with_its_figures_chart_and_sources
         if name.endswith(".svg"):
             assert f"]({name})" in page
     assert page.count("Show as table</summary>") == 1 + len(shown)
-    assert "## Measured on this machine" in page and "](../../reports/benchmarks/README.md)" in page
-    assert f"# What {fmt_int(atlas['insights']['totals']['sources'])} sources say about knowledge graphs" in page
+    assert f"## {HEADING['measured']} Measured on this machine" in page and "](../../reports/benchmarks/README.md)" in page
+    assert f"# {VIEW['Findings']} What {fmt_int(atlas['insights']['totals']['sources'])} sources say about knowledge graphs" in page
 
 
 def test_plan_lists_every_capability_in_build_order_and_leaves_room_for_the_plan_pages(atlas):
@@ -106,7 +107,7 @@ def test_plan_lists_every_capability_in_build_order_and_leaves_room_for_the_plan
     rows = [line for line in page.splitlines() if line.startswith("| ") and line[2].isdigit()]
     assert [int(row.split("|")[1]) for row in rows] == [r["build_order"] for r in atlas["backlog"]]
     ready = sum(r["ready"] for r in atlas["backlog"])
-    assert sum("**ready**" in row for row in rows) == ready
+    assert sum(f"**{STATUS['ready']} ready**" in row for row in rows) == ready
     assert f"**Ready now:** {ready} capabilities" in page
     first = atlas["backlog"][0]["capability"]
     assert f"](capabilities/{first}.md)" in rows[0], "a capability links to its own page"
@@ -117,7 +118,7 @@ def test_plan_lists_every_capability_in_build_order_and_leaves_room_for_the_plan
 def test_landscape_lists_every_capability_under_its_layer_with_the_core_ideas(atlas):
     page = render_landscape(atlas)
     for number, layer in enumerate(atlas["layers"], 1):
-        assert f"### {number}. {md(layer['name'])}" in page
+        assert f"### {LAYER[layer['id']]} {number}. {md(layer['name'])}" in page
     for capability in atlas["capabilities"]:
         assert f"[{md(capability['name'])}](capabilities/{capability['id']}.md)" in page
     for concept in atlas["concepts"]:
@@ -128,8 +129,8 @@ def test_landscape_lists_every_capability_under_its_layer_with_the_core_ideas(at
 def test_a_capability_page_shows_what_its_atlas_page_shows(atlas):
     capability = next(c for c in atlas["capabilities"] if c["status"]["variants"] and c.get("depends_on"))
     page = render_capability(atlas, capability)
-    for heading in ("## Why it matters", "## How it works", "## Techniques in the research",
-                    "## How this repo implements and tests it", "## Key sources"):
+    for heading in ("## 🎯 Why it matters", "## ⚙️ How it works", "## 🔬 Techniques in the research",
+                    "## 🛠️ How this repo implements and tests it", "## 📚 Key sources"):
         assert heading in page
     for technique in capability["techniques"]:
         assert f"| {md(technique['name'])} |" in page

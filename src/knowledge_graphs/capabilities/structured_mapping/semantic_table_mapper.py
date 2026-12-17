@@ -317,7 +317,8 @@ class SemanticTableMapper:
         return rule.apply(str(value)) if rule is not None else str(value)
 
     def _concept_id(self, attribute: ResolvedAttribute, value: object) -> str:
-        assert attribute.target is not None
+        if attribute.target is None:
+            raise ValueError(f"column {attribute.column!r} maps to no concept class")
         canonical = self._canonical(attribute, value)
         concept_class = self.plan.clazz(attribute.target)
         scheme = concept_class.concept_scheme or attribute.target
@@ -326,7 +327,8 @@ class SemanticTableMapper:
     def _concept_node(
         self, attribute: ResolvedAttribute, value: object, source: SourceRecord, row_index: int
     ) -> EntityCandidate:
-        assert attribute.target is not None
+        if attribute.target is None:
+            raise ValueError(f"column {attribute.column!r} maps to no concept class")
         canonical = self._canonical(attribute, value)
         concept_id = self._concept_id(attribute, value)
         cell_ev = cell_evidence(source, row_index=row_index, column=attribute.column, value=value)

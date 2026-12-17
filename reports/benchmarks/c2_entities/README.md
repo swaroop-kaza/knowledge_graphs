@@ -1,10 +1,10 @@
 <!-- nav -->
 
-[Home](../../../README.md) · **[Findings](../../../catalog/generated/findings.md)** · [Concepts & techniques](../../../catalog/generated/landscape.md) · [Sources](../../../catalog/generated/sources.md) · [Plan](../../../catalog/generated/plan.md) · [Guide](../../../docs/README.md)
+[🏠 Home](../../../README.md) · **[💡 Findings](../../../catalog/generated/findings.md)** · [🧩 Concepts & techniques](../../../catalog/generated/landscape.md) · [📚 Sources](../../../catalog/generated/sources.md) · [🗺️ Plan](../../../catalog/generated/plan.md) · [📖 Guide](../../../docs/README.md)
 
 <!-- /nav -->
 
-# Benchmark runs: c2_entities
+# 🏁 Benchmark runs: c2_entities
 
 Written by `make bench BENCH=c2_entities`, one row per run, by date. The spec is [benchmarks/c2_entities/spec.yaml](../../../benchmarks/c2_entities/spec.yaml), and [benchmarks.md](../../../docs/benchmarks.md) explains how a run becomes a conclusion.
 
@@ -17,6 +17,6 @@ Written by `make bench BENCH=c2_entities`, one row per run, by date. The spec is
 
 ---
 
-↑ [Benchmark runs](../README.md)
+↑ [🏁 Benchmark runs](../README.md)
 
 <!-- /pager -->

@@ -22,6 +22,11 @@
   const ins = () => state.atlas.insights;
   const facetName = (facet, id) => ((state.atlas.facets[facet] || []).find((v) => v.id === id) || { name: id }).name;
   const KIND_LABEL = { paper: "Paper", repository: "Repository", post: "Post", article: "Article", discussion: "Discussion", video: "Video", report: "Report", reference: "Reference", model: "Model", dataset: "Dataset", demo: "Demo", patent: "Patent" };
+  // The icons the Markdown copies use too: atlas.json carries them from src/knowledge_graphs/research/icons.py,
+  // so this file holds none of its own. Beside a word they are decoration, hidden from screen readers.
+  const I = () => state.atlas.icons;
+  const ico = (icon) => (icon ? `<span class="ico" aria-hidden="true">${icon}</span>` : "");
+  const kindLabel = (k) => [I().kind[k], KIND_LABEL[k] || k].filter(Boolean).join(" ");
 
   function metricText(s) {
     if (s.citations) return fmtInt(s.citations) + " citations";
@@ -35,7 +40,7 @@
   function sourceItem(id) {
     const s = state.atlas.sources[id];
     if (!s) return "";
-    const meta = [KIND_LABEL[s.kind] || s.kind, s.byline, s.year, metricText(s)].filter(Boolean).map(esc).join(" · ");
+    const meta = [kindLabel(s.kind), s.byline, s.year, metricText(s)].filter(Boolean).map(esc).join(" · ");
     return `<li><div class="t"><a href="${esc(safeUrl(s.url))}" target="_blank" rel="noopener noreferrer">${esc(s.title)}</a></div>
       <div class="m">${meta}</div>${s.description ? `<div class="d">${esc(s.description)}</div>` : ""}</li>`;
   }
@@ -47,7 +52,7 @@
     return `<span class="${cls}" title="Share of papers in 2025–27 relative to 2019–22">${fmtX(t)}</span>`;
   }
 
-  const statusPill = (s) => `<span class="pill ${esc(s)}">${esc(s)}</span>`;
+  const statusPill = (s) => `<span class="pill ${esc(s)}">${ico(I().status[s])}${esc(s)}</span>`;
 
   function showTip(evt, html) {
     tooltip.innerHTML = html;
@@ -73,7 +78,7 @@
         const t = document.getElementById(btn.getAttribute("data-table-toggle"));
         const open = t.hidden;
         t.hidden = !open;
-        btn.textContent = open ? "Hide table" : "Show as table";
+        btn.textContent = `${I().heading.table} ${open ? "Hide table" : "Show as table"}`;
         btn.setAttribute("aria-expanded", String(open));
       });
     });
@@ -99,7 +104,7 @@
   }
 
   function tableHtml(id, headers, rows) {
-    return `<button class="table-toggle" data-table-toggle="${id}" aria-expanded="false" aria-controls="${id}">Show as table</button>
+    return `<button class="table-toggle" data-table-toggle="${id}" aria-expanded="false" aria-controls="${id}">${I().heading.table} Show as table</button>
       <table class="data" id="${id}" hidden><thead><tr>${headers.map((h, i) => `<th class="${i ? "num" : ""}">${esc(h)}</th>`).join("")}</tr></thead>
       <tbody>${rows.map((r) => `<tr>${r.map((c, i) => `<td class="${i ? "num" : ""}">${esc(c)}</td>`).join("")}</tr>`).join("")}</tbody></table>`;
   }
@@ -242,28 +247,28 @@
 
     const conclusions = (a.conclusions.conclusions || []).map((c, i) => `
       <article class="card conclusion" id="finding-${esc(c.id)}">
-        <div class="num">Finding ${i + 1}</div>
+        <div class="num">${ico(I().heading.finding)}Finding ${i + 1}</div>
         <h3>${esc(c.title)}</h3>
         <p>${esc(c.claim)}</p>
         <div class="evidence">${c.evidence.map((ev) => `<div class="chip-stat"><b>${esc(fmtEvidence(resolvePath(ev.path), ev.format))}</b><span>${esc(ev.label)}</span></div>`).join("")}</div>
         ${charts[c.id] || ""}
-        <div class="implication"><strong>What this repo does about it</strong>${esc(c.implication)}</div>
-        ${c.sources && c.sources.length ? `<details class="flagships"><summary>Flagship sources (${c.sources.length})</summary><ul class="source-list">${c.sources.map(sourceItem).join("")}</ul></details>` : ""}
+        <div class="implication"><strong>${ico(I().heading.decision)}What this repo does about it</strong>${esc(c.implication)}</div>
+        ${c.sources && c.sources.length ? `<details class="flagships"><summary>${ico(I().figure.sources)}Flagship sources (${c.sources.length})</summary><ul class="source-list">${c.sources.map(sourceItem).join("")}</ul></details>` : ""}
       </article>`).join("");
 
     main.innerHTML = `
       <section class="hero">
         <div class="eyebrow">Knowledge graph research, synthesised</div>
-        <h1>What ${fmtInt(t.sources)} sources say about knowledge graphs</h1>
+        <h1>${ico(I().view.Findings)}What ${fmtInt(t.sources)} sources say about knowledge graphs</h1>
         <p class="lede">Every paper, repository, post, model, dataset and patent in the five research appendices — parsed, de-duplicated and classified onto one taxonomy of ${a.capabilities.length} capabilities and ${a.capabilities.reduce((n, c) => n + c.techniques.length, 0)} techniques. The findings below are computed from that catalog and refresh whenever new research is added.</p>
       </section>
       <div class="stats">
-        <div class="stat"><div class="value">${fmtInt(t.by_kind.paper)}</div><div class="label">papers (1983–2027)</div></div>
-        <div class="stat"><div class="value">${fmtInt(t.by_kind.repository)}</div><div class="label">GitHub repositories</div></div>
-        <div class="stat"><div class="value">${fmtInt(g.practice)}</div><div class="label">posts, articles, threads &amp; videos</div></div>
-        <div class="stat"><div class="value">${fmtInt(g.artefact)}</div><div class="label">models &amp; datasets</div></div>
-        <div class="stat"><div class="value">${fmtInt(t.by_kind.patent)}</div><div class="label">patents</div></div>
-        <div class="stat"><div class="value">${fmtPct(mapped, 0)}</div><div class="label">mapped to a capability</div></div>
+        <div class="stat"><div class="value">${fmtInt(t.by_kind.paper)}</div><div class="label">${ico(I().figure.papers)}papers (1983–2027)</div></div>
+        <div class="stat"><div class="value">${fmtInt(t.by_kind.repository)}</div><div class="label">${ico(I().figure.repositories)}GitHub repositories</div></div>
+        <div class="stat"><div class="value">${fmtInt(g.practice)}</div><div class="label">${ico(I().figure.practice)}posts, articles, threads &amp; videos</div></div>
+        <div class="stat"><div class="value">${fmtInt(g.artefact)}</div><div class="label">${ico(I().figure.artefacts)}models &amp; datasets</div></div>
+        <div class="stat"><div class="value">${fmtInt(t.by_kind.patent)}</div><div class="label">${ico(I().figure.patents)}patents</div></div>
+        <div class="stat"><div class="value">${fmtPct(mapped, 0)}</div><div class="label">${ico(I().figure.mapped)}mapped to a capability</div></div>
       </div>
       <div class="card chart-card">
         <div class="chart-title">Knowledge-graph papers per year</div>
@@ -271,10 +276,10 @@
         ${barChart({ data: ppy, tip: (d) => `<b>${d.k}</b><br>${fmtInt(d.v)} papers` })}
         ${tableHtml("tbl-ppy", ["Year", "Papers"], ppy.map((d) => [d.k, fmtInt(d.v)]))}
       </div>
-      <h2>Findings</h2>
+      <h2>${ico(I().heading.findings)}Findings</h2>
       <p class="section-intro">Each finding states a claim, the live figures behind it, and the design decision it drives in this repository.</p>
       ${conclusions}
-      <h2 id="measured">Measured on this machine</h2>
+      <h2 id="measured">${ico(I().heading.measured)}Measured on this machine</h2>
       <p class="section-intro">The findings above come from the research. These come from benchmarks run here by <code>make bench</code>, each decided by a rule written before it ran; one is never presented as the other. <a href="#/plan/benchmarks">The benchmark plan</a> explains how.</p>
       <div id="measured-list"><p class="muted">Loading the benchmark results…</p></div>`;
     loadDocs().then((d) => { const box = document.getElementById("measured-list"); if (box) box.innerHTML = measuredCards(d.measured); });
@@ -288,7 +293,7 @@
     const layers = a.layers.map((l, i) => {
       const members = a.capabilities.filter((c) => c.layer === l.id);
       return `<section class="layer" id="layer-${esc(l.id)}">
-        <div class="layer-head"><div class="idx">${i + 1}</div><h3>${esc(l.name)}</h3><div class="q">${esc(l.question)}</div><p class="small muted">${esc(l.summary)}</p></div>
+        <div class="layer-head"><div class="idx">${i + 1}</div><h3>${ico(I().layer[l.id])}${esc(l.name)}</h3><div class="q">${esc(l.question)}</div><p class="small muted">${esc(l.summary)}</p></div>
         <div class="tiles">${members.map((c) => { const e = ins().capabilities[c.id]; return `<a class="tile" href="#/c/${esc(c.id)}">
             <div class="name">${esc(c.name)}</div>
             <div class="meter" aria-hidden="true"><span style="width:${Math.max(2, (100 * Math.sqrt(e.total)) / Math.sqrt(maxEv))}%"></span></div>
@@ -296,12 +301,12 @@
       </section>`;
     }).join("");
     main.innerHTML = `
-      <section class="hero"><div class="eyebrow">Concepts &amp; techniques</div><h1>The knowledge-graph landscape</h1>
+      <section class="hero"><div class="eyebrow">Concepts &amp; techniques</div><h1>${ico(I().view["Concepts & techniques"])}The knowledge-graph landscape</h1>
         <p class="lede">Everything in the research fits into nine layers — from how knowledge is shaped to how organisations govern it. Each tile is one <b>capability</b>: a single interface this repository implements once, with every technique from the research as a variant behind it. Bar length is evidence (square-root scale); the arrow is momentum in recent papers.</p></section>
-      <h2>Start here: the core ideas</h2>
+      <h2>${ico(I().heading.core_ideas)}Start here: the core ideas</h2>
       <div class="primer">${primer}</div>
       <div id="concept-pages" style="margin-top:14px"></div>
-      <h2>Nine layers, ${a.capabilities.length} capabilities</h2>
+      <h2>${ico(I().heading.layers)}Nine layers, ${a.capabilities.length} capabilities</h2>
       ${layers}`;
     bindTips(main);
     loadDocs().then((d) => { const box = document.getElementById("concept-pages"); if (box) box.innerHTML = menuTiles(d.menus, "concepts"); });
@@ -317,37 +322,40 @@
     const techMax = Math.max(1, ...Object.values(e.techniques));
     const techItems = c.techniques.map((t) => ({ k: t.name, v: e.techniques[t.id] || 0, done: c.status.techniques_done.includes(t.id) }));
     const dependents = a.capabilities.filter((x) => (x.depends_on || []).includes(id));
+    const F = I().figure, H = I().heading;
     const tabs = [
-      ["papers", "Most-cited papers"], ["repositories", "Most-starred repos"], ["practice", "Practitioner"], ["artefacts", "Models & datasets"],
-      ["recent_papers", "Newest papers"], ["surveys", "Surveys"], ["tutorials", "Tutorials"], ["patents", "Patents"],
+      ["papers", F.papers, "Most-cited papers"], ["repositories", F.stars, "Most-starred repos"], ["practice", F.practice, "Practitioner"],
+      ["artefacts", F.artefacts, "Models & datasets"], ["recent_papers", F.newest, "Newest papers"], ["surveys", F.surveys, "Surveys"],
+      ["tutorials", F.tutorials, "Tutorials"], ["patents", F.patents, "Patents"],
     ].filter(([k]) => (e.top[k] || []).length);
     const g = e.by_group;
     main.innerHTML = `
-      <div class="crumbs"><a href="#/landscape">Landscape</a> › <a href="#/landscape" data-layer="${esc(c.layer)}">${esc(layers[c.layer].name)}</a></div>
-      <div class="cap-head"><div><h1>${esc(c.name)}</h1><p class="lede">${esc(c.summary)}</p></div><div>${statusPill(c.status.status)}</div></div>
+      <div class="crumbs"><a href="#/landscape">Landscape</a> › <a href="#/landscape" data-layer="${esc(c.layer)}">${ico(I().layer[c.layer])}${esc(layers[c.layer].name)}</a></div>
+      <div class="cap-head"><div><h1>${ico(I().layer[c.layer])}${esc(c.name)}</h1><p class="lede">${esc(c.summary)}</p></div><div>${statusPill(c.status.status)}</div></div>
       <div class="stats">
-        <div class="stat"><div class="value">${fmtInt(e.total)}</div><div class="label">sources</div></div>
-        <div class="stat"><div class="value">${fmtInt(g.research || 0)}</div><div class="label">papers</div></div>
-        <div class="stat"><div class="value">${fmtInt(g.code || 0)}</div><div class="label">repositories &amp; demos</div></div>
-        <div class="stat"><div class="value">${fmtInt(g.practice || 0)}</div><div class="label">practitioner sources</div></div>
-        <div class="stat"><div class="value">${trendBadge(e.trend)}</div><div class="label">momentum (2025–27 vs 2019–22)</div></div>
-        <div class="stat"><div class="value">${fmtX(e.practice_index)}</div><div class="label">practice ÷ research share</div></div>
+        <div class="stat"><div class="value">${fmtInt(e.total)}</div><div class="label">${ico(F.sources)}sources</div></div>
+        <div class="stat"><div class="value">${fmtInt(g.research || 0)}</div><div class="label">${ico(F.papers)}papers</div></div>
+        <div class="stat"><div class="value">${fmtInt(g.code || 0)}</div><div class="label">${ico(F.repositories)}repositories &amp; demos</div></div>
+        <div class="stat"><div class="value">${fmtInt(g.practice || 0)}</div><div class="label">${ico(F.practice)}practitioner sources</div></div>
+        <div class="stat"><div class="value">${trendBadge(e.trend)}</div><div class="label">${ico(F.momentum)}momentum (2025–27 vs 2019–22)</div></div>
+        <div class="stat"><div class="value">${fmtX(e.practice_index)}</div><div class="label">${ico(F.practice_index)}practice ÷ research share</div></div>
       </div>
       <div class="explain">
-        <div class="card"><h3>Why it matters</h3><p>${esc(c.why)}</p></div>
-        <div class="card"><h3>How it works</h3><p>${esc(c.how)}</p></div>
+        <div class="card"><h3>${ico(H.why)}Why it matters</h3><p>${esc(c.why)}</p></div>
+        <div class="card"><h3>${ico(H.how)}How it works</h3><p>${esc(c.how)}</p></div>
       </div>
-      <h2>Techniques in the research</h2>
+      <h2>${ico(H.techniques)}Techniques in the research</h2>
       <p class="section-intro">Each technique is one variant behind this capability's port — implemented once. Counts are sources mentioning it.</p>
-      <div class="card"><div class="hbars">${techItems.map((t) => `<div class="hbar"><div>${esc(t.k)} ${t.done ? '<span class="pill implemented">done</span>' : ""}</div><div class="track"><div class="fill" style="width:${(100 * t.v) / techMax}%"></div></div><div class="v">${fmtInt(t.v)}</div></div>`).join("")}</div></div>
-      <div class="grid grid-2" style="margin-top:14px">
+      <div class="card"><div class="hbars">${techItems.map((t) => `<div class="hbar"><div>${esc(t.k)} ${t.done ? `<span class="pill implemented">${ico(I().status.done)}done</span>` : ""}</div><div class="track"><div class="fill" style="width:${(100 * t.v) / techMax}%"></div></div><div class="v">${fmtInt(t.v)}</div></div>`).join("")}</div></div>
+      <h2>${ico(H.over_time)}Over time and where it is applied</h2>
+      <div class="grid grid-2">
         <div class="card chart-card"><div class="chart-title">Share of each year's KG papers</div><div class="chart-sub">Years with ≥30 papers.</div>
           ${share.length > 1 ? lineChart({ series: [{ name: "Share", color: "var(--series-1)", points: share }], height: 200, yFormat: (v) => fmtPct(v, 1) }) : '<p class="muted">Too few dated papers to chart.</p>'}
           ${tableHtml("tbl-cap-share", ["Year", "Papers", "Share"], share.map((p) => [p.x, fmtInt(e.papers_by_year[p.x]), fmtPct(p.y)]))}</div>
         <div class="card"><div class="chart-title">Where it is applied</div><div class="chart-sub">Domains of the sources (a source can have several).</div>
           ${Object.keys(e.domains).length ? hbars(Object.entries(e.domains).map(([k, v]) => ({ k: facetName("domains", k), v }))) : '<p class="muted">No domain-specific sources.</p>'}</div>
       </div>
-      <h2>How this repo implements and tests it</h2>
+      <h2>${ico(H.implements)}How this repo implements and tests it</h2>
       <div class="card"><dl class="impl">
         <dt>Port</dt><dd><code class="port">${esc(c.port)}</code></dd>
         <dt>Implementation</dt><dd>${esc(c.implement)}</dd>
@@ -358,8 +366,8 @@
         <dt>Often studied with</dt><dd>${Object.entries(e.co_capabilities).map(([k, v]) => `<a class="tag" href="#/c/${esc(k)}" title="${fmtInt(v)} shared sources">${esc(caps[k].name)}</a>`).join("") || "—"}</dd>
         <dt>Registered variants</dt><dd>${c.status.variants.length ? c.status.variants.map((v) => `<code>${esc(v.technique)}</code> → <code>${esc(v.module)}.${esc(v.name)}</code> (${esc(v.backend)})`).join("<br>") : '<span class="muted">None yet — status <b>planned</b>. See the <a href="#/plan">build plan</a>.</span>'}</dd>
       </dl></div>
-      <h2>Key sources</h2>
-      <div class="tabs" role="tablist">${tabs.map(([k, label], i) => `<button role="tab" aria-selected="${i === 0}" data-tab="${k}">${esc(label)}</button>`).join("")}</div>
+      <h2>${ico(H.key_sources)}Key sources</h2>
+      <div class="tabs" role="tablist">${tabs.map(([k, icon, label], i) => `<button role="tab" aria-selected="${i === 0}" data-tab="${k}">${ico(icon)}${esc(label)}</button>`).join("")}</div>
       <ul class="source-list" id="tab-panel" role="tabpanel"></ul>
       <p><a class="btn" href="#/sources?cap=${esc(id)}">Explore all ${fmtInt(e.total)} sources →</a></p>`;
     const panel = document.getElementById("tab-panel");
@@ -375,16 +383,16 @@
     const ready = backlog.filter((r) => r.ready).sort((p, q) => q.priority_score - p.priority_score);
     const intake = a.intake;
     main.innerHTML = `
-      <section class="hero"><div class="eyebrow">Plan</div><h1>How every source becomes implementation — once</h1>
+      <section class="hero"><div class="eyebrow">Plan</div><h1>${ico(I().view.Plan)}How every source becomes implementation — once</h1>
         <p class="lede">The research describes thousands of methods, but most are variations of the same ${a.capabilities.length} jobs. These pages say how a method becomes code exactly once, how new research turns into work, and what is built and measured next. The build order below is computed from the catalog.</p></section>
       <div id="plan-pages"><p class="muted">Loading the plan pages…</p></div>
-      <h2>Build order</h2>
-      <p class="section-intro">Dependencies first (a capability is <span class="pill ready">ready</span> once everything it builds on is implemented), then priority = √evidence × momentum. ${ready.length} capabilities are ready to start now; <code>make next</code> prints the same list.</p>
+      <h2>${ico(I().heading.build_order)}Build order</h2>
+      <p class="section-intro">Dependencies first (a capability is <span class="pill ready">${ico(I().status.ready)}ready</span> once everything it builds on is implemented), then priority = √evidence × momentum. ${ready.length} capabilities are ready to start now; <code>make next</code> prints the same list.</p>
       <div class="card" style="overflow-x:auto"><table class="data backlog"><thead><tr><th class="num">#</th><th>Capability</th><th>Layer</th><th>Status</th><th>Builds on</th><th class="num">Evidence</th><th class="num">Momentum</th><th class="num">Priority</th></tr></thead><tbody>
-        ${backlog.map((r) => `<tr class="${r.ready ? "ready" : ""}"><td class="num">${r.build_order}</td><td><a href="#/c/${esc(r.capability)}">${esc(r.name)}</a> ${r.ready ? '<span class="pill ready">ready</span>' : ""}</td><td>${esc(layers[r.layer].name)}</td><td>${statusPill(r.status)}</td>
+        ${backlog.map((r) => `<tr class="${r.ready ? "ready" : ""}"><td class="num">${r.build_order}</td><td><a href="#/c/${esc(r.capability)}">${esc(r.name)}</a> ${r.ready ? `<span class="pill ready">${ico(I().status.ready)}ready</span>` : ""}</td><td>${ico(I().layer[r.layer])}${esc(layers[r.layer].name)}</td><td>${statusPill(r.status)}</td>
           <td class="small">${r.depends_on.map((d) => `<a href="#/c/${esc(d)}">${esc(caps[d].name)}</a>`).join(", ") || "—"}</td><td class="num">${fmtInt(r.evidence)}</td><td class="num">${esc(fmtX(r.trend))}</td><td class="num">${r.priority_score}</td></tr>`).join("")}
       </tbody></table></div>
-      <h2>Latest intake</h2>
+      <h2>${ico(I().heading.intake)}Latest intake</h2>
       <div class="card">
         <p>${intake.baseline ? `Baseline build: <b>${fmtInt(intake.new)}</b> sources catalogued. The next <code>make research</code> reports only what changed.` : `<b>${fmtInt(intake.new)}</b> new sources, ${fmtInt(intake.removed)} removed, ${fmtInt(intake.reclassified)} reclassified; ${fmtInt(intake.new_unclassified)} new sources fit no capability yet.`} <a href="#/guide/catalog/generated/intake_report">The intake report</a> has the details, and <a href="#/plan/research-intake">Adding new research</a> what to do with them.</p>
         ${!intake.baseline && Object.keys(intake.by_capability).length ? hbars(Object.entries(intake.by_capability).slice(0, 12).map(([k, v]) => ({ k: caps[k].name, v, href: `#/c/${k}` }))) : ""}
@@ -404,7 +412,7 @@
 
   function viewSources(params) {
     const a = state.atlas;
-    main.innerHTML = `<section class="hero"><div class="eyebrow">Sources</div><h1>Every source, classified</h1>
+    main.innerHTML = `<section class="hero"><div class="eyebrow">Sources</div><h1>${ico(I().view.Sources)}Every source, classified</h1>
       <p class="lede">Search all ${fmtInt(ins().totals.sources)} sources by text, capability, type, domain and year. Each row links to the original.</p></section>
       <p class="loading">Loading ${fmtInt(ins().totals.sources)} sources…</p>`;
     loadTable().then((table) => renderSources(table, params)).catch(() => { main.querySelector(".loading").textContent = "Could not load data/sources.json — run make research."; });
@@ -415,12 +423,12 @@
     const C = Object.fromEntries(table.columns.map((c, i) => [c, i]));
     const opts = (list, nameOf) => list.map((v, i) => `<option value="${i}">${esc(nameOf(v))}</option>`).join("");
     const capOrder = codes.capabilities.map((id, i) => ({ id, i })).sort((p, q) => caps[p.id].name.localeCompare(caps[q.id].name));
-    main.innerHTML = `<section class="hero"><div class="eyebrow">Sources</div><h1>Every source, classified</h1>
+    main.innerHTML = `<section class="hero"><div class="eyebrow">Sources</div><h1>${ico(I().view.Sources)}Every source, classified</h1>
       <p class="lede">Search all ${fmtInt(table.rows.length)} sources by text, capability, type, domain and year. Each row links to the original.</p></section>
       <form class="filters" id="filters" role="search" onsubmit="return false">
         <label>Search titles and descriptions<input type="search" name="q" placeholder="e.g. RotatE, text-to-Cypher, Graphiti"></label>
         <label>Capability<select name="cap"><option value="">Any</option>${capOrder.map(({ id, i }) => `<option value="${i}">${esc(caps[id].name)}</option>`).join("")}</select></label>
-        <label>Type<select name="kind"><option value="">Any</option>${opts(codes.kinds, (k) => KIND_LABEL[k] || k)}</select></label>
+        <label>Type<select name="kind"><option value="">Any</option>${opts(codes.kinds, kindLabel)}</select></label>
         <label>Domain<select name="dom"><option value="">Any</option>${opts(codes.domains, (d) => facetName("domains", d))}</select></label>
         <label>Sort<select name="sort"><option value="metric">Citations / stars / points</option><option value="year">Newest first</option><option value="title">Title A–Z</option></select></label>
         <div class="row2">
@@ -486,7 +494,7 @@
       count.textContent = `${fmtInt(current.length)} sources match`;
       results.innerHTML = current.slice(0, limit).map((r) => {
         const kind = codes.kinds[r[C.kind]];
-        const meta = [KIND_LABEL[kind] || kind, codes.channels[r[C.channel]], r[C.byline], r[C.year] || "", metricOf(r), r[C.evidence] === 1 ? "classified via search topic" : ""].filter(Boolean).map(esc).join(" · ");
+        const meta = [kindLabel(kind), codes.channels[r[C.channel]], r[C.byline], r[C.year] || "", metricOf(r), r[C.evidence] === 1 ? "classified via search topic" : ""].filter(Boolean).map(esc).join(" · ");
         const tags = r[C.capabilities].map((i) => `<a class="tag" href="#/c/${esc(codes.capabilities[i])}">${esc(caps[codes.capabilities[i]].name)}</a>`).join("");
         const doms = r[C.domains].map((i) => `<span class="tag">${esc(facetName("domains", codes.domains[i]))}</span>`).join("");
         return `<li><div class="t"><a href="${esc(safeUrl(r[C.url]))}" target="_blank" rel="noopener noreferrer">${esc(r[C.title])}</a></div><div class="m">${meta}</div>${r[C.description] ? `<div class="d">${esc(r[C.description])}</div>` : ""}<div>${tags}${doms}</div></li>`;
@@ -526,7 +534,7 @@
   function viewGuide() {
     loadDocs().then((d) => {
       main.innerHTML = `
-        <section class="hero"><div class="eyebrow">Guide</div><h1>Using the repository</h1>
+        <section class="hero"><div class="eyebrow">Guide</div><h1>${ico(I().view.Guide)}Using the repository</h1>
           <p class="lede">How to install it, build a graph, find a command or a file, and fix an error. Each topic is written once, in <code>docs/</code>, and <code>make docs</code> brings it here. Start with the first page.</p></section>
         ${menuTiles(d.menus, "guide")}`;
       setFooter(`Written in <a href="../docs/"><code>docs/</code></a> and shown here by <code>make docs</code>; the menus are the tables in <a href="../docs/README.md"><code>docs/README.md</code></a>.`);
@@ -540,7 +548,7 @@
       if (state.shownDoc !== id) {
         const [homeHref, homeName] = SECTION_HOME[page.section] || SECTION_HOME.guide;
         const run = id.match(/^reports\/benchmarks\/([^/]+)\/./);
-        const crumbs = [`<a href="${homeHref}">${esc(homeName)}</a>`];
+        const crumbs = [`<a href="${homeHref}">${ico(I().view[homeName])}${esc(homeName)}</a>`];
         if (run && d.pages[`reports/benchmarks/${run[1]}`]) crumbs.push(`<a href="#/results/reports/benchmarks/${esc(run[1])}">${esc(run[1])} runs</a>`);
         const menu = d.menus.find((m) => m.pages.some((p) => p.id === id));
         const order = menu ? menu.pages : [];

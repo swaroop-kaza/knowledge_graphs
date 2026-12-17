@@ -14,7 +14,7 @@ from dataclasses import dataclass, field
 
 DEFAULT_NEO4J_URI = "bolt://localhost:7687"
 DEFAULT_NEO4J_USER = "neo4j"
-DEFAULT_NEO4J_PASSWORD = "knowledge-graphs"
+DEFAULT_NEO4J_PASSWORD = "knowledge-graphs"  # noqa: S105 (the local development default, like .env.example)
 DEFAULT_NEO4J_DATABASE = "neo4j"
 DEFAULT_MEMGRAPH_URI = "bolt://localhost:7688"
 DEFAULT_OLLAMA_BASE_URL = "http://localhost:11434"

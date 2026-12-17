@@ -189,7 +189,8 @@ def _defs_from_eval(expectations: EvaluationExpectations) -> SchemaDefinitions:
 
 def _jsonld_disagreements(plan: ResolvedModelingPlan) -> list[str]:
     context = plan.to_jsonld_context()["@context"]
-    assert isinstance(context, dict)
+    if not isinstance(context, dict):
+        raise TypeError(f"the JSON-LD @context is a {type(context).__name__}, not an object")
     classes = {item.name for item in plan.classes}
     ld_classes = {
         term

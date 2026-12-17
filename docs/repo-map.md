@@ -1,19 +1,19 @@
 <!-- nav -->
 
-[Home](../README.md) · [Findings](../catalog/generated/findings.md) · [Concepts & techniques](../catalog/generated/landscape.md) · [Sources](../catalog/generated/sources.md) · [Plan](../catalog/generated/plan.md) · **[Guide](README.md)**
+[🏠 Home](../README.md) · [💡 Findings](../catalog/generated/findings.md) · [🧩 Concepts & techniques](../catalog/generated/landscape.md) · [📚 Sources](../catalog/generated/sources.md) · [🗺️ Plan](../catalog/generated/plan.md) · **[📖 Guide](README.md)**
 
 <!-- /nav -->
 
-# Repository map
+# 🗂️ Repository map
 
 Every folder, what is in it, and whether you edit it by hand or a command writes it. Use it to find where something lives. [overview.md](overview.md) explains how the parts work together.
 
-- [Top level](#top-level)
-- [The library: src/knowledge_graphs](#the-library-srcknowledge_graphs)
-- [Tests](#tests)
-- [What Git keeps and what stays on your machine](#what-git-keeps-and-what-stays-on-your-machine)
+- [Top level](#-top-level)
+- [The library: src/knowledge_graphs](#-the-library-srcknowledge_graphs)
+- [Tests](#-tests)
+- [What Git keeps and what stays on your machine](#-what-git-keeps-and-what-stays-on-your-machine)
 
-## Top level
+## 📁 Top level
 
 | Path | What it holds | Written by |
 |---|---|---|
@@ -24,19 +24,19 @@ Every folder, what is in it, and whether you edit it by hand or a command writes
 | [`research/`](../research/) | the five research appendices (Word documents of links) the catalog is built from | hand (new research is added here) |
 | [`catalog/`](../catalog/) | `taxonomy.yaml` (the map of layers, capabilities and techniques) and `conclusions.yaml` (the research findings), both by hand; `generated/` is written by `make research`, including the atlas's views as Markdown for GitHub (`findings.md`, `landscape.md`, `capabilities/`, `sources.md`, `plan.md`) | hand and `make research` |
 | [`atlas/`](../atlas/) | the repository's one website: `index.html`, `app.js` and `styles.css`, which show the research data (`data/atlas.json` and `data/sources.json`, written by `make research`) and this documentation with the benchmark results (`data/docs.json`, written by `make docs`) | hand, `make research` and `make docs` |
-| [`src/knowledge_graphs/`](../src/knowledge_graphs/) | the library; see [below](#the-library-srcknowledge_graphs) | hand |
+| [`src/knowledge_graphs/`](../src/knowledge_graphs/) | the library; see [below](#-the-library-srcknowledge_graphs) | hand |
 | [`configs/`](../configs/) | example configuration files; each is loaded by `make quality`, so none can go stale | hand |
 | [`examples/`](../examples/README.md) | three small sample inputs (CSV, JSON, text) and two scripts that run them | hand |
 | [`notebooks/`](../notebooks/README.md) | eleven notebooks that together run every implemented technique | hand, stored without outputs |
-| [`scripts/`](../scripts/) | checks, the dataset downloader and the docs builder; [commands.md](commands.md#scripts) lists each | hand |
+| [`scripts/`](../scripts/) | checks, the dataset downloader and the docs builder; [commands.md](commands.md#-scripts) lists each | hand |
 | [`benchmarks/`](../benchmarks/) | `datasets.yaml` (one card per dataset: files with SHA-256 digests, split seed and sizes, fetch command) and one `<id>/spec.yaml` per benchmark, each written before it runs | hand |
 | [`reports/`](../reports/README.md) | benchmark results, one folder per run under `benchmarks/<id>/`, each written by `make bench` | commands |
 | [`data/`](../data/) | local workspace: [`external/`](../data/external/README.md) for downloaded datasets, [`processed/`](../data/processed/README.md) for outputs | commands |
 | [`docs/`](README.md) | these pages, and `docs/images/` for the diagrams. The atlas shows the same pages as its Guide, Plan and Concepts, from `atlas/data/docs.json` (written by `make docs`) | hand, except `techniques.md` (`make docs`) |
-| [`tests/`](../tests/) | the tests; see [below](#tests) | hand |
+| [`tests/`](../tests/) | the tests; see [below](#-tests) | hand |
 | [`.github/`](../.github/) | the CI workflow (`workflows/ci.yml`), code scanning, Dependabot and the pull request template | hand |
 
-## The library: src/knowledge_graphs
+## 📦 The library: src/knowledge_graphs
 
 | Package | What it does | Main files |
 |---|---|---|
@@ -51,7 +51,7 @@ Every folder, what is in it, and whether you edit it by hand or a command writes
 | [`benchmarks/`](../src/knowledge_graphs/benchmarks/) | the one benchmark harness behind `make bench`: it validates a spec, checks the data and models, runs every technique on the same items and writes the results. It holds no model or scoring code | `spec.py`, `runner.py`, `tasks.py`, `analysis.py`, `record.py` |
 | [`common/`](../src/knowledge_graphs/common/) | small shared helpers: batching, files, HTTP, text, vectors | |
 
-## Tests
+## 🧪 Tests
 
 | Path | What it covers |
 |---|---|
@@ -63,7 +63,7 @@ Every folder, what is in it, and whether you edit it by hand or a command writes
 
 [testing.md](testing.md) explains the tiers and where a stand-in for a model is allowed.
 
-## What Git keeps and what stays on your machine
+## 💾 What Git keeps and what stays on your machine
 
 | Stays local (ignored by Git) | Why |
 |---|---|
@@ -71,12 +71,12 @@ Every folder, what is in it, and whether you edit it by hand or a command writes
 | `data/external/experiment_datasets/` | downloaded public datasets; [`download_experiment_datasets.py`](../scripts/download_experiment_datasets.py) fetches them again |
 | `data/processed/*` | outputs of runs (graphs, reports, dead letters); they may contain source text |
 
-Models are not in the repository either. They live in the Hugging Face cache and in Ollama, and [getting-started.md](getting-started.md#4-get-the-models) lists the commands that fetch them.
+Models are not in the repository either. They live in the Hugging Face cache and in Ollama, and [getting-started.md](getting-started.md#-4-get-the-models) lists the commands that fetch them.
 
 <!-- pager -->
 
 ---
 
-← [Commands](commands.md) · ↑ [Guide](README.md) · [Calling LLMs](llm-providers.md) →
+← [⌨️ Commands](commands.md) · ↑ [📖 Guide](README.md) · [🤖 Calling LLMs](llm-providers.md) →
 
 <!-- /pager -->

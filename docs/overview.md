@@ -1,21 +1,21 @@
 <!-- nav -->
 
-[Home](../README.md) · [Findings](../catalog/generated/findings.md) · [Concepts & techniques](../catalog/generated/landscape.md) · [Sources](../catalog/generated/sources.md) · [Plan](../catalog/generated/plan.md) · **[Guide](README.md)**
+[🏠 Home](../README.md) · [💡 Findings](../catalog/generated/findings.md) · [🧩 Concepts & techniques](../catalog/generated/landscape.md) · [📚 Sources](../catalog/generated/sources.md) · [🗺️ Plan](../catalog/generated/plan.md) · **[📖 Guide](README.md)**
 
 <!-- /nav -->
 
-# How the repository fits together
+# 🔭 How the repository fits together
 
 Read this page first: what the repository is for, its three parts, and how a piece of data travels through it. Every other page goes deeper into one part.
 
-- [What the repository does](#what-the-repository-does)
-- [The three parts](#the-three-parts)
-- [Part 1: research, catalog and atlas](#part-1-research-catalog-and-atlas)
-- [Part 2: the library that builds graphs](#part-2-the-library-that-builds-graphs)
-- [Part 3: benchmarks and reports](#part-3-benchmarks-and-reports)
-- [The ideas that hold it together](#the-ideas-that-hold-it-together)
+- [What the repository does](#-what-the-repository-does)
+- [The three parts](#-the-three-parts)
+- [Part 1: research, catalog and atlas](#-part-1-research-catalog-and-atlas)
+- [Part 2: the library that builds graphs](#️-part-2-the-library-that-builds-graphs)
+- [Part 3: benchmarks and reports](#-part-3-benchmarks-and-reports)
+- [The ideas that hold it together](#-the-ideas-that-hold-it-together)
 
-## What the repository does
+## 🎯 What the repository does
 
 A knowledge graph stores facts as things and the relationships between them: "INCIDENT-1042 affected Recommendation API", "Ada reports to Grace".
 
@@ -28,7 +28,7 @@ A knowledge graph stores facts as things and the relationships between them: "IN
 | **Runs on** | your own machine: local language models (Ollama, MLX), local machine-learning models (GLiNER, spaCy, BERT, sentence-transformers) and local graph databases (Neo4j in Docker, Ladybug inside Python) |
 | **Faked** | nothing, outside the fast unit tests |
 
-## The three parts
+## 🧱 The three parts
 
 ![The three parts of the repository: research becomes a catalog and the atlas; the library turns data into graphs; benchmarks measure the library and write reports](images/big-picture.svg)
 
@@ -44,7 +44,7 @@ How the parts feed each other:
 - **Library → benchmarks:** the library builds it, and the benchmarks measure whether it works.
 - **Benchmarks → atlas:** each measured result goes back into the atlas, next to the findings drawn from the research.
 
-## Part 1: research, catalog and atlas
+## 📚 Part 1: research, catalog and atlas
 
 - **The research:** [`research/`](../research/) holds five Word documents of links (papers, GitHub repositories, posts and articles, models and datasets, and patents), about 50,000 distinct sources in all.
 - **The catalog:** `make research` reads them and writes the files below.
@@ -57,7 +57,7 @@ How the parts feed each other:
 | [`catalog/generated/`](../catalog/generated/) | every source classified onto the map, the figures behind the findings, the atlas's views as Markdown for GitHub ([Findings](../catalog/generated/findings.md), [Concepts & techniques](../catalog/generated/landscape.md) with a page per capability, [Sources](../catalog/generated/sources.md) and [Plan](../catalog/generated/plan.md)), and the [intake report](../catalog/generated/intake_report.md) for the latest research | `make research` |
 | [`atlas/`](../atlas/) | the repository's one website (`make atlas`, then open http://127.0.0.1:8781/atlas/): the findings beside the measured results, the concepts and every implemented technique, a searchable list of sources, the plan, and this guide | `make research` (research data) and `make docs` (documentation) |
 
-## Part 2: the library that builds graphs
+## 🏗️ Part 2: the library that builds graphs
 
 The library is the Python package `knowledge_graphs` in [`src/knowledge_graphs/`](../src/knowledge_graphs/). It has three layers:
 
@@ -69,12 +69,12 @@ The library is the Python package `knowledge_graphs` in [`src/knowledge_graphs/`
 
 ![A construction run: load, redact, map or extract, resolve, validate, build graphs, evaluate, then the publication gate](images/construction-run.svg)
 
-A run is one of two kinds; [construction.md](construction.md#draft-or-publishing) compares them:
+A run is one of two kinds; [construction.md](construction.md#-draft-or-publishing) compares them:
 
 - **Draft:** always returns the graph and every measurement.
 - **Publishing run:** returns the graph only if it passes every check.
 
-## Part 3: benchmarks and reports
+## 📏 Part 3: benchmarks and reports
 
 - **A benchmark** answers one question with a measurement on real data, such as "which method finds the most correct entities in news text?" or "does giving a language model a graph instead of the raw document save tokens without losing accuracy?".
 - **A fresh start:** the earlier benchmarks, their code and their results were removed on 2026-12-16, so every conclusion is drawn again through one shared harness.
@@ -82,11 +82,11 @@ A run is one of two kinds; [construction.md](construction.md#draft-or-publishing
 - **The results:** `make bench` writes every run under [`reports/benchmarks/`](../reports/benchmarks/README.md), so anyone can rerun it and compare; the atlas shows each measured conclusion on its Findings page, beside the findings drawn from the research.
 - **One home for claims:** nothing else in the documentation claims that one technique is better than another.
 
-## The ideas that hold it together
+## 💡 The ideas that hold it together
 
 | Idea | What it means in practice |
 |---|---|
-| One implementation per method | the registry refuses duplicates; to change a method you extend it, you do not copy it. [implementation-pattern.md](implementation-pattern.md#rules) has every rule |
+| One implementation per method | the registry refuses duplicates; to change a method you extend it, you do not copy it. [implementation-pattern.md](implementation-pattern.md#-rules) has every rule |
 | Every fact has evidence | each entity and relationship records the exact source and character span it came from; a fact without evidence fails validation |
 | The same input gives the same graph | ids are computed from content, so rebuilding gives identical ids, and the publishing workflow checks this |
 | Real models, real data | notebooks, examples, benchmarks and the real test tier run the actual models; only the fast unit tests use small stand-ins |
@@ -98,6 +98,6 @@ The words used across the docs (capability, variant, evidence, gate, suite and s
 
 ---
 
-↑ [Guide](README.md) · [Getting started](getting-started.md) →
+↑ [📖 Guide](README.md) · [🚀 Getting started](getting-started.md) →
 
 <!-- /pager -->
