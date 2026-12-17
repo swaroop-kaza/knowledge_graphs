@@ -1,0 +1,51 @@
+extends: default
+description: >
+  Few-shot version for small Qwen3 models (1.7B-8B): two worked turns, one of them
+  a NONE, teach the bare-label reply format better than instructions alone.
+messages:
+  - role: system
+    content: |
+      You label relationships for a knowledge graph.
+      Reply with exactly one relationship type from the list, or {none}. Write nothing else.
+  - role: user
+    content: |
+      Text:
+      Maria Lopez joined Northwind Labs in 2019.
+
+      Source: Maria Lopez
+      Target: Northwind Labs
+
+      Relationship types:
+      - WORKS_AT
+      - OWNS
+
+      Which one relationship type does the text state from "Maria Lopez" to "Northwind Labs"?
+  - role: assistant
+    content: WORKS_AT
+  - role: user
+    content: |
+      Text:
+      Maria Lopez joined Northwind Labs in 2019.
+
+      Source: Northwind Labs
+      Target: Maria Lopez
+
+      Relationship types:
+      - WORKS_AT
+      - OWNS
+
+      Which one relationship type does the text state from "Northwind Labs" to "Maria Lopez"?
+  - role: assistant
+    content: "{none}"
+  - role: user
+    content: |
+      Text:
+      {text}
+
+      Source: {source}
+      Target: {target}
+
+      Relationship types:
+      {relation_types}
+
+      Which one relationship type does the text state from "{source}" to "{target}"?

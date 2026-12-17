@@ -1,0 +1,7 @@
+family: mistral
+description: Mistral / Mixtral / Ministral instruct models. Mistral recommends a low temperature.
+match: ['mistral', 'mixtral', 'ministral']
+priority: 10
+system_role: true
+sampling:
+  temperature: 0.15

@@ -1,0 +1,26 @@
+# Every dataset a benchmark may read. The files stay local (data/external/ is ignored by git);
+# this card pins their bytes, so a run refuses files that differ from what was recorded here.
+# A card never changes in place: new data, a new split or a new reader is a new version.
+# The reader and the split rule are explained in src/knowledge_graphs/capabilities/benchmark_datasets/.
+datasets:
+  - id: wikiann_en
+    version: "1"
+    name: WikiANN English named entities (PER, ORG, LOC)
+    source_url: https://huggingface.co/datasets/unimelb-nlp/wikiann/resolve/main/en/train-00000-of-00001.parquet
+    licence: not stated by the source; check the dataset page before redistributing. The file is only read locally
+    reader: wikiann_parquet
+    files:
+      rows:
+        path: data/external/experiment_datasets/wikiann/wikiann_en_train.parquet
+        sha256: ea0f7f3ca6e740b2a74159204debd74696447de0d55cb3f4134167cbb75922fd
+        bytes: 1495103
+    split:
+      seed: 20261217
+      dev: 500
+      test: 2000
+    fetch: python scripts/download_experiment_datasets.py
+    notes: >-
+      20,000 rows of WikiANN's English train split, which is the only part on disk. The benchmark
+      draws its own development and test splits from it, so a technique trained on WikiANN would be
+      scored on data it has seen. Text is the tokens joined by single spaces, so punctuation is
+      spaced ("( St. Lawrence River )"); gold spans are character offsets into that text.

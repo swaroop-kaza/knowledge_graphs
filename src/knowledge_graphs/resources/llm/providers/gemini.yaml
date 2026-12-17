@@ -1,0 +1,24 @@
+provider: gemini
+implementation: gemini
+description: Google Gemini API (generateContent). Sampling lives under generationConfig in camelCase.
+connection:
+  base_url: https://generativelanguage.googleapis.com/v1beta
+  api_key_env: GEMINI_API_KEY
+  auth_header: x-goog-api-key
+  auth_scheme: ""
+parameters:
+  temperature: generationConfig.temperature
+  top_p: generationConfig.topP
+  top_k: generationConfig.topK
+  max_tokens: generationConfig.maxOutputTokens
+  seed: generationConfig.seed
+  stop: generationConfig.stopSequences
+  presence_penalty: generationConfig.presencePenalty
+  frequency_penalty: generationConfig.frequencyPenalty
+fixed:
+  generationConfig:
+    candidateCount: 1            # one answer, never several candidates
+    responseMimeType: text/plain
+ranges:
+  temperature: [0, 2]
+  top_p: [0, 1]

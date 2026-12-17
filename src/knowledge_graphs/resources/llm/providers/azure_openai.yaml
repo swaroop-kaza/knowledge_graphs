@@ -1,0 +1,24 @@
+provider: azure_openai
+implementation: openai_chat
+description: Azure OpenAI. The model id is your deployment name; the endpoint comes from AZURE_OPENAI_ENDPOINT.
+connection:
+  base_url_env: AZURE_OPENAI_ENDPOINT        # https://<resource>.openai.azure.com
+  url_template: "{base_url}/openai/deployments/{model}/chat/completions?api-version={api_version}"
+  api_version: "2024-10-21"
+  api_key_env: AZURE_OPENAI_API_KEY
+  auth_header: api-key
+  auth_scheme: ""
+parameters:
+  temperature: temperature
+  top_p: top_p
+  max_tokens: max_completion_tokens
+  seed: seed
+  stop: stop
+  presence_penalty: presence_penalty
+  frequency_penalty: frequency_penalty
+fixed:
+  stream: false
+  n: 1
+ranges:
+  temperature: [0, 2]
+  top_p: [0, 1]

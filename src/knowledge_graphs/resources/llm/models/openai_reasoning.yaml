@@ -1,0 +1,11 @@
+family: openai_reasoning
+description: >
+  OpenAI reasoning models (o1, o3, o4, GPT-5). They reject sampling parameters
+  (temperature, top_p, penalties, stop) and spend hidden reasoning tokens inside
+  max_completion_tokens, so the budget is raised.
+match: ['(^|/)o[134](-|$)', 'gpt-?5']
+priority: 20
+system_role: true
+unsupported: [temperature, top_p, presence_penalty, frequency_penalty, stop]
+force:
+  max_tokens: 4096

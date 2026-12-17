@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 380" width="100%" role="img" aria-labelledby="title desc">
+<title id="title">Share of each year's KG papers using each paradigm</title>
+<desc id="desc">Line chart of the share of knowledge-graph papers using LLMs, embeddings, symbolic methods and agents each year since 2014; each line is named at its end with its latest share.</desc>
+<rect x="0.5" y="0.5" width="899" height="379" rx="12" fill="#ffffff" stroke="#e3e0da"/>
+<g font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, &#x27;Segoe UI&#x27;, Roboto, &#x27;Helvetica Neue&#x27;, Arial, sans-serif">
+<text x="16" y="29" font-size="16" font-weight="650" fill="#191919">Share of each year's KG papers using each paradigm</text>
+<text x="16" y="50" font-size="13" fill="#5f5f5f">Papers can use several paradigms; years with at least 30 papers.</text>
+<g transform="translate(16,64)" font-size="12" fill="#5f5f5f">
+<line x1="50" x2="732" y1="272" y2="272" stroke="#ebe8e3"/>
+<text x="44" y="275" text-anchor="end">0%</text>
+<line x1="50" x2="732" y1="185.3" y2="185.3" stroke="#ebe8e3"/>
+<text x="44" y="188.3" text-anchor="end">10%</text>
+<line x1="50" x2="732" y1="98.7" y2="98.7" stroke="#ebe8e3"/>
+<text x="44" y="101.7" text-anchor="end">20%</text>
+<line x1="50" x2="732" y1="12" y2="12" stroke="#ebe8e3"/>
+<text x="44" y="15" text-anchor="end">30%</text>
+<text x="50" y="291" text-anchor="middle">2014</text>
+<text x="163.7" y="291" text-anchor="middle">2016</text>
+<text x="277.3" y="291" text-anchor="middle">2018</text>
+<text x="391" y="291" text-anchor="middle">2020</text>
+<text x="504.7" y="291" text-anchor="middle">2022</text>
+<text x="618.3" y="291" text-anchor="middle">2024</text>
+<text x="732" y="291" text-anchor="middle">2026</text>
+<path d="M50,272 L106.8,272 L163.7,272 L220.5,272 L277.3,272 L334.2,272 L391,271.5 L447.8,271.2 L504.7,268.4 L561.5,231.9 L618.3,142.8 L675.2,98.9 L732,114.6" fill="none" stroke="#257de0" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M50,207.3 L106.8,75.6 L163.7,167 L220.5,136.6 L277.3,105.5 L334.2,110.7 L391,135.5 L447.8,143.3 L504.7,147.3 L561.5,173.6 L618.3,187.2 L675.2,215.3 L732,232.3" fill="none" stroke="#f47230" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M50,233.2 L106.8,211.1 L163.7,171.6 L220.5,217.8 L277.3,189.5 L334.2,204.7 L391,204.6 L447.8,206.2 L504.7,210.8 L561.5,197.3 L618.3,202.1 L675.2,202.4 L732,190.6" fill="none" stroke="#00b894" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M50,272 L106.8,272 L163.7,272 L220.5,269.9 L277.3,270.6 L334.2,267.3 L391,269.4 L447.8,268.4 L504.7,269.3 L561.5,267.1 L618.3,262.4 L675.2,242.3 L732,222.1" fill="none" stroke="#f2a600" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="742" y="118.6" text-anchor="start" fill="#191919" font-weight="600">LLMs 18%</text>
+<text x="742" y="194.6" text-anchor="start" fill="#191919" font-weight="600">Symbolic 9.4%</text>
+<text x="742" y="226.1" text-anchor="start" fill="#191919" font-weight="600">Agentic 5.8%</text>
+<line x1="738" y1="232.3" x2="740" y2="237.1" stroke="#8a8a8a" stroke-width="1"/>
+<text x="742" y="241.1" text-anchor="start" fill="#191919" font-weight="600">Embeddings 4.6%</text>
+<circle cx="732" cy="114.6" r="4" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<circle cx="732" cy="232.3" r="4" fill="#f47230" stroke="#ffffff" stroke-width="2"/>
+<circle cx="732" cy="190.6" r="4" fill="#00b894" stroke="#ffffff" stroke-width="2"/>
+<circle cx="732" cy="222.1" r="4" fill="#f2a600" stroke="#ffffff" stroke-width="2"/>
+<line x1="50" x2="732" y1="272" y2="272" stroke="#e3e0da"/>
+</g>
+</g>
+</svg>

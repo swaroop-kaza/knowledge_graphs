@@ -1,0 +1,23 @@
+provider: llama_cpp_server
+implementation: openai_chat
+description: llama.cpp `llama-server` via its OpenAI-compatible endpoint (accepts llama.cpp's extra samplers).
+connection:
+  base_url: http://localhost:8080/v1
+  base_url_env: LLAMA_CPP_BASE_URL
+  api_key_env: LLAMA_CPP_API_KEY
+  api_key_required: false
+  default_model: local
+parameters:
+  temperature: temperature
+  top_p: top_p
+  top_k: top_k
+  min_p: min_p
+  max_tokens: max_tokens
+  seed: seed
+  stop: stop
+  repeat_penalty: repeat_penalty
+  presence_penalty: presence_penalty
+  frequency_penalty: frequency_penalty
+fixed:
+  stream: false
+  n: 1

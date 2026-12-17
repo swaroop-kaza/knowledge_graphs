@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 232" width="100%" role="img" aria-labelledby="title desc">
+  <title id="title">What happens in one llm.ask() call</title>
+  <desc id="desc">Six steps: the call names a task and its inputs; the client picks the prompt file for the task and the model family; resolves the sampling settings through eight levels and the family&#x27;s rules; renames every setting for the provider and drops what it cannot take; sends one request; and parses exactly one value, retrying with a corrective turn before giving up.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#57606a"/>
+    </marker>
+  </defs>
+  <g font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif">
+    <rect x="0" y="0" width="960" height="232" rx="12" fill="#ffffff"/>
+    <text x="15" y="30" font-size="15" font-weight="700" fill="#1f2328">What happens in one llm.ask() call</text>
+    <rect x="15.0" y="46" width="143.3" height="170" rx="8" fill="#ffffff" stroke="#8c959f" stroke-width="1.2"/>
+    <text x="25.0" y="66" font-size="12" font-weight="700" fill="#0b5cad">1</text>
+    <text x="25.0" y="86" font-size="13" font-weight="700" fill="#1f2328">Ask</text>
+    <text x="25.0" y="124" font-size="11" fill="#0b5cad" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">llm.ask(task,</text>
+    <text x="25.0" y="140" font-size="11" fill="#0b5cad" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">  **inputs)</text>
+    <text x="25.0" y="162" font-size="12" fill="#57606a">one task, its</text>
+    <text x="25.0" y="178" font-size="12" fill="#57606a">inputs, one</text>
+    <text x="25.0" y="194" font-size="12" fill="#57606a">value back</text>
+    <line x1="159.3" y1="82" x2="170.3" y2="82" stroke="#57606a" stroke-width="1.5" marker-end="url(#arrow)"/>
+    <rect x="172.3" y="46" width="143.3" height="170" rx="8" fill="#ffffff" stroke="#8c959f" stroke-width="1.2"/>
+    <text x="182.3" y="66" font-size="12" font-weight="700" fill="#0b5cad">2</text>
+    <text x="182.3" y="86" font-size="13" font-weight="700" fill="#1f2328">Pick the</text>
+    <text x="182.3" y="103" font-size="13" font-weight="700" fill="#1f2328">prompt</text>
+    <text x="182.3" y="124" font-size="11" fill="#0b5cad" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">prompts/&lt;task&gt;/</text>
+    <text x="182.3" y="140" font-size="11" fill="#0b5cad" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">  &lt;family&gt;.yaml</text>
+    <text x="182.3" y="162" font-size="12" fill="#57606a">the family&#x27;s own</text>
+    <text x="182.3" y="178" font-size="12" fill="#57606a">file, else</text>
+    <text x="182.3" y="194" font-size="12" fill="#57606a">default.yaml</text>
+    <line x1="316.7" y1="82" x2="327.7" y2="82" stroke="#57606a" stroke-width="1.5" marker-end="url(#arrow)"/>
+    <rect x="329.7" y="46" width="143.3" height="170" rx="8" fill="#ffffff" stroke="#8c959f" stroke-width="1.2"/>
+    <text x="339.7" y="66" font-size="12" font-weight="700" fill="#0b5cad">3</text>
+    <text x="339.7" y="86" font-size="13" font-weight="700" fill="#1f2328">Resolve</text>
+    <text x="339.7" y="103" font-size="13" font-weight="700" fill="#1f2328">sampling</text>
+    <text x="339.7" y="124" font-size="11" fill="#0b5cad" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">8 levels</text>
+    <text x="339.7" y="162" font-size="12" fill="#57606a">then the family&#x27;s</text>
+    <text x="339.7" y="178" font-size="12" fill="#57606a">rules: rejected</text>
+    <text x="339.7" y="194" font-size="12" fill="#57606a">and exclusive</text>
+    <line x1="474.0" y1="82" x2="485.0" y2="82" stroke="#57606a" stroke-width="1.5" marker-end="url(#arrow)"/>
+    <rect x="487.0" y="46" width="143.3" height="170" rx="8" fill="#ffffff" stroke="#8c959f" stroke-width="1.2"/>
+    <text x="497.0" y="66" font-size="12" font-weight="700" fill="#0b5cad">4</text>
+    <text x="497.0" y="86" font-size="13" font-weight="700" fill="#1f2328">Rename for</text>
+    <text x="497.0" y="103" font-size="13" font-weight="700" fill="#1f2328">the provider</text>
+    <text x="497.0" y="124" font-size="11" fill="#0b5cad" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">providers/</text>
+    <text x="497.0" y="140" font-size="11" fill="#0b5cad" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">  &lt;name&gt;.yaml</text>
+    <text x="497.0" y="162" font-size="12" fill="#57606a">unsupported ones</text>
+    <text x="497.0" y="178" font-size="12" fill="#57606a">dropped and</text>
+    <text x="497.0" y="194" font-size="12" fill="#57606a">listed</text>
+    <line x1="631.3" y1="82" x2="642.3" y2="82" stroke="#57606a" stroke-width="1.5" marker-end="url(#arrow)"/>
+    <rect x="644.3" y="46" width="143.3" height="170" rx="8" fill="#ffffff" stroke="#8c959f" stroke-width="1.2"/>
+    <text x="654.3" y="66" font-size="12" font-weight="700" fill="#0b5cad">5</text>
+    <text x="654.3" y="86" font-size="13" font-weight="700" fill="#1f2328">Send</text>
+    <text x="654.3" y="124" font-size="11" fill="#0b5cad" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">one request</text>
+    <text x="654.3" y="162" font-size="12" fill="#57606a">Ollama, MLX,</text>
+    <text x="654.3" y="178" font-size="12" fill="#57606a">OpenAI, Claude</text>
+    <text x="654.3" y="194" font-size="12" fill="#57606a">and others</text>
+    <line x1="788.7" y1="82" x2="799.7" y2="82" stroke="#57606a" stroke-width="1.5" marker-end="url(#arrow)"/>
+    <rect x="801.7" y="46" width="143.3" height="170" rx="8" fill="#fff8e1" stroke="#d4a72c" stroke-width="1.8"/>
+    <text x="811.7" y="66" font-size="12" font-weight="700" fill="#0b5cad">6</text>
+    <text x="811.7" y="86" font-size="13" font-weight="700" fill="#1f2328">Parse one</text>
+    <text x="811.7" y="103" font-size="13" font-weight="700" fill="#1f2328">value</text>
+    <text x="811.7" y="124" font-size="11" fill="#0b5cad" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">Answer</text>
+    <text x="811.7" y="162" font-size="12" fill="#57606a">retry with a</text>
+    <text x="811.7" y="178" font-size="12" fill="#57606a">corrective turn,</text>
+    <text x="811.7" y="194" font-size="12" fill="#57606a">then OutputError</text>
+  </g>
+</svg>

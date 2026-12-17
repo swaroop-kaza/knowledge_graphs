@@ -1,0 +1,7 @@
+{
+  "stream": "deployments",
+  "events": [
+    {"event_id": "evt-1", "type": "deploy.started", "service": "Recommendation API", "version": "2.4.0", "at": "2026-07-09T10:00:00Z"},
+    {"event_id": "evt-2", "type": "deploy.rolled_back", "service": "Recommendation API", "version": "2.4.0", "at": "2026-07-09T10:22:00Z"}
+  ]
+}

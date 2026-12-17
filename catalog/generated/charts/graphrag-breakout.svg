@@ -1,0 +1,167 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 1183" width="100%" role="img" aria-labelledby="title desc">
+<title id="title">Momentum: share of papers in 2025–27 vs 2019–22</title>
+<desc id="desc">Diverging bar chart of each capability's momentum: bars to the right grew their share of papers from 2019–22 to 2025–27, bars to the left shrank it.</desc>
+<rect x="0.5" y="0.5" width="899" height="1182" rx="12" fill="#ffffff" stroke="#e3e0da"/>
+<g font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, &#x27;Segoe UI&#x27;, Roboto, &#x27;Helvetica Neue&#x27;, Arial, sans-serif">
+<text x="16" y="29" font-size="16" font-weight="650" fill="#191919">Momentum: share of papers in 2025–27 vs 2019–22</text>
+<text x="16" y="50" font-size="13" fill="#5f5f5f">Log scale around ×1 (unchanged share). Capabilities with at least 40 papers.</text>
+<g transform="translate(16,64)" font-size="12" fill="#5f5f5f">
+<text x="481.3" y="12" text-anchor="end">◀ shrinking share</text>
+<text x="497.3" y="12" text-anchor="start">growing share ▶</text>
+<text x="352" y="38.5" text-anchor="end" fill="#191919" font-weight="600">GraphRAG</text>
+<path d="M489.3,27.5 H804 Q808,27.5 808,31.5 V37.5 Q808,41.5 804,41.5 H489.3 Z" fill="#257de0"/>
+<text x="814" y="38.5" text-anchor="start">×203</text>
+<text x="352" y="59.5" text-anchor="end" fill="#191919" font-weight="600">KG &amp; graph foundation models</text>
+<path d="M489.3,48.5 H660.8 Q664.8,48.5 664.8,52.5 V58.5 Q664.8,62.5 660.8,62.5 H489.3 Z" fill="#257de0"/>
+<text x="670.8" y="59.5" text-anchor="start">×14</text>
+<text x="352" y="80.5" text-anchor="end" fill="#191919" font-weight="600">LLM-based KG construction</text>
+<path d="M489.3,69.5 H635.2 Q639.2,69.5 639.2,73.5 V79.5 Q639.2,83.5 635.2,83.5 H489.3 Z" fill="#257de0"/>
+<text x="645.2" y="80.5" text-anchor="start">×9.8</text>
+<text x="352" y="101.5" text-anchor="end" fill="#191919" font-weight="600">Provenance, evidence &amp; versioning</text>
+<path d="M489.3,90.5 H595 Q599,90.5 599,94.5 V100.5 Q599,104.5 595,104.5 H489.3 Z" fill="#257de0"/>
+<text x="605" y="101.5" text-anchor="start">×5.3</text>
+<text x="352" y="122.5" text-anchor="end" fill="#191919" font-weight="600">LLM reasoning on graphs</text>
+<path d="M489.3,111.5 H591 Q595,111.5 595,115.5 V121.5 Q595,125.5 591,125.5 H489.3 Z" fill="#257de0"/>
+<text x="601" y="122.5" text-anchor="start">×5.0</text>
+<text x="352" y="143.5" text-anchor="end" fill="#191919" font-weight="600">Knowledge-enhanced &amp; knowledge-edited LLMs</text>
+<path d="M489.3,132.5 H589.8 Q593.8,132.5 593.8,136.5 V142.5 Q593.8,146.5 589.8,146.5 H489.3 Z" fill="#257de0"/>
+<text x="599.8" y="143.5" text-anchor="start">×4.9</text>
+<text x="352" y="164.5" text-anchor="end" fill="#191919" font-weight="600">Hallucination detection &amp; fact verification</text>
+<path d="M489.3,153.5 H587.6 Q591.6,153.5 591.6,157.5 V163.5 Q591.6,167.5 587.6,167.5 H489.3 Z" fill="#257de0"/>
+<text x="597.6" y="164.5" text-anchor="start">×4.8</text>
+<text x="352" y="185.5" text-anchor="end" fill="#191919" font-weight="600">Neuro-symbolic integration</text>
+<path d="M489.3,174.5 H550.8 Q554.8,174.5 554.8,178.5 V184.5 Q554.8,188.5 550.8,188.5 H489.3 Z" fill="#257de0"/>
+<text x="560.8" y="185.5" text-anchor="start">×2.7</text>
+<text x="352" y="206.5" text-anchor="end" fill="#191919" font-weight="600">Anomaly, fraud &amp; risk detection</text>
+<path d="M489.3,195.5 H545.5 Q549.5,195.5 549.5,199.5 V205.5 Q549.5,209.5 545.5,209.5 H489.3 Z" fill="#257de0"/>
+<text x="555.5" y="206.5" text-anchor="start">×2.5</text>
+<text x="352" y="227.5" text-anchor="end" fill="#191919" font-weight="600">Document &amp; multimodal ingestion</text>
+<path d="M489.3,216.5 H537.7 Q541.7,216.5 541.7,220.5 V226.5 Q541.7,230.5 537.7,230.5 H489.3 Z" fill="#257de0"/>
+<text x="547.7" y="227.5" text-anchor="start">×2.2</text>
+<text x="352" y="248.5" text-anchor="end" fill="#191919" font-weight="600">Temporal KG reasoning</text>
+<path d="M489.3,237.5 H531.5 Q535.5,237.5 535.5,241.5 V247.5 Q535.5,251.5 531.5,251.5 H489.3 Z" fill="#257de0"/>
+<text x="541.5" y="248.5" text-anchor="start">×2.0</text>
+<text x="352" y="269.5" text-anchor="end" fill="#191919" font-weight="600">Incremental &amp; streaming construction</text>
+<path d="M489.3,258.5 H531.2 Q535.2,258.5 535.2,262.5 V268.5 Q535.2,272.5 531.2,272.5 H489.3 Z" fill="#257de0"/>
+<text x="541.2" y="269.5" text-anchor="start">×2.0</text>
+<text x="352" y="290.5" text-anchor="end" fill="#191919" font-weight="600">Ontology learning &amp; LLM-assisted ontology engineering</text>
+<path d="M489.3,279.5 H527.8 Q531.8,279.5 531.8,283.5 V289.5 Q531.8,293.5 527.8,293.5 H489.3 Z" fill="#257de0"/>
+<text x="537.8" y="290.5" text-anchor="start">×1.9</text>
+<text x="352" y="311.5" text-anchor="end" fill="#191919" font-weight="600">Evaluation metrics &amp; methodology</text>
+<path d="M489.3,300.5 H527.5 Q531.5,300.5 531.5,304.5 V310.5 Q531.5,314.5 527.5,314.5 H489.3 Z" fill="#257de0"/>
+<text x="537.5" y="311.5" text-anchor="start">×1.9</text>
+<text x="352" y="332.5" text-anchor="end" fill="#191919" font-weight="600">Agent memory &amp; context graphs</text>
+<path d="M489.3,321.5 H523.9 Q527.9,321.5 527.9,325.5 V331.5 Q527.9,335.5 523.9,335.5 H489.3 Z" fill="#257de0"/>
+<text x="533.9" y="332.5" text-anchor="start">×1.8</text>
+<text x="352" y="353.5" text-anchor="end" fill="#191919" font-weight="600">Multi-hop &amp; complex logical query answering</text>
+<path d="M489.3,342.5 H518.2 Q522.2,342.5 522.2,346.5 V352.5 Q522.2,356.5 518.2,356.5 H489.3 Z" fill="#257de0"/>
+<text x="528.2" y="353.5" text-anchor="start">×1.6</text>
+<text x="352" y="374.5" text-anchor="end" fill="#191919" font-weight="600">Quality assessment &amp; refinement</text>
+<path d="M489.3,363.5 H513.7 Q517.7,363.5 517.7,367.5 V373.5 Q517.7,377.5 513.7,377.5 H489.3 Z" fill="#257de0"/>
+<text x="523.7" y="374.5" text-anchor="start">×1.5</text>
+<text x="352" y="395.5" text-anchor="end" fill="#191919" font-weight="600">Graph data models</text>
+<path d="M489.3,384.5 H513.2 Q517.2,384.5 517.2,388.5 V394.5 Q517.2,398.5 513.2,398.5 H489.3 Z" fill="#257de0"/>
+<text x="523.2" y="395.5" text-anchor="start">×1.5</text>
+<text x="352" y="416.5" text-anchor="end" fill="#191919" font-weight="600">Privacy, security &amp; federated KGs</text>
+<path d="M489.3,405.5 H513.2 Q517.2,405.5 517.2,409.5 V415.5 Q517.2,419.5 513.2,419.5 H489.3 Z" fill="#257de0"/>
+<text x="523.2" y="416.5" text-anchor="start">×1.5</text>
+<text x="352" y="437.5" text-anchor="end" fill="#191919" font-weight="600">Ontology &amp; schema matching</text>
+<path d="M489.3,426.5 H505 Q509,426.5 509,430.5 V436.5 Q509,440.5 505,440.5 H489.3 Z" fill="#257de0"/>
+<text x="515" y="437.5" text-anchor="start">×1.4</text>
+<text x="352" y="458.5" text-anchor="end" fill="#191919" font-weight="600">Explainable AI with KGs</text>
+<path d="M489.3,447.5 H503.5 Q507.5,447.5 507.5,451.5 V457.5 Q507.5,461.5 503.5,461.5 H489.3 Z" fill="#257de0"/>
+<text x="513.5" y="458.5" text-anchor="start">×1.3</text>
+<text x="352" y="479.5" text-anchor="end" fill="#191919" font-weight="600">Ontologies &amp; schemas</text>
+<path d="M489.3,468.5 H501 Q505,468.5 505,472.5 V478.5 Q505,482.5 501,482.5 H489.3 Z" fill="#257de0"/>
+<text x="511" y="479.5" text-anchor="start">×1.3</text>
+<text x="352" y="500.5" text-anchor="end" fill="#191919" font-weight="600">Code knowledge graphs</text>
+<path d="M489.3,489.5 H497.3 Q501.3,489.5 501.3,493.5 V499.5 Q501.3,503.5 497.3,503.5 H489.3 Z" fill="#257de0"/>
+<text x="507.3" y="500.5" text-anchor="start">×1.2</text>
+<text x="352" y="521.5" text-anchor="end" fill="#191919" font-weight="600">KG question answering &amp; text-to-query</text>
+<path d="M489.3,510.5 H494.5 Q498.5,510.5 498.5,514.5 V520.5 Q498.5,524.5 494.5,524.5 H489.3 Z" fill="#257de0"/>
+<text x="504.5" y="521.5" text-anchor="start">×1.1</text>
+<text x="352" y="542.5" text-anchor="end" fill="#191919" font-weight="600">Graph query languages</text>
+<path d="M489.3,531.5 H493.3 Q497.3,531.5 497.3,535.5 V541.5 Q497.3,545.5 493.3,545.5 H489.3 Z" fill="#257de0"/>
+<text x="503.3" y="542.5" text-anchor="start">×1.1</text>
+<text x="352" y="563.5" text-anchor="end" fill="#191919" font-weight="600">Benchmarks &amp; datasets</text>
+<path d="M489.3,552.5 H493.3 Q497.3,552.5 497.3,556.5 V562.5 Q497.3,566.5 493.3,566.5 H489.3 Z" fill="#257de0"/>
+<text x="503.3" y="563.5" text-anchor="start">×1.1</text>
+<text x="352" y="584.5" text-anchor="end" fill="#191919" font-weight="600">Validation &amp; constraints</text>
+<path d="M489.3,573.5 H493 Q496.8,573.5 496.8,577.2 V583.8 Q496.8,587.5 493,587.5 H489.3 Z" fill="#257de0"/>
+<text x="502.8" y="584.5" text-anchor="start">×1.1</text>
+<text x="352" y="605.5" text-anchor="end" fill="#191919" font-weight="600">Visualisation &amp; exploration</text>
+<path d="M489.3,594.5 H493 Q496.8,594.5 496.8,598.2 V604.8 Q496.8,608.5 493,608.5 H489.3 Z" fill="#257de0"/>
+<text x="502.8" y="605.5" text-anchor="start">×1.1</text>
+<text x="352" y="626.5" text-anchor="end" fill="#191919" font-weight="600">Symbolic reasoning &amp; rules</text>
+<path d="M489.3,615.5 H490.9 Q492.5,615.5 492.5,617.1 V627.9 Q492.5,629.5 490.9,629.5 H489.3 Z" fill="#257de0"/>
+<text x="498.5" y="626.5" text-anchor="start">×1.1</text>
+<text x="352" y="647.5" text-anchor="end" fill="#191919" font-weight="600">Graph neural networks on KGs</text>
+<path d="M489.3,636.5 H490.1 Q490.8,636.5 490.8,637.2 V649.8 Q490.8,650.5 490.1,650.5 H489.3 Z" fill="#257de0"/>
+<text x="496.6" y="647.5" text-anchor="start">×1.0</text>
+<text x="352" y="668.5" text-anchor="end" fill="#191919" font-weight="600">End-to-end construction pipelines</text>
+<path d="M489.3,657.5 H488.6 Q487.8,657.5 487.8,658.2 V670.8 Q487.8,671.5 488.6,671.5 H489.3 Z" fill="#ec4647"/>
+<text x="482.6" y="668.5" text-anchor="end">×0.99</text>
+<text x="352" y="689.5" text-anchor="end" fill="#191919" font-weight="600">Graph algorithms &amp; analytics</text>
+<path d="M489.3,678.5 H486.2 Q483.1,678.5 483.1,681.6 V689.4 Q483.1,692.5 486.2,692.5 H489.3 Z" fill="#ec4647"/>
+<text x="477.1" y="689.5" text-anchor="end">×0.91</text>
+<text x="352" y="710.5" text-anchor="end" fill="#191919" font-weight="600">KG-based recommendation</text>
+<path d="M489.3,699.5 H484.9 Q480.9,699.5 480.9,703.5 V709.5 Q480.9,713.5 484.9,713.5 H489.3 Z" fill="#ec4647"/>
+<text x="474.9" y="710.5" text-anchor="end">×0.88</text>
+<text x="352" y="731.5" text-anchor="end" fill="#191919" font-weight="600">Semantic layer, enterprise KG &amp; governance</text>
+<path d="M489.3,720.5 H481.9 Q477.9,720.5 477.9,724.5 V730.5 Q477.9,734.5 481.9,734.5 H489.3 Z" fill="#ec4647"/>
+<text x="471.9" y="731.5" text-anchor="end">×0.84</text>
+<text x="352" y="752.5" text-anchor="end" fill="#191919" font-weight="600">Events, causality &amp; temporal facts from text</text>
+<path d="M489.3,741.5 H479.5 Q475.5,741.5 475.5,745.5 V751.5 Q475.5,755.5 479.5,755.5 H489.3 Z" fill="#ec4647"/>
+<text x="469.5" y="752.5" text-anchor="end">×0.81</text>
+<text x="352" y="773.5" text-anchor="end" fill="#191919" font-weight="600">Graph databases &amp; triple stores</text>
+<path d="M489.3,762.5 H478.7 Q474.7,762.5 474.7,766.5 V772.5 Q474.7,776.5 478.7,776.5 H489.3 Z" fill="#ec4647"/>
+<text x="468.7" y="773.5" text-anchor="end">×0.80</text>
+<text x="352" y="794.5" text-anchor="end" fill="#191919" font-weight="600">KG-enhanced prediction &amp; NLP</text>
+<path d="M489.3,783.5 H478.7 Q474.7,783.5 474.7,787.5 V793.5 Q474.7,797.5 478.7,797.5 H489.3 Z" fill="#ec4647"/>
+<text x="468.7" y="794.5" text-anchor="end">×0.80</text>
+<text x="352" y="815.5" text-anchor="end" fill="#191919" font-weight="600">Structured &amp; semi-structured mapping</text>
+<path d="M489.3,804.5 H476.1 Q472.1,804.5 472.1,808.5 V814.5 Q472.1,818.5 476.1,818.5 H489.3 Z" fill="#ec4647"/>
+<text x="466.1" y="815.5" text-anchor="end">×0.77</text>
+<text x="352" y="836.5" text-anchor="end" fill="#191919" font-weight="600">Link prediction &amp; KG completion</text>
+<path d="M489.3,825.5 H476.1 Q472.1,825.5 472.1,829.5 V835.5 Q472.1,839.5 476.1,839.5 H489.3 Z" fill="#ec4647"/>
+<text x="466.1" y="836.5" text-anchor="end">×0.77</text>
+<text x="352" y="857.5" text-anchor="end" fill="#191919" font-weight="600">Semantic &amp; entity-centric search</text>
+<path d="M489.3,846.5 H470.8 Q466.8,846.5 466.8,850.5 V856.5 Q466.8,860.5 470.8,860.5 H489.3 Z" fill="#ec4647"/>
+<text x="460.8" y="857.5" text-anchor="end">×0.71</text>
+<text x="352" y="878.5" text-anchor="end" fill="#191919" font-weight="600">Graph-to-text generation</text>
+<path d="M489.3,867.5 H468 Q464,867.5 464,871.5 V877.5 Q464,881.5 468,881.5 H489.3 Z" fill="#ec4647"/>
+<text x="458" y="878.5" text-anchor="end">×0.68</text>
+<text x="352" y="899.5" text-anchor="end" fill="#191919" font-weight="600">Entity extraction &amp; typing</text>
+<path d="M489.3,888.5 H464 Q460,888.5 460,892.5 V898.5 Q460,902.5 464,902.5 H489.3 Z" fill="#ec4647"/>
+<text x="454" y="899.5" text-anchor="end">×0.64</text>
+<text x="352" y="920.5" text-anchor="end" fill="#191919" font-weight="600">Relation &amp; triple extraction</text>
+<path d="M489.3,909.5 H460.8 Q456.8,909.5 456.8,913.5 V919.5 Q456.8,923.5 460.8,923.5 H489.3 Z" fill="#ec4647"/>
+<text x="450.8" y="920.5" text-anchor="end">×0.61</text>
+<text x="352" y="941.5" text-anchor="end" fill="#191919" font-weight="600">Virtual knowledge graphs (OBDA)</text>
+<path d="M489.3,930.5 H457.5 Q453.5,930.5 453.5,934.5 V940.5 Q453.5,944.5 457.5,944.5 H489.3 Z" fill="#ec4647"/>
+<text x="447.5" y="941.5" text-anchor="end">×0.58</text>
+<text x="352" y="962.5" text-anchor="end" fill="#191919" font-weight="600">Rule mining &amp; learning</text>
+<path d="M489.3,951.5 H455.2 Q451.2,951.5 451.2,955.5 V961.5 Q451.2,965.5 455.2,965.5 H489.3 Z" fill="#ec4647"/>
+<text x="445.2" y="962.5" text-anchor="end">×0.56</text>
+<text x="352" y="983.5" text-anchor="end" fill="#191919" font-weight="600">Entity resolution &amp; deduplication</text>
+<path d="M489.3,972.5 H452.8 Q448.8,972.5 448.8,976.5 V982.5 Q448.8,986.5 452.8,986.5 H489.3 Z" fill="#ec4647"/>
+<text x="442.8" y="983.5" text-anchor="end">×0.54</text>
+<text x="352" y="1004.5" text-anchor="end" fill="#191919" font-weight="600">Human-in-the-loop curation</text>
+<path d="M489.3,993.5 H445.1 Q441.1,993.5 441.1,997.5 V1003.5 Q441.1,1007.5 445.1,1007.5 H489.3 Z" fill="#ec4647"/>
+<text x="435.1" y="1004.5" text-anchor="end">×0.48</text>
+<text x="352" y="1025.5" text-anchor="end" fill="#191919" font-weight="600">Entity alignment across KGs</text>
+<path d="M489.3,1014.5 H439.4 Q435.4,1014.5 435.4,1018.5 V1024.5 Q435.4,1028.5 439.4,1028.5 H489.3 Z" fill="#ec4647"/>
+<text x="429.4" y="1025.5" text-anchor="end">×0.44</text>
+<text x="352" y="1046.5" text-anchor="end" fill="#191919" font-weight="600">Knowledge graph embeddings</text>
+<path d="M489.3,1035.5 H426.2 Q422.2,1035.5 422.2,1039.5 V1045.5 Q422.2,1049.5 426.2,1049.5 H489.3 Z" fill="#ec4647"/>
+<text x="416.2" y="1046.5" text-anchor="end">×0.36</text>
+<text x="352" y="1067.5" text-anchor="end" fill="#191919" font-weight="600">Entity linking</text>
+<path d="M489.3,1056.5 H420.5 Q416.5,1056.5 416.5,1060.5 V1066.5 Q416.5,1070.5 420.5,1070.5 H489.3 Z" fill="#ec4647"/>
+<text x="410.5" y="1067.5" text-anchor="end">×0.33</text>
+<text x="352" y="1088.5" text-anchor="end" fill="#191919" font-weight="600">Open &amp; reference knowledge graphs</text>
+<path d="M489.3,1077.5 H412 Q408,1077.5 408,1081.5 V1087.5 Q408,1091.5 412,1091.5 H489.3 Z" fill="#ec4647"/>
+<text x="402" y="1088.5" text-anchor="end">×0.29</text>
+<line x1="489.3" x2="489.3" y1="20" y2="1095" stroke="#8a8a8a" stroke-width="1.5" stroke-dasharray="6 4"/>
+</g>
+</g>
+</svg>

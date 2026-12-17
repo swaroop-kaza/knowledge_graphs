@@ -1,0 +1,20 @@
+extends: default
+description: >
+  Qwen3 version (measured on qwen3:1.7b): asking for the *first* entity reading from the start
+  finds entities where the open "one more" question made the model answer NONE at once.
+messages:
+  - role: system
+    content: |
+      You find entity mentions for a knowledge graph.
+      Reply with one mention copied exactly from the text, or {none}. Write nothing else.
+  - role: user
+    content: |
+      Text:
+      {text}
+
+      Already found:
+      {found}
+
+      Reading the text from the start, which is the first named entity (a person, organization, team, system, product, place, date, amount or identifier) that is not already found?
+      Copy it exactly and in full as it is written in the text.
+      If every named entity is already found, reply {none}.

@@ -1,0 +1,148 @@
+BASE_PYTHON ?= python3
+VENV ?= .venv
+PORT ?= 8781
+
+# Use the project virtualenv when it exists, otherwise BASE_PYTHON.
+# Override with `make PYTHON=/path/to/python <target>`.
+ifndef PYTHON
+PYTHON = $(shell [ -x "$(VENV)/bin/python" ] && echo "$(VENV)/bin/python" || echo "$(BASE_PYTHON)")
+endif
+PYTHONPATH ?= src:.
+export PYTHONPATH
+
+.DEFAULT_GOAL := help
+.PHONY: test-real all-checks atlas bench check clean compile config-check docs-check docs doctor help install next notebook-check package-check product-smoke quality quickstart research smoke test venv verify
+
+help:
+	@echo "knowledge-graphs — common tasks"
+	@echo ""
+	@echo "Research → implementation"
+	@echo "  make research      Ingest research/*.docx: catalog, intake report, work queue, atlas data"
+	@echo "  make atlas         Serve the website (research, plan, guide and results) at http://127.0.0.1:$(PORT)/atlas/"
+	@echo "  make next          Show the capabilities ready to implement, with their missing techniques"
+	@echo "  make check         Validate the taxonomy and the implementation registry (fast)"
+	@echo ""
+	@echo "Build and test"
+	@echo "  make install       Install the package and the dev tools"
+	@echo "  make test          Run the fast tests (small stand-ins for models)"
+	@echo "  make test-real     Run the real tier: real local models and services, no stand-ins"
+	@echo "  make verify        check + test + product smoke"
+	@echo "  make quickstart    Build sample graphs and print a summary"
+	@echo "  make product-smoke Run construction and graph-bound evaluation"
+	@echo "  make quality       Lint, types, dead code, duplicated code, configs, docs, notebooks"
+	@echo "  make doctor        Check Python, models and services, and say how to fix what is missing"
+	@echo ""
+	@echo "Benchmarks (docs/benchmarks.md)"
+	@echo "  make bench BENCH=<id>               Run benchmarks/<id>/spec.yaml on its development split"
+	@echo "  make bench BENCH=<id> ARGS=--dry-run Check its data, techniques and models; run nothing"
+	@echo "  make bench BENCH=<id> ARGS='--split test'  The test split: once per spec version"
+	@echo ""
+	@echo "Documentation"
+	@echo "  make docs          Regenerate docs/techniques.md, then compile docs and benchmark results into atlas/data/docs.json"
+	@echo "  make docs-check    Check links, anchors and layout, and that techniques.md and atlas/data/docs.json are current"
+
+# ---------------------------------------------------------------- research → implementation
+research:
+	$(PYTHON) -m knowledge_graphs.research build
+	$(PYTHON) scripts/build_docs.py    # the rewritten pages get their navigation back
+
+check:
+	$(PYTHON) -m knowledge_graphs.research check
+
+next:
+	$(PYTHON) -m knowledge_graphs.research next
+
+atlas:
+	@echo "Atlas: http://127.0.0.1:$(PORT)/atlas/ (Findings, Concepts & techniques, Sources, Plan, Guide)"
+	$(PYTHON) -m http.server $(PORT) --bind 127.0.0.1 --directory .
+
+# ---------------------------------------------------------------- build and test
+$(VENV)/bin/python:
+	$(BASE_PYTHON) -m venv "$(VENV)"
+	"$(VENV)/bin/python" -m pip install --upgrade pip
+
+venv: $(VENV)/bin/python
+
+install:
+	$(PYTHON) -m pip install -e . --group all
+
+compile:
+	$(PYTHON) -m compileall -q src tests
+
+test: compile
+	PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 $(PYTHON) -m pytest -q
+
+test-real: compile
+	PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 $(PYTHON) -m pytest -q -m real tests/real
+
+verify: check test product-smoke
+
+quickstart:
+	$(PYTHON) examples/quickstart.py
+
+product-smoke:
+	$(PYTHON) -m knowledge_graphs.cli.construct \
+		--input examples/data_to_kg/sample.csv \
+		--source-type csv \
+		--config configs/data_to_kg_complete.example.yaml \
+		--evaluation-suite configs/graph_evaluation_suite.sample_csv.yaml \
+		--output data/processed/data_to_kg_csv_property_graph.json \
+		--rdf-output data/processed/data_to_kg_csv_rdf.json \
+		--evidence-output data/processed/data_to_kg_csv_evidence_graph.json \
+		--neo4j-output data/processed/data_to_kg_csv_neo4j.cypher
+	$(PYTHON) -m knowledge_graphs.cli.construct \
+		--input examples/data_to_kg/sample.txt \
+		--source-type text \
+		--config configs/data_to_kg_complete.example.yaml \
+		--evaluation-suite configs/graph_evaluation_suite.sample_text.yaml \
+		--output data/processed/data_to_kg_text_property_graph.json \
+		--rdf-output data/processed/data_to_kg_text_rdf.json \
+		--evidence-output data/processed/data_to_kg_text_evidence_graph.json \
+		--neo4j-output data/processed/data_to_kg_text_neo4j.cypher
+
+smoke: product-smoke
+
+config-check:
+	$(PYTHON) scripts/check_config_examples.py
+
+docs:
+	$(PYTHON) scripts/build_docs.py
+
+docs-check:
+	$(PYTHON) scripts/check_markdown_docs.py
+	$(PYTHON) scripts/build_docs.py --check
+
+notebook-check:
+	$(PYTHON) scripts/check_notebook_hygiene.py
+	$(PYTHON) scripts/check_notebook_coverage.py
+
+package-check:
+	rm -rf build dist
+	$(PYTHON) -m build
+	$(PYTHON) -m twine check dist/*
+
+quality:
+	$(PYTHON) -m ruff check src tests scripts
+	$(PYTHON) -m mypy src/knowledge_graphs
+	$(PYTHON) -m vulture src tests
+	$(PYTHON) scripts/check_duplication.py
+	$(PYTHON) scripts/check_config_examples.py
+	$(PYTHON) scripts/check_markdown_docs.py
+	$(PYTHON) scripts/build_docs.py --check
+	$(PYTHON) scripts/check_notebook_hygiene.py
+	$(PYTHON) scripts/check_notebook_coverage.py
+
+all-checks: quality verify
+
+doctor:
+	$(PYTHON) -m knowledge_graphs.cli.doctor
+
+bench:
+	@test -n "$(BENCH)" || { echo "usage: make bench BENCH=<id> [ARGS='--dry-run | --split test']"; $(PYTHON) -m knowledge_graphs.benchmarks list; exit 2; }
+	$(PYTHON) -m knowledge_graphs.benchmarks run $(BENCH) $(ARGS)
+	$(PYTHON) scripts/build_docs.py    # new reports get their navigation, and the atlas its results
+
+clean:
+	find . -type d -name __pycache__ -prune -exec rm -rf {} +
+	find . -type d -name "*.egg-info" -prune -exec rm -rf {} +
+	rm -rf .mypy_cache .pytest_cache .ruff_cache build dist htmlcov

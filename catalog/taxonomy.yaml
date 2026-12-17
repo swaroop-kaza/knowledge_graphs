@@ -1,0 +1,1056 @@
+# Knowledge-graph technique taxonomy — the single source of truth that turns
+# ~50k research sources into a non-duplicating implementation plan.
+#
+#   source ──classified as──▶ technique ──variant of──▶ capability ──implements──▶ port
+#      └──tagged with──▶ domain · modality · genre      (facets: never new code paths)
+#
+# Rules this file enforces (tests/test_taxonomy.py):
+#   * every capability has exactly one port, a test contract and a layer;
+#   * every technique belongs to exactly one capability (no technique is
+#     implemented twice);
+#   * domains, modalities and genres carry no port — a "biomedical link
+#     prediction" paper is the link_prediction capability tagged biomedical;
+#   * matchers are case-insensitive regexes over a source's title+description.
+#     Use (?-i:...) for case-sensitive model names such as RotatE.
+
+version: 1
+
+layers:
+  - id: model
+    name: Model & represent
+    question: How is knowledge shaped?
+    summary: Data models, ontologies and standards that every other layer writes into and reads from.
+  - id: construct
+    name: Construct
+    question: How does knowledge get in?
+    summary: Turning tables, documents, code and conversations into entities, relations and facts.
+  - id: curate
+    name: Integrate & curate
+    question: Is it one consistent, trustworthy graph?
+    summary: Identity (resolution, linking, alignment), validation, quality and provenance.
+  - id: store
+    name: Store & query
+    question: Where does it live and how is it asked?
+    summary: Graph databases, triple stores, query languages, analytics and exploration.
+  - id: learn
+    name: Reason & learn
+    question: What can be inferred that was never stated?
+    summary: Symbolic inference, rule mining, embeddings, GNNs and completion of missing facts.
+  - id: genai
+    name: Retrieve & generate
+    question: How do LLMs and agents use the graph?
+    summary: GraphRAG, KGQA, LLM reasoning over graphs, verification, agent memory and tool access.
+  - id: apply
+    name: Apply
+    question: What task-specific models sit on top?
+    summary: Task capabilities with their own interface (recommendation, explanation, anomaly detection).
+  - id: evaluate
+    name: Evaluate
+    question: How do we know it works?
+    summary: Reference graphs, benchmark datasets and metrics shared by every capability's tests.
+  - id: govern
+    name: Operate & govern
+    question: How does it run inside an organisation?
+    summary: Semantic layers, governance, privacy, federation and human review.
+
+capabilities:
+  # ───────────────────────────── model ─────────────────────────────
+  - id: graph_data_model
+    layer: model
+    name: Graph data models
+    summary: The in-memory and serialised shapes of a knowledge graph — RDF triples/quads, labelled property graphs, and statement-level extensions (RDF-star, qualifiers).
+    why: Every capability reads and writes graphs; one canonical model with lossless conversions stops each module inventing its own.
+    how: Facts are (subject, predicate, object) triples, optionally with a graph name, qualifiers or edge properties. RDF identifies everything by IRI; property graphs attach key/value properties to nodes and edges.
+    port: "GraphModel: add(fact) · facts(pattern) · to_rdf() · to_property_graph() · from_*()"
+    implement: One native core model (the shared kernel) plus rdflib/networkx converters as adapters. No capability may define its own graph class.
+    test: Round-trip RDF ⇄ property graph without loss on a golden fixture; qualifier and named-graph facts survive conversion; deterministic serialisation.
+    pitfalls: Reification blow-up when every edge property becomes extra triples; blank nodes breaking idempotent reloads.
+    depends_on: []
+    match: ['\brdf\b(?!.*\bsparql\b)', 'property graphs?\b', 'labell?ed property', 'json-ld', '\brdf[- ]?star\b', '\brdf 1\.2\b', 'linked data\b', 'triple ?stores? format', 'n-quads|turtle syntax', 'semantic web', 'knowledge representation', 'multi-?modal knowledge graphs?', 'hyper-?relational', 'hyper-?graph', 'n-ary (facts|relations)']
+    techniques:
+      - {id: rdf_triples, name: 'RDF triples & quads', match: ['\brdf\b', 'n-quads', 'named graphs?']}
+      - {id: labelled_property_graph, name: 'Labelled property graph', match: ['property graph', '\blpg\b']}
+      - {id: rdf_star, name: 'RDF-star / RDF 1.2 statement annotation', match: ['rdf[- ]?star', 'rdf\*', 'rdf 1\.2', 'sparql[- ]?star']}
+      - {id: hyper_relational, name: 'Hyper-relational / qualifier facts', match: ['hyper-?relational', 'n-ary (facts|relations)', 'qualifiers?\b']}
+      - {id: hypergraph_kg, name: 'Hypergraph knowledge representation', match: ['hyper-?graph']}
+      - {id: json_ld, name: 'JSON-LD / linked data serialisation', match: ['json-ld', 'linked (open )?data\b']}
+      - {id: multimodal_kg_model, name: 'Multimodal KG representation (images, video as entities/attributes)', match: ['multi-?modal knowledge graph']}
+      - {id: semantic_web_stack, name: 'Semantic Web standards stack', match: ['semantic web']}
+
+  - id: ontology_schema
+    layer: model
+    name: Ontologies & schemas
+    summary: Formal vocabularies — classes, properties, hierarchies and constraints — that give graph facts shared meaning (OWL, RDFS, SKOS, schema.org).
+    why: Without a schema the graph is just labelled edges; the ontology is what makes facts comparable across sources and checkable.
+    how: Classes and properties are declared with domains, ranges and hierarchies; SKOS models controlled vocabularies; upper ontologies give cross-domain anchors.
+    port: "Ontology: classes() · properties() · is_subclass(a,b) · domain_range(p) · project(to=owl|shacl|pg)"
+    implement: Native ontology model with projections to OWL, SHACL and property-graph constraints; owlready2/rdflib as adapters for parsing.
+    test: Projections agree (OWL, SHACL and PG constraints extracted back out match the model); subclass closure on a golden ontology.
+    pitfalls: Over-engineered ontologies nobody populates; modelling categorical values as classes when they are codes.
+    depends_on: [graph_data_model]
+    match: ['\bontolog(y|ies|ical)\b', '\bowl\b(?! ?carousel)', '\brdfs\b', '\bskos\b', 'schema\.org', 'taxonom(y|ies)\b', 'controlled vocabular', 'upper ontology', 'protég[eé]', 'ontology design pattern']
+    techniques:
+      - {id: owl, name: 'OWL ontologies', match: ['\bowl ?2?\b', 'web ontology language', 'description logics?']}
+      - {id: rdfs, name: 'RDFS schemas', match: ['\brdfs\b']}
+      - {id: skos, name: 'SKOS vocabularies & taxonomies', match: ['\bskos\b', 'thesaur(us|i)', 'controlled vocabular', 'taxonom(y|ies)']}
+      - {id: schema_org, name: 'schema.org markup', match: ['schema\.org', 'structured data markup']}
+      - {id: upper_ontology, name: 'Upper / foundational ontologies', match: ['upper ontolog', 'foundational ontolog', '\bbfo\b', '\bdolce\b', '\bgist\b ontology']}
+      - {id: ontology_design_patterns, name: 'Ontology design patterns & modular ontologies', match: ['ontology design pattern', 'modular ontolog', '\bodp\b']}
+
+  # ──────────────────────────── construct ───────────────────────────
+  - id: construction_pipeline
+    layer: construct
+    name: End-to-end construction pipelines
+    summary: The orchestrated path from raw sources to a validated graph — ingest, extract or map, resolve, align to the ontology, validate, load — as used by every "construction and application of a KG for domain X" paper.
+    why: Most domain papers describe this same pipeline with different data; one orchestrator with pluggable stages means a new domain is a configuration, not a new codebase.
+    how: A declared plan lists stages (each a capability port) with their variants and thresholds; the orchestrator runs them, records provenance and produces a construction report.
+    port: "Pipeline: run(sources, plan) -> (graph, ConstructionReport) — every stage is another capability's port"
+    implement: Native orchestrator only; it contains no extraction, mapping or resolution logic of its own. Domain KGs are plan files under recipes/, never new modules.
+    test: A golden end-to-end plan on a tiny mixed corpus (table + text) reproduces the expected graph and report; swapping a stage variant changes only that stage's metrics.
+    pitfalls: Domain-specific forks of the pipeline; stages that silently skip on missing models.
+    depends_on: [document_ingestion, structured_mapping, relation_extraction, entity_resolution, validation_constraints, graph_storage]
+    match: ['(knowledge graph|kg|knowledge base) (construction|building|creation|development|generation|establishment)', '(construct|build|creat|develop|establish)\w* (a |an |the )?([\w-]+ ){0,3}(knowledge graphs?|kgs?\b)', 'construction (and|&) application', 'automatic(ally)? construct', 'pipeline']
+    techniques:
+      - {id: domain_kg_construction, name: 'Domain KG construction methodology', match: ['construction (and|&) application', '(construct|build)\w* (a |an |the )?([\w-]+ ){0,3}(knowledge graphs?|kgs?\b)', 'construction (of|for) ']}
+      - {id: pipeline_orchestration, name: 'Pipeline orchestration', match: ['pipeline', 'workflow', 'end-to-end']}
+
+  - id: structured_mapping
+    layer: construct
+    name: Structured & semi-structured mapping
+    summary: Declarative mapping of relational tables, CSV, JSON and XML into graph facts (R2RML, RML, Direct Mapping, CSVW).
+    why: Most enterprise knowledge already sits in tables; mapping is cheaper and more exact than extraction.
+    how: Mapping rules say which column becomes a node key, a property, an edge (foreign key) or a governed concept; an engine materialises (or virtualises) the graph.
+    port: "Mapper: plan(source_schema) -> MappingPlan · materialise(plan, rows) -> facts"
+    implement: Native plan resolver + materialiser for tables/JSON; morph-kgc/RMLMapper as adapters for standard RML. Domain specifics live in mapping configs, never code.
+    test: Golden tables → exact expected graph (node/edge counts, no duplicated categorical literals, FK edges without fabricated placeholders); idempotent re-run.
+    pitfalls: Cardinality-based node-vs-property guesses; silently creating placeholder nodes for missing foreign keys.
+    depends_on: [graph_data_model, ontology_schema]
+    match: ['\br2rml\b', '\brml\b', 'yarrrml', 'direct mapping', '\bcsvw\b', 'relational (database|data)s? (to|into)', '(csv|tabular|table|spreadsheet|json|xml|sql)s? (data )?(to|into) (a )?(knowledge )?graph', 'semantic table (interpretation|annotation)', 'schema mapping', 'table-to-(graph|kg)', 'database to (rdf|graph)', '\betl\b', 'data integration', 'multi-source (heterogeneous )?data', 'heterogeneous data (sources|integration|fusion)', 'integrat\w+ (of )?(heterogeneous|multiple|disparate) (data|sources)']
+    techniques:
+      - {id: r2rml_rml, name: 'R2RML / RML declarative mappings', match: ['\br2rml\b', '\brml\b', 'yarrrml', 'morph-kgc', 'rmlmapper', 'sdm-rdfizer']}
+      - {id: direct_mapping, name: 'W3C direct mapping of relational data', match: ['direct mapping', 'relational (database|data)s? (to|into)', 'database to (rdf|graph)']}
+      - {id: csvw_tabular, name: 'Tabular data to graph (CSVW)', match: ['\bcsvw\b', '(csv|tabular|table|spreadsheet)s? (data )?(to|into)', 'table-to-(graph|kg)']}
+      - {id: json_xml_mapping, name: 'JSON / XML path mapping', match: ['(json|xml)s? (data )?(to|into)', 'jsonpath', 'xpath']}
+      - {id: semantic_table_interpretation, name: 'Semantic table interpretation (column typing, cell linking)', match: ['semantic table (interpretation|annotation)', 'table annotation', 'semtab', 'column type annotation']}
+      - {id: multi_source_integration, name: 'Multi-source heterogeneous data integration', match: ['data integration', 'multi-source', 'heterogeneous (data|sources)', 'integrat\w+ (of )?(heterogeneous|multiple|disparate)']}
+
+  - id: virtual_kg
+    layer: construct
+    name: Virtual knowledge graphs (OBDA)
+    summary: Query the sources through an ontology without copying data — SPARQL is rewritten into SQL at query time (ontology-based data access).
+    why: Avoids a second copy of operational data and keeps the graph always current.
+    how: Mappings link ontology terms to SQL views; a query rewriter unfolds SPARQL into SQL against the live database.
+    port: "VirtualGraph: register(mapping, connection) · query(sparql) -> rows"
+    implement: Adapter around Ontop (or equivalent); reuses structured_mapping plans as the mapping source — never a second mapping format.
+    test: Same SPARQL over materialised and virtual graphs returns identical answers on the golden database.
+    pitfalls: Query rewriting explosions with deep hierarchies; reasoning limited to what rewriting supports.
+    depends_on: [structured_mapping, graph_query]
+    match: ['virtual knowledge graph', '\bvkg\b', 'ontology[- ]based data access', '\bobda\b', '\bontop\b', 'data virtuali[sz]ation', 'virtual (rdf|graph)']
+    techniques:
+      - {id: obda_rewriting, name: 'OBDA query rewriting', match: ['\bobda\b', 'ontology[- ]based data access', 'query rewriting', '\bontop\b']}
+      - {id: data_virtualisation, name: 'Data virtualisation / data fabric', match: ['data virtuali[sz]ation', 'data fabric', 'virtual knowledge graph']}
+
+  - id: entity_extraction
+    layer: construct
+    name: Entity extraction & typing
+    summary: Finding mentions of things in text and assigning them types (NER, fine-grained and zero-shot entity typing).
+    why: Entities are the nodes; everything extracted from text starts as a typed span.
+    how: Sequence labelling (CRF, BERT) or span classification marks mentions; zero-shot models (GLiNER) accept labels at run time.
+    port: "MentionExtractor: extract(document, labels) -> [Mention(span, type, confidence)]"
+    implement: Variants behind one port — rule/gazetteer (native), spaCy, transformer NER, GLiNER (adapters), LLM prompting (via genai model gateway).
+    test: Character offsets reproduce the exact surface text; precision/recall/F1 on the gold mention fixture; label set honoured.
+    pitfalls: Losing offsets after text normalisation; evaluating on token counts instead of spans.
+    depends_on: [document_ingestion]
+    match: ['named entity recognition', '\bner\b', 'entity (recognition|extraction|typing|detection)', 'mention detection', 'gliner', 'entity tagging', 'fine-grained (entity )?typing']
+    techniques:
+      - {id: ner_sequence_labelling, name: 'Sequence-labelling NER (CRF / BERT)', match: ['named entity recognition', '\bner\b', 'bilstm-crf|bert-crf|crf']}
+      - {id: zero_shot_ner, name: 'Zero-shot / open-label NER (GLiNER)', match: ['gliner', 'zero-shot (ner|entity)', 'open[- ]type']}
+      - {id: entity_typing, name: 'Fine-grained entity typing', match: ['entity typing', 'fine-grained (entity )?typ']}
+      - {id: nested_ner, name: 'Nested & discontinuous NER', match: ['nested (ner|named entit)', 'discontinuous']}
+      - {id: rule_based_extraction, name: 'Rule, pattern and gazetteer extraction', match: ['rule-based (entity|named entity|extraction|ner)', 'gazetteer', 'regular expression', 'dictionary-based (ner|entity)']}
+
+  - id: relation_extraction
+    layer: construct
+    name: Relation & triple extraction
+    summary: Extracting relations between entity mentions — supervised, distantly supervised, document-level, joint and open (OpenIE).
+    why: Relations are the edges; their quality decides whether the graph answers questions or just lists names.
+    how: Classify entity pairs (pipeline) or decode (subject, relation, object) jointly; OpenIE extracts relation phrases without a schema.
+    port: "RelationExtractor: extract(document, mentions, schema?) -> [Claim(subject, predicate, object, evidence_span)]"
+    implement: One Claim contract with evidence spans; supervised/joint models and REBEL-style seq2seq as adapters; OpenIE as a variant whose predicates stay unmapped until ontology alignment.
+    test: Every claim carries an exact evidence span; relation F1 on the gold claim fixture; unmapped predicates never promoted.
+    pitfalls: Promoting OpenIE phrases straight into the schema; no negation/modality, so "may cause" becomes "causes".
+    depends_on: [entity_extraction, ontology_schema]
+    match: ['relation(al)? extraction', 'relation classification', 'triple extraction', 'triplet extraction', 'open information extraction', '\bopenie\b', 'distant(ly)? supervis', 'joint (entity and relation|extraction)', 'information extraction', 'knowledge extraction', 'relation(ship)? extraction', 'text mining', 'knowledge acquisition']
+    techniques:
+      - {id: supervised_re, name: 'Supervised / document-level relation extraction', match: ['relation (extraction|classification)', 'document-level relation', 'docred']}
+      - {id: joint_extraction, name: 'Joint entity–relation (triple) extraction', match: ['joint (entity|extraction)', 'triple(t)? extraction', 'end-to-end (relation|triple)']}
+      - {id: distant_supervision, name: 'Distant supervision', match: ['distant(ly)? supervis']}
+      - {id: open_ie, name: 'Open information extraction', match: ['open information extraction', '\bopenie\b', 'open ie\b']}
+      - {id: seq2seq_re, name: 'Generative seq2seq extraction (REBEL-style)', match: ['\brebel\b', 'generative (relation|triple|information) extraction', 'seq2seq']}
+      - {id: pattern_based_re, name: 'Pattern-based relation extraction (lexico-syntactic, dependency paths)', match: ['hearst pattern', 'dependency (path|pattern)', 'lexico-syntactic', 'pattern-based relation']}
+      - {id: zero_shot_re, name: 'Zero-shot and LLM relation classification', match: ['zero-shot relation', 'relation classification', 'prompt-based relation']}
+
+  - id: event_causal_extraction
+    layer: construct
+    name: Events, causality & temporal facts from text
+    summary: Extracting events with participants and times, causal links and temporal relations — the raw material for event and causal KGs.
+    why: Many questions are about what happened, when and why — not static facts.
+    how: Detect event triggers, fill argument roles, normalise times, and classify cause/effect or temporal order between events.
+    port: "EventExtractor: extract(document) -> [Event(type, trigger, roles, time, evidence)]"
+    implement: Event schema shared with relation_extraction's Claim (events are n-ary claims); model variants as adapters.
+    test: Argument-role F1 and time normalisation on gold events; causal direction accuracy.
+    pitfalls: Treating correlation phrases as causation; dropping the time a fact was true.
+    depends_on: [relation_extraction]
+    match: ['event (extraction|knowledge graph|graph|detection)', 'event knowledge', 'causal (knowledge graph|relation|extraction|graph)', 'cause[- ]effect', 'temporal relation extraction', 'event argument', 'causality extraction', 'eventkg', 'event-centric']
+    techniques:
+      - {id: event_extraction, name: 'Event & argument extraction', match: ['event (extraction|detection|argument)', 'event-centric']}
+      - {id: event_kg, name: 'Event knowledge graphs', match: ['event (knowledge )?graph', 'eventkg']}
+      - {id: causal_kg, name: 'Causal knowledge graphs & causal extraction', match: ['causal', 'cause[- ]effect', 'causality']}
+
+  - id: llm_kg_construction
+    layer: construct
+    name: LLM-based KG construction
+    summary: Using large language models to extract entities, relations and schemas from documents — prompted, schema-guided, fine-tuned or agentic.
+    why: The dominant 2024–2026 construction approach; trades exactness for coverage and speed of setup.
+    how: Prompt an LLM with text chunks (and optionally an allowed schema) to emit triples; post-process, canonicalise and ground each triple in its source span.
+    port: "LLMExtractor: extract(chunk, schema?, examples?) -> [Claim] (same Claim contract as relation_extraction)"
+    implement: A variant family of relation_extraction — not a separate pipeline. Prompt templates + schema guidance + grounding check; LangChain LLMGraphTransformer / Neo4j LLM Graph Builder / KGGen as adapters.
+    test: Claims are grounded (evidence span found verbatim); schema adherence rate; F1 vs gold; cost/latency and determinism (seeded, cached) reported.
+    pitfalls: Hallucinated triples with no supporting span; schema drift between chunks; duplicate entities from inconsistent naming.
+    depends_on: [relation_extraction, entity_resolution]
+    match: ['(llm|large language model|gpt|chatgpt|language models?)[- ](based|driven|powered|assisted|enhanced|guided)? ?(knowledge graph |kg )?(construction|extraction|generation|building)', '(construct|build|generat|extract)\w* (a |the )?(knowledge graphs?|kgs?) (with|using|from|via) (llms?|large language|gpt)', 'text2kg', 'kggen', 'graph ?builder', 'llmgraphtransformer|graph transformer', 'itext2kg', 'graph extraction with llm', 'llm[- ]extracted', 'auto(matic|mated)? (knowledge graph|kg) (construction|generation)', 'document(s)? (to|into) (a )?(knowledge )?graph', '^(?=.*\b(llms?|large language models?|gpt[-\w]*|chatgpt|language models?|generative ai)\b)(?=.*\b(construct\w*|extract\w*|build\w*|creat\w*|populat\w*|text-to-graph|text2graph)\b)(?=.*\b(knowledge graphs?|kgs?|triples?|graph)\b)']
+    techniques:
+      - {id: prompted_triple_extraction, name: 'Prompted triple extraction', match: ['prompt', 'in-context', 'few-shot', 'zero-shot', '(llm|gpt|chatgpt)[- ]?(based )?(triple|relation) extraction']}
+      - {id: schema_guided_extraction, name: 'Schema/ontology-guided LLM extraction', match: ['(schema|ontology)[- ](guided|constrained|driven|aware) (llm|extraction|construction|generation)', 'ontology-constrained']}
+      - {id: fine_tuned_extractor, name: 'Fine-tuned small extraction models', match: ['triplex', 'fine-?tun', 'instruction-tun', 'distill', 'small (language )?model']}
+      - {id: agentic_construction, name: 'Agentic / multi-agent construction', match: ['agent']}
+      - {id: graph_builder_tools, name: 'Graph builder toolkits (LangChain, Neo4j LLM Graph Builder)', match: ['graph ?builder', 'llmgraphtransformer', 'langchain graph transformer', 'llm-graph-builder']}
+
+  - id: ontology_learning
+    layer: construct
+    name: Ontology learning & LLM-assisted ontology engineering
+    summary: Inducing classes, hierarchies and properties from data and text, increasingly with LLMs proposing and humans curating.
+    why: Hand-building ontologies is the bottleneck of most KG projects.
+    how: Term extraction → concept clustering → hierarchy induction → relation/axiom proposal, with LLM suggestions reviewed by an engineer.
+    port: "OntologyLearner: propose(corpus|data, seed_ontology?) -> OntologyDelta(with evidence)"
+    implement: Proposals are deltas against ontology_schema (never a parallel ontology); LLM prompting through the shared model gateway; review state tracked by govern.human_review.
+    test: Proposed hierarchy vs gold taxonomy (precision/recall of subclass edges); every proposal has evidence; deltas apply cleanly.
+    pitfalls: Accepting plausible-sounding but inconsistent axioms; duplicating existing classes under new names.
+    depends_on: [ontology_schema]
+    match: ['ontology (learning|generation|induction|construction|engineering|population|extraction)', 'taxonomy (induction|construction|generation|expansion|completion)', 'schema induction', '(llm|large language model)s? (for|in) ontolog', 'ontogpt', 'llms4ol']
+    techniques:
+      - {id: taxonomy_induction, name: 'Taxonomy induction & expansion', match: ['taxonomy (induction|construction|generation|expansion|completion)', 'hypernym']}
+      - {id: llm_ontology_engineering, name: 'LLM-assisted ontology engineering', match: ['(llm|large language model|gpt)s? .*ontolog', 'ontolog\w* .*(llm|large language model)', 'ontogpt', 'llms4ol']}
+      - {id: ontology_population, name: 'Ontology population', match: ['ontology population']}
+
+  - id: document_ingestion
+    layer: construct
+    name: Document & multimodal ingestion
+    summary: Parsing PDFs, web pages, slides, images and transcripts into clean, chunked, offset-preserving text and layout before extraction.
+    why: Extraction quality is capped by parsing quality; offsets must survive so every fact can cite its source.
+    how: Layout-aware parsing (text, tables, figures), OCR where needed, chunking with stable document/version ids.
+    port: "DocumentLoader: load(uri) -> Document(id, version, text, segments[offsets], tables, images)"
+    implement: One Document contract; loaders per format as adapters (pdfplumber/docling/unstructured, BeautifulSoup); multimodal captioning via the model gateway.
+    test: Offsets map back to the original text; table cells preserved; stable ids across re-ingestion.
+    pitfalls: Normalising whitespace and losing offsets; chunk boundaries cutting entity mentions in half.
+    depends_on: []
+    match: ['pdf', 'document (parsing|understanding|layout|ingestion)', '\bocr\b', 'web ?pages?\b', 'chunk(ing)?\b', 'multimodal (knowledge graph )?construction', 'docling', 'unstructured (data|documents?|text)']
+    techniques:
+      - {id: pdf_layout_parsing, name: 'PDF & layout-aware parsing', match: ['pdfs?\b', 'layout', 'docling', '\bocr\b']}
+      - {id: chunking, name: 'Chunking & segmentation', match: ['chunk(ing)?\b', 'segmentation']}
+      - {id: multimodal_ingestion, name: 'Image / video / audio to graph', match: ['(image|video|audio|visual|speech)s? (to|into) (a )?(knowledge )?graph', 'scene graph', 'multimodal (knowledge graph )?construction']}
+      - {id: source_connectors, name: 'Source connectors (files, databases, APIs, messages)', match: ['data connector', 'data ingestion', 'etl (pipeline|process)', 'web scraping', 'log parsing']}
+
+  - id: code_graph_construction
+    layer: construct
+    name: Code knowledge graphs
+    summary: Parsing source code into graphs of files, symbols, calls, imports and docs so tools and coding agents can navigate a codebase.
+    why: The most-starred KG repositories in the research (graphify, codegraph, code-review-graph) are code graphs for AI coding agents.
+    how: Tree-sitter/AST parsing → symbol table → call/import/inheritance edges → incremental re-index on change, often served over MCP.
+    port: "CodeGraphBuilder: index(repo, since?) -> facts · query(symbol|question)"
+    implement: Native tree-sitter based builder writing into graph_data_model; served through genai.agent_tool_interface rather than its own server.
+    test: Golden mini-repo → exact symbols and call edges; incremental re-index equals full re-index; deleted files remove their facts.
+    pitfalls: Dynamic dispatch and generated code missed by static parsing; stale graphs after edits.
+    depends_on: [graph_data_model]
+    match: ['code (knowledge )?graphs?', 'codebase', 'source code', 'call graph', '\bast\b', 'tree-sitter', 'software (knowledge graph|engineering)', 'code intelligence', 'repository (graph|map)', 'coding agents?', 'code review', 'claude code', '(?-i:Cursor)\b', '(?-i:Codex)\b', 'github copilot', 'monorepo']
+    techniques:
+      - {id: ast_code_graph, name: 'AST / tree-sitter code graphs', match: ['tree-sitter', '\bast\b', 'abstract syntax', 'call graph']}
+      - {id: code_graph_for_agents, name: 'Code graphs for coding agents', match: ['coding agents?', 'claude code', '(?-i:Cursor)\b', '(?-i:Codex)\b', 'github copilot', 'code intelligence', 'codebase']}
+      - {id: software_kg, name: 'Software engineering knowledge graphs (APIs, bugs, dependencies)', match: ['software (knowledge graph|engineering)', 'api (knowledge )?graph', 'bug', 'dependenc(y|ies) graph']}
+
+  - id: incremental_construction
+    layer: construct
+    name: Incremental & streaming construction
+    summary: Keeping a graph current as sources change — change data capture, streaming updates, versioned re-ingestion and deletes.
+    why: Real graphs are never built once; stale or duplicated facts after re-runs are the most common production failure.
+    how: Watermarks and content hashes decide what changed; upserts keyed by stable ids; tombstones for deletions; episodes for agent memory.
+    port: "IncrementalBuilder: diff(previous_state, new_sources) -> ChangeSet · apply(change_set)"
+    implement: One change-set mechanism used by every construction capability (mapping, extraction, code graphs) — no per-source sync code.
+    test: Re-running on unchanged input is a no-op; update then rollback restores the graph; deletes remove dependent facts.
+    pitfalls: Non-deterministic ids causing duplicates on re-run; forgetting to retract facts derived from deleted sources.
+    depends_on: [graph_data_model, provenance_versioning]
+    match: ['incremental', 'streaming', 'real-time (knowledge graph|kg|updates?)', 'dynamic knowledge graph (construction|update)', 'continual(ly)? updat', 'change data capture', '\bcdc\b', 'live (knowledge )?graph', 'auto[- ]?sync']
+    techniques:
+      - {id: change_detection, name: 'Change detection & upserts', match: ['incremental', 'change data capture', '\bcdc\b', 'upsert']}
+      - {id: streaming_kg, name: 'Streaming KG updates', match: ['streaming', 'real-time', 'stream']}
+
+  # ───────────────────────────── curate ─────────────────────────────
+  - id: entity_resolution
+    layer: curate
+    name: Entity resolution & deduplication
+    summary: Deciding which records or mentions refer to the same real-world entity — blocking, pairwise matching, clustering and canonicalisation.
+    why: Duplicate nodes silently break counts, paths and every downstream answer.
+    how: Block candidate pairs cheaply, score pairs (rules, Fellegi–Sunter, ML, LLM), cluster with transitivity constraints, pick canonical representatives.
+    port: "Resolver: resolve(records) -> Clusters(with match evidence) · canonical(cluster)"
+    implement: Native blocking/clustering core; Splink, Dedupe, Zingg and LLM matchers as pair-scorer variants — one clustering implementation shared by all.
+    test: Pairwise and cluster F1 (B³) on the gold cross-source fixture; never merges below threshold; deterministic cluster ids.
+    pitfalls: Transitive over-merging (A≈B, B≈C ⇒ A=C); evaluating only pairwise precision.
+    depends_on: [graph_data_model]
+    match: ['entity resolution', 'record linkage', 'de-?duplicat', 'entity matching', 'identity resolution', 'canonicali[sz]', 'master data', '\bsplink\b', '\bdedupe\b', '\bzingg\b', 'duplicate detection', 'coreference']
+    techniques:
+      - {id: blocking, name: 'Blocking & candidate generation', match: ['blocking', 'candidate generation']}
+      - {id: probabilistic_matching, name: 'Probabilistic record linkage (Fellegi–Sunter, Splink)', match: ['record linkage', 'fellegi', '\bsplink\b', 'probabilistic (matching|linkage)']}
+      - {id: ml_llm_matching, name: 'ML / LLM entity matching', match: ['entity matching', '(llm|deep|neural|bert)[- ]?(based )?(entity )?(matching|resolution)', 'ditto']}
+      - {id: kg_canonicalisation, name: 'Open KG canonicalisation', match: ['canonicali[sz]', 'open (knowledge graph|kg) canonical']}
+      - {id: coreference_resolution, name: 'Coreference resolution', match: ['coreference', 'coref']}
+      - {id: rule_based_matching, name: 'Deterministic and string-similarity matching', match: ['string similarity', 'fuzzy (string )?matching', 'approximate string', 'levenshtein', 'jaro-winkler']}
+
+  - id: entity_linking
+    layer: curate
+    name: Entity linking
+    summary: Linking text mentions or records to entries in a reference KG such as Wikidata or DBpedia.
+    why: Links give every entity a stable external identity and pull in facts you did not extract.
+    how: Generate candidates (alias tables, dense retrieval), disambiguate with context, and abstain (NIL) when no entity fits.
+    port: "Linker: link(mention, context) -> [Candidate(kb_id, score)] | NIL"
+    implement: Candidate generation + disambiguation pipeline natively; BLINK/ReFinED/spaCy-entity-linker/LLM as disambiguator variants; KB access through evaluate.open_knowledge_graphs.
+    test: Accuracy and NIL-precision on the gold linking fixture; never links below threshold; cached KB lookups for offline tests.
+    pitfalls: Forcing a link when the entity is not in the KB; popularity bias toward famous namesakes.
+    depends_on: [entity_extraction, open_knowledge_graphs]
+    match: ['entity linking', 'entity disambiguation', 'named entity disambiguation', 'wikification', 'nil (prediction|detection)', '\bblink\b', 'refined', 'entity-linking']
+    techniques:
+      - {id: candidate_generation, name: 'Candidate generation (alias / dense retrieval)', match: ['candidate (generation|retrieval)', 'dense (entity )?retrieval']}
+      - {id: neural_disambiguation, name: 'Neural / LLM disambiguation', match: ['entity disambiguation', 'disambiguat']}
+      - {id: biomedical_concept_normalisation, name: 'Concept normalisation (e.g. UMLS)', match: ['concept normali[sz]ation', 'umls', 'medical (entity|concept) linking']}
+
+  - id: entity_alignment
+    layer: curate
+    name: Entity alignment across KGs
+    summary: Finding equivalent entities between two knowledge graphs (cross-lingual, cross-domain, multimodal, temporal).
+    why: Integrating graphs built by different teams or in different languages without manual mapping.
+    how: Embed both graphs into a shared space from seed alignments (MTransE, GCN-Align, BootEA), or use names/attributes/LLMs, then match nearest neighbours.
+    port: "Aligner: align(kg_a, kg_b, seeds?) -> [(entity_a, entity_b, score)]"
+    implement: Shares the embedding backbones of learn.kg_embedding and learn.gnn_reasoning (no separate encoders); alignment heads as variants.
+    test: Hits@1/MRR on a small seeded alignment fixture; symmetric results; one-to-one constraint honoured when requested.
+    pitfalls: Test-set leakage through name similarity; ignoring dangling entities with no counterpart.
+    depends_on: [kg_embedding, gnn_reasoning]
+    match: ['entity alignment', 'knowledge graph alignment', 'kg alignment', 'cross-lingual (entity|knowledge)', 'graph matching', 'multi-modal entity alignment', 'multimodal entity alignment']
+    techniques:
+      - {id: embedding_alignment, name: 'Embedding-based alignment', match: ['embedding-based (entity )?alignment', 'mtranse', 'bootea', 'gcn-align']}
+      - {id: multimodal_alignment, name: 'Multimodal entity alignment', match: ['multi-?modal entity alignment']}
+      - {id: llm_alignment, name: 'LLM-based entity alignment', match: ['(llm|large language model)s?.*alignment', 'alignment.*(llm|large language model)']}
+      - {id: temporal_alignment, name: 'Temporal entity alignment', match: ['temporal.*alignment']}
+
+  - id: ontology_matching
+    layer: curate
+    name: Ontology & schema matching
+    summary: Aligning classes and properties between ontologies or schemas (OAEI-style matching, LLM-assisted mapping).
+    why: Lets independently designed vocabularies interoperate without rewriting either.
+    how: Lexical, structural and semantic similarity propose correspondences; logical repair removes incoherent ones.
+    port: "OntologyMatcher: match(onto_a, onto_b) -> [Correspondence(a, b, relation, confidence)]"
+    implement: Correspondences feed ontology_schema mappings; LogMap/AML/LLM matchers as variants.
+    test: Precision/recall vs reference alignment; output stays logically coherent.
+    pitfalls: String matching that ignores hierarchy; incoherent merged ontologies.
+    depends_on: [ontology_schema]
+    match: ['ontology (matching|alignment|mapping)', 'schema (matching|alignment)', '\boaei\b', 'logmap', 'semantic interoperability']
+    techniques:
+      - {id: lexical_structural_matching, name: 'Lexical & structural matching', match: ['ontology (matching|alignment)', 'logmap', '\baml\b']}
+      - {id: llm_ontology_matching, name: 'LLM-assisted ontology matching', match: ['(llm|large language model).*(ontology|schema) (matching|alignment)']}
+
+  - id: validation_constraints
+    layer: curate
+    name: Validation & constraints
+    summary: Checking a graph against declared shapes and rules — SHACL, ShEx, OWL consistency — before it is trusted or published.
+    why: Validation is the gate between "extracted" and "promoted"; without it errors accumulate silently.
+    how: Shapes declare required properties, datatypes, cardinalities and value sets; a validator reports violations per focus node.
+    port: "Validator: validate(graph, shapes) -> Report(conforms, violations[])"
+    implement: Shapes are projected from ontology_schema (never hand-maintained twice); pySHACL as the adapter; PG constraints via the same projection.
+    test: Golden violating and conforming graphs produce the expected violation set; a promotion gate refuses non-conforming facts.
+    pitfalls: Shapes drifting from the ontology; validating only after loading into production.
+    depends_on: [ontology_schema]
+    match: ['\bshacl\b', '\bshex\b', 'shape expressions', 'constraint (checking|validation)', '(graph|kg|rdf) validation', 'consistency checking', 'integrity constraints', 'data validation']
+    techniques:
+      - {id: shacl, name: 'SHACL shapes', match: ['\bshacl\b']}
+      - {id: shex, name: 'ShEx', match: ['\bshex\b', 'shape expressions']}
+      - {id: owl_consistency, name: 'OWL consistency checking', match: ['consistency (checking|reasoning)', 'inconsisten']}
+      - {id: rule_based_validation, name: 'Rule-based fact and graph validation', match: ['fact validation', 'triple validation', 'error detection in knowledge graphs?', 'knowledge graph (validation|error detection)']}
+
+  - id: quality_refinement
+    layer: curate
+    name: Quality assessment & refinement
+    summary: Measuring and improving correctness, completeness and freshness — error detection, knowledge fusion, truth discovery and curation.
+    why: Every graph is noisy; you need to know how noisy and where.
+    how: Sample-based accuracy estimation, outlier/error detection on facts, conflict resolution across sources, targeted completion.
+    port: "QualityAssessor: assess(graph, dimensions) -> QualityReport · refine(graph) -> ChangeSet"
+    implement: Quality dimensions computed by evaluate.evaluation_metrics; refinement emits ChangeSets through incremental_construction.
+    test: Injected-error fixture → detector recall; accuracy estimate confidence intervals cover the truth.
+    pitfalls: Reporting only size as quality; fusion rules that prefer the most frequent (copied) value.
+    depends_on: [evaluation_metrics, incremental_construction]
+    match: ['quality (assessment|evaluation|refinement|issues|metrics)', 'error detection', 'knowledge (graph )?refinement', 'knowledge fusion', 'truth discovery', 'data quality', 'noise', 'trustworth', 'kg quality', 'graph quality', 'knowledge (graph )?cleaning']
+    techniques:
+      - {id: error_detection, name: 'Error / outlier detection', match: ['error detection', 'erroneous', 'noise', 'outlier']}
+      - {id: knowledge_fusion, name: 'Knowledge fusion & truth discovery', match: ['knowledge fusion', 'truth discovery', 'data fusion']}
+      - {id: accuracy_estimation, name: 'Sampling-based accuracy estimation', match: ['accuracy estimation', 'quality (assessment|evaluation)']}
+
+  - id: provenance_versioning
+    layer: curate
+    name: Provenance, evidence & versioning
+    summary: Recording where each fact came from, when it was true, how it was derived and which version of the graph contains it.
+    why: Provenance turns a graph from "plausible" into "auditable" — the property enterprises and regulated domains need.
+    how: PROV-O style derivations, evidence spans per claim, bitemporal validity (valid time vs record time), graph versions and diffs.
+    port: "Provenance: record(fact, evidence, activity) · lineage(fact) · as_of(time) -> graph"
+    implement: A single Evidence/Provenance contract attached by every construction capability; versioning via the change sets of incremental_construction.
+    test: Every promoted fact has complete provenance; as_of queries reproduce historical graphs; lineage reaches the source span.
+    pitfalls: Storing full source text on every node (token and storage blow-up); provenance lost on merge.
+    depends_on: [graph_data_model]
+    match: ['provenance', 'lineage', 'prov-o', 'versioning', 'version control', 'bitemporal', 'evidence (graph|trail)', 'auditab', 'traceab', 'source attribution', 'citation-based (qa|question)', 'with citations']
+    techniques:
+      - {id: prov_o, name: 'PROV-O provenance', match: ['prov-o', 'provenance']}
+      - {id: bitemporal, name: 'Bitemporal validity', match: ['bitemporal', 'valid time', 'temporal validity']}
+      - {id: graph_versioning, name: 'Graph versioning & diffs', match: ['versioning', 'version control', 'graph diff']}
+
+  # ───────────────────────────── store ─────────────────────────────
+  - id: graph_storage
+    layer: store
+    name: Graph databases & triple stores
+    summary: Persisting and serving graphs — labelled-property-graph databases, RDF triple stores and embedded engines.
+    why: The store decides query language, scale, reasoning support and operational cost.
+    how: Native graph storage (index-free adjacency) or relational/columnar back ends; ACID transactions; bulk loaders.
+    port: "GraphStore: write(facts|change_set) · read(pattern) · query(native) · constraints(projection)"
+    implement: One port, one adapter per engine (Neo4j, Memgraph, Kuzu, FalkorDB, Neptune, GraphDB/Jena/Oxigraph, NetworkX in-memory). Adapters never contain modelling logic.
+    test: A shared store contract suite runs against every adapter — write/read round-trip, idempotent upsert, constraint enforcement, change-set apply.
+    pitfalls: Leaking engine-specific modelling into the core; comparing stores on unequal hardware/benchmarks.
+    depends_on: [graph_data_model]
+    match: ['graph databases?', 'graph db', 'triple ?stores?', 'quad ?store', '\bneo4j\b', 'memgraph', '\bkuzu\b|kùzu', 'falkordb', 'neptune', 'tigergraph', 'nebula ?graph', 'dgraph', 'graphdb', 'stardog', 'virtuoso', 'blazegraph', 'apache jena|\bjena\b|fuseki', 'oxigraph', 'apache age', 'arangodb', 'janusgraph', 'rdfox', 'allegrograph', 'surrealdb', 'cognodb']
+    techniques:
+      - {id: lpg_database, name: 'Property-graph databases (Neo4j, Memgraph, Kuzu, FalkorDB…)', match: ['\bneo4j\b', 'memgraph', '\bkuzu\b|kùzu', 'falkordb', 'tigergraph', 'nebula ?graph', 'dgraph', 'arangodb', 'janusgraph', 'apache age', 'cognodb']}
+      - {id: triple_store, name: 'RDF triple stores (GraphDB, Stardog, Jena, Virtuoso…)', match: ['triple ?store', 'graphdb', 'stardog', 'virtuoso', 'blazegraph', 'jena|fuseki', 'oxigraph', 'rdfox', 'allegrograph']}
+      - {id: cloud_graph_service, name: 'Managed cloud graph services (Neptune, Aura…)', match: ['neptune', 'aura', 'cosmos ?db', 'spanner graph']}
+      - {id: postgres_graph, name: 'Graphs on relational engines (Postgres/AGE/DuckDB)', match: ['postgres', 'apache age', 'duckdb', 'sqlite']}
+      - {id: graph_libraries, name: 'In-memory graph libraries (NetworkX, igraph)', match: ['networkx', 'igraph', 'graph-tool', 'graph librar']}
+
+  - id: graph_query
+    layer: store
+    name: Graph query languages
+    summary: Asking the graph — SPARQL, Cypher/openCypher, ISO GQL, Gremlin, Datalog — plus query optimisation and federation.
+    why: The query language is the contract between the graph and every consumer, human or LLM.
+    how: Pattern matching over triples or paths, aggregation, property paths; planners pick join orders and indexes.
+    port: "QueryEngine: execute(query, language) -> ResultSet · explain(query)"
+    implement: Executed through graph_storage adapters; a native in-memory evaluator only for the test kernel. Text-to-query lives in genai.kgqa, not here.
+    test: The same benchmark queries return identical results across engines that support the language; federated queries match materialised results.
+    pitfalls: Cartesian products from disconnected patterns; untested federated endpoints timing out.
+    depends_on: [graph_storage]
+    match: ['\bsparql\b', '\bcypher\b', 'opencypher', '\bgql\b', 'gremlin', 'datalog', 'graphql', 'query (language|optimi[sz]ation|processing|engine|planning)', 'federated (sparql|query)', 'graph query']
+    techniques:
+      - {id: sparql, name: 'SPARQL', match: ['\bsparql\b']}
+      - {id: cypher_gql, name: 'Cypher / openCypher / ISO GQL', match: ['\bcypher\b', 'opencypher', '\bgql\b']}
+      - {id: gremlin, name: 'Gremlin / TinkerPop', match: ['gremlin', 'tinkerpop']}
+      - {id: federated_query, name: 'Federated querying', match: ['federated (sparql|query|querying)', '\bservice\b clause']}
+      - {id: query_optimisation, name: 'Query optimisation', match: ['query (optimi[sz]ation|planning|processing)', 'join order']}
+
+  - id: graph_analytics
+    layer: store
+    name: Graph algorithms & analytics
+    summary: Centrality, community detection, path finding, similarity and motif analysis over the graph (graph data science).
+    why: Many business questions — influence, fraud rings, communities, shortest supply paths — are graph algorithms, not queries.
+    how: Run algorithms (PageRank, Leiden/Louvain, shortest paths, node similarity) on an in-memory projection of the graph.
+    port: "Analytics: run(algorithm, projection, params) -> scores|communities|paths"
+    implement: NetworkX/igraph adapters for the in-memory projection; Neo4j GDS / Memgraph MAGE as store-side variants; community detection reused by genai.graphrag.
+    test: Algorithms match textbook results on canonical graphs (karate club, small DAGs); deterministic seeds for community detection.
+    pitfalls: Running global algorithms on unfiltered supernodes; non-deterministic community ids breaking caches.
+    depends_on: [graph_data_model]
+    match: ['graph (data science|analytics|algorithms?|mining)', 'centrality', 'pagerank', 'community detection', '\bleiden\b', '\blouvain\b', 'shortest path', 'path finding', 'network analysis', 'node2vec', 'node similarity', 'graph data science']
+    techniques:
+      - {id: centrality, name: 'Centrality & PageRank', match: ['centrality', 'pagerank']}
+      - {id: community_detection, name: 'Community detection (Leiden/Louvain)', match: ['community detection', '\bleiden\b', '\blouvain\b', 'clustering']}
+      - {id: path_finding, name: 'Path finding', match: ['shortest path', 'path finding', 'pathfinding']}
+      - {id: graph_ml_features, name: 'Graph features & node embeddings (node2vec)', match: ['node2vec', 'deepwalk', 'node embedding']}
+
+  - id: visualization_exploration
+    layer: store
+    name: Visualisation & exploration
+    summary: Interactive browsing, visual query and explanation of graphs for humans.
+    why: Adoption depends on people being able to see and trust the graph.
+    how: Force-directed or hierarchical layouts, faceted browsing, expand-on-demand neighbourhoods, path highlighting.
+    port: "Explorer: neighbourhood(entity, depth) -> view · render(subgraph, layout)"
+    implement: A thin web viewer over QueryEngine; Gephi/Cytoscape/sigma.js exports as adapters.
+    test: Rendering contract (nodes/edges in view equal the queried subgraph); large-graph sampling keeps requested entities.
+    pitfalls: Hairball renders of whole graphs; visual layouts mistaken for analysis.
+    depends_on: [graph_query]
+    match: ['visuali[sz]', 'graph explorer', 'exploration', 'interactive (graph|knowledge)', 'gephi', 'cytoscape', 'sigma\.js', 'bloom']
+    techniques:
+      - {id: interactive_explorer, name: 'Interactive graph explorers', match: ['explor', 'interactive']}
+      - {id: graph_layout, name: 'Layouts & visual analytics', match: ['visuali[sz]', 'layout', 'gephi', 'cytoscape']}
+
+  # ───────────────────────────── learn ─────────────────────────────
+  - id: symbolic_reasoning
+    layer: learn
+    name: Symbolic reasoning & rules
+    summary: Deriving new facts with logic — RDFS/OWL entailment, Datalog and rule engines, materialisation and query-time inference.
+    why: Exact, explainable inferences (inheritance, transitivity, business rules) that learned models only approximate.
+    how: Apply entailment rules to fixpoint (materialisation) or rewrite queries; Datalog engines evaluate recursive rules efficiently.
+    port: "Reasoner: infer(graph, rules|ontology) -> derived facts(with justification)"
+    implement: Native forward-chaining for RDFS/OWL-RL subset in the test kernel; RDFox/Vadalog/owlrl/HermiT as adapters.
+    test: Entailment closure on golden ontologies; every derived fact has a justification; materialisation is idempotent.
+    pitfalls: Undecidable/expensive OWL profiles in production; derived facts not retracted when premises change.
+    depends_on: [ontology_schema, graph_data_model]
+    match: ['(symbolic|logical|ontological|deductive|description logic|owl|rdfs|rule[- ]based) reasoning', 'reasoner', 'datalog', 'rule engine', '\bswrl\b', 'materiali[sz]ation', 'entailment', 'inference rules', 'vadalog', 'owl ?2? ?rl', 'case-based reasoning', 'logical (inference|reasoning)', 'semantic reasoning']
+    techniques:
+      - {id: rdfs_owl_entailment, name: 'RDFS / OWL-RL entailment', match: ['entailment', 'owl ?2? ?rl', 'rdfs reasoning', 'description logic', 'reasoner']}
+      - {id: datalog_rules, name: 'Datalog & rule engines', match: ['datalog', 'rule engine', '\bswrl\b', 'vadalog', 'rule-based reasoning']}
+
+  - id: rule_mining
+    layer: learn
+    name: Rule mining & learning
+    summary: Discovering logical rules (Horn clauses, paths) from the graph itself — AMIE, AnyBURL, neural rule learners.
+    why: Mined rules complete the graph and explain predictions in human-readable form.
+    how: Enumerate candidate rules, score by support/confidence (AMIE) or sample paths (AnyBURL); neural variants learn rule weights differentiably.
+    port: "RuleMiner: mine(graph, constraints) -> [Rule(body ⇒ head, support, confidence)] — rules then score triples via the shared TripleScorer"
+    implement: Mined rules implement the learn-layer TripleScorer, so link_prediction can rank with them like any embedding model.
+    test: Recovers planted rules from a synthetic graph; confidence values match hand computation; usable as a TripleScorer.
+    pitfalls: Rules with high confidence but tiny support; closed-world confidence under open-world data.
+    depends_on: [graph_data_model]
+    match: ['rule (mining|learning|induction|discovery)', 'logical rules', '\bamie\b', 'anyburl', 'neural ?lp', '\bdrum\b', 'horn (clauses|rules)', 'path rules']
+    techniques:
+      - {id: amie_style, name: 'Support/confidence rule mining (AMIE)', match: ['\bamie\b', 'rule mining', 'horn']}
+      - {id: anyburl_sampling, name: 'Bottom-up path sampling (AnyBURL)', match: ['anyburl', 'path rules']}
+      - {id: neural_rule_learning, name: 'Differentiable rule learning (NeuralLP, DRUM)', match: ['neural ?lp', '\bdrum\b', 'differentiable (rule|logic)', 'neural rule']}
+
+  - id: kg_embedding
+    layer: learn
+    name: Knowledge graph embeddings
+    summary: Learning vector representations of entities and relations whose geometry scores triples — TransE, DistMult, ComplEx, RotatE, TuckER and successors.
+    why: The workhorse for completion, alignment, similarity and as features for downstream models.
+    how: A scoring function f(h, r, t) is trained to rank true triples above corrupted ones (negative sampling); variants differ in geometry (translation, rotation, bilinear, convolution).
+    port: "TripleScorer: fit(triples, config) · score(h, r, t) · embeddings() — shared with GNNs, rules and LLM scorers"
+    implement: PyKEEN as the primary adapter (40+ models); a native numpy TransE/DistMult only as the deterministic test oracle for the contract suite.
+    test: The TripleScorer contract (shapes, determinism with seed, save/load) + filtered MRR above a floor on a tiny synthetic graph with known structure.
+    pitfalls: Unfiltered metrics; test leakage via inverse relations (FB15k/WN18); comparing models with different negative sampling budgets.
+    depends_on: [graph_data_model]
+    match: ['(knowledge graph|kg) embeddings?', '\bkge\b', 'embedding model', '(?-i:TransE|TransH|TransR|TransD|DistMult|ComplEx|RotatE|TuckER|ConvE|ConvKB|QuatE|HAKE|PairRE|CompoundE|RESCAL|HolE|SimplE|BoxE|MuRP|AttH)', 'translational (distance|embedding)', 'negative sampling', 'pykeen', 'dgl-ke', 'graphvite', 'relational (representation )?learning', 'representation learning', '(entity|relation|concept|graph|node|structural|semantic|knowledge) embeddings?', 'embedding (model|learning|method|approach|framework)', 'learning (\w+ )?embeddings']
+    techniques:
+      - {id: translational, name: 'Translational models (TransE family)', match: ['(?-i:TransE|TransH|TransR|TransD)', 'translational', 'translating']}
+      - {id: bilinear, name: 'Bilinear / tensor factorisation (RESCAL, DistMult, ComplEx, TuckER)', match: ['(?-i:RESCAL|DistMult|ComplEx|TuckER|SimplE|HolE)', 'tensor (factori[sz]ation|decomposition)', 'bilinear']}
+      - {id: rotational, name: 'Rotation & complex/quaternion models (RotatE, QuatE, HAKE)', match: ['(?-i:RotatE|QuatE|HAKE|PairRE|CompoundE|DualE)', 'rotation', 'quaternion', 'complex space']}
+      - {id: neural_kge, name: 'Convolutional / neural scorers (ConvE, ConvKB)', match: ['(?-i:ConvE|ConvKB|InteractE)', 'convolutional']}
+      - {id: geometric_kge, name: 'Hyperbolic & region-based embeddings', match: ['hyperbolic', 'box embedding', '(?-i:BoxE|MuRP|AttH)', 'cone', 'region-based']}
+      - {id: negative_sampling, name: 'Negative sampling strategies', match: ['negative sampl']}
+      - {id: kge_libraries, name: 'KGE libraries (PyKEEN, DGL-KE, GraphVite)', match: ['pykeen', 'dgl-ke', 'graphvite', 'libkge', 'torchkge']}
+
+  - id: gnn_reasoning
+    layer: learn
+    name: Graph neural networks on KGs
+    summary: Message-passing models over multi-relational graphs — R-GCN, CompGCN, heterogeneous attention, path-based NBFNet.
+    why: Use neighbourhood structure (not just single triples) and generalise to unseen entities (inductive settings).
+    how: Each layer aggregates neighbour messages transformed by relation type; the final representations feed a scorer or classifier.
+    port: "GraphEncoder: encode(graph) -> node/relation representations; also implements TripleScorer for link prediction"
+    implement: PyTorch Geometric / DGL adapters; shares the TripleScorer port with kg_embedding so evaluation code is never duplicated.
+    test: Permutation invariance; inductive split (unseen entities) runs; TripleScorer contract passes.
+    pitfalls: Over-smoothing on deep stacks; memory blow-up on supernodes; transductive leakage in "inductive" claims.
+    depends_on: [kg_embedding]
+    match: ['graph neural network', '\bgnns?\b', 'graph convolution', '\bgcns?\b', 'r-gcn|rgcn', 'compgcn', 'graph attention', '\bgats?\b', 'message passing', 'nbfnet', 'graph transformer', 'heterogeneous graph', '\bhgt\b', 'graphsage']
+    techniques:
+      - {id: relational_gcn, name: 'Relational GCNs (R-GCN, CompGCN)', match: ['r-gcn|rgcn', 'compgcn', 'relational graph convolution']}
+      - {id: graph_attention, name: 'Graph attention & transformers', match: ['graph attention', '\bgat\b', 'graph transformer', 'attention network']}
+      - {id: path_gnn, name: 'Path-based GNNs (NBFNet, A*Net)', match: ['nbfnet', 'a\*net', 'bellman-ford']}
+      - {id: heterogeneous_gnn, name: 'Heterogeneous GNNs', match: ['heterogeneous graph', '\bhgt\b', '\bhan\b']}
+
+  - id: link_prediction
+    layer: learn
+    name: Link prediction & KG completion
+    summary: Predicting missing facts (h, r, ?) — the task harness that ranks candidates from any scorer under transductive, inductive, few-shot or text-based settings.
+    why: Every real KG is incomplete; completion is the most studied KG task in the papers.
+    how: For each query, score all candidate entities with a TripleScorer, filter known true answers, and report ranking metrics; text-based variants score with language models.
+    port: "LinkPredictor: rank(query, scorer, setting) -> ranked candidates — consumes any TripleScorer (KGE, GNN, rules, LLM, foundation model)"
+    implement: One evaluation/ranking harness; models live in kg_embedding, gnn_reasoning, rule_mining, kg_foundation_models. Text-based KGC (KG-BERT, SimKGC, LLM) are scorers registered here.
+    test: Filtered vs raw ranking computed correctly on a hand-checked toy; splits enforce no leakage; settings (inductive/few-shot) validated by entity overlap checks.
+    pitfalls: Raw (unfiltered) metrics; inverse-relation leakage; tie-breaking that inflates scores.
+    depends_on: [kg_embedding, evaluation_metrics]
+    match: ['link prediction', '(knowledge graph|kg|knowledge base) completion', '\bkgc\b', 'missing (facts|links)', 'triple classification', 'fact prediction', 'relation prediction', 'inductive (link|knowledge|reasoning|completion)', 'few-shot (knowledge|link|relation|kg)', 'zero-shot (knowledge|link|relation)', 'kg-bert', 'simkgc', 'text-based (kgc|completion)', 'drug repurposing|drug repositioning', 'interaction prediction', 'drug-drug interaction', 'association prediction', 'hypothesis generation', 'knowledge discovery', 'literature-based discovery', 'target (identification|prediction)']
+    techniques:
+      - {id: transductive_lp, name: 'Transductive completion', match: ['link prediction', 'completion']}
+      - {id: inductive_lp, name: 'Inductive completion (unseen entities)', match: ['inductive']}
+      - {id: few_shot_lp, name: 'Few-shot / zero-shot completion', match: ['few-shot', 'zero-shot', 'one-shot', 'meta-learning']}
+      - {id: text_based_kgc, name: 'Text- and LLM-based completion (KG-BERT, SimKGC)', match: ['kg-bert', 'simkgc', 'text-based', '(llm|language model)s?[- ](based|enhanced|driven)? ?(knowledge graph |kg )?completion', 'generative (knowledge graph )?completion']}
+      - {id: multimodal_lp, name: 'Multimodal completion', match: ['multi-?modal (knowledge graph )?completion']}
+      - {id: biomedical_link_discovery, name: 'Drug repurposing & interaction prediction', match: ['drug', 'interaction prediction', 'association prediction', 'repurpos', 'reposition', 'target']}
+      - {id: hypothesis_generation, name: 'Hypothesis generation & knowledge discovery', match: ['hypothesis', 'discovery']}
+
+  - id: temporal_kg_reasoning
+    layer: learn
+    name: Temporal KG reasoning
+    summary: Completion and forecasting over time-stamped facts (h, r, t, τ) — interpolation of the past and extrapolation of future events.
+    why: Facts expire and events recur; static models cannot answer "as of" or "what next".
+    how: Time-aware embeddings (TTransE, TA-DistMult, HyTE), recurrent/graph-sequence models (RE-NET, CyGNet) and temporal rules (TLogic).
+    port: "TemporalScorer: fit(quadruples) · score(h, r, t, τ) · forecast(h, r, τ)"
+    implement: Extends the TripleScorer port with time; reuses link_prediction's harness with time-aware filtering (no second evaluator).
+    test: Time-aware filtered metrics on a synthetic periodic graph; extrapolation never peeks at future timestamps.
+    pitfalls: Leaking future facts into training; using static filtering for temporal queries.
+    depends_on: [link_prediction]
+    match: ['temporal (knowledge graph|kg|knowledge|reasoning|link|completion|extrapolation|interpolation|forecasting|embedding)', '\btkgs?\b', '\btkgc\b', 'time-aware', 'time-sensitive', 'event forecasting', 'dynamic knowledge graph', '(?-i:TTransE|HyTE|RE-NET|CyGNet|TLogic|xERTE)']
+    techniques:
+      - {id: temporal_embeddings, name: 'Time-aware embeddings', match: ['(?-i:TTransE|HyTE|TA-DistMult|DE-SimplE|TNTComplEx)', 'temporal embedding', 'time-aware embedding']}
+      - {id: temporal_extrapolation, name: 'Extrapolation / event forecasting', match: ['extrapolation', 'forecast', '(?-i:RE-NET|CyGNet|RE-GCN)']}
+      - {id: temporal_rules, name: 'Temporal rules (TLogic)', match: ['(?-i:TLogic)', 'temporal (logical )?rules']}
+      - {id: temporal_qa, name: 'Temporal question answering', match: ['temporal (kgqa|question answering|qa)', 'time-sensitive question']}
+
+  - id: complex_query_answering
+    layer: learn
+    name: Multi-hop & complex logical query answering
+    summary: Answering conjunctive/logical queries and multi-hop paths over incomplete graphs with neural query embeddings or path-walking agents.
+    why: Real questions chain several relations; exact queries fail when one link is missing.
+    how: Embed queries as boxes/distributions (Query2Box, BetaE), combine link predictors (CQD), or learn path-walking policies (MINERVA, DeepPath).
+    port: "QueryEmbedder: answer(logical_query, graph) -> ranked entities"
+    implement: Builds on the TripleScorer (CQD-style) to avoid a separate model zoo; path agents as variants.
+    test: Answers on a toy graph with a deliberately missing edge; consistency with exact answers when the graph is complete.
+    pitfalls: Evaluation on easy answers reachable by traversal; negation handling.
+    depends_on: [link_prediction]
+    match: ['complex (logical )?quer', 'multi-hop (reasoning|query|path)', 'logical query', 'query embedding', '(?-i:Query2Box|BetaE|GQE|CQD|MINERVA|DeepPath)', 'path reasoning', 'reinforcement learning.*(path|reasoning)', 'conjunctive quer', '(knowledge graph|kg) reasoning', 'reasoning (over|on) (incomplete )?(knowledge graphs|kgs)', 'multi-hop']
+    techniques:
+      - {id: query_embedding, name: 'Query embeddings (GQE, Query2Box, BetaE)', match: ['query embedding', '(?-i:Query2Box|BetaE|GQE|ConE)', 'box embedding']}
+      - {id: cqd, name: 'Continuous query decomposition (CQD)', match: ['(?-i:CQD)', 'query decomposition']}
+      - {id: rl_path_reasoning, name: 'RL path-walking agents (MINERVA, DeepPath)', match: ['reinforcement learning', '(?-i:MINERVA|DeepPath)', 'path reasoning']}
+
+  - id: neuro_symbolic_reasoning
+    layer: learn
+    name: Neuro-symbolic integration
+    summary: Combining learned models with explicit logic — constraint-guided learning, differentiable reasoning, symbolic checks on neural output.
+    why: Gets the coverage of neural models with the guarantees and explanations of logic.
+    how: Inject rules as soft constraints into training, verify neural outputs against ontologies, or compose neural perception with symbolic inference.
+    port: "NeuroSymbolic: constrain(scorer, rules) -> scorer · verify(predictions, ontology) -> accepted/rejected"
+    implement: Composition of symbolic_reasoning/rule_mining with any TripleScorer or LLM — a wrapper, never a re-implementation of either side.
+    test: Constrained predictions never violate hard rules on the fixture; accuracy not below the unconstrained scorer.
+    pitfalls: Calling any pipeline with a rule "neuro-symbolic"; soft constraints silently ignored.
+    depends_on: [symbolic_reasoning, rule_mining, kg_embedding]
+    match: ['neuro-?symbolic', 'neural-symbolic', 'logic tensor', 'differentiable (reasoning|logic)', 'knowledge-?infused', 'symbolic ai']
+    techniques:
+      - {id: constraint_guided_learning, name: 'Constraint-guided learning', match: ['constraint', 'logic-guided', 'rule-guided', 'rule-injected']}
+      - {id: symbolic_verification, name: 'Symbolic verification of neural output', match: ['verif', 'validat']}
+
+  - id: kg_foundation_models
+    layer: learn
+    name: KG & graph foundation models
+    summary: Models pre-trained across many graphs that transfer to new graphs zero-shot (ULTRA), and LLMs specialised on graph structure.
+    why: Removes per-graph training; the fastest-rising learning topic in 2025–2026.
+    how: Learn relation-relative representations (ULTRA) or pre-train on large graph corpora; apply to unseen vocabularies without retraining.
+    port: "Implements TripleScorer (zero-shot) and GraphEncoder"
+    implement: Adapters to released checkpoints through the shared model registry; evaluated by the same link_prediction harness.
+    test: Zero-shot scoring on an unseen toy graph beats a random baseline; checkpoint hash pinned.
+    pitfalls: Benchmarks overlapping pre-training graphs; unpinned checkpoints.
+    depends_on: [link_prediction]
+    match: ['foundation model', '(?-i:ULTRA)\b', 'pre-?trained (graph|knowledge graph) model', 'graph foundation', 'universal (knowledge graph|graph) (model|reasoning)', 'kg-?llm', 'graph language model']
+    techniques:
+      - {id: ultra_style, name: 'Zero-shot relational foundation models (ULTRA)', match: ['(?-i:ULTRA)\b', 'zero-shot.*(any|unseen) (graph|knowledge graph)', 'graph foundation']}
+      - {id: graph_language_models, name: 'Graph-aware language models', match: ['graph language model', 'graph-aware (llm|language)', 'kg-?llm']}
+
+  # ───────────────────────────── genai ─────────────────────────────
+  - id: graphrag
+    layer: genai
+    name: GraphRAG
+    summary: Retrieval-augmented generation that retrieves from a graph — entity neighbourhoods, paths, community summaries — instead of (or alongside) text chunks.
+    why: The single most discussed KG topic of 2024–2026; graphs help multi-hop and corpus-wide ("global") questions where chunk retrieval fails.
+    how: Index documents into an entity graph; at query time retrieve relevant subgraphs (local), community summaries (global), personalised-PageRank neighbourhoods (HippoRAG) or hybrid vector+graph context, then generate.
+    port: "GraphRetriever: index(corpus) -> graph · retrieve(question, mode) -> Context(subgraph, passages, citations)"
+    implement: Indexing reuses llm_kg_construction + entity_resolution + graph_analytics (community detection); retrieval modes are variants; Microsoft GraphRAG, LightRAG, HippoRAG, Graphiti as adapters for comparison.
+    test: Retrieval contract (context cites existing facts/passages); answer coverage and faithfulness vs a chunk-RAG baseline on the same questions, with token cost reported next to quality.
+    pitfalls: Indexing cost far above vector RAG; claiming token savings without a fidelity control; entity duplication fragmenting communities.
+    depends_on: [llm_kg_construction, entity_resolution, graph_analytics, evaluation_metrics]
+    match: ['graph ?rag', 'graph-rag', 'graph retrieval[- ]augmented', 'knowledge graph[- ](based |enhanced |augmented )?(rag|retrieval)', 'kg-?rag', 'lightrag', 'hipporag', 'retrieval[- ]augmented generation', '\brag\b', 'gnn-rag', 'g-retriever', 'hybrid (rag|retrieval|search)', 'graph-based retrieval', 'community summar', 'retriev\w+ (for|with|in) (llms?|large language)', 'knowledge retrieval']
+    techniques:
+      - {id: community_summary_rag, name: 'Community-summary GraphRAG (global search)', match: ['microsoft graphrag', 'community summar', 'global (search|summari)', 'query-focused summari']}
+      - {id: local_subgraph_rag, name: 'Local subgraph / neighbourhood retrieval', match: ['subgraph retrieval', 'local search', 'g-retriever', 'kg-?rag']}
+      - {id: lightrag, name: 'Dual-level keyword-graph retrieval (LightRAG)', match: ['lightrag']}
+      - {id: ppr_rag, name: 'Personalised-PageRank retrieval (HippoRAG)', match: ['hipporag', 'personali[sz]ed pagerank', 'fastgraphrag']}
+      - {id: hybrid_vector_graph, name: 'Hybrid vector + graph retrieval', match: ['hybrid', 'vector (database|search|store)', 'vector and graph']}
+      - {id: gnn_rag, name: 'GNN-based retrieval (GNN-RAG)', match: ['gnn-rag', 'gnn.*retriev']}
+      - {id: agentic_graphrag, name: 'Agentic GraphRAG', match: ['agentic (graph ?rag|rag)', 'agent\w* graph ?rag']}
+
+  - id: kgqa
+    layer: genai
+    name: KG question answering & text-to-query
+    summary: Answering natural-language questions from a KG by semantic parsing (text-to-SPARQL/Cypher) or retrieval-based reasoning over facts.
+    why: The most direct way for people to use a graph; text-to-Cypher/SPARQL is the bridge from LLMs to exact answers.
+    how: Parse the question into a query using the schema (and few-shot examples), execute it, and verify; or retrieve candidate facts and rank answers.
+    port: "QuestionAnswerer: answer(question, schema) -> Answer(value, query?, evidence)"
+    implement: Text-to-query generation uses the shared model gateway + graph_query execution; schema exposed from ontology_schema; IR-style KGQA as a variant.
+    test: Execution accuracy on a gold question/query set; generated queries are syntactically valid and read-only; abstains when unanswerable.
+    pitfalls: Exact-match metrics on query strings instead of results; schema too large for the prompt; write queries generated by accident.
+    depends_on: [graph_query, ontology_schema]
+    match: ['question answering', '\bkgqa\b', '\bkbqa\b', 'text[- ]?to[- ]?(sparql|cypher|query|gql)', 'text2(sparql|cypher)', 'nl2(sparql|cypher)', 'semantic parsing', 'natural language (interface|quer)', '(sparql|cypher) (query )?generation', 'conversational question', 'question[- ]answer', 'q ?& ?a\b', '\bqa\b', 'chatbot']
+    techniques:
+      - {id: text_to_query, name: 'Text-to-SPARQL / text-to-Cypher', match: ['text[- ]?to[- ]?(sparql|cypher|query|gql)', 'text2(sparql|cypher)', 'nl2(sparql|cypher)', '(sparql|cypher) (query )?generation']}
+      - {id: semantic_parsing, name: 'Semantic parsing to logical forms', match: ['semantic parsing', 'logical form']}
+      - {id: ir_kgqa, name: 'Retrieval-based KGQA', match: ['embedding-based (kgqa|question answering)', 'retriev\w+.*question answering']}
+      - {id: multi_hop_qa, name: 'Multi-hop & complex question answering', match: ['multi-hop', 'complex question']}
+      - {id: conversational_kgqa, name: 'Conversational KGQA', match: ['conversational']}
+
+  - id: llm_graph_reasoning
+    layer: genai
+    name: LLM reasoning on graphs
+    summary: LLMs that explore and reason over a KG step by step — Think-on-Graph, Reasoning on Graphs, KG agents — and graph prompting/serialisation.
+    why: Combines the LLM's language ability with the graph's exact, traceable facts for faithful multi-step answers.
+    how: The LLM iteratively selects relations/entities to expand (beam search over the graph), or plans relation paths that are then grounded and verified.
+    port: "GraphReasoner: reason(question, graph_access) -> Answer(path, evidence) — graph_access is the read-only QueryEngine tool"
+    implement: A reasoning loop over the read-only agent_tool_interface; prompts/serialisations as variants (ToG, RoG, path planning). No direct DB access.
+    test: Reasoning traces only cite edges that exist; accuracy on gold multi-hop questions; bounded number of graph calls.
+    pitfalls: Unbounded exploration cost; serialising huge subgraphs into prompts.
+    depends_on: [agent_tool_interface, kgqa]
+    match: ['think-on-graph', 'think on graph', 'reasoning on graphs', '\btog\b', '(llm|large language model)s?.*(reason\w*|explor\w*) (on|over|with) (knowledge )?graphs?', 'graph prompt', 'graph-of-thought|graph of thoughts', 'knowledge graph prompting', 'graph (serializ|serialis|verbaliz)', 'kg agents?', 'graph agents?', 'reasoning paths?']
+    techniques:
+      - {id: think_on_graph, name: 'Iterative graph exploration (Think-on-Graph)', match: ['think[- ]on[- ]graph', '\btog\b', 'explor']}
+      - {id: reasoning_on_graphs, name: 'Relation-path planning (Reasoning on Graphs)', match: ['reasoning on graphs', '\brog\b', 'relation path', 'reasoning path']}
+      - {id: graph_prompting, name: 'Graph prompting & serialisation', match: ['prompt', 'serializ|serialis|verbaliz', 'graph-to-text prompt']}
+
+  - id: kg_enhanced_llm
+    layer: genai
+    name: Knowledge-enhanced & knowledge-edited LLMs
+    summary: Injecting KG knowledge into model weights — KG-aware pre-training, fine-tuning on KG-derived data, and knowledge editing of LLM facts.
+    why: Some knowledge must live in the model (latency, offline use); the KG then serves as the curriculum and the audit trail.
+    how: Generate instruction/QA data from graph facts, fine-tune; or locate and edit facts in weights (ROME/MEMIT) using KG triples as targets.
+    port: "KnowledgeInjector: build_dataset(graph, template) · train(model, dataset) · probe(model, facts)"
+    implement: Dataset generation is native (from graph facts with provenance); training/editing via adapters (HF/PEFT, EasyEdit). Probing reuses evaluation_metrics.
+    test: Generated datasets trace every example to graph facts; probe accuracy on injected vs held-out facts.
+    pitfalls: Leaking evaluation facts into training data; edits that break neighbouring knowledge.
+    depends_on: [graph_data_model, evaluation_metrics]
+    match: ['knowledge[- ](enhanced|infused|injected|aware) (language model|llm|pre-?train)', 'knowledge injection', 'knowledge editing', 'model editing', 'fine-?tun\w* .*(knowledge graph|kg)', '(knowledge graph|kg).*fine-?tun', '(?-i:ERNIE|K-BERT|KEPLER|KnowBERT)', 'knowledge graph enhanced (llm|large language)', '(kg|knowledge graph)-enhanced (llm|large language)']
+    techniques:
+      - {id: kg_pretraining, name: 'KG-aware pre-training (ERNIE, KEPLER)', match: ['(?-i:ERNIE|K-BERT|KEPLER|KnowBERT)', 'pre-?train']}
+      - {id: kg_fine_tuning, name: 'Fine-tuning on KG-derived data', match: ['fine-?tun', 'instruction']}
+      - {id: knowledge_editing, name: 'Knowledge editing', match: ['knowledge editing', 'model editing', '(?-i:ROME|MEMIT)']}
+
+  - id: fact_verification
+    layer: genai
+    name: Hallucination detection & fact verification
+    summary: Checking LLM outputs and claims against a KG — grounding, contradiction detection and citation of supporting facts.
+    why: The trust argument for KGs in GenAI; a graph can say "this claim is unsupported" with evidence.
+    how: Decompose output into claims, link entities, look up or infer supporting/refuting facts, return a verdict with evidence.
+    port: "Verifier: verify(claim|answer, graph) -> Verdict(supported|refuted|unknown, evidence)"
+    implement: Reuses relation_extraction (claim decomposition), entity_linking and graph_query; the verifier is only the decision logic.
+    test: Gold supported/refuted/unknown claims → verdict accuracy; "unknown" when the graph lacks the fact (no false refutations).
+    pitfalls: Treating absence of a fact as falsity (closed-world error); verifying paraphrases by string match.
+    depends_on: [relation_extraction, entity_linking, graph_query]
+    match: ['hallucinat', 'fact[- ]?check', 'fact verification', 'claim verification', 'factual (consistency|grounding|accuracy)', 'grounding', 'faithful', 'misinformation', 'fake news']
+    techniques:
+      - {id: claim_verification, name: 'Claim verification against KG', match: ['fact[- ]?check', 'verification', 'misinformation', 'fake news']}
+      - {id: hallucination_mitigation, name: 'Hallucination detection & mitigation', match: ['hallucinat', 'faithful', 'grounding']}
+
+  - id: agent_memory
+    layer: genai
+    name: Agent memory & context graphs
+    summary: Graphs as long-term, temporally aware memory for AI agents — episodic → semantic consolidation, personal KGs, context graphs (Graphiti/Zep, mem0, Cognee).
+    why: The largest practitioner trend in the repositories and posts; agents need memory that is queryable, updatable and time-aware.
+    how: Ingest interactions as episodes, extract entities/facts, resolve against existing memory, keep valid-time on edges, retrieve by hybrid search at prompt time.
+    port: "Memory: add_episode(text, time, actor) · search(query, as_of?) -> facts · forget(policy)"
+    implement: A composition — llm_kg_construction + entity_resolution + provenance_versioning (bitemporal) + graphrag retrieval. Graphiti/mem0/Cognee as adapters for comparison only.
+    test: Contradicting later facts invalidate (not delete) earlier ones; as_of retrieval returns the then-true fact; dedup across sessions.
+    pitfalls: Memory growing without consolidation; overwriting history instead of invalidating it.
+    depends_on: [llm_kg_construction, entity_resolution, provenance_versioning, graphrag]
+    match: ['agent memory', '(long-term|persistent|shared|episodic|semantic) memory', 'memory (layer|graph|system|engine) for', 'memory for (ai )?agents', 'context graph', 'second brain', 'personal knowledge (graph|base|management)', '\bgraphiti\b', '\bzep\b', '\bmem0\b', '\bcognee\b', '\bletta\b', 'memgpt', 'agentic memory', '(agent|ai|llm|long-term|persistent|shared|episodic|semantic|graph|knowledge|team|project|coding|conversational|user) memor(y|ies)\b', '(?<!in-)(?<!in )memory (layer|graph|system|engine|store|palace|server|mcp|for (ai|agents|llms|claude|coding))', 'obsidian', 'logseq', 'llm wiki']
+    techniques:
+      - {id: temporal_agent_memory, name: 'Temporal memory graphs (Graphiti/Zep)', match: ['graphiti', '\bzep\b', 'temporal (knowledge graph|memory)']}
+      - {id: memory_layers, name: 'Memory layers (mem0, Cognee, Letta)', match: ['\bmem0\b', '\bcognee\b', '\bletta\b', 'memgpt', 'memory layer']}
+      - {id: personal_kg, name: 'Personal knowledge graphs & second brains', match: ['personal knowledge', 'second brain', 'obsidian', 'logseq', 'note-?taking', 'zettelkasten']}
+      - {id: context_graph, name: 'Context graphs for agents', match: ['context graph', 'context engineering', 'decision trace']}
+
+  - id: agent_tool_interface
+    layer: genai
+    name: Graph tools for agents (MCP & frameworks)
+    summary: Exposing a KG to LLM agents as tools — MCP servers, LangGraph/LangChain/LlamaIndex integrations, function-calling schemas.
+    why: How agents actually reach graphs in 2026; one well-defined read-only tool surface prevents every integration from re-implementing access.
+    how: Publish schema-aware tools (search entity, neighbours, run read-only query, explain path) with limits and audit logging.
+    port: "GraphTools: describe() -> tool schemas · call(tool, args) -> result (read-only by default, audited)"
+    implement: One MCP server + framework adapters (LangGraph, LlamaIndex PropertyGraphIndex) generated from the same tool definitions.
+    test: Tool schemas validate; write operations refused in read-only mode; results bounded in size; every call logged.
+    pitfalls: Letting agents run arbitrary write queries; unbounded result sizes flooding the context window.
+    depends_on: [graph_query, graph_storage]
+    match: ['\bmcp\b', 'model context protocol', 'mcp server', 'langgraph', 'langchain', 'llamaindex|llama index', 'property graph index', 'function calling', 'tool(s)? for (ai )?agents', 'agent tools?', '\bskill(s)?\b for claude']
+    techniques:
+      - {id: mcp_server, name: 'MCP servers for graphs', match: ['\bmcp\b', 'model context protocol']}
+      - {id: framework_integration, name: 'LangChain / LangGraph / LlamaIndex integrations', match: ['langgraph', 'langchain', 'llamaindex|llama index', 'property graph index']}
+
+  - id: kg_to_text
+    layer: genai
+    name: Graph-to-text generation
+    summary: Verbalising facts and subgraphs as fluent text — descriptions, summaries, explanations (data-to-text).
+    why: Graph answers must be read by people; verbalisation is also how graphs are fed to LLMs.
+    how: Linearise triples and generate with seq2seq/LLMs, with content selection and faithfulness checks.
+    port: "Verbaliser: verbalise(subgraph, style) -> text(with fact citations)"
+    implement: Template variant (native, exact) + LLM variant via the model gateway; faithfulness checked by fact_verification.
+    test: Every generated sentence cites facts in the input subgraph; template output exact on golden subgraphs.
+    pitfalls: Fluent but unfaithful text; omitting qualifiers such as time.
+    depends_on: [fact_verification]
+    match: ['(knowledge graph|kg|graph|data)[- ]to[- ]text', 'text generation from (a )?(knowledge graph|kg)', 'verbali[sz]', 'webnlg', 'table-to-text', 'knowledge graph text generation', 'question generation', 'report generation', 'story generation', 'dialogue generation']
+    techniques:
+      - {id: kg_to_text_generation, name: 'KG-to-text generation', match: ['to[- ]text', 'text generation', 'webnlg']}
+      - {id: question_generation, name: 'Question & report generation from KGs', match: ['question generation', 'report generation']}
+
+  # ───────────────────────────── apply ─────────────────────────────
+  - id: kg_recommendation
+    layer: apply
+    name: KG-based recommendation
+    summary: Recommender models that use item/user knowledge graphs — KGAT, RippleNet, KGCN, KGIN — including explainable path-based recommendation.
+    why: The most frequent application in the papers (~1,500 sources); KGs fix cold start and give explanations.
+    how: Propagate user preferences over item KG relations, or score user–item paths; combine with collaborative signals.
+    port: "Recommender: fit(interactions, item_kg) · recommend(user, k) -> items(with explanation paths)"
+    implement: GNN backbones reused from gnn_reasoning; recommendation heads as variants; datasets via evaluate.benchmark_datasets.
+    test: Recall@k/NDCG@k on a small fixture vs a popularity baseline; explanation paths exist in the graph.
+    pitfalls: Popularity-baseline omission; leakage through KG relations derived from test interactions.
+    depends_on: [gnn_reasoning, evaluation_metrics]
+    match: ['recommend', 'recommender', 'collaborative filtering', '(?-i:KGAT|RippleNet|KGCN|KGIN|CKE)', 'learning path', 'personali[sz]ed (learning|course|item)']
+    techniques:
+      - {id: propagation_recommenders, name: 'Propagation-based (RippleNet, KGCN, KGAT)', match: ['(?-i:KGAT|RippleNet|KGCN|KGIN)', 'propagation']}
+      - {id: explainable_recommendation, name: 'Explainable / path-based recommendation', match: ['explainable recommend', 'path-based recommend', 'interpretable recommend']}
+      - {id: learning_path_recommendation, name: 'Learning-path & course recommendation', match: ['learning path', 'course recommend', 'exercise recommend']}
+
+  - id: explainability
+    layer: apply
+    name: Explainable AI with KGs
+    summary: Using graph paths, rules and provenance to explain model predictions and decisions to people.
+    why: Explanations grounded in named entities and relations are what regulated domains require.
+    how: Extract supporting paths or rules for a prediction; rank explanations by faithfulness; render as text via kg_to_text.
+    port: "Explainer: explain(prediction, graph) -> [Explanation(path|rule, faithfulness)]"
+    implement: Reuses rule_mining (rules), graph_analytics (paths) and kg_to_text (rendering); scoring of explanations is the only new code.
+    test: Explanations reference existing edges; removing the explanation path lowers the model score (faithfulness check).
+    pitfalls: Plausible but unfaithful explanations; overly long paths nobody reads.
+    depends_on: [rule_mining, graph_analytics, kg_to_text]
+    match: ['explainab', 'interpretab', '\bxai\b', 'explanation']
+    techniques:
+      - {id: path_explanations, name: 'Path-based explanations', match: ['path']}
+      - {id: rule_explanations, name: 'Rule-based explanations', match: ['rule']}
+
+  - id: anomaly_detection
+    layer: apply
+    name: Anomaly, fraud & risk detection
+    summary: Detecting suspicious entities, rings and events with graph structure — fraud, threats, faults and compliance risks.
+    why: Fraud and risk are relational by nature; graphs expose rings and indirect exposure that tables hide.
+    how: Combine graph features (centrality, communities, motifs) and GNN classifiers with rules; investigate via explanations.
+    port: "AnomalyDetector: score(entities|subgraphs) -> risk scores(with evidence)"
+    implement: Features from graph_analytics, classifiers from gnn_reasoning; domain rules as configs. No domain-specific code paths.
+    test: Planted anomalies recovered on a synthetic graph; precision@k vs a non-graph baseline.
+    pitfalls: Label leakage through investigation outcomes; drift as fraudsters adapt.
+    depends_on: [graph_analytics, gnn_reasoning]
+    match: ['anomal', 'fraud', 'money laundering', '\baml\b', 'risk (assessment|identification|detection|analysis|management)', 'threat (intelligence|detection|hunting)', 'intrusion', 'fault (diagnosis|detection)', 'root cause']
+    techniques:
+      - {id: fraud_rings, name: 'Fraud ring & AML detection', match: ['fraud', 'money laundering', '\baml\b']}
+      - {id: threat_intelligence, name: 'Cyber threat intelligence', match: ['threat', 'intrusion', 'attack', 'vulnerab']}
+      - {id: fault_diagnosis, name: 'Fault diagnosis & root cause', match: ['fault', 'root cause', 'failure']}
+
+  - id: semantic_search
+    layer: apply
+    name: Semantic & entity-centric search
+    summary: Search that understands entities and relations — entity retrieval and ranking, KG-based query expansion, knowledge panels and structured-data SEO.
+    why: Search is the oldest mainstream KG application (Google's 2012 Knowledge Graph) and still how most people meet one.
+    how: Link query terms to entities, expand with related entities/types, rank documents or entities with graph signals, show entity cards.
+    port: "SemanticSearch: index(documents, graph) · search(query) -> ranked results(with matched entities)"
+    implement: Entity linking and graph_analytics provide signals; ranking variants (BM25+entity, dense+graph) behind one port. SEO markup output reuses ontology_schema (schema.org).
+    test: NDCG@k vs a lexical baseline on a gold query set; linked entities in results exist in the graph.
+    pitfalls: Expansion drift (adding loosely related entities); stale knowledge panels.
+    depends_on: [entity_linking, graph_analytics]
+    match: ['semantic search', 'entity (search|retrieval|ranking|summari[sz]ation)', 'search engine', 'exploratory search', 'query expansion', 'information retrieval', '\bseo\b', 'knowledge panel', 'document retrieval', 'dense retrieval', 'faceted (search|browsing)']
+    techniques:
+      - {id: entity_retrieval, name: 'Entity retrieval & ranking', match: ['entity (search|retrieval|ranking)']}
+      - {id: query_expansion, name: 'KG-based query expansion', match: ['query expansion', 'expansion']}
+      - {id: seo_knowledge_panels, name: 'SEO & knowledge panels', match: ['\bseo\b', 'knowledge panel', 'google knowledge']}
+
+  - id: kg_enhanced_prediction
+    layer: apply
+    name: KG-enhanced prediction & NLP
+    summary: Feeding graph knowledge into ordinary predictive and NLP models — KG features or embeddings for classification, risk or outcome prediction, and knowledge-enhanced text tasks.
+    why: The most common way a KG pays off inside existing ML systems, from clinical risk to click prediction.
+    how: Link the task's entities to the graph, derive features (neighbourhood statistics, embeddings, paths) and combine them with the model's native inputs.
+    port: "Featurizer: features(entities, graph, spec) -> matrix — consumed by any downstream model"
+    implement: Features come from kg_embedding, gnn_reasoning and graph_analytics; this capability only joins and versions them (a feature-store style adapter), never retrains its own encoders.
+    test: Feature determinism and no target leakage (features computed only from facts available before the prediction time); lift vs the same model without KG features.
+    pitfalls: Leakage through facts created after the event being predicted; KG features that only proxy popularity.
+    depends_on: [kg_embedding, graph_analytics, entity_linking]
+    match: ['(risk|outcome|click|disease|property|performance|price|demand|sales|failure|survival|mortality|toxicity|sentiment|stance) prediction', 'classification', 'knowledge[- ](guided|aware|enhanced|driven) (prediction|classification|learning|model)', 'machine translation', 'sentiment', 'text summari[sz]ation', 'feature (engineering|enrichment)', 'zero-shot learning', 'image (classification|recognition|captioning)', 'visual question']
+    techniques:
+      - {id: kg_features, name: 'KG features for tabular ML', match: ['prediction', 'feature']}
+      - {id: knowledge_enhanced_nlp, name: 'Knowledge-enhanced NLP tasks', match: ['classification', 'translation', 'sentiment', 'summari']}
+      - {id: knowledge_enhanced_vision, name: 'Knowledge-enhanced vision tasks', match: ['image', 'visual', 'zero-shot learning']}
+
+  # ──────────────────────────── evaluate ────────────────────────────
+  - id: open_knowledge_graphs
+    layer: evaluate
+    name: Open & reference knowledge graphs
+    summary: Public graphs used as linking targets, background knowledge and test beds — Wikidata, DBpedia, YAGO, ConceptNet, Freebase, Hetionet, PrimeKG, Google KG.
+    why: Linking to them gives identity and context; they are also the substrate of most benchmarks.
+    how: Download dumps or query endpoints; cache subsets; pin versions for reproducibility.
+    port: "ReferenceKG: lookup(label|id) · subgraph(entities, depth) · version()"
+    implement: Adapters per graph with a local cache and pinned snapshot ids; entity_linking and benchmark loaders use these, never their own clients.
+    test: Offline tests run against cached fixtures; version pin recorded in results.
+    pitfalls: Live endpoints making tests flaky; silent changes between dump versions.
+    depends_on: []
+    match: ['wikidata', 'dbpedia', '\byago\b', 'conceptnet', 'freebase', 'hetionet', 'primekg', 'google knowledge graph', 'wikipedia', 'atomic\b', 'commonsense', 'common sense knowledge', 'open knowledge graph', 'linked open data', 'cskg', 'openalex', 'orkg|open research knowledge graph']
+    techniques:
+      - {id: wikidata, name: 'Wikidata', match: ['wikidata']}
+      - {id: dbpedia_yago, name: 'DBpedia & YAGO', match: ['dbpedia', '\byago\b']}
+      - {id: commonsense_kgs, name: 'Commonsense KGs (ConceptNet, ATOMIC)', match: ['conceptnet', 'atomic', 'commonsense', 'cskg']}
+      - {id: biomedical_kgs, name: 'Biomedical reference KGs (Hetionet, PrimeKG, SPOKE)', match: ['hetionet', 'primekg', 'spoke', 'drkg']}
+      - {id: scholarly_kgs, name: 'Scholarly KGs (ORKG, OpenAlex, MAG)', match: ['orkg', 'open research knowledge graph', 'openalex', 'microsoft academic', 'scholarly']}
+
+  - id: benchmark_datasets
+    layer: evaluate
+    name: Benchmarks & datasets
+    summary: Standard datasets and leaderboards — FB15k-237, WN18RR, CoDEx, OGB, Wikidata5M for completion; WebQSP, CWQ, LC-QuAD, QALD for QA; GraphRAG benchmarks.
+    why: Comparable numbers require the same splits, filters and protocols.
+    how: Versioned loaders with checksums, canonical splits and the protocol each benchmark expects.
+    port: "Benchmark: load(name, version) -> splits · protocol() -> evaluation settings"
+    implement: One loader registry; Hugging Face datasets / PyKEEN / OGB as adapters; every capability's benchmark tier draws from here.
+    test: Checksums match; split sizes equal published numbers; no entity overlap where the protocol forbids it.
+    pitfalls: Using leaky FB15k/WN18; mixing filtered/unfiltered results from papers.
+    depends_on: [evaluation_metrics]
+    match: ['benchmark', 'dataset', 'leaderboard', '(?-i:FB15k|WN18|CoDEx|YAGO3-10|Wikidata5M|WebQSP|CWQ|MetaQA|LC-QuAD|QALD|GrailQA|HotpotQA)', '\bogb\b', 'open graph benchmark', 'shared task', 'challenge']
+    techniques:
+      - {id: completion_benchmarks, name: 'Completion benchmarks (FB15k-237, WN18RR, CoDEx, OGB)', match: ['(?-i:FB15k|WN18|CoDEx|YAGO3-10|Wikidata5M)', '\bogb\b', 'open graph benchmark', 'link prediction benchmark']}
+      - {id: kgqa_benchmarks, name: 'KGQA benchmarks (WebQSP, CWQ, LC-QuAD, QALD)', match: ['(?-i:WebQSP|CWQ|MetaQA|LC-QuAD|QALD|GrailQA)', 'question answering benchmark']}
+      - {id: graphrag_benchmarks, name: 'GraphRAG / RAG benchmarks', match: ['(graph ?rag|rag) benchmark', 'benchmark.*(graph ?rag|rag)']}
+      - {id: construction_benchmarks, name: 'Construction / extraction benchmarks', match: ['(construction|extraction) benchmark', 'text2kg', 'docred', 'webnlg']}
+
+  - id: evaluation_metrics
+    layer: evaluate
+    name: Evaluation metrics & methodology
+    summary: The shared metric library — ranking (filtered MRR, Hits@k), extraction F1, ER cluster metrics, QA accuracy, RAG faithfulness, quality dimensions, cost.
+    why: Every capability's test contract depends on metrics computed one way, everywhere.
+    how: Pure functions over predictions and gold data; statistical tests and confidence intervals; cost/latency always reported next to quality.
+    port: "Metric: compute(predictions, gold) -> value(with CI) · registered by name"
+    implement: Native, dependency-light, fully unit-tested; LLM-as-judge metrics as clearly labelled variants via the model gateway.
+    test: Each metric matches hand-computed values on tiny cases; edge cases (empty, ties) defined.
+    pitfalls: Ties inflating ranks; reporting a cost reduction without a fidelity control.
+    depends_on: []
+    match: ['evaluation (metric|framework|methodology|of)', '\bmetrics\b', '\bmetric\b(?! learning)', 'llm-as-(a-)?judge', 'faithfulness', 'ragas', 'reproducib', 'comparative (study|evaluation)', 'empirical (study|evaluation)', 'rank-based evaluation', 'mean reciprocal rank']
+    techniques:
+      - {id: ranking_metrics, name: 'Ranking metrics (MRR, Hits@k)', match: ['\bmrr\b', 'hits@', 'ranking metric', 'rank-based (evaluation|metric)', 'mean reciprocal rank', '\bmean rank\b']}
+      - {id: rag_evaluation, name: 'RAG / LLM-as-judge evaluation', match: ['llm-as-(a-)?judge', 'faithfulness', 'ragas', 'rag evaluation']}
+      - {id: reproducibility, name: 'Reproducibility & comparative studies', match: ['reproducib', 'comparative', 'empirical study', 'replication']}
+      - {id: kg_quality_metrics, name: 'Knowledge graph quality and construction metrics', match: ['knowledge graph quality', 'kg quality', 'quality assessment of knowledge graph', 'completeness and correctness']}
+
+  # ───────────────────────────── govern ─────────────────────────────
+  - id: semantic_layer_governance
+    layer: govern
+    name: Semantic layer, enterprise KG & governance
+    summary: Using an ontology-backed graph as the enterprise semantic layer — data catalogues, master data, customer 360, data products and governance.
+    why: Where most enterprise KG spend goes in 2026; the graph becomes the shared meaning across systems and AI agents.
+    how: Business glossary → ontology; sources mapped (or virtualised) into it; lineage, ownership and policies attached to the same graph.
+    port: "SemanticLayer: register(source, mapping) · resolve(business_term) -> data · policies(entity)"
+    implement: Composition of ontology_schema + structured_mapping/virtual_kg + provenance_versioning; only catalogue/policy metadata is new (DCAT, ODRL).
+    test: Every business term resolves to mapped data with lineage; policy checks enforced on queries.
+    pitfalls: A semantic layer that is only a glossary; competing ontologies per department.
+    depends_on: [ontology_schema, structured_mapping, provenance_versioning]
+    match: ['semantic layer', 'enterprise knowledge graph', 'enterprise (ai|data)', 'data (catalog|catalogue|governance|fabric|mesh|products?)', 'master data', 'customer 360', 'metadata management', '\bdcat\b', 'palantir', 'business glossary', 'knowledge management']
+    techniques:
+      - {id: semantic_layer, name: 'Ontology-backed semantic layer', match: ['semantic layer', 'palantir', 'ontology-backed']}
+      - {id: data_catalogue, name: 'Data catalogues & metadata (DCAT)', match: ['data catalog', 'metadata', '\bdcat\b']}
+      - {id: master_data_360, name: 'Master data & customer 360', match: ['master data', 'customer 360', '360']}
+      - {id: data_governance, name: 'Data governance & policies', match: ['governance', 'polic(y|ies)', 'compliance']}
+
+  - id: privacy_federation
+    layer: govern
+    name: Privacy, security & federated KGs
+    summary: Keeping graphs private and distributed — federated KG learning, access control, differential privacy, PII handling, decentralised graphs.
+    why: Sensitive graphs (health, finance) cannot always be centralised or fully exposed.
+    how: Train across silos without sharing triples (FedE), enforce node/edge-level access policies, redact or perturb sensitive facts.
+    port: "PrivacyGuard: redact(facts, policy) · authorise(principal, query) · federated_fit(clients, scorer)"
+    implement: Access policies applied in graph_query/agent_tool_interface; federated training wraps any TripleScorer.
+    test: Unauthorised queries return nothing sensitive; redaction is irreversible in exports; federated results within tolerance of centralised.
+    pitfalls: Inference attacks through aggregate queries; embeddings leaking private facts.
+    depends_on: [graph_query, kg_embedding]
+    match: ['federated', 'privacy', 'differential(ly)? private', 'access control', '\bpii\b', 'decentrali[sz]ed', 'blockchain', 'solid pods?', 'secure']
+    techniques:
+      - {id: federated_kg_learning, name: 'Federated KG learning', match: ['federated']}
+      - {id: access_control, name: 'Access control & policies', match: ['access control', 'authori[sz]', 'policy']}
+      - {id: privacy_preservation, name: 'Privacy preservation & PII', match: ['privacy', 'differential', '\bpii\b', 'anonymi']}
+
+  - id: human_review
+    layer: govern
+    name: Human-in-the-loop curation
+    summary: Review queues, annotation and active learning that let experts accept, correct or reject machine-proposed facts.
+    why: High-stakes graphs need a human decision on uncertain facts; reviewed decisions are also the best training data.
+    how: Route low-confidence or high-impact proposals to reviewers; record decisions as provenance; learn from them.
+    port: "ReviewQueue: propose(item, reason) · decide(item, decision, reviewer) · export(training_data)"
+    implement: One queue used by extraction, resolution, ontology learning and quality refinement — never per-capability review code.
+    test: Promotion requires a decision when policy says so; decisions are recorded with reviewer and time.
+    pitfalls: Review queues that grow forever; reviewers seeing no evidence.
+    depends_on: [provenance_versioning]
+    match: ['human-in-the-loop', 'human in the loop', 'crowdsourc', 'annotation (tool|platform|interface)', 'active learning', 'expert (review|curation)', 'manual curation', 'curat(ion|ed) by']
+    techniques:
+      - {id: active_learning, name: 'Active learning', match: ['active learning']}
+      - {id: crowdsourcing, name: 'Crowdsourcing & annotation', match: ['crowdsourc', 'annotation']}
+      - {id: review_queue, name: 'Review queues and adjudication', match: ['human-in-the-loop', 'human in the loop', 'expert review', 'adjudicat']}
+
+# ───────────── facets: tag sources, never become code paths ─────────────
+domains:
+  - {id: biomedical, name: 'Biomedical & life sciences', match: ['biomedic', 'drug', 'protein', 'gene\b|genes\b|genomic', 'molecul', 'pharma', 'disease', 'biolog', 'chemical', 'cancer', 'covid', 'umls', 'bioinformatic']}
+  - {id: healthcare, name: 'Healthcare & clinical', match: ['clinical', 'medical', 'patient', 'health', 'hospital', 'diagnos(is|tic)', 'electronic health', '\behr\b', 'nursing', 'chinese medicine|\btcm\b', 'mental']}
+  - {id: finance, name: 'Finance & insurance', match: ['financ', 'bank', 'stock', 'credit', 'insurance', 'fintech', 'invest', 'accounting', 'audit', 'money laundering', 'econom']}
+  - {id: legal, name: 'Legal & regulatory', match: ['legal', 'law\b|laws\b', 'court', 'regulat', 'compliance', 'contract', 'judicial', 'patent']}
+  - {id: cybersecurity, name: 'Cybersecurity', match: ['cyber', 'security', 'threat', 'vulnerab', 'malware', 'attack', 'intrusion', '\bcve\b', 'phishing']}
+  - {id: manufacturing, name: 'Manufacturing & industrial', match: ['manufactur', 'industr', 'equipment', 'maintenance', 'fault', 'machin(e|ing) tool', 'production line', 'assembly', 'product design', 'aerospace', 'aviation', 'aircraft', 'automotive', 'vehicle']}
+  - {id: energy, name: 'Energy, power & utilities', match: ['power (grid|system|equipment|distribution|plant)', 'electric', 'energy', 'battery', 'nuclear', 'oil', 'gas\b', 'substation', 'wind', 'solar']}
+  - {id: education, name: 'Education & learning', match: ['educat', 'teaching', 'learning path', 'course', 'student', 'curricul', 'mooc', 'tutoring', 'ideological']}
+  - {id: geospatial, name: 'Geospatial, urban & environment', match: ['geospatial', 'geographic', 'spatial', 'urban', 'city', 'remote sensing', 'climate', 'environment', 'disaster', 'flood', 'earthquake', 'geolog', 'ocean', 'water']}
+  - {id: scholarly, name: 'Scholarly & scientific discovery', match: ['scholarly', 'scientific', 'citation', 'research paper', 'academic', 'literature', 'material', 'chemistry', 'physics', 'mathemat']}
+  - {id: ecommerce, name: 'E-commerce, product & retail', match: ['e-commerce', 'ecommerce', 'product', 'retail', 'shopping', 'customer', 'marketing', 'advertis', 'seo']}
+  - {id: enterprise, name: 'Enterprise & IT operations', match: ['enterprise', 'business', 'organi[sz]ation', 'it operations', 'aiops', 'devops', 'microservice', 'cloud', 'erp', 'crm\b']}
+  - {id: software, name: 'Software & code', match: ['software', 'source code', 'codebase', 'code (knowledge|graph|review|search)', 'programming', 'api\b|apis\b', 'github', 'coding']}
+  - {id: culture_media, name: 'Culture, heritage, media & social', match: ['cultural', 'heritage', 'museum', 'histor', 'music', 'movie', 'film', 'news', 'social media', 'journalism', 'art\b|arts\b', 'library', 'archive', 'humanities', 'religio', 'literature']}
+  - {id: agriculture_food, name: 'Agriculture & food', match: ['agricult', 'crop', 'food', 'farm', 'plant disease', 'livestock', 'fisher', 'forest']}
+  - {id: government, name: 'Government & public sector', match: ['government', 'public sector', 'policy', 'smart city', 'military', 'defen[cs]e', 'emergency', 'public safety', 'police', 'crime', 'criminal']}
+  - {id: supply_chain, name: 'Supply chain & logistics', match: ['supply chain', 'logistic', 'procurement', 'transport', 'shipping', 'railway', 'traffic']}
+  - {id: construction_engineering, name: 'Construction, building & engineering design', match: ['building (information|code)', '\bbim\b', 'construction project', 'civil engineering', 'architecture design', 'mbse', 'systems engineering', 'digital twin', 'engineering design']}
+  - {id: telecom, name: 'Telecom & networks', match: ['telecom', '5g', '6g', 'network management', 'wireless', 'iot\b|internet of things']}
+
+modalities:
+  - {id: text, name: 'Text & documents', match: ['text', 'document', 'corpus', 'literature', 'news', 'article', 'report', 'pdf', 'natural language']}
+  - {id: tabular, name: 'Tables & relational data', match: ['table', 'tabular', 'relational (data|database)', 'csv', 'spreadsheet', '\bsql\b', 'database']}
+  - {id: code, name: 'Source code', match: ['source code', 'codebase', 'code graph', 'programming', 'repositor']}
+  - {id: visual, name: 'Images & video', match: ['image', 'visual', 'video', 'vision', 'scene', 'multimodal', 'multi-modal', 'photo']}
+  - {id: conversation, name: 'Conversations & interactions', match: ['conversation', 'dialog', 'chat', 'utterance', 'interaction']}
+  - {id: sensor_timeseries, name: 'Sensors & time series', match: ['sensor', 'time series', 'iot\b', 'telemetry', 'signal']}
+  - {id: audio_speech, name: 'Audio & speech', match: ['audio', 'speech', 'spoken', 'podcast']}
+
+genres:
+  - {id: survey, name: 'Survey / review', match: ['survey', 'review\b', 'overview', 'state of the art', 'systematic literature', 'roadmap', 'perspective', 'landscape']}
+  - {id: tutorial, name: 'Tutorial / course / explainer', match: ['tutorial', 'course', 'how to', 'guide\b', 'introduction', 'explained', 'what is', 'what are', 'beginner', 'step-by-step', 'hands-on', 'crash course', 'primer', 'lesson', 'workshop']}
+  - {id: opinion, name: 'Opinion / position', match: ['why ', 'position paper', 'manifesto', 'the case for', 'myth', 'future of', 'hype', 'should you', 'vs\.? ', 'versus', 'is dead', 'harder than']}
+  - {id: case_study, name: 'Case study / deployment', match: ['case study', 'in production', 'lessons learned', 'deploy', 'at scale', 'experience', 'customer story', 'roi\b']}
+  - {id: tool_release, name: 'Tool / library release', match: ['show hn', 'introducing', 'open-?source', 'released', 'library', 'toolkit', 'framework for', '\bsdk\b', 'launch']}
+  - {id: event_news, name: 'Event / news', match: ['conference', 'summit', 'webinar', 'meetup', 'announce', 'funding', 'raises', 'acquires', 'keynote', 'call for papers', 'symposium', 'proceedings', 'workshop on', 'international (conference|workshop)']}
+  - {id: bibliometric_map, name: 'Bibliometric "knowledge map" (not a KG technique)', match: ['citespace', 'bibliometric', 'vosviewer', 'scientometric', 'hot ?spots?', 'research (trends|frontiers|status|progress)', 'visual(i[sz]ation|ized)? analysis', 'mapping knowledge domain', 'knowledge map(ping)?\b']}
+
+paradigms:
+  - {id: llm, name: 'Large language models', match: ['large language', '\bllms?\b', '\bgpt', 'chatgpt', 'generative ai', '\bgenai\b', 'claude', 'gemini', 'openai', 'prompt', 'llama', 'qwen', 'mistral', 'deepseek']}
+  - {id: gnn, name: 'Graph neural networks', match: ['graph neural', '\bgnns?\b', 'graph convolution', '\bgcns?\b', 'graph attention', 'message passing', 'graph transformer']}
+  - {id: embedding, name: 'Embeddings / representation learning', match: ['embedding', 'representation learning', '(?-i:TransE|RotatE|ComplEx|DistMult)']}
+  - {id: deep_learning, name: 'Deep learning (non-graph)', match: ['deep learning', 'neural network', '\bbert\b', 'transformer', 'lstm', '\bcnn\b', 'convolutional', 'attention']}
+  - {id: symbolic, name: 'Symbolic & logic', match: ['ontolog', '\blogic', '\brules?\b', 'reasoner', '\bowl\b', 'sparql', 'description logic', 'symbolic', 'datalog', 'semantic web']}
+  - {id: statistical_ml, name: 'Classical ML & statistics', match: ['machine learning', '\bsvm\b', 'random forest', 'bayesian', 'probabilistic', 'statistical', 'gradient boost', 'xgboost', 'markov']}
+  - {id: reinforcement_learning, name: 'Reinforcement learning', match: ['reinforcement learning']}
+  - {id: agentic, name: 'Agents & agentic systems', match: ['\bagents?\b', 'agentic', 'multi-agent', '\bmcp\b']}
+
+# ───────────── concept primer for newcomers ─────────────
+concepts:
+  - {term: Knowledge graph, capability: graph_data_model, definition: "A graph of entities (nodes) and typed relationships (edges) whose meaning is fixed by a schema or ontology, so facts can be queried, combined and reasoned over."}
+  - {term: Triple, capability: graph_data_model, definition: "The atomic fact: (subject, predicate, object), e.g. (Aspirin, treats, Headache). RDF graphs are sets of triples; quads add the graph the fact belongs to."}
+  - {term: Property graph vs RDF, capability: graph_data_model, definition: "Property graphs (Neo4j, Memgraph) put key–value properties on nodes and edges; RDF identifies everything with IRIs and states facts about facts via RDF-star or reification. Both describe the same knowledge."}
+  - {term: Ontology, capability: ontology_schema, definition: "The formal vocabulary — classes, properties, hierarchies and constraints — that says what kinds of things and relations exist, so data from different sources means the same thing."}
+  - {term: Entity resolution, capability: entity_resolution, definition: "Deciding that several records or mentions are the same real-world thing and merging them into one node. The main defence against duplicated, fragmented graphs."}
+  - {term: Entity linking, capability: entity_linking, definition: "Connecting a mention in text to an existing entity in a reference graph such as Wikidata — or deciding none fits."}
+  - {term: Provenance, capability: provenance_versioning, definition: "The record of where a fact came from (document, span, extractor, time) and how it was derived — what makes a graph auditable."}
+  - {term: Validation (SHACL), capability: validation_constraints, definition: "Machine-checkable shapes that facts must satisfy (required properties, datatypes, cardinalities) before they are trusted."}
+  - {term: Reasoning, capability: symbolic_reasoning, definition: "Deriving facts that were never stated — by logic (rules, ontologies) or by learned models that predict missing links."}
+  - {term: Knowledge graph embedding, capability: kg_embedding, definition: "Vectors for entities and relations trained so that true triples score higher than false ones; used to predict missing facts and measure similarity."}
+  - {term: Link prediction, capability: link_prediction, definition: "Ranking candidate answers to (head, relation, ?) to fill gaps in an incomplete graph, evaluated with filtered MRR and Hits@k."}
+  - {term: GraphRAG, capability: graphrag, definition: "Retrieval-augmented generation that retrieves entities, paths or community summaries from a graph to ground an LLM's answer, rather than only text chunks."}
+  - {term: Text-to-query, capability: kgqa, definition: "Translating a natural-language question into SPARQL or Cypher so the answer comes from exact graph facts."}
+  - {term: Agent memory, capability: agent_memory, definition: "A graph that an AI agent writes its experiences into and reads back later, with time-stamped facts that can be invalidated rather than overwritten."}
+  - {term: Semantic layer, capability: semantic_layer_governance, definition: "An ontology-backed graph that gives every system and AI agent in an organisation the same business meaning for its data."}

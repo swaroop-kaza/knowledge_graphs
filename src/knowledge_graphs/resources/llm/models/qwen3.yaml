@@ -1,0 +1,23 @@
+family: qwen3
+description: >
+  Qwen3 hybrid-thinking models. Thinking is switched off so the reply is just the
+  answer: the `/no_think` soft switch for chat APIs, `think: false` for Ollama,
+  `enable_thinking: false` in the chat template for MLX/Transformers.
+match: ['qwen-?3']
+priority: 10
+system_role: true
+thinking:
+  user_suffix: " /no_think"
+  strip: ['<think>.*?</think>']
+sampling:                        # Qwen's recommendation for non-thinking mode
+  temperature: 0.7
+  top_p: 0.8
+  top_k: 20
+  min_p: 0.0
+providers:
+  ollama:
+    fixed: {think: false}
+  mlx:
+    chat_template_kwargs: {enable_thinking: false}
+  transformers:
+    chat_template_kwargs: {enable_thinking: false}

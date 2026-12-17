@@ -1,0 +1,10 @@
+family: qwen2_5
+description: Qwen2.5 instruct models (no thinking mode).
+match: ['qwen-?2\.5']
+priority: 10
+system_role: true
+sampling:                        # generation_config.json defaults
+  temperature: 0.7
+  top_p: 0.8
+  top_k: 20
+  repeat_penalty: 1.05

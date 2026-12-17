@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 260" width="100%" role="img" aria-labelledby="title desc">
+  <title id="title">The intake loop: new research becomes work</title>
+  <desc id="desc">Six steps that repeat with every new appendix: add the research, rebuild the catalog with make research, read the intake report, extend the taxonomy only when needed, implement a variant, and commit the catalog, which becomes the baseline the next intake is compared with.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#57606a"/>
+    </marker>
+  </defs>
+  <g font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif">
+    <rect x="0" y="0" width="960" height="260" rx="12" fill="#ffffff"/>
+    <text x="15" y="30" font-size="15" font-weight="700" fill="#1f2328">The intake loop: new research becomes work</text>
+    <rect x="15.0" y="46" width="143.3" height="154" rx="8" fill="#ffffff" stroke="#8c959f" stroke-width="1.2"/>
+    <text x="25.0" y="66" font-size="12" font-weight="700" fill="#0b5cad">1</text>
+    <text x="25.0" y="86" font-size="13" font-weight="700" fill="#1f2328">Add the</text>
+    <text x="25.0" y="103" font-size="13" font-weight="700" fill="#1f2328">research</text>
+    <text x="25.0" y="124" font-size="11" fill="#0b5cad" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">research/*.docx</text>
+    <text x="25.0" y="146" font-size="12" fill="#57606a">a new appendix</text>
+    <text x="25.0" y="162" font-size="12" fill="#57606a">in the same</text>
+    <text x="25.0" y="178" font-size="12" fill="#57606a">shape</text>
+    <line x1="159.3" y1="82" x2="170.3" y2="82" stroke="#57606a" stroke-width="1.5" marker-end="url(#arrow)"/>
+    <rect x="172.3" y="46" width="143.3" height="154" rx="8" fill="#ffffff" stroke="#8c959f" stroke-width="1.2"/>
+    <text x="182.3" y="66" font-size="12" font-weight="700" fill="#0b5cad">2</text>
+    <text x="182.3" y="86" font-size="13" font-weight="700" fill="#1f2328">Rebuild</text>
+    <text x="182.3" y="124" font-size="11" fill="#0b5cad" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">make research</text>
+    <text x="182.3" y="146" font-size="12" fill="#57606a">parse, merge,</text>
+    <text x="182.3" y="162" font-size="12" fill="#57606a">classify, compare</text>
+    <text x="182.3" y="178" font-size="12" fill="#57606a">with the commit</text>
+    <line x1="316.7" y1="82" x2="327.7" y2="82" stroke="#57606a" stroke-width="1.5" marker-end="url(#arrow)"/>
+    <rect x="329.7" y="46" width="143.3" height="154" rx="8" fill="#ffffff" stroke="#8c959f" stroke-width="1.2"/>
+    <text x="339.7" y="66" font-size="12" font-weight="700" fill="#0b5cad">3</text>
+    <text x="339.7" y="86" font-size="13" font-weight="700" fill="#1f2328">Read the</text>
+    <text x="339.7" y="103" font-size="13" font-weight="700" fill="#1f2328">report</text>
+    <text x="339.7" y="124" font-size="11" fill="#0b5cad" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">intake_report.md</text>
+    <text x="339.7" y="146" font-size="12" fill="#57606a">new sources per</text>
+    <text x="339.7" y="162" font-size="12" fill="#57606a">capability, terms</text>
+    <text x="339.7" y="178" font-size="12" fill="#57606a">that fit nothing</text>
+    <line x1="474.0" y1="82" x2="485.0" y2="82" stroke="#57606a" stroke-width="1.5" marker-end="url(#arrow)"/>
+    <rect x="487.0" y="46" width="143.3" height="154" rx="8" fill="#ffffff" stroke="#8c959f" stroke-width="1.2"/>
+    <text x="497.0" y="66" font-size="12" font-weight="700" fill="#0b5cad">4</text>
+    <text x="497.0" y="86" font-size="13" font-weight="700" fill="#1f2328">Extend the</text>
+    <text x="497.0" y="103" font-size="13" font-weight="700" fill="#1f2328">taxonomy</text>
+    <text x="497.0" y="124" font-size="11" fill="#0b5cad" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">taxonomy.yaml</text>
+    <text x="497.0" y="146" font-size="12" fill="#57606a">rarely, by a</text>
+    <text x="497.0" y="162" font-size="12" fill="#57606a">person; never</text>
+    <text x="497.0" y="178" font-size="12" fill="#57606a">automatically</text>
+    <line x1="631.3" y1="82" x2="642.3" y2="82" stroke="#57606a" stroke-width="1.5" marker-end="url(#arrow)"/>
+    <rect x="644.3" y="46" width="143.3" height="154" rx="8" fill="#ffffff" stroke="#8c959f" stroke-width="1.2"/>
+    <text x="654.3" y="66" font-size="12" font-weight="700" fill="#0b5cad">5</text>
+    <text x="654.3" y="86" font-size="13" font-weight="700" fill="#1f2328">Implement</text>
+    <text x="654.3" y="124" font-size="11" fill="#0b5cad" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">@variant(...)</text>
+    <text x="654.3" y="146" font-size="12" fill="#57606a">a new variant,</text>
+    <text x="654.3" y="162" font-size="12" fill="#57606a">a pitfall test</text>
+    <text x="654.3" y="178" font-size="12" fill="#57606a">or an adapter</text>
+    <line x1="788.7" y1="82" x2="799.7" y2="82" stroke="#57606a" stroke-width="1.5" marker-end="url(#arrow)"/>
+    <rect x="801.7" y="46" width="143.3" height="154" rx="8" fill="#ffffff" stroke="#8c959f" stroke-width="1.2"/>
+    <text x="811.7" y="66" font-size="12" font-weight="700" fill="#0b5cad">6</text>
+    <text x="811.7" y="86" font-size="13" font-weight="700" fill="#1f2328">Commit the</text>
+    <text x="811.7" y="103" font-size="13" font-weight="700" fill="#1f2328">catalog</text>
+    <text x="811.7" y="124" font-size="11" fill="#0b5cad" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">catalog/generated/</text>
+    <text x="811.7" y="146" font-size="12" fill="#57606a">with the code;</text>
+    <text x="811.7" y="162" font-size="12" fill="#57606a">it becomes the</text>
+    <text x="811.7" y="178" font-size="12" fill="#57606a">next baseline</text>
+    <path d="M873.3 201 V222 H86.7 V205" stroke="#57606a" stroke-width="1.5" fill="none" stroke-dasharray="5 4" marker-end="url(#arrow)"/>
+    <rect x="326.8" y="213" width="306.4" height="18" fill="#ffffff"/>
+    <text x="480.0" y="226" font-size="12" fill="#57606a" text-anchor="middle">the next intake is compared with this commit</text>
+  </g>
+</svg>

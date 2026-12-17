@@ -1,0 +1,38 @@
+# Any provider in src/knowledge_graphs/resources/llm/providers works here (ollama, mlx, openai,
+# anthropic, gemini, vllm, ...). Prompts come from resources/llm/prompts/entity_label/<family>.yaml;
+# `sampling` overrides the prompt's own temperature/top_p/top_k/max_tokens for this run.
+llm:
+  provider: ollama
+  base_url: http://localhost:11434
+  model: qwen3:1.7b-q4_K_M
+  sampling: {}
+
+label_proposal:
+  allowed_label_count: 8
+  seed_labels:
+    - Person
+    - Organization
+    - System
+    - Incident
+    - Date
+    - ErrorCode
+  include_patterns: []
+  exclude_patterns:
+    - "^(thing|object|data|text|other|unknown)$"
+  min_confidence: 0.2
+  auto_approve: true
+
+review:
+  approved_labels: []
+  rejected_labels: []
+
+gliner:
+  model_name: gliner-community/gliner_small-v2.5
+  threshold: 0.5
+  flat_ner: true
+  labels: []
+  schema_version: v1
+
+compare_regex: true
+compare_gazetteer: true
+compare_llm_graph: true

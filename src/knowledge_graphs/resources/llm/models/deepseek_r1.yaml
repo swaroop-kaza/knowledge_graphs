@@ -1,0 +1,17 @@
+family: deepseek_r1
+description: >
+  DeepSeek-R1 and its distills. DeepSeek advises no system prompt (instructions go
+  in the user turn), temperature 0.5-0.7, and the model always reasons first, so
+  the reasoning is stripped, the answer is read from the last line, and there must
+  be room for the reasoning tokens.
+match: ['deepseek-?r1', 'deepseek-reasoner']
+priority: 20                     # R1-Distill-Qwen ids also contain "qwen"
+system_role: false
+answer_line: last
+thinking:
+  strip: ['<think>.*?</think>']
+sampling:
+  temperature: 0.6
+  top_p: 0.95
+force:
+  max_tokens: 2048

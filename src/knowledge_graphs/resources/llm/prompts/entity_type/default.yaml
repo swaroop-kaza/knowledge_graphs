@@ -1,0 +1,27 @@
+task: entity_type
+version: "1"
+description: The one entity type of a mention in its text, or NONE if it is none of the listed types.
+inputs: [text, mention, entity_types]
+output:
+  kind: label
+  choices: entity_types
+  none: NONE
+sampling:
+  temperature: 0.0
+  max_tokens: 16
+messages:
+  - role: system
+    content: |
+      You classify entity mentions for a knowledge graph.
+      Reply with exactly one entity type from the list, or {none}. Write nothing else.
+  - role: user
+    content: |
+      Text:
+      {text}
+
+      Mention: {mention}
+
+      Entity types:
+      {entity_types}
+
+      Which one entity type is "{mention}" in this text? Reply {none} if it is none of them.

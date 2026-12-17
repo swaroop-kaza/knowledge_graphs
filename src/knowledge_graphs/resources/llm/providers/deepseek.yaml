@@ -1,0 +1,15 @@
+provider: deepseek
+implementation: openai_chat
+description: DeepSeek API (OpenAI-compatible). No top_k or seed.
+connection:
+  base_url: https://api.deepseek.com
+  api_key_env: DEEPSEEK_API_KEY
+parameters:
+  temperature: temperature
+  top_p: top_p
+  max_tokens: max_tokens
+  stop: stop
+  presence_penalty: presence_penalty
+  frequency_penalty: frequency_penalty
+fixed:
+  stream: false

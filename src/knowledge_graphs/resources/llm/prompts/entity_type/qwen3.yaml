@@ -1,0 +1,52 @@
+extends: default
+description: >
+  Few-shot version for small Qwen3 models: worked examples for a team (Organization) and a service
+  (System), the two types a 1.7B model confuses most.
+messages:
+  - role: system
+    content: |
+      You classify entity mentions for a knowledge graph.
+      Reply with exactly one entity type from the list, or {none}. Write nothing else.
+  - role: user
+    content: |
+      Text:
+      The Data Team moved the billing service to Frankfurt after Omar Ali approved it.
+
+      Mention: Data Team
+
+      Entity types:
+      - Person
+      - Organization
+      - System
+      - Location
+
+      Which one entity type is "Data Team" in this text?
+  - role: assistant
+    content: Organization
+  - role: user
+    content: |
+      Text:
+      The Data Team moved the billing service to Frankfurt after Omar Ali approved it.
+
+      Mention: billing service
+
+      Entity types:
+      - Person
+      - Organization
+      - System
+      - Location
+
+      Which one entity type is "billing service" in this text?
+  - role: assistant
+    content: System
+  - role: user
+    content: |
+      Text:
+      {text}
+
+      Mention: {mention}
+
+      Entity types:
+      {entity_types}
+
+      Which one entity type is "{mention}" in this text? Teams, companies and departments are organizations, not persons.

@@ -1,0 +1,5 @@
+family: phi
+description: Microsoft Phi-3/Phi-4 instruct models.
+match: ['phi-?[34]']
+priority: 10
+system_role: true

@@ -1,0 +1,29 @@
+task: relation_statement
+version: "1"
+description: >
+  The one statement "<subject> <TYPE> <object>" the text makes about two entities,
+  chosen from every type in both directions, or NONE. Writing the direction into each
+  choice is what small models need: on qwen3:1.7b it typed 4/4 test pairs correctly,
+  direction included, where the directed relation_type question got 3/6.
+inputs: [text, statements]
+output:
+  kind: label
+  choices: statements
+  none: NONE
+sampling:
+  temperature: 0.0
+  max_tokens: 32
+messages:
+  - role: system
+    content: |
+      You check statements against a text for a knowledge graph.
+      Reply with exactly one statement from the list, copied as written, or {none}. Write nothing else.
+  - role: user
+    content: |
+      Text:
+      {text}
+
+      Statements:
+      {statements}
+
+      Which one statement does the text say is true? Reply {none} if the text says none of them.

@@ -1,0 +1,230 @@
+<!-- nav -->
+
+[Home](../README.md) · [Findings](../catalog/generated/findings.md) · [Concepts & techniques](../catalog/generated/landscape.md) · [Sources](../catalog/generated/sources.md) · **[Plan](../catalog/generated/plan.md)** · [Guide](README.md)
+
+<!-- /nav -->
+
+# Improvement plan: what to fix, improve and build next
+
+The plan for the next stage of the library, written on 2026-12-16 after the earlier benchmarks were removed. Every item says why (the evidence), what changes, and how we will know it is done.
+
+| Phase | Goal | State on 2026-12-17 |
+|---|---|---|
+| [0](#phase-0-remove-duplicated-code) | remove the duplicated code, so every later change has one place to go | done: all 14 items, and `make quality` now fails on a new copy |
+| [1](#phase-1-improve-what-is-implemented) | improve each implemented capability, each change judged by a benchmark | under way: the harness and the first baseline (`c2_entities`) are done |
+| [2](#phase-2-build-next) | build new capabilities, in the catalog's order | not started |
+
+- **Measuring:** [benchmarks.md](benchmarks.md) is the matching plan for measuring the results.
+- **Not a result:** nothing on this page is a measured conclusion about this repository.
+
+- [How this plan was made](#how-this-plan-was-made)
+- [Phase 0: remove duplicated code](#phase-0-remove-duplicated-code)
+- [Phase 1: improve what is implemented](#phase-1-improve-what-is-implemented)
+- [Phase 2: build next](#phase-2-build-next)
+- [Decisions for you](#decisions-for-you)
+- [Sources](#sources)
+
+## How this plan was made
+
+| Input | What it gave |
+|---|---|
+| An audit of the code | a structural clone scan of all 694 functions with six or more statements (identifiers and literals ignored), a scan for six-line blocks copied between files, and a read of every capability package. Every copy it found is in Phase 0 |
+| Your research collection (`catalog/`) | for each of the 52 capabilities: the techniques done and missing, the pitfalls the research warns about, the number of sources, the trend and the build order (`make next`) |
+| A survey of 2025–2026 work | papers, shared tasks and benchmarks for each implemented area, listed under [Sources](#sources). Numbers a vendor reports about its own product are marked as such |
+
+Today the library has 87 implementations in 23 of the 52 capabilities, covering 45 of the 196 techniques in the taxonomy ([techniques.md](techniques.md) has the live list).
+
+## Phase 0: remove duplicated code
+
+- **First:** so every later improvement has exactly one place to change.
+- **Behaviour stays the same:** the existing tests (874 fast, 13 real) must pass unchanged.
+
+| # | What is duplicated | Where | The one owner after the fix | Done when |
+|---|---|---|---|---|
+| D1 | Scoring entity pairs with an embedding model or a cross-encoder is implemented twice, each with its own model loading | the registered `embedding_resolver` and `cross_encoder_resolver` in `entity_resolution/neural_matching.py`, and `EmbeddingIdentityProvider` and `CrossEncoderIdentityProvider` in `entity_resolution/identity.py`, which the publishing runtime uses | the registered resolvers; the identity ensemble calls them | `identity.py` loads no model of its own |
+| D2 | GLiNER entity extraction exists twice, and GLiNER is loaded in two ways | the registered `gliner_entity_extractor` (`entity_extraction/gliner.py`) and `GlinerMentionDetector` (`entity_extraction/mentions.py`); `relation_extraction/model_relations.py` calls `GLiNER.from_pretrained` itself instead of `load_gliner` | one GLiNER backend in `gliner.py`; the extractor and the mention detector are two roles over it | one `GLiNER.from_pretrained` call in the library |
+| D3 | Foreign-key inference is written twice (structurally identical) | `_foreign_keys` in `construction_pipeline/profiling.py` and `infer_foreign_keys` in `ontology_learning/schema_proposal.py` | one function in `structured_mapping` | the clone scan no longer reports it |
+| D4 | Three Neo4j clients copy the same session and transaction code (six to eight shared blocks each) | `graph_storage/ingestion.py`, `graphrag/vector_store.py`, `evaluation_metrics/neo4j_workload_backend.py` | `runtime/neo4j.py`, which already opens the driver, also owns sessions, retries and draining results | the block scan finds no shared blocks among the three |
+| D5 | The Wikidata and DBpedia linkers have the same `resolve` method | `entity_linking/linking.py` | one base linker; each knowledge base supplies only its candidate lookup | one `resolve` in the module |
+| D6 | The Neo4j and Ladybug ingestion adapters have the same `write_property_graph` | `graph_storage/ingestion.py` | a shared base adapter | one `write_property_graph` |
+| D7 | SHACL shapes are built in three places | `structured_mapping/schema_projections.py`, `ontology_schema/structured_ontology.py`, `ontology_schema/unstructured_governance.py` | one shape builder that takes the resolved schema | one builder; a test shows the old three outputs are reproduced |
+| D8 | Intended-use case models are partly copied | `evaluation_metrics/graph_bound_suite.py` and `evaluation_metrics/intended_use_metrics.py` (six shared blocks) | `intended_use_metrics.py` | no shared blocks |
+| D9 | The orphan rate and the duplicate-node rate are computed twice | `evaluation_metrics/schema_quality.py` and `evaluation_metrics/modelling_correctness.py` | `schema_quality.py` | one implementation of each rate |
+| D10 | Two modules call `urllib` directly although `common/http.py` is the one HTTP client | `entity_linking/linking.py`, `document_ingestion/enterprise.py` | `common/http.py`, extended with a plain text or bytes fetch | no `urlopen` outside `common/http.py` |
+| D11 | "Hash this canonical JSON" is written in several ways | `provenance_versioning/manifests.py`, `ontology_schema/unstructured_governance.py`, `evaluation_metrics/graph_bound_suite.py`, `construction_pipeline/unstructured_runtime.py` | one helper beside `stable_id` in `domain/models.py` | one helper |
+| D12 | Two public names for one operation | `construct_kg` is documented as a "backward-compatible alias" of `convert` in `construction_pipeline/api.py`; nothing has been published, so there is nothing to stay compatible with | one name (see [Decisions for you](#decisions-for-you)) | one public function |
+| D13 | Code the registry does not know about, so the documentation says it is missing | `capabilities/ontology_schema/` forms OWL and SHACL from a modelling policy, but no variant is registered, so the `ontology_schema` capability shows 0 of 6 techniques done | register its techniques as variants | `ontology_schema` appears in [techniques.md](techniques.md) |
+| D14 | Two different measures share the name "coverage" | `evaluation_metrics/coverage_metrics.py` counts unique entities and relations; `evaluation_metrics/extraction_coverage.py` measures how much of a source the graph captured | rename the first after what it counts | the names say what each measures |
+
+- **The phase ends** by adding the two scans used for this audit to `make quality` as `scripts/check_duplication.py`, so a new copy fails the build.
+- **Deliberate exceptions**, if any, are listed in the script with a reason.
+
+### Phase 0 result (2026-12-17)
+
+- **All fourteen items are fixed.**
+- **The guard:** `scripts/check_duplication.py` runs in `make quality` and in CI, and finds no structural clones and no copied blocks outside its `ALLOWED` list.
+
+| # | Where the one copy now lives |
+|---|---|
+| D1 | `neural_matching.py`; the identity providers in `identity.py` call the registered resolvers, and pair models load only through `runtime/model_contracts.py` |
+| D2 | `load_gliner` in `entity_extraction/gliner.py`, the one `GLiNER.from_pretrained` call; the extractor, the mention detector and GLiREL load through it |
+| D3 | `infer_foreign_keys` in `structured_mapping/key_inference.py` |
+| D4 | `Neo4jConnection` and `consume` in `runtime/neo4j.py` |
+| D5 | `_KnowledgeBaseLinker.resolve` in `entity_linking/linking.py`; Wikidata and DBpedia supply only their candidate lookup |
+| D6 | `_PropertyGraphStoreAdapter.write_property_graph` in `graph_storage/ingestion.py` |
+| D7 | `domain/shapes.py`: `NodeShape`, `PropertyShape` and `shapes_turtle`. The schema, ontology and governance builders describe their shapes with it. `tests/test_shacl_shapes.py` checks that all 29 shape graphs the old builders made are reproduced (graph isomorphism) |
+| D8 | the `*Targets` models in `intended_use_metrics.py`; the graph-bound suite reuses them, and `WorkloadFamilyRecorder` is the one family recorder for both workload backends |
+| D9 | `orphan_rate` and `duplicate_rate` in `schema_quality.py`. The second copies were in `construction_metrics.py`, `validation_metrics.py`, `quality_gates.py` and `construction_pipeline/profiling.py`, not in `modelling_correctness.py` |
+| D10 | `common/http.py`; nothing else calls `urlopen` |
+| D11 | `canonical_sha256` in `domain/models.py` |
+| D12 | `construct_kg`; `convert` is gone |
+| D13 | `structured_ontology_proposal`, registered in `ontology_schema/structured_ontology.py` and shown in notebook 02 |
+| D14 | `evaluation_metrics/batch_completeness.py` (`BatchCompleteness`); `extraction_coverage.py` keeps the word coverage |
+
+The scan also found copies the audit had missed. Each now has one owner:
+
+| Concern | The one owner |
+|---|---|
+| table fields shared by `StructuredTableConfig` and `TableDeclaration` | `TableModelling` |
+| column datatypes | `json_type_of` |
+| local-model settings | `ModelProviderConfig` |
+| turning scored pairs into resolution decisions | `decisions_from_pair_scores` |
+| the two identity resolvers | `coreference_clusters`, `nil_decision` and `without_identity` |
+| binary claims | `Claim.between` and `Mention.referent` |
+| LLM relation typing | `ask_statement` and `RelationAssembly.add_llm_typed_relations` |
+| connected components | `common/union_find.py` |
+
+Some behaviour changed on purpose, all of it small:
+
+- The SHACL text lists constraints in one fixed order. The shape graphs are unchanged.
+- Run manifests hash their input and configuration as canonical JSON, so those hashes differ from earlier manifests. Hashes that only changed their helper are unchanged.
+- `BatchCompleteness` reports `entity_completeness` and `relation_completeness` (formerly `entity_coverage` and `relation_coverage`).
+- A graph-bound suite with inconsistent Hits@k cutoffs is rejected when it loads, as the evaluation input already was.
+- Cross-encoder scores outside 0 to 1 pass through a sigmoid; long GLiNER mention text is chunked; linkers and web loaders raise `common.http.HTTPError`; `common/http.py` honours the declared charset.
+
+Tests changed only where an interface moved:
+
+- the calls to `convert` now use `construct_kg`, and a few imports point at the new owners;
+- `tests/test_shacl_shapes.py` is new;
+- the fast tier went from 874 to 909 tests.
+
+## Phase 1: improve what is implemented
+
+### Phase 1 progress (2026-12-17)
+
+| Step | State |
+|---|---|
+| The measurement every improvement is judged by: the paired comparison, Holm's correction and the equivalence check in `statistics.py`, dataset cards with pinned digests, and the harness behind `make bench` ([benchmarks.md](benchmarks.md#the-harness)) | done |
+| The first baseline, `c2_entities` | done; its result is in [`reports/benchmarks/`](../reports/benchmarks/README.md) |
+| Dataset cards for the other data on disk (Loghub, the W3C case, the SEC, PubMed and NYC 311 samples) | next |
+| The C1, E1, M1 and S1 baselines | after the cards |
+| The improvements below, each measured against its baseline | after the baselines |
+
+How to read the tables below:
+
+- **Every improvement** is either a fix inside an existing implementation or a new variant behind the existing port, never a second copy.
+- **"Sources"** is the number of items in your research collection on that capability, and **"trend"** how fast that research is growing (from `catalog/generated/backlog.json`).
+- **"Judged by"** names the benchmark in [benchmarks.md](benchmarks.md) that will judge it.
+
+### Construct: getting facts out of data
+
+| Capability | Today | What the research points to | Improvement | Judged by |
+|---|---|---|---|---|
+| Document ingestion (394 sources, trend 2.2) | 18 loaders. PDFs are read as plain text with pypdf, so tables, columns and reading order are lost. There is no chunking | the catalog lists chunking and multimodal ingestion as missing, and warns about "chunk boundaries cutting entity mentions in half" and "losing offsets". Layout-aware parsers (Docling, MinerU, Marker) recover tables and reading order; independent comparisons disagree on which is best, and vendor-run numbers differ from third-party ones | (1) a layout-aware PDF variant (Docling, MIT licence) that keeps a map from every character back to its page and box; (2) a `chunking` technique that splits on sections and sentences, never inside a mention, and keeps offsets | C2 |
+| Entity extraction (237 sources) | regex, gazetteer, spaCy, a BERT NER model and GLiNER small v2.5 | the catalog lists fine-grained entity typing and nested NER as missing. GLiNER2 (EMNLP 2025 demo) unifies entities, classification and structured extraction in one small CPU-friendly model, with zero-shot CrossNER F1 0.590 against 0.599 for GPT-4o in its own paper | GLiNER2 as a variant behind the same port; nested spans (GLiNER can return overlapping spans); a typing step that maps mentions onto the governed ontology's classes | C2, M1 |
+| Relation extraction (803 sources) | REBEL, GLiNER RelEx, OpenIE, dependency patterns, and GLiNER mentions typed by an LLM | the catalog warns that "may cause" becomes "causes" when negation and modality are dropped, and that OpenIE phrases get promoted into the schema. GLiREL only classifies relations between given mentions | (1) record negation, modality and hedging on every claim and refuse to promote hedged claims as plain facts; (2) GLiREL as a relation classifier over mentions the entity step already found; (3) cross-sentence relations, which need the coreference work below | C2 |
+| LLM-based construction (1,064 sources, trend 9.8) | `llm_graph_extractor`, built only from single-answer prompts: a `next_entity` call per sentence until NONE, then a `relation_statement` call per pair of mentions in a sentence | the catalog warns about triples with no supporting span, schema drift between chunks and duplicate entities. Extract–Define–Canonicalize (EMNLP 2024) extracts openly, then maps each relation onto the schema. Text2KGBench scores ontology conformance and three hallucination rates. Recent studies find that forcing small models to fill a JSON schema makes their answers worse, which supports the single-answer design | (1) a canonicalisation step: each extracted relation is matched against the schema's relation definitions by embedding retrieval, then confirmed with one yes/no prompt; unmatched relations are kept apart, never promoted; (2) validation in the loop: SHACL violations go back to the model once as a correction prompt; (3) count calls per sentence and cap them, because the per-sentence loop grows with sentences times entities | C2, M1 |
+| Structured mapping (226 sources) | 12 implementations: direct, semantic table, CSVW, R2RML, RML, JSONPath, dotted path, JSON-LD, logs, events, HTML metadata, and a column profiler | the catalog lists multi-source integration as missing and warns about guessing node-or-property from cardinality and inventing placeholder nodes for missing foreign keys. At SemTab 2025, every participant used an LLM for table-to-KG matching | (1) an LLM-assisted column-role variant of the profiler, asked one question per column; (2) multi-source integration: join keys across sources found by the entity-resolution step, not by name equality; (3) D3 above | C1 |
+| Virtual KG (89 sources) | OBDA rewriting | the catalog's test: the same SPARQL over the materialised and the virtual graph returns identical answers | add that equivalence test; it needs a SPARQL engine from `graph_query` (Phase 2) | C1 |
+| Incremental construction (165 sources, trend 2.0) | change detection with watermarks | the catalog warns about forgetting to retract facts derived from deleted sources. Graphiti (Zep, 2025) keeps two times per fact (when it was true, when it was recorded) and invalidates contradicted facts instead of deleting them | (1) delete propagation: retracting a source retracts every fact whose only evidence it was; (2) invalidation with a timestamp instead of deletion, shared with the provenance work below | C2, G1 |
+| Construction pipeline (3,983 sources) | the evidence-first unstructured pipeline; `unstructured_pipeline.py` is 2,398 lines | the catalog warns about domain-specific forks of the pipeline | split the module by stage (load, mention, claim, resolve, validate, build) without changing behaviour, so each stage can be swapped and measured | all |
+
+### Curate: making the facts trustworthy
+
+| Capability | Today | What the research points to | Improvement | Judged by |
+|---|---|---|---|---|
+| Entity resolution (351 sources) | exact key, normalised string, alias table, RapidFuzz, embedding and cross-encoder resolvers. Candidate pairs are every pair of the same entity type, so the work grows with the square of the entities. Matches become clusters through union-find | the catalog lists blocking, probabilistic matching, KG canonicalisation and coreference as missing, and warns about transitive over-merging (A≈B and B≈C making A=C), which is exactly what union-find does. OpenSanctions Pairs (2026) reports that better pairwise matchers have stopped paying off and points at blocking, clustering and uncertainty. Splink implements the Fellegi–Sunter probabilistic model and is installed in the environment but not declared or used | (1) a blocking technique (token and embedding nearest-neighbour blocking) in front of every resolver; (2) a probabilistic-matching variant on Splink (declare it as a dependency); (3) clustering that refuses a merge when it would join two records that conflict on a trusted identifier, instead of plain union-find; (4) send only uncertain pairs to the cross-encoder or an LLM; (5) D1 above | E1 |
+| Coreference (part of entity resolution) | a conservative rule: exact names and unique full-person surnames only | Maverick (ACL 2024) reports state-of-the-art CoNLL-2012 results with 170 times faster inference than the previous best system | a model-backed coreference variant (Maverick), measured against the conservative rule | C2 |
+| Entity linking (323 sources) | Wikidata and DBpedia lookups and OpenRefine reconciliation, against live endpoints | the catalog lists neural disambiguation as missing and warns about forcing a link when the entity is not in the knowledge base and about popularity bias. ReFinED links in one pass; ARTER (2025) sends only the ambiguous mentions to an LLM; several 2025 systems let an LLM decide "not in the knowledge base". NIL scores understate quality when the gold labelled a now-existing entity as NIL | (1) a calibrated NIL threshold, refusing to link below it; (2) an LLM step only for ambiguous mentions, one yes/no question per candidate; (3) cached knowledge-base slices for offline, reproducible runs (from `open_knowledge_graphs`, Phase 2); (4) D5 and D10 above | E1 |
+| Ontology matching (77 sources) | lexical and structural matching | the catalog lists LLM-assisted matching as missing and warns about string matching that ignores the hierarchy | an LLM-assisted variant that confirms each candidate pair with one yes/no question, with the hierarchy checked before acceptance | C1 |
+| Validation and constraints (147 sources) | SHACL (pySHACL) and three rule validators | the catalog lists ShEx and OWL consistency as missing and warns about shapes drifting from the ontology. A 2025 study of LLM-based repair of SHACL violations found that short prompts naming the violated constraint work best | (1) OWL RL consistency checking with `owlrl` (already installed); (2) a repair step that proposes one fix per violation for human review, never applied silently; (3) D7 above, so shapes come from the schema and cannot drift | C1, C2 |
+| Provenance and versioning (296 sources, trend 5.3) | an evidence graph with PROV-O | the catalog lists bitemporal facts and graph versioning as missing. RDF 1.2 lets a triple be the object of another triple, which carries statement-level provenance; it was a W3C Candidate Recommendation in April 2026 | (1) two times on every fact, valid time and recorded time, with `as_of` queries; (2) graph versions per build; (3) RDF 1.2 triple terms once rdflib supports them, with the current reification kept until then | G1 |
+| Human review (125 sources) | a review queue | the catalog lists active learning as missing and warns about queues that grow forever and reviewers who see no evidence | order the queue by uncertainty, so the decisions that teach the most are made first, and always show the evidence span | E1 |
+| Privacy (509 sources) | PII redaction | the catalog lists access control as missing | read-only, role-filtered query access; it is needed before agents get tools (Phase 2) | G1 |
+
+### Store, learn and use
+
+| Capability | Today | What the research points to | Improvement | Judged by |
+|---|---|---|---|---|
+| Graph data model (2,196 sources) | property graph and RDF builders | six techniques missing, among them RDF-star, hyper-relational facts (qualifiers) and JSON-LD; `make next` lists this capability first. JSON-LD is already handled by `jsonld_mapper` and `jsonld_loader`, but under other capabilities | (1) qualifiers on facts (time, source, confidence), which the provenance and temporal work needs; (2) register the existing JSON-LD support under `graph_data_model` instead of writing it again | C1 |
+| Graph storage (2,454 sources) | Neo4j, Ladybug, RDF files and NetworkX | the catalog's test is one store contract suite run against every adapter, and it warns about comparing stores on unequal hardware | (1) one contract suite over every adapter: round trip, idempotent upsert, constraints; (2) an embedded RDF store with SPARQL (Oxigraph) for `graph_query`; (3) D4 and D6 above | S1 |
+| Graph analytics (273 sources) | PageRank, communities (greedy, Louvain, Leiden), components, node2vec and a simple node embedding | path finding is missing; the catalog warns about non-deterministic community ids | (1) personalised PageRank (HippoRAG-style retrieval needs it); (2) shortest and k-shortest paths for retrieval and explanations; (3) fixed seeds everywhere | Q1 |
+| KG embeddings (2,764 sources) | TransE through PyKEEN | bilinear (DistMult, ComplEx), rotational (RotatE) and others are missing; the catalog warns about unfiltered metrics, inverse-relation leakage and unequal negative-sampling budgets | one shared PyKEEN training and evaluation path, with each model family registered as its own variant on top of it (no copied training loops) | L1 |
+| Link prediction (3,239 sources) | GraphSAGE and neighbourhood heuristics | ULTRA, a pre-trained graph foundation model, scores unseen graphs zero-shot; a 2026 study shows its zero-shot results depend on how much the test graphs leak from its training graphs | filtered ranking for every predictor through `evaluation_metrics/ranking.py`, and a leakage check on every split | L1 |
+| GraphRAG (3,389 sources, trend 203, the highest priority in the catalog) | one adapter: a Neo4j vector index | community-summary, local-subgraph, LightRAG, personalised-PageRank, GNN and agentic retrieval are all missing. The two 2025 GraphRAG-Bench studies find that graphs help on some question types (multi-hop, single facts with PageRank) and not on others, and that graph RAG often underperforms plain RAG. Microsoft reports LazyGraphRAG indexing at 0.1% of the cost of full GraphRAG (vendor figure) | one retriever port with these variants: (1) plain chunk retrieval, always kept as the control; (2) entity neighbourhood (local subgraph); (3) personalised PageRank from the question's entities; (4) community summaries; (5) a query-conditioned context graph with a token budget and a choice of serialisation (triples, compact table, sentences) | Q1, T1 |
+| Evaluation metrics (444 sources) | the publication gate's evaluators, ranking metrics and confidence intervals (`statistics.py`). At 8,556 lines it is the largest area of the library | the catalog lists reproducibility as missing and warns about ties inflating ranks and about cost savings reported without a fidelity control | (1) paired tests for comparisons (paired bootstrap and a sign-flip permutation test) with a Holm correction when many techniques are compared, all in `statistics.py`; (2) a run record (machine, versions, model digests, prompts, seeds) attached to every result; (3) D8, D9 and D14 above | all |
+
+## Phase 2: build next
+
+The order follows three things:
+
+- what the catalog says is ready (every dependency implemented);
+- what unblocks the most other capabilities;
+- what the benchmarks need to answer your questions.
+
+"Priority" is the catalog's priority score.
+
+| Order | Capability | Why now | First techniques | Unblocks |
+|---|---|---|---|---|
+| 1 | Benchmark datasets (priority 38.4) | the harness needs versioned loaders with checksums and fixed splits before any benchmark can run | one loader per dataset in [benchmarks.md](benchmarks.md#the-datasets); checksum, split-size and leakage tests | every benchmark |
+| 2 | Graph query (priority 33.9) | six capabilities wait on it: question answering, agent tools, fact verification, access control, exploration and the virtual-KG test | SPARQL (rdflib or Oxigraph) and read-only Cypher, with result-equality tests across engines | kgqa, agent tools, virtual KG test, semantic layer |
+| 3 | Ontologies and schemas (priority 58.6) | the code already exists (D13); registering it is cheap and the semantic layer needs it | OWL, RDFS and SKOS projections of the resolved schema | semantic layer, validation, symbolic reasoning |
+| 4 | Open knowledge graphs (priority 29.5, ready now) | linking runs against live endpoints today, which makes runs unrepeatable | cached, version-pinned Wikidata slices | entity linking, fact verification |
+| 5 | GraphRAG retrieval strategies (priority 151.4) | the highest priority in the catalog, and the "does a KG help an LLM" and token questions depend on it | the five retriever variants in Phase 1 | Q1, T1, agent memory |
+| 6 | KG question answering (priority 52.7) | the semantic-layer question needs text-to-query | text-to-Cypher and text-to-SPARQL, read-only, executed and checked against gold results; abstain when unanswerable | Q2 |
+| 7 | Semantic layer and governance (priority 27.4) | your two "layer" questions: the semantic layer, and a governance graph as the harness around agents | business terms mapped to graph queries with lineage; policies as graph content (policy, obligation, control), and a decision record for every checked action (policy id and version, inputs, decision, time) | Q2, G1 |
+| 8 | Fact verification (priority 58.3) | measures whether a graph reduces hallucination; must answer "unknown" when the graph lacks the fact | claim verification with supported, refuted and unknown verdicts | Q1 |
+| 9 | Agent tools (priority 73.7) | agents reaching the graph; needs graph query and access control first | an MCP server, read-only by default, with bounded results and every call logged | G1 |
+| 10 | Agent memory and context graphs (priority 51.3) | the context-graph question, with facts invalidated rather than deleted | temporal memory on top of the bitemporal facts from Phase 1 | T1 |
+
+- **After these**, the catalog's order continues with symbolic reasoning (`owlrl` is already installed), rule mining, temporal reasoning and graph neural networks.
+- **The current order** is always what `make next` prints.
+
+## Decisions for you
+
+| Decision | Options | Recommendation |
+|---|---|---|
+| Which public name stays (D12) | `construct_kg` or `convert` | `construct_kg`: it is the name in the README, the CLI and every guide. Done in Phase 0 as recommended; restoring `convert` would be a one-line alias |
+| New dependencies | Docling (MIT), GLiNER2, GLiREL, Maverick, Oxigraph, Splink (installed but undeclared) | add each with the change that uses it, after checking its licence; none is added in Phase 0 |
+| Downloads | models for the new variants and datasets for the benchmarks | each is asked for separately, with its name, source and size, before it is fetched |
+| Order of work | Phase 0, then Phase 1 by benchmark, then Phase 2 | Phase 0 first, because every Phase 1 item touches the duplicated code |
+
+## Sources
+
+- **Your research collection:** `catalog/taxonomy.yaml` (pitfalls and tests per capability) and `catalog/generated/backlog.json` (sources, trend, priority, order).
+
+The survey (2024–2026):
+
+- Extract, Define, Canonicalize (EMNLP 2024): <https://aclanthology.org/2024.emnlp-main.548/>
+- Text2KGBench (ISWC 2023): <https://arxiv.org/abs/2308.02357>; ontology-aware multi-prompt construction: <https://journals.sagepub.com/doi/10.3233/SSW260009>
+- GLiNER2 (EMNLP 2025 demos): <https://arxiv.org/abs/2507.18546>; GLiNER-Relex: <https://arxiv.org/pdf/2605.10108>
+- Constraint tax for small models: <https://arxiv.org/pdf/2609.23742>; SLOT (EMNLP 2025 industry): <https://aclanthology.org/anthology-files/pdf/emnlp/2025.emnlp-industry.32.pdf>
+- OpenSanctions Pairs: <https://arxiv.org/html/2603.11051>; LLMs for entity matching: <https://arxiv.org/html/2405.16884v3>; blocking for record linkage: <https://www.mdpi.com/1999-4893/18/11/723>
+- Maverick coreference (ACL 2024): <https://aclanthology.org/2024.acl-long.722>
+- ARTER entity linking: <https://arxiv.org/html/2510.20098v1>; ReFinED: <https://arxiv.org/pdf/2207.04108>; end-to-end linking evaluation: <https://arxiv.org/pdf/2305.14937>
+- SemTab 2025 results: <https://ceur-ws.org/Vol-4144/om2025-SemTab-paper0.pdf>
+- LLMs4OL 2025: <https://www.tib-op.org/ojs/index.php/ocp/article/view/2913>
+- LLM repair of SHACL violations: <https://arxiv.org/html/2507.22419v1>; SHACL in the loop: <https://ceur-ws.org/Vol-4335/paper3.pdf>
+- RDF 1.2 Concepts: <https://www.w3.org/TR/rdf12-concepts/>
+- Graphiti / Zep temporal knowledge graph: <https://arxiv.org/pdf/2501.13956.pdf>
+- When to use graphs in RAG (ICLR 2026): <https://arxiv.org/abs/2506.05690>; GraphRAG-Bench: <https://arxiv.org/pdf/2506.02404>; LazyGraphRAG (Microsoft, vendor figures): <https://www.microsoft.com/en-us/research/blog/lazygraphrag/>; HippoRAG: <https://github.com/osu-nlp-group/hipporag>
+- ULTRA: <https://arxiv.org/abs/2310.04562>; zero-shot leakage diagnostics: <https://arxiv.org/html/2606.18001>
+- PDF parsers compared: <https://harningle.github.io/2025/06/11/pdf-parsers-a-benchmark.html>; olmOCR-bench write-up (third party): <https://www.marktechpost.com/2026/07/24/datalab-marker-v2-vs-mineru-docling-and-liteparse-benchmark-breakdown/>
+
+<!-- pager -->
+
+---
+
+← [Adding new research](research-intake.md) · ↑ [Plan](../catalog/generated/plan.md) · [Benchmark plan](benchmarks.md) →
+
+<!-- /pager -->

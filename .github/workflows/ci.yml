@@ -1,0 +1,37 @@
+name: Tests
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    name: Lint and unit tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install
+        run: python -m pip install -e . pytest ruff --group docs  # the docs renderer at the versions docs.json was built with
+      - name: Lint
+        run: python -m ruff check src tests scripts
+      - name: Duplicated code
+        run: python scripts/check_duplication.py
+      - name: Taxonomy and registry
+        run: make check PYTHON=python
+      - name: Documentation (GitHub's Markdown and the atlas show the same pages)
+        run: make docs-check PYTHON=python
+      - name: Unit tests
+        run: make test PYTHON=python

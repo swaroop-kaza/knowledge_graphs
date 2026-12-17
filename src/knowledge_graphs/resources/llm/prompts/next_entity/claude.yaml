@@ -1,0 +1,16 @@
+extends: default
+description: XML-tagged version for Claude.
+messages:
+  - role: system
+    content: |
+      You find entity mentions for a knowledge graph. Answer with one mention copied exactly from <text>, or {none}, and nothing else.
+  - role: user
+    content: |
+      <text>
+      {text}
+      </text>
+      <already_found>
+      {found}
+      </already_found>
+
+      Copy one more named entity (person, organization, system, product, place, event, date, identifier) exactly as written in the text and not already found. If there are no more, answer {none}.

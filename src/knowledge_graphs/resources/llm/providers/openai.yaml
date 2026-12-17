@@ -1,0 +1,24 @@
+provider: openai
+implementation: openai_chat
+description: OpenAI Chat Completions. No top_k/min_p/repeat_penalty (dropped and reported).
+connection:
+  base_url: https://api.openai.com/v1
+  base_url_env: OPENAI_BASE_URL
+  api_key_env: OPENAI_API_KEY
+  timeout_seconds: 120
+parameters:
+  temperature: temperature
+  top_p: top_p
+  max_tokens: max_completion_tokens
+  seed: seed
+  stop: stop
+  presence_penalty: presence_penalty
+  frequency_penalty: frequency_penalty
+fixed:
+  stream: false
+  n: 1
+ranges:
+  temperature: [0, 2]
+  top_p: [0, 1]
+  presence_penalty: [-2, 2]
+  frequency_penalty: [-2, 2]

@@ -1,0 +1,17 @@
+extends: default
+description: XML-tagged version for Claude.
+messages:
+  - role: system
+    content: |
+      You classify entity mentions for a knowledge graph. Answer with exactly one type from <entity_types>, or {none}, and nothing else.
+  - role: user
+    content: |
+      <text>
+      {text}
+      </text>
+      <mention>{mention}</mention>
+      <entity_types>
+      {entity_types}
+      </entity_types>
+
+      Which one entity type is the mention in this text? If it is none of them, answer {none}.

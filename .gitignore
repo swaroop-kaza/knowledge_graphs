@@ -1,0 +1,55 @@
+.DS_Store
+.env
+.env.*
+!.env.example
+.claude/
+.mypy_cache/
+.pytest_cache/
+.ruff_cache/
+.venv/
+__pycache__/
+*.egg-info/
+*.log
+build/
+dist/
+htmlcov/
+blog/
+results/
+
+# Generated KG construction outputs
+data/external/experiment_datasets/
+data/processed/*
+!data/processed/README.md
+reports/experiment_datasets/
+reports/part_1_*
+
+# Large official corpora used by the no-RAG LLM summarization benchmark.
+# Keep their small manifests/retrieval instructions, but never stage multi-GB
+# source snapshots in Git.
+data/llm_summarization_kg/fomc_minutes_2024_2025/*.pdf
+data/llm_summarization_kg/fomc_minutes_2024_2025/publisher_html/*.htm
+data/llm_summarization_kg/cfpb_complaints/*.csv
+data/llm_summarization_kg/cfpb_complaints/*.zip
+data/llm_summarization_kg/sec_companyfacts/CIK*.json
+
+# Resumability caches duplicate the canonical results.json payload. Commit the
+# curated Markdown reports, results.json, and deterministic verification.json.
+reports/llm_summarization_kg/**/metrics.json
+reports/llm_summarization_kg/**/summary.json
+reports/llm_summarization_kg/**/file_results.jsonl
+reports/llm_summarization_kg/**/*.tmp
+
+# PDF benchmark checkpoints and machine-readable results duplicate full extracted
+# text and graph contexts. Keep only the curated Markdown and verification reports
+# reviewable; retain the full payload and compiled native helper locally.
+reports/pdf_kg_summarization/**/checkpoints/
+reports/pdf_kg_summarization/**/runtime_cache/
+reports/pdf_kg_summarization/**/private_stage_outputs/
+reports/pdf_kg_summarization/**/results.json
+reports/pdf_kg_summarization/**/*.tmp
+
+# PDF-only end-to-end benchmark publication workspaces and recoverable archives.
+reports/pdf_end_to_end/.end-to-end-reports-*/
+reports/pdf_end_to_end/.superseded_end_to_end_reports/
+reports/pdf_end_to_end/**/private_resource_profiles/
+.pdf_e2e_recovery/

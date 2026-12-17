@@ -1,0 +1,7784 @@
+{
+ "totals": {
+  "sources": 50676,
+  "usable": 49926,
+  "by_kind": {
+   "paper": 29609,
+   "repository": 6034,
+   "post": 4225,
+   "article": 3648,
+   "discussion": 2583,
+   "reference": 1065,
+   "video": 952,
+   "model": 849,
+   "dataset": 731,
+   "demo": 362,
+   "patent": 362,
+   "report": 256
+  },
+  "by_channel": {
+   "semantic-scholar": 28377,
+   "github": 5720,
+   "linkedin": 2489,
+   "huggingface": 1942,
+   "openalex": 1232,
+   "hacker-news": 1218,
+   "x": 1106,
+   "reddit": 1032,
+   "dev-to": 984,
+   "youtube": 952,
+   "open-web": 721,
+   "substack": 654,
+   "medium": 608,
+   "facebook": 459,
+   "venue-and-course": 393,
+   "patent-office": 362,
+   "academic-site": 347,
+   "standard-or-slide": 325,
+   "github-web": 314,
+   "vendor-blog": 305,
+   "white-paper": 256,
+   "community": 246,
+   "research-lab": 226,
+   "other-social": 171,
+   "tech-news": 150,
+   "stack-exchange": 87
+  },
+  "by_group": {
+   "research": 29107,
+   "practice": 11424,
+   "code": 6388,
+   "artefact": 1580,
+   "reference": 1065,
+   "patent": 362
+  },
+  "listings": 52791,
+  "spam_suspect": 238,
+  "generic_title": 3446,
+  "bibliometric_map": 512,
+  "multi_channel_works": 980,
+  "classified_text": 33923,
+  "classified_topic": 2989,
+  "unclassified": 13764,
+  "tagged_any": 44490
+ },
+ "periods": [
+  "≤2018",
+  "2019–2022",
+  "2023–2024",
+  "2025–2027"
+ ],
+ "period_totals": {
+  "≤2018": 1543,
+  "2019–2022": 7531,
+  "2023–2024": 7627,
+  "2025–2027": 11816
+ },
+ "papers_per_year": {
+  "1983": 1,
+  "1989": 1,
+  "1990": 4,
+  "1991": 3,
+  "1992": 4,
+  "1993": 3,
+  "1994": 2,
+  "1995": 4,
+  "1996": 1,
+  "1997": 2,
+  "1998": 1,
+  "2000": 3,
+  "2001": 1,
+  "2002": 4,
+  "2003": 1,
+  "2004": 4,
+  "2005": 2,
+  "2006": 2,
+  "2007": 7,
+  "2008": 4,
+  "2009": 6,
+  "2010": 11,
+  "2011": 9,
+  "2012": 11,
+  "2013": 42,
+  "2014": 67,
+  "2015": 128,
+  "2016": 190,
+  "2017": 416,
+  "2018": 609,
+  "2019": 1107,
+  "2020": 1670,
+  "2021": 2134,
+  "2022": 2620,
+  "2023": 3409,
+  "2024": 4218,
+  "2025": 5217,
+  "2026": 6549,
+  "2027": 50
+ },
+ "capabilities": {
+  "graph_data_model": {
+   "total": 2196,
+   "text_evidence": 1918,
+   "primary": 1930,
+   "by_group": {
+    "research": 1076,
+    "practice": 562,
+    "code": 477,
+    "reference": 78,
+    "patent": 2,
+    "artefact": 1
+   },
+   "papers_by_year": {
+    "1991": 1,
+    "2006": 1,
+    "2009": 1,
+    "2011": 1,
+    "2013": 2,
+    "2014": 4,
+    "2015": 3,
+    "2016": 8,
+    "2017": 17,
+    "2018": 16,
+    "2019": 27,
+    "2020": 55,
+    "2021": 47,
+    "2022": 79,
+    "2023": 126,
+    "2024": 170,
+    "2025": 233,
+    "2026": 264,
+    "2027": 3
+   },
+   "share_by_period": {
+    "≤2018": 0.035,
+    "2019–2022": 0.02762,
+    "2023–2024": 0.03881,
+    "2025–2027": 0.04232
+   },
+   "trend": 1.53,
+   "practice_index": 1.58,
+   "techniques": {
+    "multimodal_kg_model": 605,
+    "semantic_web_stack": 525,
+    "rdf_triples": 482,
+    "json_ld": 187,
+    "hyper_relational": 109,
+    "labelled_property_graph": 101,
+    "hypergraph_kg": 86,
+    "rdf_star": 21
+   },
+   "domains": {
+    "culture_media": 114,
+    "healthcare": 69,
+    "enterprise": 49,
+    "manufacturing": 49,
+    "software": 43,
+    "biomedical": 41,
+    "education": 39,
+    "geospatial": 31
+   },
+   "paradigms": {
+    "symbolic": 593,
+    "llm": 120,
+    "embedding": 116,
+    "deep_learning": 91,
+    "agentic": 40,
+    "gnn": 40,
+    "statistical_ml": 18,
+    "reinforcement_learning": 7
+   },
+   "co_capabilities": {
+    "link_prediction": 218,
+    "ontology_schema": 131,
+    "construction_pipeline": 120,
+    "kg_embedding": 96,
+    "graph_query": 75,
+    "graph_storage": 65
+   },
+   "top": {
+    "papers": [
+     "s36a44938de1",
+     "s508e0700e9a",
+     "s6177432cd58",
+     "s1593bd9536a",
+     "sc40ff5acf77",
+     "seafd67f3e6a",
+     "se0208ef504a",
+     "s7716e8a14e0"
+    ],
+    "repositories": [
+     "s8f0adac0fbb",
+     "sf69ed314dca",
+     "sb33a3829d70",
+     "s9851c0218c2",
+     "s7809f0a92e0",
+     "sd3e7a6b80f0",
+     "saa43de270c3",
+     "s3bb5721a4fd"
+    ],
+    "practice": [
+     "s72f2170b9d9",
+     "s6ba36a520cd",
+     "s2e443fcb7df",
+     "sfa0c5bd96dc",
+     "s690ed4b4dc9",
+     "sf88197189c6",
+     "s10e391664b9",
+     "s088bc493b83"
+    ],
+    "artefacts": [
+     "sc0fab3cdbc9"
+    ],
+    "patents": [
+     "s7ace0b821a9",
+     "s8a0d06c33f3"
+    ],
+    "recent_papers": [
+     "s4421fe9cc0e",
+     "s61d45d71fa2",
+     "s2c0ed92c253",
+     "s5a733f82f9d",
+     "s98c50fed926",
+     "sf72da2cf95a",
+     "sb3d36198aff",
+     "scd1e69eb89d"
+    ],
+    "surveys": [
+     "s6177432cd58",
+     "se98167ac075",
+     "s91075a81f4f",
+     "s0ffb0d115be",
+     "sb94cb837908",
+     "sb591e52a496",
+     "s72c8e978f73",
+     "sb7c5952e347"
+    ],
+    "tutorials": [
+     "s119a8dbf577",
+     "sf523dc019d7",
+     "s958f5281116",
+     "sfcc3b2603df",
+     "s0debe5ce3b0",
+     "sf5624c5f2a0",
+     "s10b1a2562c7",
+     "s0b72581c946"
+    ]
+   }
+  },
+  "ontology_schema": {
+   "total": 2801,
+   "text_evidence": 2687,
+   "primary": 2079,
+   "by_group": {
+    "research": 1418,
+    "practice": 658,
+    "code": 452,
+    "artefact": 232,
+    "reference": 36,
+    "patent": 5
+   },
+   "papers_by_year": {
+    "1992": 1,
+    "1995": 1,
+    "2000": 1,
+    "2006": 1,
+    "2009": 1,
+    "2010": 1,
+    "2011": 2,
+    "2012": 2,
+    "2013": 5,
+    "2014": 1,
+    "2015": 7,
+    "2016": 10,
+    "2017": 13,
+    "2018": 33,
+    "2019": 46,
+    "2020": 68,
+    "2021": 90,
+    "2022": 106,
+    "2023": 159,
+    "2024": 192,
+    "2025": 242,
+    "2026": 373,
+    "2027": 2
+   },
+   "share_by_period": {
+    "≤2018": 0.0512,
+    "2019–2022": 0.04116,
+    "2023–2024": 0.04602,
+    "2025–2027": 0.05222
+   },
+   "trend": 1.27,
+   "practice_index": 1.28,
+   "techniques": {
+    "owl": 196,
+    "skos": 112,
+    "rdfs": 16,
+    "upper_ontology": 15,
+    "ontology_design_patterns": 14,
+    "schema_org": 12
+   },
+   "domains": {
+    "culture_media": 165,
+    "healthcare": 136,
+    "enterprise": 126,
+    "biomedical": 118,
+    "scholarly": 82,
+    "manufacturing": 78,
+    "software": 66,
+    "cybersecurity": 62
+   },
+   "paradigms": {
+    "symbolic": 2612,
+    "llm": 348,
+    "agentic": 152,
+    "embedding": 77,
+    "deep_learning": 34,
+    "statistical_ml": 19,
+    "gnn": 14,
+    "reinforcement_learning": 4
+   },
+   "co_capabilities": {
+    "construction_pipeline": 224,
+    "ontology_learning": 150,
+    "semantic_layer_governance": 136,
+    "graph_data_model": 131,
+    "llm_kg_construction": 65,
+    "graphrag": 64
+   },
+   "top": {
+    "papers": [
+     "s85de494a3fd",
+     "sbfdb6c6cc21",
+     "s67661b08f9a",
+     "s07832a95977",
+     "s5e97aab5e67",
+     "s3433df90edf",
+     "sf9d93c59f71",
+     "sbb24e581deb"
+    ],
+    "repositories": [
+     "s32ba8cb45eb",
+     "s101a8ac2f4a",
+     "sf6b00eb16b6",
+     "sbe057e0b0e8",
+     "s90001a39088",
+     "s023d7939b0a",
+     "sa67bb1d63ac",
+     "sf63ef9c7dd2"
+    ],
+    "practice": [
+     "s9007a7d049a",
+     "sa5a8f55c2b6",
+     "s68a0c979169",
+     "sdda45a38b43",
+     "s53707b5ff45",
+     "s9294333b0e9",
+     "s6636bf140db",
+     "sdeb086b79ad"
+    ],
+    "artefacts": [
+     "s8920d0acd22",
+     "s5de7328b0f3",
+     "s07d2da2d491",
+     "se3cd8350963",
+     "s8353ca58945",
+     "sea11de82611",
+     "sfaf93d21360",
+     "s826aeffb9c1"
+    ],
+    "patents": [
+     "sc26b314cc2b",
+     "s217560fcf8b",
+     "s062cc3abd9e",
+     "sa8b924b9243",
+     "s83885904673"
+    ],
+    "recent_papers": [
+     "s3142abfab9d",
+     "s05e2d6089f6",
+     "s3dc1409ddd0",
+     "s2b52654f2e4",
+     "s1021717b7eb",
+     "sfa71018a646",
+     "s4df5f1003f6",
+     "s7bbc8278675"
+    ],
+    "surveys": [
+     "s5e97aab5e67",
+     "s5cd6c81294f",
+     "sb830f6a36e7",
+     "s3278397d79e",
+     "sbf7553f6292",
+     "s974a91e665a",
+     "sa57a5d98578",
+     "s9eeaac69ea7"
+    ],
+    "tutorials": [
+     "s3b0015c2c02",
+     "sf523dc019d7",
+     "sa72b8507081",
+     "sdb32c2882f6",
+     "sba1e9ec9f58",
+     "s6fff6fa65b7",
+     "s756a932c375",
+     "sdda45a38b43"
+    ]
+   }
+  },
+  "construction_pipeline": {
+   "total": 3983,
+   "text_evidence": 3942,
+   "primary": 3352,
+   "by_group": {
+    "research": 3015,
+    "practice": 633,
+    "code": 207,
+    "reference": 83,
+    "patent": 42,
+    "artefact": 3
+   },
+   "papers_by_year": {
+    "2008": 1,
+    "2010": 1,
+    "2011": 1,
+    "2012": 1,
+    "2013": 1,
+    "2014": 9,
+    "2015": 13,
+    "2016": 15,
+    "2017": 40,
+    "2018": 60,
+    "2019": 127,
+    "2020": 160,
+    "2021": 214,
+    "2022": 285,
+    "2023": 356,
+    "2024": 445,
+    "2025": 578,
+    "2026": 642,
+    "2027": 6
+   },
+   "share_by_period": {
+    "≤2018": 0.09203,
+    "2019–2022": 0.10437,
+    "2023–2024": 0.10502,
+    "2025–2027": 0.10376
+   },
+   "trend": 0.99,
+   "practice_index": 0.46,
+   "techniques": {
+    "domain_kg_construction": 2061,
+    "pipeline_orchestration": 337
+   },
+   "domains": {
+    "culture_media": 288,
+    "healthcare": 287,
+    "manufacturing": 279,
+    "education": 226,
+    "biomedical": 205,
+    "scholarly": 195,
+    "geospatial": 154,
+    "energy": 136
+   },
+   "paradigms": {
+    "llm": 652,
+    "symbolic": 275,
+    "deep_learning": 175,
+    "agentic": 150,
+    "gnn": 49,
+    "statistical_ml": 35,
+    "embedding": 32,
+    "reinforcement_learning": 10
+   },
+   "co_capabilities": {
+    "llm_kg_construction": 617,
+    "ontology_schema": 224,
+    "graphrag": 158,
+    "relation_extraction": 145,
+    "graph_storage": 131,
+    "graph_data_model": 120
+   },
+   "top": {
+    "papers": [
+     "s4f228fcbe2c",
+     "sefa17a546ac",
+     "s9947a25980f",
+     "sc06626fc08b",
+     "s17b09c6aa77",
+     "s6177432cd58",
+     "sac05eec3ba5",
+     "sa697f312433"
+    ],
+    "repositories": [
+     "se2d5bfbb2f1",
+     "s063fd11f48e",
+     "sc34448638b3",
+     "s4d3cbb11e62",
+     "saeda92f6c22",
+     "s7cc4d18be44",
+     "s59b84aa57b7",
+     "s57cd5610251"
+    ],
+    "practice": [
+     "s411fde8c531",
+     "s9007a7d049a",
+     "s91102827886",
+     "sd08c5e4b35a",
+     "sda5be7fff62",
+     "s054b21ad2f7",
+     "sc1500e3be0c",
+     "s9fcb6441c3e"
+    ],
+    "artefacts": [
+     "s8e24479a488",
+     "s1f430f0122b",
+     "sa5fbf37150c"
+    ],
+    "patents": [
+     "sdb185b24ea7",
+     "s4468443548e",
+     "sf7d80eb84a4",
+     "sc26b314cc2b",
+     "sab3968dadc6",
+     "s7ea4b48595b",
+     "s161c51611f0",
+     "se41a1bcca49"
+    ],
+    "recent_papers": [
+     "s86d2c859885",
+     "s4e1dc764278",
+     "s5aaf32b27e8",
+     "sc32e934f0af",
+     "s75f163a158e",
+     "s7d213b940f0",
+     "s56e79bd21ad",
+     "se739c37446c"
+    ],
+    "surveys": [
+     "sc06626fc08b",
+     "s6177432cd58",
+     "s22b46a82c56",
+     "s68c32c4e977",
+     "sff88157c1bf",
+     "s9376ec7134d",
+     "s3dbb03e6409",
+     "sade90a69067"
+    ],
+    "tutorials": [
+     "s19949da230d",
+     "sdf313d64c81",
+     "s1014ab909b4",
+     "sc72062a0238",
+     "sae6d0edc384",
+     "s32fb4ae1d5f",
+     "se78f0594c11",
+     "s49b3e02076d"
+    ]
+   }
+  },
+  "structured_mapping": {
+   "total": 226,
+   "text_evidence": 226,
+   "primary": 164,
+   "by_group": {
+    "research": 172,
+    "code": 27,
+    "practice": 20,
+    "reference": 5,
+    "artefact": 2
+   },
+   "papers_by_year": {
+    "2015": 2,
+    "2016": 1,
+    "2017": 1,
+    "2018": 2,
+    "2019": 5,
+    "2020": 19,
+    "2021": 15,
+    "2022": 15,
+    "2023": 22,
+    "2024": 23,
+    "2025": 29,
+    "2026": 36
+   },
+   "share_by_period": {
+    "≤2018": 0.00389,
+    "2019–2022": 0.00717,
+    "2023–2024": 0.0059,
+    "2025–2027": 0.0055
+   },
+   "trend": 0.77,
+   "practice_index": 0.46,
+   "techniques": {
+    "multi_source_integration": 131,
+    "csvw_tabular": 36,
+    "r2rml_rml": 27,
+    "semantic_table_interpretation": 10,
+    "direct_mapping": 7,
+    "json_xml_mapping": 3
+   },
+   "domains": {
+    "healthcare": 18,
+    "biomedical": 15,
+    "enterprise": 12,
+    "manufacturing": 12,
+    "culture_media": 11,
+    "energy": 8,
+    "geospatial": 7,
+    "ecommerce": 5
+   },
+   "paradigms": {
+    "symbolic": 30,
+    "llm": 15,
+    "agentic": 7,
+    "embedding": 6,
+    "deep_learning": 2,
+    "statistical_ml": 2,
+    "gnn": 1
+   },
+   "co_capabilities": {
+    "construction_pipeline": 67,
+    "graph_data_model": 23,
+    "ontology_schema": 14,
+    "benchmark_datasets": 12,
+    "graph_storage": 12,
+    "entity_alignment": 11
+   },
+   "top": {
+    "papers": [
+     "sce0ef8f28ed",
+     "sa6a8d8ae8aa",
+     "s0aee3154d14",
+     "s7a73723c5b8",
+     "s85ac81c4ccb",
+     "s76f2f2d82bf",
+     "s7959a11928f",
+     "s111e3d9b5c7"
+    ],
+    "repositories": [
+     "se1d55716122",
+     "s2917c118d05",
+     "s1bdaea0e5c3",
+     "s490d8e0ea25",
+     "s0161b06ec7f",
+     "s409513f3f2e",
+     "s5ea33f9169c",
+     "s7bbd3efabad"
+    ],
+    "practice": [
+     "s18c4dce9366",
+     "sf1593a0b13d",
+     "s81cd073db9f",
+     "s8a18eaf2443",
+     "sfca8282b776",
+     "s1b35be9cf3e",
+     "sc524159a943",
+     "s6c4bdbec6c6"
+    ],
+    "artefacts": [
+     "s02798d7a126",
+     "s8a659f19fd4"
+    ],
+    "patents": [],
+    "recent_papers": [
+     "sc32e934f0af",
+     "s6b06af029f1",
+     "s9c9a13e88c7",
+     "s2e87e1d352a",
+     "sbf574643800",
+     "sf442e9cefc8",
+     "s8007a189dc8",
+     "s87b54e14671"
+    ],
+    "surveys": [
+     "s7a73723c5b8",
+     "s0936be9cffa",
+     "s4e40ab7c772",
+     "s84852f79abf",
+     "s0612174097c",
+     "s5d34ce2184d"
+    ],
+    "tutorials": []
+   }
+  },
+  "virtual_kg": {
+   "total": 89,
+   "text_evidence": 89,
+   "primary": 77,
+   "by_group": {
+    "research": 75,
+    "practice": 10,
+    "code": 2,
+    "reference": 2
+   },
+   "papers_by_year": {
+    "2019": 4,
+    "2020": 7,
+    "2021": 6,
+    "2022": 10,
+    "2023": 10,
+    "2024": 9,
+    "2025": 12,
+    "2026": 11,
+    "2027": 1
+   },
+   "share_by_period": {
+    "≤2018": 0.0,
+    "2019–2022": 0.00359,
+    "2023–2024": 0.00249,
+    "2025–2027": 0.00203
+   },
+   "trend": 0.58,
+   "practice_index": 0.29,
+   "techniques": {
+    "data_virtualisation": 73,
+    "obda_rewriting": 20
+   },
+   "domains": {
+    "healthcare": 7,
+    "enterprise": 5,
+    "geospatial": 5,
+    "software": 5,
+    "cybersecurity": 4,
+    "manufacturing": 4,
+    "culture_media": 3,
+    "energy": 2
+   },
+   "paradigms": {
+    "symbolic": 15,
+    "llm": 4,
+    "agentic": 3
+   },
+   "co_capabilities": {
+    "ontology_schema": 12,
+    "privacy_federation": 9,
+    "construction_pipeline": 8,
+    "structured_mapping": 6,
+    "graph_query": 4,
+    "kgqa": 4
+   },
+   "top": {
+    "papers": [
+     "s0ec96ce4b53",
+     "sf643ed403af",
+     "sdb2ea5259e8",
+     "s969404b885c",
+     "s3fdf9f78807",
+     "s18179f2be12",
+     "sb07c3e63914",
+     "sc841acce347"
+    ],
+    "repositories": [
+     "s74d7aca1b5a",
+     "s6f767ac0a52"
+    ],
+    "practice": [
+     "sca2e661bbb7",
+     "s8a7797db4bc",
+     "sf3d36df147a",
+     "sfeb01028443",
+     "s6c4bdbec6c6",
+     "s6219341d6c8",
+     "sc0fdc91a571",
+     "s5f370aeae19"
+    ],
+    "artefacts": [],
+    "patents": [],
+    "recent_papers": [
+     "s5a733f82f9d",
+     "s50d5adcad6a",
+     "sc243cd93586",
+     "s83f4d933a68",
+     "s53d896f6572",
+     "s6ef6401ad14",
+     "sf6055b9bec0",
+     "s6dae352921e"
+    ],
+    "surveys": [
+     "s0ec96ce4b53",
+     "sc129548229b"
+    ],
+    "tutorials": [
+     "s8a7797db4bc"
+    ]
+   }
+  },
+  "entity_extraction": {
+   "total": 237,
+   "text_evidence": 237,
+   "primary": 177,
+   "by_group": {
+    "research": 164,
+    "code": 55,
+    "practice": 14,
+    "artefact": 4
+   },
+   "papers_by_year": {
+    "2016": 1,
+    "2017": 1,
+    "2018": 1,
+    "2019": 7,
+    "2020": 11,
+    "2021": 17,
+    "2022": 21,
+    "2023": 22,
+    "2024": 25,
+    "2025": 32,
+    "2026": 24
+   },
+   "share_by_period": {
+    "≤2018": 0.00194,
+    "2019–2022": 0.00744,
+    "2023–2024": 0.00616,
+    "2025–2027": 0.00474
+   },
+   "trend": 0.64,
+   "practice_index": 0.69,
+   "techniques": {
+    "ner_sequence_labelling": 112,
+    "entity_typing": 44,
+    "zero_shot_ner": 7,
+    "nested_ner": 2,
+    "rule_based_extraction": 1
+   },
+   "domains": {
+    "healthcare": 24,
+    "culture_media": 13,
+    "scholarly": 13,
+    "biomedical": 9,
+    "manufacturing": 9,
+    "legal": 6,
+    "geospatial": 5,
+    "software": 5
+   },
+   "paradigms": {
+    "deep_learning": 41,
+    "llm": 17,
+    "symbolic": 17,
+    "embedding": 13,
+    "gnn": 5,
+    "agentic": 2,
+    "statistical_ml": 1
+   },
+   "co_capabilities": {
+    "construction_pipeline": 54,
+    "relation_extraction": 26,
+    "llm_kg_construction": 12,
+    "ontology_schema": 11,
+    "entity_linking": 10,
+    "kgqa": 7
+   },
+   "top": {
+    "papers": [
+     "se4fbe3c37b2",
+     "sb0bff5c1530",
+     "s42123072539",
+     "s05b1f9e2e73",
+     "s04c482f0e86",
+     "s4ea7a4a7967",
+     "s9bb77505ac1",
+     "sb6fe5e154e0"
+    ],
+    "repositories": [
+     "s74c308b6342",
+     "saa13ae0ccee",
+     "se889b09ab5d",
+     "s91b14af25c3",
+     "s1bdaea0e5c3",
+     "s55cd3f8171c",
+     "s606e6607f81",
+     "s0ce69335283"
+    ],
+    "practice": [
+     "s1b29edaeb39",
+     "s88dff2232a0",
+     "s387931f656c",
+     "sc060ffa05cf",
+     "s975d03c7104",
+     "sf48c237ca76",
+     "s243d86b73d7",
+     "sd4c5650004e"
+    ],
+    "artefacts": [
+     "sc6e31bcc953",
+     "sf013fe22e55",
+     "s24c4242d390",
+     "sf5ec185c5ad"
+    ],
+    "patents": [],
+    "recent_papers": [
+     "se739c37446c",
+     "sd5cf547d62b",
+     "s89055d6cc8b",
+     "s08480af35af",
+     "sdb20c7e3a99",
+     "s0acff1804e4",
+     "s3ebc24e426d",
+     "sa01532823b1"
+    ],
+    "surveys": [
+     "se4fbe3c37b2"
+    ],
+    "tutorials": [
+     "se4ce2b1f8ee",
+     "s88dff2232a0"
+    ]
+   }
+  },
+  "relation_extraction": {
+   "total": 803,
+   "text_evidence": 671,
+   "primary": 625,
+   "by_group": {
+    "research": 498,
+    "code": 278,
+    "practice": 21,
+    "reference": 6
+   },
+   "papers_by_year": {
+    "2004": 1,
+    "2011": 1,
+    "2014": 1,
+    "2015": 3,
+    "2016": 4,
+    "2017": 10,
+    "2018": 14,
+    "2019": 26,
+    "2020": 39,
+    "2021": 32,
+    "2022": 52,
+    "2023": 76,
+    "2024": 80,
+    "2025": 71,
+    "2026": 72
+   },
+   "share_by_period": {
+    "≤2018": 0.02203,
+    "2019–2022": 0.01978,
+    "2023–2024": 0.02045,
+    "2025–2027": 0.0121
+   },
+   "trend": 0.61,
+   "practice_index": 0.98,
+   "techniques": {
+    "supervised_re": 313,
+    "joint_extraction": 114,
+    "open_ie": 32,
+    "distant_supervision": 21,
+    "zero_shot_re": 19,
+    "seq2seq_re": 6
+   },
+   "domains": {
+    "healthcare": 58,
+    "manufacturing": 45,
+    "biomedical": 43,
+    "culture_media": 35,
+    "scholarly": 32,
+    "cybersecurity": 16,
+    "energy": 16,
+    "enterprise": 16
+   },
+   "paradigms": {
+    "deep_learning": 97,
+    "llm": 91,
+    "symbolic": 56,
+    "agentic": 25,
+    "embedding": 19,
+    "gnn": 12,
+    "statistical_ml": 9,
+    "reinforcement_learning": 6
+   },
+   "co_capabilities": {
+    "construction_pipeline": 145,
+    "llm_kg_construction": 48,
+    "ontology_schema": 40,
+    "entity_extraction": 26,
+    "benchmark_datasets": 23,
+    "kg_enhanced_prediction": 23
+   },
+   "top": {
+    "papers": [
+     "se1100ac2305",
+     "se5bd06d8713",
+     "s68513a853a1",
+     "s5dbc713fa0c",
+     "s9949fc267cc",
+     "s582b3cbcd86",
+     "s39b0a27db67",
+     "sfa6e301f1eb"
+    ],
+    "repositories": [
+     "sb23a5edfad9",
+     "sf2037302d58",
+     "s74c308b6342",
+     "s5c18a49907b",
+     "sfe6c34a8cf0",
+     "s913829e470d",
+     "s46bf3aab02b",
+     "s962c608362f"
+    ],
+    "practice": [
+     "sc4c27170caa",
+     "saa5cc6f98ef",
+     "s0065f7c9626",
+     "sfd09de6fc6d",
+     "sce00bc19804",
+     "se71593d5749",
+     "s963187a239d",
+     "s33ee8fbee75"
+    ],
+    "artefacts": [],
+    "patents": [],
+    "recent_papers": [
+     "sf354c19df66",
+     "se8e455a79a1",
+     "sbf77408c215",
+     "s89055d6cc8b",
+     "sb6df082d062",
+     "sc3c6a8e9604",
+     "see34ebd6b0d",
+     "s5bbc27c9f8e"
+    ],
+    "surveys": [
+     "sda41eecaa38",
+     "sd6bc7db1c57",
+     "s0314c6ecfee",
+     "s3a951d5b75d",
+     "sf382d73fdd4",
+     "sd5880ef2957",
+     "s40624cab2b8",
+     "sdf15a4f9924"
+    ],
+    "tutorials": [
+     "sabf43114d8e",
+     "saa5cc6f98ef",
+     "se5e9c5943bb",
+     "s49b24a4b4c8",
+     "sfd09de6fc6d",
+     "s80d9f67dc29"
+    ]
+   }
+  },
+  "event_causal_extraction": {
+   "total": 405,
+   "text_evidence": 324,
+   "primary": 376,
+   "by_group": {
+    "research": 273,
+    "practice": 107,
+    "code": 15,
+    "reference": 7,
+    "patent": 3
+   },
+   "papers_by_year": {
+    "2010": 1,
+    "2015": 1,
+    "2016": 1,
+    "2018": 6,
+    "2019": 6,
+    "2020": 14,
+    "2021": 13,
+    "2022": 36,
+    "2023": 43,
+    "2024": 56,
+    "2025": 43,
+    "2026": 44
+   },
+   "share_by_period": {
+    "≤2018": 0.00583,
+    "2019–2022": 0.00916,
+    "2023–2024": 0.01298,
+    "2025–2027": 0.00736
+   },
+   "trend": 0.81,
+   "practice_index": 0.73,
+   "techniques": {
+    "causal_kg": 181,
+    "event_kg": 163,
+    "event_extraction": 73
+   },
+   "domains": {
+    "healthcare": 27,
+    "manufacturing": 22,
+    "enterprise": 17,
+    "biomedical": 16,
+    "culture_media": 16,
+    "finance": 16,
+    "geospatial": 10,
+    "scholarly": 10
+   },
+   "paradigms": {
+    "llm": 24,
+    "deep_learning": 19,
+    "symbolic": 14,
+    "embedding": 11,
+    "agentic": 9,
+    "gnn": 6,
+    "statistical_ml": 3
+   },
+   "co_capabilities": {
+    "construction_pipeline": 42,
+    "anomaly_detection": 19,
+    "temporal_kg_reasoning": 17,
+    "graphrag": 12,
+    "kg_embedding": 10,
+    "evaluation_metrics": 8
+   },
+   "top": {
+    "papers": [
+     "s642cafdfe51",
+     "sac8da024419",
+     "s061a691c158",
+     "scc27b9eb221",
+     "s4588a7e29b8",
+     "s273ee4a2c3f",
+     "sd1ac758faf9",
+     "s7d4bd78dbe9"
+    ],
+    "repositories": [
+     "s93f28b4f5ef",
+     "sa21af54f490",
+     "sc7609f41153",
+     "sad4086c714c",
+     "sb58ebd837ce",
+     "s102c98a7b56",
+     "s90a3bd26c68",
+     "s7228b3d6d8d"
+    ],
+    "practice": [
+     "s5dd997d6a89",
+     "s4f85b16cac0",
+     "sc567db84bbb",
+     "saf09b9c5566",
+     "s72d41cc1dcf",
+     "se44733d64c8",
+     "s9e32bc4a03e",
+     "s752ddf05f91"
+    ],
+    "artefacts": [],
+    "patents": [
+     "s6cef1f70414",
+     "sba413cfc2b8",
+     "s658367369db"
+    ],
+    "recent_papers": [
+     "se2ef0d1af5b",
+     "s293036852ba",
+     "sb0ce84aaffd",
+     "scdb5991c610",
+     "s535eb8798eb",
+     "s17c9c7afce6",
+     "sa39dc4fe556",
+     "sc38767dbc76"
+    ],
+    "surveys": [
+     "s061a691c158",
+     "saa3a44bf94f",
+     "s9272e140227",
+     "s545d343ce85",
+     "s5b284f8cc95",
+     "s9af842f2721",
+     "s02ed9267ef4"
+    ],
+    "tutorials": [
+     "s102c98a7b56",
+     "s76c347305cc",
+     "sb70778ac07c",
+     "s7a0171c8437",
+     "sb5704230943",
+     "s10094139030",
+     "s318e9c372fd",
+     "sb2c18be7ca1"
+    ]
+   }
+  },
+  "llm_kg_construction": {
+   "total": 1064,
+   "text_evidence": 1007,
+   "primary": 331,
+   "by_group": {
+    "research": 737,
+    "practice": 226,
+    "code": 68,
+    "reference": 25,
+    "patent": 5,
+    "artefact": 3
+   },
+   "papers_by_year": {
+    "2014": 1,
+    "2017": 1,
+    "2018": 1,
+    "2019": 5,
+    "2020": 10,
+    "2021": 3,
+    "2022": 15,
+    "2023": 40,
+    "2024": 122,
+    "2025": 246,
+    "2026": 268,
+    "2027": 3
+   },
+   "share_by_period": {
+    "≤2018": 0.00194,
+    "2019–2022": 0.00438,
+    "2023–2024": 0.02124,
+    "2025–2027": 0.04375
+   },
+   "trend": 9.79,
+   "practice_index": 0.65,
+   "techniques": {
+    "graph_builder_tools": 76,
+    "prompted_triple_extraction": 38,
+    "agentic_construction": 35,
+    "fine_tuned_extractor": 14,
+    "schema_guided_extraction": 7
+   },
+   "domains": {
+    "healthcare": 79,
+    "culture_media": 54,
+    "manufacturing": 51,
+    "scholarly": 50,
+    "biomedical": 44,
+    "education": 37,
+    "legal": 29,
+    "geospatial": 28
+   },
+   "paradigms": {
+    "llm": 827,
+    "deep_learning": 88,
+    "symbolic": 82,
+    "gnn": 66,
+    "agentic": 39,
+    "embedding": 10,
+    "statistical_ml": 4,
+    "reinforcement_learning": 1
+   },
+   "co_capabilities": {
+    "construction_pipeline": 617,
+    "gnn_reasoning": 79,
+    "graph_storage": 71,
+    "ontology_schema": 65,
+    "relation_extraction": 48,
+    "graphrag": 40
+   },
+   "top": {
+    "papers": [
+     "s4f228fcbe2c",
+     "sc06626fc08b",
+     "s9009eceff9e",
+     "s17b09c6aa77",
+     "sce1e5bebb1a",
+     "s9949fc267cc",
+     "s266e8259f3e",
+     "sf9d93c59f71"
+    ],
+    "repositories": [
+     "s11cc75ed9f9",
+     "sce50938124f",
+     "se80d8839045",
+     "s59b84aa57b7",
+     "sa79420af0ac",
+     "s522ce7a277f",
+     "s362831e5974",
+     "se0b838f45ae"
+    ],
+    "practice": [
+     "s411fde8c531",
+     "s91102827886",
+     "safc2cccc534",
+     "s3af8ddb63dd",
+     "s84e5096ee65",
+     "s3686f78cc4a",
+     "s5e7063911ba",
+     "sab10e55cfb8"
+    ],
+    "artefacts": [
+     "se92dd867218",
+     "s117a221dbe4",
+     "s0b27a4fcde7"
+    ],
+    "patents": [
+     "se41a1bcca49",
+     "sfbdd8b18604",
+     "s610606ba175",
+     "s13317fe38fd",
+     "s6632cc8ec63"
+    ],
+    "recent_papers": [
+     "s86d2c859885",
+     "s4e1dc764278",
+     "s4a035844d60",
+     "s6936b4c8524",
+     "s4b6d04471f8",
+     "s5b7578d19e8",
+     "s37e3115fcec",
+     "s3818c3a82b4"
+    ],
+    "surveys": [
+     "sc06626fc08b",
+     "s2bc95f38afc",
+     "sb109f461007",
+     "sb001bca5c3f",
+     "s0c8a21e8dea",
+     "se955baa4ec8",
+     "s641d974b590",
+     "sf8ce2f7cc43"
+    ],
+    "tutorials": [
+     "se0b838f45ae",
+     "se78f0594c11",
+     "s3686f78cc4a",
+     "s3ed888edc7f",
+     "s335ddc5765b",
+     "s8d6001417b8",
+     "s2e002bc0f1c",
+     "s7ce69af649c"
+    ]
+   }
+  },
+  "ontology_learning": {
+   "total": 157,
+   "text_evidence": 142,
+   "primary": 70,
+   "by_group": {
+    "research": 104,
+    "practice": 43,
+    "code": 9,
+    "reference": 1
+   },
+   "papers_by_year": {
+    "2011": 1,
+    "2012": 1,
+    "2013": 1,
+    "2016": 1,
+    "2017": 1,
+    "2018": 4,
+    "2020": 5,
+    "2021": 4,
+    "2022": 4,
+    "2023": 8,
+    "2024": 26,
+    "2025": 23,
+    "2026": 17
+   },
+   "share_by_period": {
+    "≤2018": 0.00583,
+    "2019–2022": 0.00173,
+    "2023–2024": 0.00446,
+    "2025–2027": 0.00339
+   },
+   "trend": 1.91,
+   "practice_index": 0.82,
+   "techniques": {
+    "llm_ontology_engineering": 68,
+    "ontology_population": 8,
+    "taxonomy_induction": 3
+   },
+   "domains": {
+    "enterprise": 9,
+    "education": 4,
+    "healthcare": 4,
+    "legal": 4,
+    "manufacturing": 4,
+    "scholarly": 4,
+    "culture_media": 3,
+    "finance": 2
+   },
+   "paradigms": {
+    "symbolic": 133,
+    "llm": 66,
+    "agentic": 5,
+    "deep_learning": 4,
+    "embedding": 1,
+    "statistical_ml": 1
+   },
+   "co_capabilities": {
+    "ontology_schema": 150,
+    "construction_pipeline": 22,
+    "llm_kg_construction": 14,
+    "graph_data_model": 5,
+    "benchmark_datasets": 4,
+    "graphrag": 4
+   },
+   "top": {
+    "papers": [
+     "sa912888d214",
+     "se798886348c",
+     "saea8f34ef97",
+     "s59e8b1ed3ba",
+     "s468cdf34a56",
+     "sb830f6a36e7",
+     "sf7894ff691b",
+     "sbf7553f6292"
+    ],
+    "repositories": [
+     "se806cd2cf07",
+     "s02f878e635c",
+     "s3b0015c2c02",
+     "se40fa49683f",
+     "s1cf2719a848",
+     "s07668834ebb",
+     "s39154910cbd",
+     "sfe64f6fb6c0"
+    ],
+    "practice": [
+     "s1099885699d",
+     "sf141b14995c",
+     "s0f33ee8c690",
+     "sae8f8503b73",
+     "saacc6be9dbe",
+     "s0ca1442aa60",
+     "sd133e79338a",
+     "s7a2192315aa"
+    ],
+    "artefacts": [],
+    "patents": [],
+    "recent_papers": [
+     "sb1d568526b2",
+     "s2e01d5117c6",
+     "sc6beca65071",
+     "sd9276b6b5a2",
+     "s1f105aea5bd",
+     "s4d1d54d9deb",
+     "sfb64ecbae0c",
+     "saa1a57ff39e"
+    ],
+    "surveys": [
+     "sb830f6a36e7",
+     "sbf7553f6292",
+     "s2dbc8cf74d0",
+     "s402f91c3111",
+     "sefaec449b41",
+     "s58a9d62495e",
+     "s1b639c2a901",
+     "sde8b8d39447"
+    ],
+    "tutorials": [
+     "s3b0015c2c02"
+    ]
+   }
+  },
+  "document_ingestion": {
+   "total": 394,
+   "text_evidence": 382,
+   "primary": 246,
+   "by_group": {
+    "practice": 128,
+    "code": 106,
+    "research": 100,
+    "reference": 56,
+    "patent": 3,
+    "artefact": 1
+   },
+   "papers_by_year": {
+    "2015": 2,
+    "2017": 5,
+    "2019": 2,
+    "2020": 4,
+    "2021": 2,
+    "2022": 8,
+    "2023": 6,
+    "2024": 14,
+    "2025": 24,
+    "2026": 33
+   },
+   "share_by_period": {
+    "≤2018": 0.00454,
+    "2019–2022": 0.00212,
+    "2023–2024": 0.00262,
+    "2025–2027": 0.00482
+   },
+   "trend": 2.22,
+   "practice_index": 3.74,
+   "techniques": {
+    "pdf_layout_parsing": 220,
+    "multimodal_ingestion": 34,
+    "chunking": 25
+   },
+   "domains": {
+    "enterprise": 18,
+    "scholarly": 16,
+    "software": 13,
+    "cybersecurity": 10,
+    "culture_media": 8,
+    "healthcare": 8,
+    "biomedical": 7,
+    "education": 7
+   },
+   "paradigms": {
+    "llm": 74,
+    "symbolic": 29,
+    "agentic": 23,
+    "deep_learning": 9,
+    "embedding": 9,
+    "gnn": 2,
+    "statistical_ml": 2
+   },
+   "co_capabilities": {
+    "construction_pipeline": 96,
+    "graphrag": 54,
+    "graph_data_model": 45,
+    "llm_kg_construction": 33,
+    "graph_storage": 27,
+    "ontology_schema": 19
+   },
+   "top": {
+    "papers": [
+     "sf863a8f57cf",
+     "sb42408190fc",
+     "s7a9475c7bd1",
+     "sa8f5db985f8",
+     "s5d60a178a80",
+     "sb72014f2ba9",
+     "sfccd1ca04ac",
+     "sa3b665fd985"
+    ],
+    "repositories": [
+     "sdd6a9d14a09",
+     "s6f83c4b98e8",
+     "s0b6937fb15d",
+     "s11cc75ed9f9",
+     "s8f5fced3f1a",
+     "s9851c0218c2",
+     "s5f34973eeea",
+     "s326d2dcd2a1"
+    ],
+    "practice": [
+     "sf814591bc6c",
+     "sf88197189c6",
+     "s2519233d711",
+     "s8a7a835b826",
+     "sb81310004ee",
+     "sfd1f03fcf85",
+     "saf3f4b37caa",
+     "se266a28bb01"
+    ],
+    "artefacts": [
+     "s0010bc92774"
+    ],
+    "patents": [
+     "s062cc3abd9e",
+     "s83885904673",
+     "s485c8f4c6ba"
+    ],
+    "recent_papers": [
+     "s706093c02d6",
+     "sa80aec21b7a",
+     "s3da2cb11a16",
+     "sf94d98ef586",
+     "s04a1bd100b7",
+     "s05cabf422b4",
+     "s6df624f85fd",
+     "sb8aa3f4d81e"
+    ],
+    "surveys": [
+     "sa1caf966e22",
+     "s643251c5914"
+    ],
+    "tutorials": [
+     "sdd1e8f14f7e",
+     "s8a7a835b826",
+     "sa8ddb6676b5",
+     "sdba7b40b86d",
+     "sffc7e7c9ce6",
+     "s140681365a3",
+     "s5836063ec67",
+     "sfc078f0cc85"
+    ]
+   }
+  },
+  "code_graph_construction": {
+   "total": 673,
+   "text_evidence": 620,
+   "primary": 585,
+   "by_group": {
+    "code": 375,
+    "practice": 219,
+    "research": 74,
+    "patent": 3,
+    "reference": 2
+   },
+   "papers_by_year": {
+    "2017": 1,
+    "2018": 2,
+    "2019": 2,
+    "2020": 7,
+    "2021": 6,
+    "2022": 5,
+    "2023": 7,
+    "2024": 5,
+    "2025": 13,
+    "2026": 25
+   },
+   "share_by_period": {
+    "≤2018": 0.00194,
+    "2019–2022": 0.00266,
+    "2023–2024": 0.00157,
+    "2025–2027": 0.00322
+   },
+   "trend": 1.2,
+   "practice_index": 12.66,
+   "techniques": {
+    "code_graph_for_agents": 441,
+    "software_kg": 43,
+    "ast_code_graph": 33
+   },
+   "domains": {
+    "software": 522,
+    "culture_media": 21,
+    "enterprise": 21,
+    "energy": 12,
+    "education": 10,
+    "legal": 10,
+    "biomedical": 8,
+    "finance": 8
+   },
+   "paradigms": {
+    "agentic": 282,
+    "llm": 214,
+    "symbolic": 21,
+    "embedding": 13,
+    "deep_learning": 8,
+    "gnn": 4
+   },
+   "co_capabilities": {
+    "agent_memory": 116,
+    "agent_tool_interface": 113,
+    "graphrag": 34,
+    "construction_pipeline": 22,
+    "visualization_exploration": 22,
+    "graph_storage": 20
+   },
+   "top": {
+    "papers": [
+     "s543258fc16b",
+     "s853a23e8a87",
+     "s8b9d2c9d9c0",
+     "s599074f4e97",
+     "s981afb05e4a",
+     "s65470048f43",
+     "sf170872d490",
+     "sfaa276267b2"
+    ],
+    "repositories": [
+     "sdd6a9d14a09",
+     "s52b03674c39",
+     "s4d6fd4c61c0",
+     "sad18a56beee",
+     "s9fcaf19ef89",
+     "s5d10ebe0fc5",
+     "sc6bf1670a29",
+     "s025001f2b6a"
+    ],
+    "practice": [
+     "sacd5457b5af",
+     "s280a04818d4",
+     "scf9d85acfd6",
+     "s9e68dc2e230",
+     "s487521f9ffd",
+     "s5e7063911ba",
+     "s773251c31a8",
+     "s28f06dd60d9"
+    ],
+    "artefacts": [],
+    "patents": [
+     "s82a72d4aa6d",
+     "s3f5fe6f0240",
+     "s4139faf2b24"
+    ],
+    "recent_papers": [
+     "sa8a7052c379",
+     "sca974e998f8",
+     "s4c887173d8c",
+     "s90edccecc50",
+     "s3fb8d2dd814",
+     "s4b65e8781cc",
+     "sd9c52c1f728",
+     "s183e0a1dbcd"
+    ],
+    "surveys": [
+     "s981afb05e4a",
+     "s87ba2e8bde6",
+     "s9e54382e600",
+     "s4582564804e",
+     "s4292dce3159",
+     "sa4e8e3fc4cd",
+     "s952e3ab0db8"
+    ],
+    "tutorials": [
+     "sd01aa196643",
+     "s08f20e7c30e",
+     "s93a243b053c",
+     "s6c9b5538420",
+     "s1014ab909b4",
+     "sae6d0edc384",
+     "s972fcf4beeb",
+     "s21f6c0c8294"
+    ]
+   }
+  },
+  "incremental_construction": {
+   "total": 165,
+   "text_evidence": 165,
+   "primary": 112,
+   "by_group": {
+    "research": 101,
+    "code": 33,
+    "practice": 29,
+    "patent": 2
+   },
+   "papers_by_year": {
+    "2015": 1,
+    "2016": 3,
+    "2018": 1,
+    "2019": 3,
+    "2020": 7,
+    "2021": 6,
+    "2022": 2,
+    "2023": 10,
+    "2024": 9,
+    "2025": 17,
+    "2026": 41
+   },
+   "share_by_period": {
+    "≤2018": 0.00324,
+    "2019–2022": 0.00239,
+    "2023–2024": 0.00249,
+    "2025–2027": 0.00491
+   },
+   "trend": 2.01,
+   "practice_index": 1.0,
+   "techniques": {
+    "change_detection": 96,
+    "streaming_kg": 48
+   },
+   "domains": {
+    "healthcare": 95,
+    "software": 7,
+    "geospatial": 6,
+    "enterprise": 5,
+    "biomedical": 4,
+    "construction_engineering": 3,
+    "culture_media": 3,
+    "cybersecurity": 3
+   },
+   "paradigms": {
+    "llm": 23,
+    "agentic": 22,
+    "embedding": 14,
+    "symbolic": 9,
+    "deep_learning": 2,
+    "gnn": 1,
+    "reinforcement_learning": 1,
+    "statistical_ml": 1
+   },
+   "co_capabilities": {
+    "construction_pipeline": 38,
+    "temporal_kg_reasoning": 23,
+    "graphrag": 12,
+    "graph_data_model": 11,
+    "agent_memory": 9,
+    "kg_embedding": 9
+   },
+   "top": {
+    "papers": [
+     "s4bd32007528",
+     "s719920e316f",
+     "s0a16303b831",
+     "sf994cd2e71e",
+     "s773261b2452",
+     "sed0a0bd9772",
+     "s88767b37e6b",
+     "sa0d2787e54d"
+    ],
+    "repositories": [
+     "s52b03674c39",
+     "se2d5bfbb2f1",
+     "sb17fe165b2f",
+     "saeda92f6c22",
+     "s1be082c62d0",
+     "s1bcc29f9f81",
+     "scfe385de9ea",
+     "sbaee45bda09"
+    ],
+    "practice": [
+     "s411fde8c531",
+     "sf3883b5a8a1",
+     "s8a99368b492",
+     "s7ef1c4db31d",
+     "se0b625f656f",
+     "s32c699b5ce3",
+     "sb94d4061171",
+     "s4aef0db54ad"
+    ],
+    "artefacts": [],
+    "patents": [
+     "s6101c3c9997",
+     "s82457815c02"
+    ],
+    "recent_papers": [
+     "s8c52cd28c9b",
+     "s640a2b7a95e",
+     "sceb5066e645",
+     "s1d377b8c3bf",
+     "s5899ae99c82",
+     "sffa39d4716b",
+     "s0080e483daa",
+     "sf61eb574066"
+    ],
+    "surveys": [
+     "sceb5066e645",
+     "sffa39d4716b"
+    ],
+    "tutorials": [
+     "se4ce2b1f8ee",
+     "s2b899cbdc9c",
+     "scec26bd289d",
+     "sb98418d7a96"
+    ]
+   }
+  },
+  "entity_resolution": {
+   "total": 351,
+   "text_evidence": 269,
+   "primary": 277,
+   "by_group": {
+    "code": 173,
+    "practice": 107,
+    "research": 58,
+    "reference": 13
+   },
+   "papers_by_year": {
+    "2014": 1,
+    "2015": 1,
+    "2016": 1,
+    "2018": 1,
+    "2019": 1,
+    "2020": 8,
+    "2021": 8,
+    "2022": 6,
+    "2023": 7,
+    "2024": 4,
+    "2025": 8,
+    "2026": 11
+   },
+   "share_by_period": {
+    "≤2018": 0.00259,
+    "2019–2022": 0.00305,
+    "2023–2024": 0.00144,
+    "2025–2027": 0.00161
+   },
+   "trend": 0.54,
+   "practice_index": 7.56,
+   "techniques": {
+    "probabilistic_matching": 24,
+    "ml_llm_matching": 18,
+    "coreference_resolution": 16,
+    "kg_canonicalisation": 15,
+    "blocking": 6,
+    "rule_based_matching": 6
+   },
+   "domains": {
+    "culture_media": 22,
+    "enterprise": 12,
+    "finance": 12,
+    "ecommerce": 9,
+    "software": 9,
+    "healthcare": 6,
+    "scholarly": 5,
+    "manufacturing": 4
+   },
+   "paradigms": {
+    "llm": 28,
+    "agentic": 18,
+    "statistical_ml": 11,
+    "embedding": 9,
+    "symbolic": 9,
+    "deep_learning": 6,
+    "gnn": 4
+   },
+   "co_capabilities": {
+    "construction_pipeline": 18,
+    "graph_storage": 18,
+    "semantic_layer_governance": 15,
+    "benchmark_datasets": 9,
+    "graphrag": 9,
+    "open_knowledge_graphs": 9
+   },
+   "top": {
+    "papers": [
+     "sefa17a546ac",
+     "sce1e5bebb1a",
+     "sf1369cc7444",
+     "s0efda1b8c32",
+     "s82bf26c9f22",
+     "sfddfc7adbbc",
+     "s76449b07bc4",
+     "sd2d83e0e074"
+    ],
+    "repositories": [
+     "s3c72991c316",
+     "s7cb099e091a",
+     "s97aeddfaab3",
+     "s83afa23cc2b",
+     "s030c9f2af84",
+     "s362831e5974",
+     "sc27b4514a75",
+     "sde8f9dc1243"
+    ],
+    "practice": [
+     "sfe71fadb51e",
+     "s8e1eef88182",
+     "s46d2795553e",
+     "s793c133dbb9",
+     "s3ee11c5ade4",
+     "s40f6f5c9cf2",
+     "s824f2a585f3",
+     "s8b070a00827"
+    ],
+    "artefacts": [],
+    "patents": [],
+    "recent_papers": [
+     "sae428838b50",
+     "scfc6e19d433",
+     "s70c34a78fac",
+     "s20170c732e6",
+     "s38b00979ab5",
+     "s1a87419178b",
+     "sb7a8d298567",
+     "s3272ddb8848"
+    ],
+    "surveys": [],
+    "tutorials": [
+     "s79e92265613",
+     "sc068cbdc507",
+     "sfe71fadb51e",
+     "s0e4a1a25931",
+     "sc0d7404285b",
+     "s79b87249555",
+     "s2cef4d29910",
+     "sd2438a2e72a"
+    ]
+   }
+  },
+  "entity_linking": {
+   "total": 323,
+   "text_evidence": 249,
+   "primary": 257,
+   "by_group": {
+    "code": 134,
+    "research": 97,
+    "practice": 46,
+    "artefact": 30,
+    "reference": 14,
+    "patent": 2
+   },
+   "papers_by_year": {
+    "2014": 1,
+    "2015": 1,
+    "2016": 1,
+    "2017": 3,
+    "2018": 4,
+    "2019": 10,
+    "2020": 6,
+    "2021": 7,
+    "2022": 15,
+    "2023": 9,
+    "2024": 17,
+    "2025": 9,
+    "2026": 10
+   },
+   "share_by_period": {
+    "≤2018": 0.00648,
+    "2019–2022": 0.00505,
+    "2023–2024": 0.00341,
+    "2025–2027": 0.00161
+   },
+   "trend": 0.33,
+   "practice_index": 2.97,
+   "techniques": {
+    "neural_disambiguation": 28,
+    "biomedical_concept_normalisation": 10,
+    "candidate_generation": 2
+   },
+   "domains": {
+    "healthcare": 20,
+    "biomedical": 14,
+    "culture_media": 10,
+    "software": 9,
+    "manufacturing": 6,
+    "scholarly": 6,
+    "agriculture_food": 3,
+    "cybersecurity": 3
+   },
+   "paradigms": {
+    "llm": 23,
+    "deep_learning": 15,
+    "embedding": 9,
+    "symbolic": 9,
+    "gnn": 2,
+    "agentic": 1,
+    "statistical_ml": 1
+   },
+   "co_capabilities": {
+    "open_knowledge_graphs": 42,
+    "kgqa": 15,
+    "construction_pipeline": 11,
+    "entity_extraction": 10,
+    "benchmark_datasets": 7,
+    "ontology_schema": 6
+   },
+   "top": {
+    "papers": [
+     "s1c8b13cdd01",
+     "s60d3eb598b8",
+     "se88ef480642",
+     "seff995ef327",
+     "sa601deef544",
+     "s8b295255256",
+     "s67a797d096e",
+     "se304b66d1a4"
+    ],
+    "repositories": [
+     "se5119142ee1",
+     "sf77886d5019",
+     "sec50f2d21ec",
+     "s530ecb8a69e",
+     "s760365d7bb4",
+     "s606e6607f81",
+     "s0d70c5b3ca5",
+     "sfcf48b594f4"
+    ],
+    "practice": [
+     "s917c569c6f1",
+     "s79d69b83db8",
+     "s70d471a6fb3",
+     "sb27c28c4afd",
+     "s82902bf288e",
+     "sf98f665a93b",
+     "sb0b73db5699",
+     "s0eba0e013f2"
+    ],
+    "artefacts": [
+     "s3edbe5bfdfd",
+     "s117e6744b84",
+     "scb0297d76d5",
+     "sfcd55f89e1b",
+     "sdde31df5f62",
+     "s42b9e5a05b9",
+     "sb1f72310cb3",
+     "s994adebc197"
+    ],
+    "patents": [
+     "sd4c5b3ed345",
+     "sa134204f575"
+    ],
+    "recent_papers": [
+     "s897cebd58e0",
+     "s1003f7c7869",
+     "s70b83ac9bc7",
+     "s53298a5e5dc",
+     "sb12b6efb59c",
+     "s6f61693cddf",
+     "se1567d0052c",
+     "s8854d510fb7"
+    ],
+    "surveys": [
+     "sdeee821fe1a",
+     "s0cbd59d6f80",
+     "s373d3811218"
+    ],
+    "tutorials": [
+     "sde74411bb00",
+     "sfd264ea6cc2",
+     "sf260af3f531",
+     "sbbf63fcd2f5",
+     "sf6b09f9af7f",
+     "s7fd5b2e8a2c",
+     "s0c7c8a06df7",
+     "sd9b90526bcb"
+    ]
+   }
+  },
+  "entity_alignment": {
+   "total": 716,
+   "text_evidence": 694,
+   "primary": 602,
+   "by_group": {
+    "research": 638,
+    "practice": 39,
+    "code": 33,
+    "patent": 4,
+    "reference": 2
+   },
+   "papers_by_year": {
+    "2015": 1,
+    "2016": 1,
+    "2017": 4,
+    "2018": 11,
+    "2019": 31,
+    "2020": 58,
+    "2021": 62,
+    "2022": 90,
+    "2023": 110,
+    "2024": 98,
+    "2025": 84,
+    "2026": 78,
+    "2027": 2
+   },
+   "share_by_period": {
+    "≤2018": 0.01102,
+    "2019–2022": 0.032,
+    "2023–2024": 0.02727,
+    "2025–2027": 0.01388
+   },
+   "trend": 0.44,
+   "practice_index": 0.19,
+   "techniques": {
+    "multimodal_alignment": 58,
+    "llm_alignment": 36,
+    "temporal_alignment": 24,
+    "embedding_alignment": 18
+   },
+   "domains": {
+    "healthcare": 12,
+    "culture_media": 11,
+    "software": 11,
+    "manufacturing": 10,
+    "enterprise": 9,
+    "supply_chain": 9,
+    "cybersecurity": 8,
+    "energy": 7
+   },
+   "paradigms": {
+    "embedding": 108,
+    "deep_learning": 81,
+    "gnn": 53,
+    "llm": 44,
+    "symbolic": 27,
+    "statistical_ml": 8,
+    "agentic": 5,
+    "reinforcement_learning": 3
+   },
+   "co_capabilities": {
+    "kg_embedding": 63,
+    "gnn_reasoning": 54,
+    "temporal_kg_reasoning": 47,
+    "benchmark_datasets": 41,
+    "graph_data_model": 26,
+    "explainability": 11
+   },
+   "top": {
+    "papers": [
+     "s85241c98617",
+     "sf9d5a546d5a",
+     "s5602a2510f9",
+     "s1989dc70c4a",
+     "s1fa22c4312b",
+     "s0cd56aa42b4",
+     "s5a68c28feee",
+     "se7631283c04"
+    ],
+    "repositories": [
+     "s76c3cb6cda9",
+     "seb0bd5483e7",
+     "s0d8cb58287c",
+     "s5ce45c0ead6",
+     "se46d5daa297",
+     "s7861d999e7a",
+     "secc111a952f",
+     "seaa3065fce0"
+    ],
+    "practice": [
+     "se56034a2407",
+     "s9d6ff0dac1d",
+     "s5c75bb67c64",
+     "s1ed9e69bea3",
+     "se1adc42558f",
+     "s7105526411f",
+     "s1a669185b16",
+     "s7aa12c1473d"
+    ],
+    "artefacts": [],
+    "patents": [
+     "s569b0dcdcfa",
+     "seb9caf17de2",
+     "sc3fcea8a4dd",
+     "s0df7a1262dd"
+    ],
+    "recent_papers": [
+     "s2da8a570b43",
+     "s50c3724e093",
+     "s3142abfab9d",
+     "sbe743d09875",
+     "s94bb8b0a753",
+     "s1b2bcfe9d13",
+     "s5411425a775",
+     "sed0068a1260"
+    ],
+    "surveys": [
+     "s8f08d968a3b",
+     "s13fee3cd517",
+     "sedcf5a3d13c",
+     "saec817c1da0",
+     "s01f6a086318",
+     "s901a84ca427",
+     "s111f1ae7f08",
+     "sb9b93862833"
+    ],
+    "tutorials": [
+     "s01c2a49e478",
+     "s507b44968e6",
+     "s23c5fdaab9d"
+    ]
+   }
+  },
+  "ontology_matching": {
+   "total": 77,
+   "text_evidence": 77,
+   "primary": 59,
+   "by_group": {
+    "research": 66,
+    "code": 6,
+    "practice": 5
+   },
+   "papers_by_year": {
+    "2010": 1,
+    "2016": 2,
+    "2018": 1,
+    "2019": 3,
+    "2020": 4,
+    "2021": 1,
+    "2022": 6,
+    "2023": 8,
+    "2024": 8,
+    "2025": 14,
+    "2026": 16
+   },
+   "share_by_period": {
+    "≤2018": 0.00259,
+    "2019–2022": 0.00186,
+    "2023–2024": 0.0021,
+    "2025–2027": 0.00254
+   },
+   "trend": 1.35,
+   "practice_index": 0.3,
+   "techniques": {
+    "lexical_structural_matching": 44,
+    "llm_ontology_matching": 2
+   },
+   "domains": {
+    "healthcare": 13,
+    "biomedical": 7,
+    "culture_media": 5,
+    "telecom": 3,
+    "enterprise": 2,
+    "finance": 2,
+    "geospatial": 2,
+    "education": 1
+   },
+   "paradigms": {
+    "symbolic": 57,
+    "llm": 10,
+    "embedding": 7,
+    "deep_learning": 2,
+    "agentic": 1,
+    "gnn": 1,
+    "statistical_ml": 1
+   },
+   "co_capabilities": {
+    "ontology_schema": 56,
+    "construction_pipeline": 4,
+    "graphrag": 4,
+    "kg_embedding": 4,
+    "graph_data_model": 3,
+    "privacy_federation": 3
+   },
+   "top": {
+    "papers": [
+     "s9ee9ed9245a",
+     "s3c49d3cc0c6",
+     "s5f6e8adbd43",
+     "s8de37aeb82f",
+     "sf40fc92918f",
+     "s829f2f67ea2",
+     "sad9aeb425da",
+     "s8d774d63203"
+    ],
+    "repositories": [
+     "s98233d73b48",
+     "s979c40cc1c0",
+     "s66e27ef359e",
+     "s765a07ea8af",
+     "scbb8571ee53",
+     "s38b9dc6ab62"
+    ],
+    "practice": [
+     "sab26ab6bd35",
+     "s5f8100c21c8",
+     "sccadbcef6eb",
+     "sab6448d5d42",
+     "s6a3be8c59f9"
+    ],
+    "artefacts": [],
+    "patents": [],
+    "recent_papers": [
+     "s716c0a861f1",
+     "s860a0749414",
+     "sf08faf83eaf",
+     "sa8639dd100c",
+     "s9e6988338ed",
+     "s8519ef10682",
+     "s93bc64ae692",
+     "sea56253ce46"
+    ],
+    "surveys": [],
+    "tutorials": []
+   }
+  },
+  "validation_constraints": {
+   "total": 147,
+   "text_evidence": 137,
+   "primary": 85,
+   "by_group": {
+    "practice": 65,
+    "research": 50,
+    "code": 31,
+    "reference": 1
+   },
+   "papers_by_year": {
+    "2018": 3,
+    "2019": 1,
+    "2020": 7,
+    "2021": 3,
+    "2022": 2,
+    "2023": 1,
+    "2024": 3,
+    "2025": 7,
+    "2026": 16
+   },
+   "share_by_period": {
+    "≤2018": 0.00194,
+    "2019–2022": 0.00173,
+    "2023–2024": 0.00052,
+    "2025–2027": 0.00195
+   },
+   "trend": 1.12,
+   "practice_index": 3.02,
+   "techniques": {
+    "shacl": 124,
+    "rule_based_validation": 10,
+    "shex": 8,
+    "owl_consistency": 4
+   },
+   "domains": {
+    "culture_media": 6,
+    "government": 3,
+    "cybersecurity": 2,
+    "enterprise": 2,
+    "supply_chain": 2,
+    "construction_engineering": 1,
+    "energy": 1,
+    "healthcare": 1
+   },
+   "paradigms": {
+    "symbolic": 58,
+    "agentic": 15,
+    "llm": 14,
+    "embedding": 1
+   },
+   "co_capabilities": {
+    "ontology_schema": 53,
+    "graph_data_model": 26,
+    "graph_query": 15,
+    "symbolic_reasoning": 14,
+    "construction_pipeline": 9,
+    "graph_storage": 6
+   },
+   "top": {
+    "papers": [
+     "s44b91720029",
+     "s08344714e2b",
+     "s91ca6cbda02",
+     "s21550bebcb4",
+     "s8c97b07b3dd",
+     "s8b3be7ed1e7",
+     "s2fde283eb07",
+     "s6fac779b3c4"
+    ],
+    "repositories": [
+     "scc32b13c7d8",
+     "sa99ceadf58f",
+     "sb60be8a7a16",
+     "sb6b090f9c8e",
+     "s12cfc6c7154",
+     "sbe1cead5722",
+     "sf523dc019d7",
+     "s0a41ff16079"
+    ],
+    "practice": [
+     "sf26b78849d0",
+     "se7556c4014a",
+     "sf8ea962148b",
+     "s0e627df4528",
+     "sf774c5d834e",
+     "sc74d9cf4708",
+     "s97465ccb05b",
+     "s425e8e27254"
+    ],
+    "artefacts": [],
+    "patents": [],
+    "recent_papers": [
+     "s6936b4c8524",
+     "s2cc76e88a5a",
+     "sc295804f4c4",
+     "s9339101ecd9",
+     "s2ded8e4a127",
+     "sfe9b1f51392",
+     "s8007a189dc8",
+     "s548d3f247f3"
+    ],
+    "surveys": [],
+    "tutorials": [
+     "sf523dc019d7",
+     "sf26b78849d0",
+     "sf8ea962148b",
+     "sc74d9cf4708",
+     "sb547e666296",
+     "s91f4f57c8e8",
+     "sb1819147eb1",
+     "s24f98444f82"
+    ]
+   }
+  },
+  "quality_refinement": {
+   "total": 417,
+   "text_evidence": 378,
+   "primary": 324,
+   "by_group": {
+    "research": 303,
+    "practice": 81,
+    "code": 17,
+    "reference": 15,
+    "artefact": 1
+   },
+   "papers_by_year": {
+    "2016": 1,
+    "2017": 5,
+    "2018": 5,
+    "2019": 8,
+    "2020": 14,
+    "2021": 16,
+    "2022": 24,
+    "2023": 31,
+    "2024": 40,
+    "2025": 50,
+    "2026": 100
+   },
+   "share_by_period": {
+    "≤2018": 0.00713,
+    "2019–2022": 0.00823,
+    "2023–2024": 0.00931,
+    "2025–2027": 0.01269
+   },
+   "trend": 1.54,
+   "practice_index": 0.53,
+   "techniques": {
+    "accuracy_estimation": 96,
+    "error_detection": 81,
+    "knowledge_fusion": 17
+   },
+   "domains": {
+    "healthcare": 31,
+    "culture_media": 13,
+    "enterprise": 12,
+    "biomedical": 11,
+    "cybersecurity": 9,
+    "energy": 8,
+    "finance": 8,
+    "manufacturing": 8
+   },
+   "paradigms": {
+    "llm": 45,
+    "symbolic": 34,
+    "embedding": 29,
+    "agentic": 25,
+    "statistical_ml": 10,
+    "deep_learning": 9,
+    "reinforcement_learning": 2,
+    "gnn": 1
+   },
+   "co_capabilities": {
+    "link_prediction": 26,
+    "graphrag": 24,
+    "kg_embedding": 20,
+    "construction_pipeline": 18,
+    "complex_query_answering": 17,
+    "ontology_schema": 16
+   },
+   "top": {
+    "papers": [
+     "se25d5df31d0",
+     "s2702d90b4ba",
+     "s5569e7f0985",
+     "sda547d94083",
+     "sb0d21a189c7",
+     "s6444da4354a",
+     "s121dc0adaac",
+     "sdfcf842a6fe"
+    ],
+    "repositories": [
+     "se9333d9b044",
+     "s20858bccfb1",
+     "s941d4e95da4",
+     "s10e673ccee0",
+     "se8daa6ea8f8",
+     "sb8b8caa72f1",
+     "s16b88d9196a",
+     "s585566308fe"
+    ],
+    "practice": [
+     "s8050b2f1218",
+     "s0e638dcb24b",
+     "s2bda9fb52e6",
+     "sc567db84bbb",
+     "sda2b9d86d9b",
+     "s88b76d98e59",
+     "s0038ad64640",
+     "se0604e6910b"
+    ],
+    "artefacts": [
+     "s4456e3dc1fc"
+    ],
+    "patents": [],
+    "recent_papers": [
+     "s6a86cc3f317",
+     "sff387bd6970",
+     "s2e23e3593b3",
+     "sba8646f7a4b",
+     "s05703e8689f",
+     "scd464e19186",
+     "sbc4d423b8d2",
+     "s06b00e0e956"
+    ],
+    "surveys": [
+     "se25d5df31d0",
+     "s2702d90b4ba",
+     "sb0d21a189c7",
+     "s061a28aa44a",
+     "sa228c508b42",
+     "sbcc689b520f",
+     "s43c9ea7f13c",
+     "s36fc9de1906"
+    ],
+    "tutorials": [
+     "s7afc891c246",
+     "s98be401e62e",
+     "s306154a3737",
+     "sddd93eb3231",
+     "sf9b8e784601"
+    ]
+   }
+  },
+  "provenance_versioning": {
+   "total": 296,
+   "text_evidence": 296,
+   "primary": 210,
+   "by_group": {
+    "research": 181,
+    "code": 85,
+    "practice": 27,
+    "reference": 2,
+    "artefact": 1
+   },
+   "papers_by_year": {
+    "2016": 1,
+    "2017": 2,
+    "2018": 4,
+    "2019": 2,
+    "2020": 3,
+    "2021": 6,
+    "2022": 4,
+    "2023": 9,
+    "2024": 14,
+    "2025": 15,
+    "2026": 113,
+    "2027": 2
+   },
+   "share_by_period": {
+    "≤2018": 0.00454,
+    "2019–2022": 0.00199,
+    "2023–2024": 0.00302,
+    "2025–2027": 0.011
+   },
+   "trend": 5.31,
+   "practice_index": 1.01,
+   "techniques": {
+    "prov_o": 117,
+    "graph_versioning": 16,
+    "bitemporal": 13
+   },
+   "domains": {
+    "finance": 52,
+    "healthcare": 24,
+    "scholarly": 18,
+    "enterprise": 15,
+    "legal": 14,
+    "manufacturing": 13,
+    "culture_media": 12,
+    "geospatial": 11
+   },
+   "paradigms": {
+    "agentic": 56,
+    "llm": 35,
+    "symbolic": 28,
+    "statistical_ml": 6,
+    "deep_learning": 4,
+    "embedding": 3,
+    "gnn": 3,
+    "reinforcement_learning": 1
+   },
+   "co_capabilities": {
+    "agent_memory": 27,
+    "graphrag": 27,
+    "ontology_schema": 25,
+    "temporal_kg_reasoning": 20,
+    "kgqa": 15,
+    "construction_pipeline": 13
+   },
+   "top": {
+    "papers": [
+     "s8c718204dde",
+     "sc3823dcc833",
+     "sbb0cb55d4fe",
+     "sa2e456cab1b",
+     "s677a4e6404f",
+     "s55f7454ed19",
+     "s24a91e4d501",
+     "s354d38ddcd7"
+    ],
+    "repositories": [
+     "sdd92e50a00a",
+     "s5e26c09ec3a",
+     "s31357b9ccb3",
+     "s326d2dcd2a1",
+     "se6e92ea2660",
+     "sd65b0ca4832",
+     "sc27b4514a75",
+     "s08928c04202"
+    ],
+    "practice": [
+     "sc4f6d9b626e",
+     "sd9e2ee030e7",
+     "sc70d4ad41fc",
+     "s81228308131",
+     "s24f1a695b97",
+     "s18c0961a68d",
+     "sf08dab4dee0",
+     "s9824d238547"
+    ],
+    "artefacts": [
+     "s07d2da2d491"
+    ],
+    "patents": [],
+    "recent_papers": [
+     "s5e03b98f321",
+     "sbfbe80bd9ba",
+     "sb28b7b99919",
+     "s91655ed618e",
+     "s0a2496bc26b",
+     "s199245e95f4",
+     "sa9a2c165ca1",
+     "s419f0039f52"
+    ],
+    "surveys": [
+     "s53e40a5b81b",
+     "s3f91574dafc",
+     "s22e64a87801",
+     "s8399d5fbbcd"
+    ],
+    "tutorials": [
+     "sd01aa196643",
+     "s7f4a03cb3ba",
+     "s43cd74e8e44"
+    ]
+   }
+  },
+  "graph_storage": {
+   "total": 2454,
+   "text_evidence": 2164,
+   "primary": 2093,
+   "by_group": {
+    "practice": 1749,
+    "code": 530,
+    "research": 114,
+    "reference": 39,
+    "artefact": 16,
+    "patent": 6
+   },
+   "papers_by_year": {
+    "2016": 1,
+    "2017": 1,
+    "2018": 2,
+    "2020": 9,
+    "2021": 14,
+    "2022": 13,
+    "2023": 13,
+    "2024": 16,
+    "2025": 17,
+    "2026": 28
+   },
+   "share_by_period": {
+    "≤2018": 0.00259,
+    "2019–2022": 0.00478,
+    "2023–2024": 0.0038,
+    "2025–2027": 0.00381
+   },
+   "trend": 0.8,
+   "practice_index": 31.88,
+   "techniques": {
+    "lpg_database": 1525,
+    "triple_store": 310,
+    "cloud_graph_service": 133,
+    "postgres_graph": 77,
+    "graph_libraries": 13
+   },
+   "domains": {
+    "enterprise": 107,
+    "culture_media": 105,
+    "software": 78,
+    "healthcare": 67,
+    "finance": 55,
+    "biomedical": 50,
+    "ecommerce": 43,
+    "cybersecurity": 35
+   },
+   "paradigms": {
+    "llm": 238,
+    "agentic": 233,
+    "symbolic": 82,
+    "deep_learning": 12,
+    "gnn": 11,
+    "embedding": 10,
+    "statistical_ml": 7
+   },
+   "co_capabilities": {
+    "graphrag": 312,
+    "graph_query": 134,
+    "construction_pipeline": 131,
+    "agent_tool_interface": 128,
+    "llm_kg_construction": 71,
+    "agent_memory": 70
+   },
+   "top": {
+    "papers": [
+     "see34cb7e9e3",
+     "sa504e1ff6a7",
+     "s7090930cc3e",
+     "s14a936a8fec",
+     "sdbe037e5493",
+     "sd34ef0d0ff0",
+     "se6e437fa636",
+     "sb596374807a"
+    ],
+    "repositories": [
+     "s0327766b095",
+     "sbb2a14d7bdd",
+     "sc81b2b85e0a",
+     "sed10b10ca47",
+     "sc496f4da7d0",
+     "s8f69a74bf8f",
+     "s796cea518e0",
+     "s65c0037a397"
+    ],
+    "practice": [
+     "sab67c25271f",
+     "s0772fc00c67",
+     "se6454b07005",
+     "s2bc660a2336",
+     "sddf47a62e86",
+     "s86d4e59bc36",
+     "s9f90179b67e",
+     "s0f7f0db545a"
+    ],
+    "artefacts": [
+     "s6bd065c36ef",
+     "s87c134b3c9c",
+     "s96bb20fdeab",
+     "seba3dbcfd0f",
+     "s64014676ebd",
+     "sdf2c7471115",
+     "s44d764bdf1f",
+     "sfb6bcea919b"
+    ],
+    "patents": [
+     "sf51468dd425",
+     "sde544240594",
+     "sc40e0365b69",
+     "s0a3d4321d52",
+     "s0ce821dc385",
+     "s08d7f1dad33"
+    ],
+    "recent_papers": [
+     "scf8e85645d0",
+     "s60c03f1d8eb",
+     "s609e4506111",
+     "s78c3f95721d",
+     "sf442e9cefc8",
+     "sb91a778c9bf",
+     "s9b246199c76",
+     "s376d35afce3"
+    ],
+    "surveys": [],
+    "tutorials": [
+     "s17035e80753",
+     "sf523dc019d7",
+     "s102c98a7b56",
+     "sdd1e8f14f7e",
+     "s435b5025316",
+     "s8f30f2da83c",
+     "se78f0594c11",
+     "s3686f78cc4a"
+    ]
+   }
+  },
+  "graph_query": {
+   "total": 1039,
+   "text_evidence": 887,
+   "primary": 779,
+   "by_group": {
+    "practice": 309,
+    "code": 274,
+    "research": 233,
+    "artefact": 176,
+    "reference": 42,
+    "patent": 5
+   },
+   "papers_by_year": {
+    "2010": 1,
+    "2013": 1,
+    "2014": 1,
+    "2015": 1,
+    "2016": 3,
+    "2017": 1,
+    "2018": 4,
+    "2019": 7,
+    "2020": 14,
+    "2021": 20,
+    "2022": 16,
+    "2023": 21,
+    "2024": 32,
+    "2025": 48,
+    "2026": 53
+   },
+   "share_by_period": {
+    "≤2018": 0.00778,
+    "2019–2022": 0.00757,
+    "2023–2024": 0.00695,
+    "2025–2027": 0.00855
+   },
+   "trend": 1.13,
+   "practice_index": 4.05,
+   "techniques": {
+    "sparql": 646,
+    "cypher_gql": 283,
+    "query_optimisation": 31,
+    "gremlin": 19,
+    "federated_query": 6
+   },
+   "domains": {
+    "culture_media": 41,
+    "software": 31,
+    "healthcare": 26,
+    "enterprise": 21,
+    "biomedical": 15,
+    "scholarly": 11,
+    "finance": 9,
+    "geospatial": 8
+   },
+   "paradigms": {
+    "symbolic": 573,
+    "llm": 149,
+    "agentic": 41,
+    "deep_learning": 11,
+    "embedding": 6,
+    "statistical_ml": 3,
+    "gnn": 2,
+    "reinforcement_learning": 1
+   },
+   "co_capabilities": {
+    "kgqa": 207,
+    "graph_storage": 134,
+    "graph_data_model": 75,
+    "benchmark_datasets": 57,
+    "open_knowledge_graphs": 45,
+    "ontology_schema": 44
+   },
+   "top": {
+    "papers": [
+     "sa00c00c7b62",
+     "s6af055a4601",
+     "s8107ffb6a94",
+     "s5de2092f0d3",
+     "sd29dc4479bd",
+     "sa3f0688b999",
+     "s8b4f689fe05",
+     "sdf957622a02"
+    ],
+    "repositories": [
+     "sc83ed2c2b93",
+     "se396229cfd6",
+     "sa6e1dcac537",
+     "s7809f0a92e0",
+     "s7c99bf682c3",
+     "se1a8ed912bc",
+     "sdb4e994e8f5",
+     "s5230ac79cf5"
+    ],
+    "practice": [
+     "sb82ada3bf61",
+     "s352dad003a5",
+     "sdbaf56e1195",
+     "s1b55bbd4eef",
+     "s97add70263b",
+     "s92e9658bf79",
+     "sfc73ec43b34",
+     "s662b42f9476"
+    ],
+    "artefacts": [
+     "sf13b577d2b6",
+     "s2f8913caff3",
+     "seb1221b0267",
+     "s2dc1e1cde1e",
+     "s0fe09ecc1fa",
+     "s96bb20fdeab",
+     "s1fdff47519e",
+     "sc255be8bb21"
+    ],
+    "patents": [
+     "sf51468dd425",
+     "se1b9a6f866e",
+     "s032b4944078",
+     "s76a049ef4f5",
+     "s8177efb896c"
+    ],
+    "recent_papers": [
+     "s2393959574c",
+     "s640a2b7a95e",
+     "sdd4a9f56df2",
+     "s7bad99fcb52",
+     "s95fd9e6e89a",
+     "s3f50a26e272",
+     "s8007a189dc8",
+     "s87b54e14671"
+    ],
+    "surveys": [
+     "s6af055a4601",
+     "s4fbf7a3d694",
+     "s3dd7d1642f6",
+     "s32b33a319e3"
+    ],
+    "tutorials": [
+     "se443a56f34a",
+     "sf523dc019d7",
+     "s102c98a7b56",
+     "sa6861572a1b",
+     "s29f109ff934",
+     "sb5cf2076a86",
+     "sfe01507d98d",
+     "s5912e32c4eb"
+    ]
+   }
+  },
+  "graph_analytics": {
+   "total": 273,
+   "text_evidence": 248,
+   "primary": 195,
+   "by_group": {
+    "practice": 124,
+    "research": 110,
+    "code": 37,
+    "reference": 2
+   },
+   "papers_by_year": {
+    "2013": 1,
+    "2018": 3,
+    "2019": 2,
+    "2020": 10,
+    "2021": 11,
+    "2022": 8,
+    "2023": 12,
+    "2024": 16,
+    "2025": 16,
+    "2026": 28
+   },
+   "share_by_period": {
+    "≤2018": 0.00259,
+    "2019–2022": 0.00412,
+    "2023–2024": 0.00367,
+    "2025–2027": 0.00372
+   },
+   "trend": 0.91,
+   "practice_index": 2.36,
+   "techniques": {
+    "centrality": 35,
+    "community_detection": 19,
+    "path_finding": 10,
+    "graph_ml_features": 8
+   },
+   "domains": {
+    "culture_media": 14,
+    "biomedical": 12,
+    "healthcare": 10,
+    "cybersecurity": 7,
+    "education": 7,
+    "ecommerce": 6,
+    "enterprise": 6,
+    "scholarly": 6
+   },
+   "paradigms": {
+    "embedding": 16,
+    "llm": 10,
+    "agentic": 9,
+    "symbolic": 9,
+    "deep_learning": 8,
+    "statistical_ml": 5,
+    "gnn": 4,
+    "reinforcement_learning": 1
+   },
+   "co_capabilities": {
+    "graph_storage": 38,
+    "graphrag": 18,
+    "kg_recommendation": 12,
+    "kg_embedding": 10,
+    "link_prediction": 8,
+    "graph_query": 7
+   },
+   "top": {
+    "papers": [
+     "s5326b4ad608",
+     "s6199c14aace",
+     "sf79ea72bc4a",
+     "sc7e03ebd2fc",
+     "s49e31ec78f7",
+     "s109725db391",
+     "se2c63be2a3a",
+     "s351ece35acc"
+    ],
+    "repositories": [
+     "se396229cfd6",
+     "se5c52b419dd",
+     "s54c3d906ecf",
+     "s2fa5db859e2",
+     "sfc433ce3874",
+     "s9dd7b4beea7",
+     "sa8f4cd685ee",
+     "s1dba6348281"
+    ],
+    "practice": [
+     "s6dfba0a3cee",
+     "s9461a184ef8",
+     "s4ba711c444f",
+     "se6973f4193e",
+     "sf720c9d39f0",
+     "sd2e81ebe2fe",
+     "sd25c3763b6c",
+     "s75acd94f39d"
+    ],
+    "artefacts": [],
+    "patents": [],
+    "recent_papers": [
+     "sc3a6b4082fc",
+     "s1e2a1ebaacc",
+     "s8620ca5764d",
+     "s0b4b0d0bf05",
+     "sc3aca2c54fd",
+     "sa12cdfff1c6",
+     "s6f4bd035c61",
+     "s0a330056d12"
+    ],
+    "surveys": [
+     "s959a0533f21"
+    ],
+    "tutorials": [
+     "s75acd94f39d",
+     "sca5d0bdb372",
+     "s2b899cbdc9c",
+     "s839f12669a3",
+     "s77e1b5af819",
+     "s8d83e781742",
+     "s6b5ace6b58b",
+     "sa6c17bbc2e5"
+    ]
+   }
+  },
+  "visualization_exploration": {
+   "total": 835,
+   "text_evidence": 805,
+   "primary": 690,
+   "by_group": {
+    "research": 497,
+    "practice": 164,
+    "code": 154,
+    "reference": 18,
+    "artefact": 1,
+    "patent": 1
+   },
+   "papers_by_year": {
+    "2012": 1,
+    "2013": 2,
+    "2014": 1,
+    "2015": 2,
+    "2016": 6,
+    "2017": 7,
+    "2018": 12,
+    "2019": 18,
+    "2020": 30,
+    "2021": 28,
+    "2022": 46,
+    "2023": 54,
+    "2024": 60,
+    "2025": 97,
+    "2026": 117
+   },
+   "share_by_period": {
+    "≤2018": 0.02009,
+    "2019–2022": 0.0162,
+    "2023–2024": 0.01495,
+    "2025–2027": 0.01811
+   },
+   "trend": 1.12,
+   "practice_index": 1.05,
+   "techniques": {
+    "graph_layout": 496,
+    "interactive_explorer": 385
+   },
+   "domains": {
+    "culture_media": 69,
+    "education": 57,
+    "healthcare": 37,
+    "biomedical": 34,
+    "geospatial": 30,
+    "software": 30,
+    "scholarly": 28,
+    "enterprise": 22
+   },
+   "paradigms": {
+    "llm": 79,
+    "symbolic": 60,
+    "agentic": 37,
+    "embedding": 13,
+    "deep_learning": 11,
+    "statistical_ml": 7,
+    "gnn": 2,
+    "reinforcement_learning": 2
+   },
+   "co_capabilities": {
+    "ontology_schema": 42,
+    "construction_pipeline": 38,
+    "graph_storage": 33,
+    "graph_data_model": 32,
+    "graphrag": 30,
+    "open_knowledge_graphs": 24
+   },
+   "top": {
+    "papers": [
+     "s86660f095b1",
+     "sa7c009fe45f",
+     "s0e7ef6c23a6",
+     "s759eb4b98cc",
+     "s7eb19ad7909",
+     "sa49252c0b68",
+     "sc0a36a8adb1",
+     "s1d9906a80d2"
+    ],
+    "repositories": [
+     "s1bf41736c68",
+     "s17c5527cdb9",
+     "s6a22fe55a94",
+     "s31015547f98",
+     "s3e9701bdd9e",
+     "sc69fb8071dc",
+     "sb01dea8819e",
+     "s66896d06014"
+    ],
+    "practice": [
+     "s36c00cb771b",
+     "s8688307c365",
+     "saf3f4b37caa",
+     "sfbb5e95454e",
+     "sf94203e726f",
+     "sa508fa5c1b2",
+     "s3ed130fa080",
+     "sc8392f082ae"
+    ],
+    "artefacts": [
+     "s5a3e05541be"
+    ],
+    "patents": [
+     "s3108584dd42"
+    ],
+    "recent_papers": [
+     "sba29a83140d",
+     "sf526610ce0b",
+     "s02dd4f5d3ec",
+     "s969ffd06d15",
+     "s95fd9e6e89a",
+     "s0bd84ca8525",
+     "s0678de7a679",
+     "s0c1e07c110d"
+    ],
+    "surveys": [
+     "sd48c58092ec",
+     "sfdf9a18e2f4",
+     "s479bbbb6c8d",
+     "s87804d4c0d7",
+     "s9a8eb056728",
+     "s252df7238a7",
+     "s0a3f1f0256a"
+    ],
+    "tutorials": [
+     "sd6c62b0edc4",
+     "s6c9b5538420",
+     "seb5b4537717",
+     "s36c00cb771b",
+     "sfa1886a3cdd",
+     "sf511d0c33ac",
+     "s128ab07a341",
+     "sfc9a2b66118"
+    ]
+   }
+  },
+  "symbolic_reasoning": {
+   "total": 264,
+   "text_evidence": 254,
+   "primary": 177,
+   "by_group": {
+    "research": 194,
+    "code": 35,
+    "practice": 27,
+    "reference": 5,
+    "patent": 2,
+    "artefact": 1
+   },
+   "papers_by_year": {
+    "2015": 1,
+    "2016": 3,
+    "2017": 1,
+    "2018": 5,
+    "2019": 9,
+    "2020": 9,
+    "2021": 16,
+    "2022": 14,
+    "2023": 25,
+    "2024": 26,
+    "2025": 31,
+    "2026": 48
+   },
+   "share_by_period": {
+    "≤2018": 0.00648,
+    "2019–2022": 0.00637,
+    "2023–2024": 0.00669,
+    "2025–2027": 0.00669
+   },
+   "trend": 1.05,
+   "practice_index": 0.53,
+   "techniques": {
+    "rdfs_owl_entailment": 48,
+    "datalog_rules": 44
+   },
+   "domains": {
+    "enterprise": 14,
+    "healthcare": 10,
+    "scholarly": 7,
+    "biomedical": 6,
+    "culture_media": 5,
+    "ecommerce": 5,
+    "manufacturing": 5,
+    "energy": 4
+   },
+   "paradigms": {
+    "symbolic": 166,
+    "llm": 19,
+    "embedding": 14,
+    "deep_learning": 8,
+    "gnn": 4,
+    "statistical_ml": 4,
+    "agentic": 3
+   },
+   "co_capabilities": {
+    "neuro_symbolic_reasoning": 42,
+    "complex_query_answering": 41,
+    "ontology_schema": 39,
+    "graph_query": 26,
+    "link_prediction": 18,
+    "validation_constraints": 14
+   },
+   "top": {
+    "papers": [
+     "seb049deebe2",
+     "s550a74af75b",
+     "sa00c00c7b62",
+     "s6cb1ae67f59",
+     "s12154b926d6",
+     "s952c7bcd5fa",
+     "sa3f0688b999",
+     "s964a13c6062"
+    ],
+    "repositories": [
+     "sb76199674db",
+     "sa6e1dcac537",
+     "sb077e723df6",
+     "s1bcc29f9f81",
+     "s9679b48ae27",
+     "s4f902e22536",
+     "sdd9e7e0e75c",
+     "sb6dbdfb2b6b"
+    ],
+    "practice": [
+     "sd486b3abb1e",
+     "sbc9a705bc47",
+     "s9e686fddb27",
+     "sd846e5cbb00",
+     "s49bf8ec522e",
+     "s97465ccb05b",
+     "s9c3616f336d",
+     "sb6c6558e814"
+    ],
+    "artefacts": [
+     "s7af3eea0941"
+    ],
+    "patents": [
+     "s8edfe5c4b53",
+     "saf4ff0dec08"
+    ],
+    "recent_papers": [
+     "s2393959574c",
+     "sbedaf1d2879",
+     "s2334a27476c",
+     "s6fa27dda871",
+     "s730f7192fdf",
+     "s8399d5fbbcd",
+     "s65e381f5f1a",
+     "s0691eb524fe"
+    ],
+    "surveys": [
+     "s22f088587e6",
+     "s63e36c199cc",
+     "s017bceef98f",
+     "s848320918d0",
+     "s8399d5fbbcd",
+     "sc89f989101e",
+     "s3d150b0d654"
+    ],
+    "tutorials": []
+   }
+  },
+  "rule_mining": {
+   "total": 163,
+   "text_evidence": 154,
+   "primary": 117,
+   "by_group": {
+    "research": 150,
+    "code": 9,
+    "practice": 3,
+    "patent": 1
+   },
+   "papers_by_year": {
+    "2016": 3,
+    "2017": 3,
+    "2018": 5,
+    "2019": 6,
+    "2020": 11,
+    "2021": 14,
+    "2022": 15,
+    "2023": 26,
+    "2024": 23,
+    "2025": 18,
+    "2026": 21,
+    "2027": 1
+   },
+   "share_by_period": {
+    "≤2018": 0.00713,
+    "2019–2022": 0.00611,
+    "2023–2024": 0.00642,
+    "2025–2027": 0.00339
+   },
+   "trend": 0.56,
+   "practice_index": 0.15,
+   "techniques": {
+    "amie_style": 52,
+    "anyburl_sampling": 4,
+    "neural_rule_learning": 4
+   },
+   "domains": {
+    "biomedical": 7,
+    "enterprise": 7,
+    "healthcare": 6,
+    "education": 4,
+    "manufacturing": 4,
+    "software": 2,
+    "finance": 1,
+    "geospatial": 1
+   },
+   "paradigms": {
+    "symbolic": 158,
+    "embedding": 25,
+    "llm": 5,
+    "deep_learning": 3,
+    "reinforcement_learning": 3,
+    "gnn": 2,
+    "statistical_ml": 1
+   },
+   "co_capabilities": {
+    "link_prediction": 30,
+    "complex_query_answering": 25,
+    "kg_embedding": 19,
+    "explainability": 14,
+    "temporal_kg_reasoning": 13,
+    "neuro_symbolic_reasoning": 5
+   },
+   "top": {
+    "papers": [
+     "s2755f34a950",
+     "s701cbd53dcd",
+     "s7b2b1fdeedd",
+     "sa96f499b812",
+     "s046b21d1e85",
+     "sc275b5958ed",
+     "sc2c45136234",
+     "se8be15c659c"
+    ],
+    "repositories": [
+     "s242e3a07f69",
+     "s44e79bd9509",
+     "s90dfe90d4de",
+     "sb798d0e8bd6",
+     "s991f295b36d",
+     "sdf5a2eb743a",
+     "sd73c2c48b0b",
+     "s1d2adbd8536"
+    ],
+    "practice": [
+     "s65793bc34b9",
+     "s132f83112dd",
+     "s371c6a2ddcd"
+    ],
+    "artefacts": [],
+    "patents": [
+     "sad6b9fd4d58"
+    ],
+    "recent_papers": [
+     "s6f3fcb53c46",
+     "s043e4841df7",
+     "sd6e9437b397",
+     "sc9e98f2f86c",
+     "s3b2dd1d224d",
+     "s3846e75da4f",
+     "s69b952a68ae",
+     "sd122dba0b05"
+    ],
+    "surveys": [
+     "sdf1ee92a67f",
+     "s7e4edcb6cbe"
+    ],
+    "tutorials": []
+   }
+  },
+  "kg_embedding": {
+   "total": 2764,
+   "text_evidence": 2703,
+   "primary": 1962,
+   "by_group": {
+    "research": 2357,
+    "practice": 175,
+    "code": 174,
+    "reference": 32,
+    "patent": 22,
+    "artefact": 4
+   },
+   "papers_by_year": {
+    "2014": 4,
+    "2015": 15,
+    "2016": 20,
+    "2017": 46,
+    "2018": 94,
+    "2019": 177,
+    "2020": 210,
+    "2021": 249,
+    "2022": 310,
+    "2023": 318,
+    "2024": 345,
+    "2025": 294,
+    "2026": 238,
+    "2027": 2
+   },
+   "share_by_period": {
+    "≤2018": 0.11601,
+    "2019–2022": 0.12561,
+    "2023–2024": 0.08693,
+    "2025–2027": 0.04519
+   },
+   "trend": 0.36,
+   "practice_index": 0.24,
+   "techniques": {
+    "rotational": 98,
+    "translational": 94,
+    "negative_sampling": 91,
+    "neural_kge": 60,
+    "kge_libraries": 52,
+    "geometric_kge": 44,
+    "bilinear": 39
+   },
+   "domains": {
+    "biomedical": 168,
+    "healthcare": 109,
+    "culture_media": 84,
+    "enterprise": 56,
+    "geospatial": 45,
+    "manufacturing": 37,
+    "cybersecurity": 36,
+    "software": 32
+   },
+   "paradigms": {
+    "embedding": 2556,
+    "deep_learning": 235,
+    "symbolic": 132,
+    "gnn": 87,
+    "llm": 43,
+    "statistical_ml": 37,
+    "agentic": 8,
+    "reinforcement_learning": 8
+   },
+   "co_capabilities": {
+    "link_prediction": 422,
+    "temporal_kg_reasoning": 158,
+    "kg_recommendation": 143,
+    "graph_data_model": 96,
+    "gnn_reasoning": 92,
+    "entity_alignment": 63
+   },
+   "top": {
+    "papers": [
+     "s150935887c3",
+     "s7669a38c442",
+     "sb67b5a603a4",
+     "s10dbbbbe4b4",
+     "s30850d7fbd7",
+     "sfd4c7cb07fd",
+     "se3c039dfc5b",
+     "s81955a6f414"
+    ],
+    "repositories": [
+     "s7c84db6d99d",
+     "s17031ade2df",
+     "s653e7bebd32",
+     "s27da22ce09e",
+     "s81e85ec7709",
+     "s88c27e65ccf",
+     "sb22ad6979d2",
+     "s4244a0e07a3"
+    ],
+    "practice": [
+     "s4eaaf270fc2",
+     "se731f5eb6fa",
+     "sda918aa65cb",
+     "s5f578d0a913",
+     "s7c7b77349da",
+     "sba2767e341b",
+     "s006b55250e9",
+     "s275246e2e51"
+    ],
+    "artefacts": [
+     "sb34d31da149",
+     "sd77055f0762",
+     "sa19f829cfaf",
+     "s5e67dd0f2d3"
+    ],
+    "patents": [
+     "s4682d0924cb",
+     "s8e909686276",
+     "s2e2ecd88ba5",
+     "sa022b60a25c",
+     "s543cfe57e6c",
+     "s6101c3c9997",
+     "sbeb8fd8c0f2",
+     "s8a0d06c33f3"
+    ],
+    "recent_papers": [
+     "s4421fe9cc0e",
+     "scf63a6efc91",
+     "s3a2ccc1cfb4",
+     "s02fef9ce919",
+     "s6e03aafd7f3",
+     "sd3c2210eaf8",
+     "s9384658b936",
+     "sb4ba54a228f"
+    ],
+    "surveys": [
+     "s30850d7fbd7",
+     "s85f57f998e1",
+     "s9e9b7dd4197",
+     "sd75aae5863d",
+     "sa8534823968",
+     "sf1e1630d05a",
+     "s13fee3cd517",
+     "s6b63f6bda5f"
+    ],
+    "tutorials": [
+     "sa79c605d65f",
+     "s369825385b4",
+     "saa49f4e830f",
+     "s4a33d131c7f",
+     "s12653ba2848",
+     "s022b8acb07c",
+     "s4027ede9113",
+     "s500f42b7ac4"
+    ]
+   }
+  },
+  "gnn_reasoning": {
+   "total": 1471,
+   "text_evidence": 1341,
+   "primary": 943,
+   "by_group": {
+    "research": 1028,
+    "practice": 257,
+    "code": 154,
+    "reference": 27,
+    "patent": 5
+   },
+   "papers_by_year": {
+    "2018": 4,
+    "2019": 22,
+    "2020": 40,
+    "2021": 81,
+    "2022": 115,
+    "2023": 153,
+    "2024": 193,
+    "2025": 219,
+    "2026": 191,
+    "2027": 3
+   },
+   "share_by_period": {
+    "≤2018": 0.00259,
+    "2019–2022": 0.03426,
+    "2023–2024": 0.04537,
+    "2025–2027": 0.03495
+   },
+   "trend": 1.02,
+   "practice_index": 0.65,
+   "techniques": {
+    "graph_attention": 328,
+    "heterogeneous_gnn": 43,
+    "relational_gcn": 36,
+    "path_gnn": 3
+   },
+   "domains": {
+    "biomedical": 94,
+    "healthcare": 65,
+    "culture_media": 63,
+    "manufacturing": 52,
+    "education": 35,
+    "enterprise": 30,
+    "finance": 29,
+    "geospatial": 29
+   },
+   "paradigms": {
+    "gnn": 1293,
+    "deep_learning": 1048,
+    "llm": 106,
+    "embedding": 105,
+    "symbolic": 41,
+    "statistical_ml": 23,
+    "agentic": 10,
+    "reinforcement_learning": 6
+   },
+   "co_capabilities": {
+    "link_prediction": 238,
+    "kg_recommendation": 211,
+    "kg_embedding": 92,
+    "llm_kg_construction": 79,
+    "complex_query_answering": 71,
+    "temporal_kg_reasoning": 69
+   },
+   "top": {
+    "papers": [
+     "s7d813fa15c1",
+     "sc944836b205",
+     "sed48b40c672",
+     "s5602a2510f9",
+     "s710daba01ad",
+     "s9009eceff9e",
+     "sac91610cc05",
+     "sa472cea2548"
+    ],
+    "repositories": [
+     "s8f917d7a9bb",
+     "s0451d649054",
+     "sc7f443ba397",
+     "sf71687abe14",
+     "sab84aa6ec67",
+     "sa4707197d5e",
+     "sb77e1105d98",
+     "s4c7fb18c44f"
+    ],
+    "practice": [
+     "s253d9e40b4d",
+     "s6d0d0490feb",
+     "sab90ba2e703",
+     "s9687bf52225",
+     "sb18b7bebfc1",
+     "s15854a8dc75",
+     "s3b42a8a7c16",
+     "s89cf5d7ed89"
+    ],
+    "artefacts": [],
+    "patents": [
+     "sb395019afc9",
+     "sbeb8fd8c0f2",
+     "sedc666cdc89",
+     "s5e931513aed",
+     "s834c8e93da9"
+    ],
+    "recent_papers": [
+     "s2a916c266d8",
+     "s0251c37a2cb",
+     "sa39a66af741",
+     "s544bd55203e",
+     "sd2f87f0e7b6",
+     "sa80132c5e2a",
+     "sc49038eb0a4",
+     "s76ec3254223"
+    ],
+    "surveys": [
+     "sae412303c94",
+     "s5cf0e127d9b",
+     "sc8fd04316e6",
+     "s7a16fc1d21c",
+     "s17ecb00f3ba",
+     "scb174865c6e",
+     "s163e0bb22ab",
+     "s2b43a7bcda6"
+    ],
+    "tutorials": [
+     "s2a3688c1431",
+     "sa3360fcca01",
+     "sffcd4ae7c7b",
+     "sa1198b42865",
+     "s11d06d83399",
+     "sf2ea6c128ba",
+     "s11583f556a1",
+     "s81aaa39b8df"
+    ]
+   }
+  },
+  "link_prediction": {
+   "total": 3239,
+   "text_evidence": 3121,
+   "primary": 2873,
+   "by_group": {
+    "research": 2773,
+    "code": 215,
+    "practice": 199,
+    "reference": 38,
+    "patent": 14
+   },
+   "papers_by_year": {
+    "1990": 1,
+    "2009": 1,
+    "2012": 1,
+    "2013": 2,
+    "2014": 1,
+    "2015": 15,
+    "2016": 23,
+    "2017": 33,
+    "2018": 52,
+    "2019": 110,
+    "2020": 171,
+    "2021": 217,
+    "2022": 291,
+    "2023": 392,
+    "2024": 480,
+    "2025": 493,
+    "2026": 452,
+    "2027": 6
+   },
+   "share_by_period": {
+    "≤2018": 0.0836,
+    "2019–2022": 0.10477,
+    "2023–2024": 0.11433,
+    "2025–2027": 0.08048
+   },
+   "trend": 0.77,
+   "practice_index": 0.24,
+   "techniques": {
+    "transductive_lp": 2633,
+    "biomedical_link_discovery": 315,
+    "few_shot_lp": 240,
+    "inductive_lp": 198,
+    "multimodal_lp": 132,
+    "hypothesis_generation": 83,
+    "text_based_kgc": 31
+   },
+   "domains": {
+    "biomedical": 360,
+    "healthcare": 130,
+    "scholarly": 73,
+    "culture_media": 65,
+    "enterprise": 47,
+    "manufacturing": 36,
+    "software": 36,
+    "cybersecurity": 24
+   },
+   "paradigms": {
+    "embedding": 559,
+    "deep_learning": 462,
+    "llm": 233,
+    "gnn": 227,
+    "symbolic": 146,
+    "statistical_ml": 31,
+    "agentic": 18,
+    "reinforcement_learning": 13
+   },
+   "co_capabilities": {
+    "kg_embedding": 422,
+    "temporal_kg_reasoning": 254,
+    "gnn_reasoning": 238,
+    "graph_data_model": 218,
+    "explainability": 105,
+    "benchmark_datasets": 74
+   },
+   "top": {
+    "papers": [
+     "s7669a38c442",
+     "sa365690dbac",
+     "se3c039dfc5b",
+     "s8807e2a8922",
+     "s81955a6f414",
+     "sd9da7408a46",
+     "s28eea4673cf",
+     "s8d63fb312f1"
+    ],
+    "repositories": [
+     "sa6125eab566",
+     "s4c7fb18c44f",
+     "s0f8594643eb",
+     "sbed99fd8130",
+     "sa729a991bf7",
+     "s4f0d5be33c8",
+     "sf2f7a27176d",
+     "s75504b1dfc9"
+    ],
+    "practice": [
+     "s2eabd3d7fc4",
+     "s8afdfe84207",
+     "s006b55250e9",
+     "sb3dfbbbf6d7",
+     "s4a1da8f6a91",
+     "s93066a7703c",
+     "s75d580ae013",
+     "s4fef0ff2fad"
+    ],
+    "artefacts": [],
+    "patents": [
+     "s7ace0b821a9",
+     "s8ad14587f4e",
+     "s79f84652f84",
+     "s768fae44104",
+     "sa022b60a25c",
+     "sa7cfc894ca0",
+     "s474471a1e53",
+     "sc9950cdaa74"
+    ],
+    "recent_papers": [
+     "s0251c37a2cb",
+     "sdb250e42e86",
+     "sb3d36198aff",
+     "scd1e69eb89d",
+     "s544bd55203e",
+     "s97ba1defbb9",
+     "sf1e1e2e4d6c",
+     "scd27b7b625e"
+    ],
+    "surveys": [
+     "se7c231b6c25",
+     "s9e9b7dd4197",
+     "se51fa9e6dd1",
+     "sf30d6c9d46d",
+     "seefa2200827",
+     "s6b63f6bda5f",
+     "s38de52de557",
+     "s5cf0e127d9b"
+    ],
+    "tutorials": [
+     "sc12287014de",
+     "s29fb11b4b5f",
+     "s8afdfe84207",
+     "s4963121f9d4",
+     "s4fef0ff2fad",
+     "sde7859ec62c",
+     "s549a11feaa0",
+     "scd4cf08cfe8"
+    ]
+   }
+  },
+  "temporal_kg_reasoning": {
+   "total": 1639,
+   "text_evidence": 1627,
+   "primary": 886,
+   "by_group": {
+    "research": 1434,
+    "practice": 108,
+    "code": 76,
+    "reference": 17,
+    "patent": 4
+   },
+   "papers_by_year": {
+    "2014": 1,
+    "2016": 4,
+    "2017": 7,
+    "2018": 11,
+    "2019": 21,
+    "2020": 38,
+    "2021": 70,
+    "2022": 106,
+    "2023": 179,
+    "2024": 234,
+    "2025": 322,
+    "2026": 415,
+    "2027": 7
+   },
+   "share_by_period": {
+    "≤2018": 0.01491,
+    "2019–2022": 0.0312,
+    "2023–2024": 0.05415,
+    "2025–2027": 0.06297
+   },
+   "trend": 2.02,
+   "practice_index": 0.21,
+   "techniques": {
+    "temporal_extrapolation": 148,
+    "temporal_embeddings": 9,
+    "temporal_qa": 4,
+    "temporal_rules": 2
+   },
+   "domains": {
+    "culture_media": 86,
+    "enterprise": 49,
+    "geospatial": 47,
+    "healthcare": 45,
+    "manufacturing": 40,
+    "software": 36,
+    "finance": 20,
+    "cybersecurity": 18
+   },
+   "paradigms": {
+    "embedding": 220,
+    "llm": 141,
+    "deep_learning": 128,
+    "agentic": 80,
+    "symbolic": 79,
+    "gnn": 66,
+    "reinforcement_learning": 35,
+    "statistical_ml": 11
+   },
+   "co_capabilities": {
+    "complex_query_answering": 298,
+    "link_prediction": 254,
+    "kg_embedding": 158,
+    "kgqa": 87,
+    "agent_memory": 70,
+    "gnn_reasoning": 69
+   },
+   "top": {
+    "papers": [
+     "s619f9b2d74d",
+     "s8d63fb312f1",
+     "s89e3f4e3d3d",
+     "scc2574d8f41",
+     "sccd168bc8a0",
+     "s241b633d10a",
+     "s685fae2a735",
+     "s4c67883dfab"
+    ],
+    "repositories": [
+     "s5e26c09ec3a",
+     "saf44e91292e",
+     "se7afeca5bde",
+     "sd0912acbd99",
+     "s5b5ebccee38",
+     "s17e81c86aa7",
+     "se1426241834",
+     "s6f628b4fb58"
+    ],
+    "practice": [
+     "se24d259a540",
+     "s37965c5ca2b",
+     "s5078a83fdb7",
+     "s5dd997d6a89",
+     "s504231735a7",
+     "s8a22f3abda4",
+     "sa8b04d0a065",
+     "sf48c6499cb2"
+    ],
+    "artefacts": [],
+    "patents": [
+     "s8f315625c12",
+     "sf151782de91",
+     "sa30545d0da5",
+     "s5a8e0e9a79d"
+    ],
+    "recent_papers": [
+     "sf257d4c52de",
+     "s2a916c266d8",
+     "s2da8a570b43",
+     "saa5eb5d448e",
+     "s08bb190e429",
+     "s0251c37a2cb",
+     "sb340f19f154",
+     "s69b6b8259f9"
+    ],
+    "surveys": [
+     "se51fa9e6dd1",
+     "s7323f2c61bb",
+     "s6a9e2bc4fd5",
+     "sf401f6b6713",
+     "s5cd6c81294f",
+     "sd5a0f043c05",
+     "s5c2e274a522",
+     "saa3a44bf94f"
+    ],
+    "tutorials": [
+     "s19949da230d",
+     "s70ece153db4",
+     "s0dd9fade725",
+     "s5596e54d312",
+     "s91a7660ee22",
+     "s982cca16b6f"
+    ]
+   }
+  },
+  "complex_query_answering": {
+   "total": 1403,
+   "text_evidence": 1363,
+   "primary": 627,
+   "by_group": {
+    "research": 1185,
+    "practice": 116,
+    "code": 68,
+    "reference": 21,
+    "patent": 12,
+    "artefact": 1
+   },
+   "papers_by_year": {
+    "2015": 1,
+    "2017": 4,
+    "2018": 14,
+    "2019": 19,
+    "2020": 32,
+    "2021": 73,
+    "2022": 103,
+    "2023": 139,
+    "2024": 199,
+    "2025": 269,
+    "2026": 313,
+    "2027": 7
+   },
+   "share_by_period": {
+    "≤2018": 0.01231,
+    "2019–2022": 0.03014,
+    "2023–2024": 0.04432,
+    "2025–2027": 0.04985
+   },
+   "trend": 1.65,
+   "practice_index": 0.26,
+   "techniques": {
+    "rl_path_reasoning": 129,
+    "query_embedding": 17,
+    "cqd": 2
+   },
+   "domains": {
+    "culture_media": 49,
+    "healthcare": 45,
+    "enterprise": 40,
+    "software": 31,
+    "biomedical": 24,
+    "manufacturing": 24,
+    "cybersecurity": 13,
+    "finance": 12
+   },
+   "paradigms": {
+    "symbolic": 211,
+    "llm": 142,
+    "deep_learning": 121,
+    "embedding": 97,
+    "reinforcement_learning": 86,
+    "gnn": 70,
+    "agentic": 43,
+    "statistical_ml": 25
+   },
+   "co_capabilities": {
+    "temporal_kg_reasoning": 298,
+    "kgqa": 174,
+    "gnn_reasoning": 71,
+    "graphrag": 70,
+    "explainability": 66,
+    "link_prediction": 62
+   },
+   "top": {
+    "papers": [
+     "s6a756feff53",
+     "s0ffff08bfcc",
+     "s5fba0fbc3b0",
+     "sccd168bc8a0",
+     "s42ee0d5125d",
+     "s7ea9576a1ac",
+     "s0cd56aa42b4",
+     "s5d1d1bb1e52"
+    ],
+    "repositories": [
+     "scffa93520eb",
+     "s4ed302735e3",
+     "sb5c67d5b28c",
+     "sef3e7cb1a0e",
+     "sa6ebb37ca22",
+     "s9e2a46cac47",
+     "se69dd453316",
+     "s8c3e5d1c802"
+    ],
+    "practice": [
+     "s8d8f60361ee",
+     "scab7208274d",
+     "s7bdc8315f7e",
+     "s040744920a5",
+     "s1c4b8bd8f08",
+     "s2db50ed836c",
+     "s7cd42c75c04",
+     "se77b2ea5c40"
+    ],
+    "artefacts": [
+     "s59c3c51cc06"
+    ],
+    "patents": [
+     "s973a2b0b0c8",
+     "sa8221707f7d",
+     "s15a521ff131",
+     "s53abc035b82",
+     "s90e7b3a6931",
+     "sa30545d0da5",
+     "sc9950cdaa74",
+     "s39bb0a24531"
+    ],
+    "recent_papers": [
+     "sf257d4c52de",
+     "s2a916c266d8",
+     "s61d45d71fa2",
+     "saa5eb5d448e",
+     "s384d9e7d30f",
+     "s7382795c3d7",
+     "sbd3cd34b32e",
+     "sb4ba54a228f"
+    ],
+    "surveys": [
+     "s7ea9576a1ac",
+     "s8817a035301",
+     "s6e541d4524d",
+     "s22f088587e6",
+     "secd347d9c7e",
+     "s061a28aa44a",
+     "s472a858394c",
+     "sce8452b291e"
+    ],
+    "tutorials": [
+     "s23b1462a7b1",
+     "s70ece153db4",
+     "sc03e86a34a7",
+     "s9ff3b165a38",
+     "sc2a0e94d28d",
+     "s0dd9fade725",
+     "s32966fb8ee5",
+     "s733e1c0cc90"
+    ]
+   }
+  },
+  "neuro_symbolic_reasoning": {
+   "total": 402,
+   "text_evidence": 365,
+   "primary": 227,
+   "by_group": {
+    "research": 215,
+    "practice": 139,
+    "code": 32,
+    "reference": 16
+   },
+   "papers_by_year": {
+    "2016": 2,
+    "2017": 1,
+    "2019": 1,
+    "2020": 7,
+    "2021": 11,
+    "2022": 9,
+    "2023": 23,
+    "2024": 32,
+    "2025": 46,
+    "2026": 74,
+    "2027": 1
+   },
+   "share_by_period": {
+    "≤2018": 0.00194,
+    "2019–2022": 0.00372,
+    "2023–2024": 0.00721,
+    "2025–2027": 0.01024
+   },
+   "trend": 2.71,
+   "practice_index": 1.3,
+   "techniques": {
+    "symbolic_verification": 9,
+    "constraint_guided_learning": 6
+   },
+   "domains": {
+    "healthcare": 20,
+    "culture_media": 17,
+    "enterprise": 15,
+    "legal": 9,
+    "scholarly": 9,
+    "education": 8,
+    "manufacturing": 8,
+    "biomedical": 7
+   },
+   "paradigms": {
+    "symbolic": 362,
+    "llm": 37,
+    "agentic": 30,
+    "deep_learning": 12,
+    "embedding": 11,
+    "statistical_ml": 5,
+    "gnn": 4
+   },
+   "co_capabilities": {
+    "symbolic_reasoning": 42,
+    "complex_query_answering": 35,
+    "explainability": 22,
+    "link_prediction": 17,
+    "ontology_schema": 16,
+    "construction_pipeline": 14
+   },
+   "top": {
+    "papers": [
+     "s550a74af75b",
+     "sea9c5c3e699",
+     "sce3ec021d77",
+     "se76079512cb",
+     "s4bff97c3996",
+     "s8817a035301",
+     "s6e541d4524d",
+     "s3bc21dfabf7"
+    ],
+    "repositories": [
+     "sa0359311435",
+     "saf8532be121",
+     "s25ca6705a91",
+     "sbdcc9095a47",
+     "sf8e773e8fff",
+     "s636e879121e",
+     "s613db202dc9",
+     "sdf07bd7af0f"
+    ],
+    "practice": [
+     "sdc4a2f4cfb5",
+     "sa8cac69124f",
+     "s0412e8d8e90",
+     "s5760e192538",
+     "s9cadadc8c86",
+     "s6f0a5406fe6",
+     "s6350defd93f",
+     "s5c976035a79"
+    ],
+    "artefacts": [],
+    "patents": [],
+    "recent_papers": [
+     "saa5eb5d448e",
+     "se1fb7a04736",
+     "sbedaf1d2879",
+     "sdf77b59b04f",
+     "sda6eb8fcc88",
+     "se1b3c19d39a",
+     "s6fa27dda871",
+     "se4c227decfb"
+    ],
+    "surveys": [
+     "s8817a035301",
+     "s6e541d4524d",
+     "s22f088587e6",
+     "s163bd805180",
+     "sfeacba6c77e",
+     "s9d608e5c005",
+     "s3d79859eb71",
+     "s12902975e5f"
+    ],
+    "tutorials": [
+     "sba271b37ab2",
+     "s26896997638",
+     "sea75611bd49",
+     "sf6b6817e7cd",
+     "se90020fca10",
+     "s76a9b436d3c",
+     "sed6d43cd816",
+     "sa8073bd2f07"
+    ]
+   }
+  },
+  "kg_foundation_models": {
+   "total": 231,
+   "text_evidence": 170,
+   "primary": 194,
+   "by_group": {
+    "practice": 108,
+    "research": 92,
+    "code": 16,
+    "reference": 14,
+    "patent": 1
+   },
+   "papers_by_year": {
+    "2017": 1,
+    "2022": 2,
+    "2023": 7,
+    "2024": 19,
+    "2025": 32,
+    "2026": 29,
+    "2027": 1
+   },
+   "share_by_period": {
+    "≤2018": 0.00065,
+    "2019–2022": 0.00027,
+    "2023–2024": 0.00341,
+    "2025–2027": 0.00525
+   },
+   "trend": 14.46,
+   "practice_index": 2.17,
+   "techniques": {
+    "ultra_style": 141,
+    "graph_language_models": 39
+   },
+   "domains": {
+    "biomedical": 19,
+    "healthcare": 17,
+    "culture_media": 9,
+    "enterprise": 7,
+    "legal": 5,
+    "scholarly": 5,
+    "telecom": 3,
+    "cybersecurity": 2
+   },
+   "paradigms": {
+    "llm": 61,
+    "agentic": 6,
+    "deep_learning": 5,
+    "embedding": 2,
+    "symbolic": 2
+   },
+   "co_capabilities": {
+    "complex_query_answering": 25,
+    "construction_pipeline": 9,
+    "link_prediction": 9,
+    "llm_kg_construction": 6,
+    "explainability": 4,
+    "graphrag": 4
+   },
+   "top": {
+    "papers": [
+     "s136c044a89e",
+     "s9138c5d286b",
+     "s89576746000",
+     "sa6d50e10afe",
+     "s204b1091899",
+     "s323a39eef69",
+     "s306df63d877",
+     "s2eb8ac60070"
+    ],
+    "repositories": [
+     "scffa93520eb",
+     "s3cb54495b1e",
+     "s94cb645625e",
+     "sa7f38503488",
+     "se57777eee33",
+     "s2ef18549692",
+     "sf297a60b57e",
+     "sa44397d9512"
+    ],
+    "practice": [
+     "s9642a8e9a10",
+     "s10c5a25c0a0",
+     "sab6577a4d2d",
+     "s40af4d0914d",
+     "saaead9a400c",
+     "s0c7413f70fd",
+     "sc8d1c1fe062",
+     "sae5da442469"
+    ],
+    "artefacts": [],
+    "patents": [
+     "sf1fed543d05"
+    ],
+    "recent_papers": [
+     "s2334a27476c",
+     "sf1245debe74",
+     "s8dfb674954a",
+     "s6ece43987cc",
+     "sf63e569a6d8",
+     "s2afb653f122",
+     "sd88b68385e9",
+     "s1ca3e737eac"
+    ],
+    "surveys": [
+     "s0f5a64f2765",
+     "sfa0666c3619",
+     "s27a73f730bb",
+     "sd22cc471a68",
+     "sc4efd485be5"
+    ],
+    "tutorials": [
+     "s98ed644c7b3",
+     "sc70b3ea12fc",
+     "s94ee2c59bdc",
+     "s908d2039466"
+    ]
+   }
+  },
+  "graphrag": {
+   "total": 3389,
+   "text_evidence": 3230,
+   "primary": 2351,
+   "by_group": {
+    "practice": 1629,
+    "research": 1017,
+    "code": 562,
+    "artefact": 101,
+    "reference": 76,
+    "patent": 4
+   },
+   "papers_by_year": {
+    "2006": 1,
+    "2016": 1,
+    "2022": 2,
+    "2023": 6,
+    "2024": 91,
+    "2025": 376,
+    "2026": 507,
+    "2027": 3
+   },
+   "share_by_period": {
+    "≤2018": 0.0013,
+    "2019–2022": 0.00027,
+    "2023–2024": 0.01272,
+    "2025–2027": 0.07498
+   },
+   "trend": 202.92,
+   "practice_index": 3.51,
+   "techniques": {
+    "hybrid_vector_graph": 203,
+    "lightrag": 165,
+    "agentic_graphrag": 122,
+    "local_subgraph_rag": 74,
+    "ppr_rag": 68,
+    "community_summary_rag": 42,
+    "gnn_rag": 31
+   },
+   "domains": {
+    "healthcare": 174,
+    "culture_media": 110,
+    "legal": 109,
+    "enterprise": 105,
+    "software": 102,
+    "finance": 68,
+    "biomedical": 67,
+    "manufacturing": 63
+   },
+   "paradigms": {
+    "llm": 545,
+    "agentic": 431,
+    "symbolic": 92,
+    "gnn": 45,
+    "embedding": 29,
+    "deep_learning": 13,
+    "reinforcement_learning": 9,
+    "statistical_ml": 7
+   },
+   "co_capabilities": {
+    "graph_storage": 312,
+    "kgqa": 240,
+    "construction_pipeline": 158,
+    "agent_memory": 133,
+    "agent_tool_interface": 130,
+    "benchmark_datasets": 83
+   },
+   "top": {
+    "papers": [
+     "s9ce9e35ab9a",
+     "s72825a22f89",
+     "sa5e7496d44e",
+     "se5bd06d8713",
+     "sf6d7a600312",
+     "sc7b6a03c804",
+     "s7ec5afebdd9",
+     "sf961114a30d"
+    ],
+    "repositories": [
+     "s22094f39633",
+     "sca7e4a43010",
+     "scd80ba38bfe",
+     "s6cc48993434",
+     "sba121cf23ef",
+     "s063fd11f48e",
+     "s1766b36ec2a",
+     "s6d63d53fca3"
+    ],
+    "practice": [
+     "s6dfba0a3cee",
+     "s1fea3e01c81",
+     "sf814591bc6c",
+     "s8748611de96",
+     "s8e15e6f2d89",
+     "s105c7446be7",
+     "se54c7e28938",
+     "s59f73bb4a21"
+    ],
+    "artefacts": [
+     "s274a811fb91",
+     "s6e903bec7f3",
+     "s2b27b9cfd16",
+     "sf521bae0737",
+     "s8dabf640e94",
+     "s90820f01109",
+     "s6af28567fc4",
+     "s0e2345f6c14"
+    ],
+    "patents": [
+     "s6c1dfe5990e",
+     "s55e85aaa9f6",
+     "s453e425a266",
+     "se1b9a6f866e"
+    ],
+    "recent_papers": [
+     "se2ef0d1af5b",
+     "scc4492b5deb",
+     "sd2a0dcf04e7",
+     "sb8aa79127a1",
+     "s0487f315931",
+     "s0742e82f9ca",
+     "s6dd857693bb",
+     "s07e3f2e8217"
+    ],
+    "surveys": [
+     "s175b369d4b6",
+     "s3610c21745a",
+     "s32575a44100",
+     "se8260a83e35",
+     "s108db9eabee",
+     "s36fc9de1906",
+     "s7b2ec053702",
+     "sd43e8ea3b3d"
+    ],
+    "tutorials": [
+     "s6d63d53fca3",
+     "s923f8b8ac23",
+     "s7c79c5674d9",
+     "se8ff2d75d43",
+     "s435b5025316",
+     "sc163c4079df",
+     "sd37f9a7d62e",
+     "s0b98830e2fc"
+    ]
+   }
+  },
+  "kgqa": {
+   "total": 2475,
+   "text_evidence": 2425,
+   "primary": 1574,
+   "by_group": {
+    "research": 1770,
+    "artefact": 250,
+    "practice": 188,
+    "code": 183,
+    "reference": 47,
+    "patent": 37
+   },
+   "papers_by_year": {
+    "1983": 1,
+    "2006": 1,
+    "2009": 1,
+    "2012": 1,
+    "2013": 2,
+    "2014": 3,
+    "2015": 3,
+    "2016": 8,
+    "2017": 18,
+    "2018": 24,
+    "2019": 52,
+    "2020": 83,
+    "2021": 145,
+    "2022": 164,
+    "2023": 187,
+    "2024": 248,
+    "2025": 373,
+    "2026": 423,
+    "2027": 5
+   },
+   "share_by_period": {
+    "≤2018": 0.04018,
+    "2019–2022": 0.05896,
+    "2023–2024": 0.05703,
+    "2025–2027": 0.06779
+   },
+   "trend": 1.15,
+   "practice_index": 0.34,
+   "techniques": {
+    "text_to_query": 372,
+    "multi_hop_qa": 190,
+    "ir_kgqa": 89,
+    "conversational_kgqa": 43,
+    "semantic_parsing": 36
+   },
+   "domains": {
+    "healthcare": 176,
+    "biomedical": 64,
+    "culture_media": 64,
+    "scholarly": 60,
+    "manufacturing": 57,
+    "education": 48,
+    "finance": 41,
+    "enterprise": 39
+   },
+   "paradigms": {
+    "llm": 525,
+    "symbolic": 203,
+    "deep_learning": 115,
+    "agentic": 105,
+    "embedding": 62,
+    "gnn": 43,
+    "reinforcement_learning": 16,
+    "statistical_ml": 5
+   },
+   "co_capabilities": {
+    "graphrag": 240,
+    "graph_query": 207,
+    "complex_query_answering": 174,
+    "benchmark_datasets": 136,
+    "temporal_kg_reasoning": 87,
+    "construction_pipeline": 67
+   },
+   "top": {
+    "papers": [
+     "sed48b40c672",
+     "sd995b9c1c96",
+     "s0ffff08bfcc",
+     "s00581f154e7",
+     "sad0015a26d9",
+     "s790fe9176a8",
+     "s30fd182a568",
+     "s403cf49f056"
+    ],
+    "repositories": [
+     "s3a814045db0",
+     "s326d2dcd2a1",
+     "s58ca796e7e9",
+     "s26387d2fe78",
+     "s3bea4f2e8bd",
+     "s36e528b475a",
+     "sba8b8e4b221",
+     "sac89797d48b"
+    ],
+    "practice": [
+     "s43bc6d0e7d0",
+     "sc65a6fb97f6",
+     "se6734c01cb9",
+     "sd671f93582e",
+     "sb3964c5eb4c",
+     "scab7208274d",
+     "sd6d8dfb95c3",
+     "s688cf48802c"
+    ],
+    "artefacts": [
+     "sf13b577d2b6",
+     "s6bd065c36ef",
+     "s59b04326eab",
+     "s2f8913caff3",
+     "s6cea7293f7b",
+     "seb1221b0267",
+     "s2dc1e1cde1e",
+     "s87c134b3c9c"
+    ],
+    "patents": [
+     "sc42983db7ee",
+     "sa7c863ba29c",
+     "sae46ecd0331",
+     "sde544240594",
+     "s95771247e86",
+     "s176a80be363",
+     "s9dd9e11acee",
+     "s4ddf6b722b4"
+    ],
+    "recent_papers": [
+     "s86d2c859885",
+     "se2ef0d1af5b",
+     "se85ac108262",
+     "sb5c19e7fa17",
+     "s0742e82f9ca",
+     "s2b6e7743018",
+     "s9709de75fca",
+     "sd3c2210eaf8"
+    ],
+    "surveys": [
+     "s83dfbc0fe0a",
+     "sc0d570a764f",
+     "sbd10ce306e2",
+     "s6f11f72b08e",
+     "s5c2e274a522",
+     "sbce3a53d04b",
+     "s055271c3b10",
+     "s50a8468cc6e"
+    ],
+    "tutorials": [
+     "s3a814045db0",
+     "s71b11d06283",
+     "sfa7e1448c78",
+     "s6cbe4d060f0",
+     "s07d0d35e92a",
+     "s05308e307dd",
+     "s4815af913ab",
+     "s9ff3b165a38"
+    ]
+   }
+  },
+  "llm_graph_reasoning": {
+   "total": 345,
+   "text_evidence": 168,
+   "primary": 297,
+   "by_group": {
+    "practice": 229,
+    "research": 94,
+    "code": 14,
+    "reference": 6,
+    "patent": 2
+   },
+   "papers_by_year": {
+    "2019": 1,
+    "2020": 2,
+    "2021": 1,
+    "2022": 2,
+    "2023": 15,
+    "2024": 21,
+    "2025": 36,
+    "2026": 16
+   },
+   "share_by_period": {
+    "≤2018": 0.0,
+    "2019–2022": 0.0008,
+    "2023–2024": 0.00472,
+    "2025–2027": 0.0044
+   },
+   "trend": 5.0,
+   "practice_index": 4.13,
+   "techniques": {
+    "think_on_graph": 89,
+    "graph_prompting": 80,
+    "reasoning_on_graphs": 79
+   },
+   "domains": {
+    "enterprise": 13,
+    "culture_media": 10,
+    "biomedical": 9,
+    "finance": 5,
+    "software": 5,
+    "healthcare": 4,
+    "ecommerce": 3,
+    "scholarly": 3
+   },
+   "paradigms": {
+    "llm": 187,
+    "agentic": 67,
+    "gnn": 6,
+    "reinforcement_learning": 5,
+    "symbolic": 3,
+    "deep_learning": 2,
+    "statistical_ml": 2,
+    "embedding": 1
+   },
+   "co_capabilities": {
+    "agent_memory": 44,
+    "complex_query_answering": 17,
+    "graphrag": 14,
+    "kgqa": 13,
+    "agent_tool_interface": 12,
+    "explainability": 12
+   },
+   "top": {
+    "papers": [
+     "s3432a2d4f72",
+     "sd8e5bb3fb1a",
+     "s790fe9176a8",
+     "s20b6198eb0e",
+     "sf961114a30d",
+     "s2330134fde2",
+     "sb3e1d47e1fe",
+     "s3728bc7c506"
+    ],
+    "repositories": [
+     "se3a7bc21847",
+     "s1e71feea66b",
+     "sdf9d3e1c0dc",
+     "sf2cdbff973d",
+     "s460851fe398",
+     "sb13a6f73edf",
+     "sd5419f1188d",
+     "sca054f676de"
+    ],
+    "practice": [
+     "sce0453fcba4",
+     "s401721a75d8",
+     "se1094874d4b",
+     "sb7f5ec7b6d0",
+     "s1567e31f2d8",
+     "s1d5a2d8f386",
+     "s497af3e5836",
+     "sfe480f781ac"
+    ],
+    "artefacts": [],
+    "patents": [
+     "s8ec0f15837c",
+     "s05302f48814"
+    ],
+    "recent_papers": [
+     "s633078c6fd6",
+     "se868d2004c8",
+     "s5d7eb18d3f2",
+     "s05cae4fc977",
+     "s16bd5f9d828",
+     "se5cb9d6b792",
+     "s620ca6cb3c6",
+     "s14ff9e8b66d"
+    ],
+    "surveys": [
+     "s7d2360285a4",
+     "sc03f87720a5",
+     "s51a4ca675e7"
+    ],
+    "tutorials": [
+     "sa9098b5884a",
+     "sa55a25f9f69",
+     "s9e26eba4eee",
+     "sef67090fb8d",
+     "s765dd0520f8",
+     "sb9b44dbf0ac",
+     "sdd205f50daa",
+     "s409f6e25bf1"
+    ]
+   }
+  },
+  "kg_enhanced_llm": {
+   "total": 195,
+   "text_evidence": 186,
+   "primary": 130,
+   "by_group": {
+    "research": 155,
+    "artefact": 16,
+    "practice": 16,
+    "code": 7,
+    "patent": 1
+   },
+   "papers_by_year": {
+    "2018": 1,
+    "2019": 1,
+    "2020": 4,
+    "2021": 4,
+    "2022": 4,
+    "2023": 4,
+    "2024": 28,
+    "2025": 59,
+    "2026": 46
+   },
+   "share_by_period": {
+    "≤2018": 0.00065,
+    "2019–2022": 0.00173,
+    "2023–2024": 0.0042,
+    "2025–2027": 0.00889
+   },
+   "trend": 4.91,
+   "practice_index": 0.26,
+   "techniques": {
+    "kg_fine_tuning": 95,
+    "kg_pretraining": 18,
+    "knowledge_editing": 10
+   },
+   "domains": {
+    "healthcare": 19,
+    "manufacturing": 11,
+    "biomedical": 8,
+    "culture_media": 7,
+    "energy": 7,
+    "education": 6,
+    "cybersecurity": 5,
+    "enterprise": 5
+   },
+   "paradigms": {
+    "llm": 120,
+    "embedding": 6,
+    "deep_learning": 5,
+    "symbolic": 5,
+    "agentic": 4,
+    "gnn": 1
+   },
+   "co_capabilities": {
+    "kgqa": 25,
+    "construction_pipeline": 11,
+    "llm_kg_construction": 11,
+    "temporal_kg_reasoning": 9,
+    "graphrag": 8,
+    "link_prediction": 8
+   },
+   "top": {
+    "papers": [
+     "s8868f41d513",
+     "s41a58bfa18a",
+     "s8a73dc17fd2",
+     "s680252e471b",
+     "s2bc95f38afc",
+     "s526b5e55b69",
+     "sc090518a680",
+     "s174a6723fd8"
+    ],
+    "repositories": [
+     "s082961fbe0b",
+     "s96dc53d4cd9",
+     "s58f8b18eda1",
+     "s9fc222e0af9",
+     "sc55af6a7682",
+     "s5b7770e2d66",
+     "sc309c42a939"
+    ],
+    "practice": [
+     "s097aeede61d",
+     "sac4511e54c6",
+     "sbfa7e2d07db",
+     "s02b0c591442",
+     "scd6609f4069",
+     "s38a2342f3f4",
+     "s829a177a43e",
+     "s8c20b1df677"
+    ],
+    "artefacts": [
+     "s72704325df4",
+     "s15c83108e22",
+     "s8166819d26c",
+     "sfde6a134eb4",
+     "s79dce5f9fc7",
+     "s279dade3033",
+     "s17db6caabd3",
+     "s023c8d0c85a"
+    ],
+    "patents": [
+     "s3890c5f863c"
+    ],
+    "recent_papers": [
+     "sc6bc504384d",
+     "s60f5323fffb",
+     "s39a7800de77",
+     "scaee14cc010",
+     "sb719299972d",
+     "sbc6c296e04c",
+     "sdf0f7ae0614",
+     "s7dae047ecbe"
+    ],
+    "surveys": [
+     "s2bc95f38afc",
+     "s1365622283b",
+     "s3db50e57bd7",
+     "s8ddc9ce6286"
+    ],
+    "tutorials": []
+   }
+  },
+  "fact_verification": {
+   "total": 543,
+   "text_evidence": 514,
+   "primary": 453,
+   "by_group": {
+    "research": 357,
+    "practice": 131,
+    "code": 33,
+    "reference": 18,
+    "patent": 3,
+    "artefact": 1
+   },
+   "papers_by_year": {
+    "2015": 2,
+    "2017": 2,
+    "2018": 5,
+    "2019": 5,
+    "2020": 9,
+    "2021": 7,
+    "2022": 7,
+    "2023": 33,
+    "2024": 61,
+    "2025": 69,
+    "2026": 144
+   },
+   "share_by_period": {
+    "≤2018": 0.00583,
+    "2019–2022": 0.00372,
+    "2023–2024": 0.01232,
+    "2025–2027": 0.01803
+   },
+   "trend": 4.75,
+   "practice_index": 0.75,
+   "techniques": {
+    "hallucination_mitigation": 410,
+    "claim_verification": 137
+   },
+   "domains": {
+    "culture_media": 43,
+    "healthcare": 38,
+    "enterprise": 35,
+    "biomedical": 15,
+    "legal": 11,
+    "scholarly": 10,
+    "software": 9,
+    "finance": 8
+   },
+   "paradigms": {
+    "llm": 212,
+    "agentic": 47,
+    "symbolic": 46,
+    "deep_learning": 15,
+    "embedding": 12,
+    "gnn": 9,
+    "reinforcement_learning": 3,
+    "statistical_ml": 3
+   },
+   "co_capabilities": {
+    "graphrag": 69,
+    "kgqa": 36,
+    "explainability": 27,
+    "complex_query_answering": 22,
+    "ontology_schema": 21,
+    "evaluation_metrics": 18
+   },
+   "top": {
+    "papers": [
+     "s846f3d86447",
+     "s3af3a0b45d1",
+     "s01639ab90e0",
+     "sbf9d5c4078e",
+     "s1e3dc2c863e",
+     "s8ebd20068bc",
+     "s7c2db61ef82",
+     "s7567fd466c1"
+    ],
+    "repositories": [
+     "sb3e6e337d2f",
+     "s00af4b737f4",
+     "sc9cb3798f90",
+     "s21c61c5b993",
+     "s4c36ebb066b",
+     "s1715fc210a1",
+     "s418e76eb365",
+     "sfcadc6e61a2"
+    ],
+    "practice": [
+     "sb864b670e02",
+     "s58baea3b200",
+     "s531ea7f9cd6",
+     "s663cc9c8ff1",
+     "s304722ea260",
+     "scb3b9e388d6",
+     "s19e15b3be49",
+     "s1099885699d"
+    ],
+    "artefacts": [
+     "s9976d1b70da"
+    ],
+    "patents": [
+     "s8ec0f15837c",
+     "s927181d3f75",
+     "se2df2ba2047"
+    ],
+    "recent_papers": [
+     "sd5f19b1ed27",
+     "s90989603754",
+     "sb8ce6bc2f83",
+     "sda6eb8fcc88",
+     "s8bf84114d92",
+     "sefbd4e5d309",
+     "s9a97d761d37",
+     "s37d47a7e138"
+    ],
+    "surveys": [
+     "s846f3d86447",
+     "s1e3dc2c863e",
+     "s8f5a71eaad4",
+     "s3ea25a92a24",
+     "sfecc784773b",
+     "sa2551dc4eb9",
+     "s3ffdaac3235",
+     "s4592e193982"
+    ],
+    "tutorials": [
+     "sc163c4079df",
+     "s3efbefce0a6",
+     "s52739f9df2b",
+     "sa02417cd13a",
+     "sdf635d57934",
+     "sadf6fe9d85b",
+     "s0bef2feccd0"
+    ]
+   }
+  },
+  "agent_memory": {
+   "total": 1508,
+   "text_evidence": 1255,
+   "primary": 1044,
+   "by_group": {
+    "practice": 816,
+    "code": 541,
+    "research": 104,
+    "reference": 47
+   },
+   "papers_by_year": {
+    "2014": 2,
+    "2016": 1,
+    "2018": 1,
+    "2019": 4,
+    "2020": 4,
+    "2021": 4,
+    "2022": 5,
+    "2023": 12,
+    "2024": 16,
+    "2025": 14,
+    "2026": 34,
+    "2027": 1
+   },
+   "share_by_period": {
+    "≤2018": 0.00259,
+    "2019–2022": 0.00226,
+    "2023–2024": 0.00367,
+    "2025–2027": 0.00415
+   },
+   "trend": 1.8,
+   "practice_index": 20.77,
+   "techniques": {
+    "personal_kg": 330,
+    "context_graph": 214,
+    "memory_layers": 188,
+    "temporal_agent_memory": 184
+   },
+   "domains": {
+    "software": 124,
+    "culture_media": 44,
+    "enterprise": 39,
+    "ecommerce": 23,
+    "biomedical": 18,
+    "legal": 18,
+    "healthcare": 15,
+    "energy": 14
+   },
+   "paradigms": {
+    "agentic": 694,
+    "llm": 251,
+    "symbolic": 61,
+    "embedding": 12,
+    "statistical_ml": 11,
+    "deep_learning": 5,
+    "gnn": 3,
+    "reinforcement_learning": 3
+   },
+   "co_capabilities": {
+    "agent_tool_interface": 160,
+    "graphrag": 133,
+    "code_graph_construction": 116,
+    "graph_storage": 70,
+    "temporal_kg_reasoning": 70,
+    "construction_pipeline": 53
+   },
+   "top": {
+    "papers": [
+     "scc2574d8f41",
+     "s2330134fde2",
+     "s8af3f635bbb",
+     "s5e41e973fab",
+     "s90a1d3af906",
+     "s7f6e10309a5",
+     "s7564e608c65",
+     "s7aac4bb061f"
+    ],
+    "repositories": [
+     "sc289dc3d991",
+     "s8fc07c88984",
+     "s22094f39633",
+     "s60e8088a50a",
+     "s385b0d87eb2",
+     "se6109c84f08",
+     "se2d5bfbb2f1",
+     "sdc61fcee961"
+    ],
+    "practice": [
+     "sd08c5e4b35a",
+     "s2e1c5014800",
+     "s37965c5ca2b",
+     "s121545b2b35",
+     "s04cae55cdf6",
+     "sdc78f5ec989",
+     "s6ea53a8c24b",
+     "sffc84e72884"
+    ],
+    "artefacts": [],
+    "patents": [],
+    "recent_papers": [
+     "s6a86cc3f317",
+     "sb9b0236e797",
+     "s9fe2955984d",
+     "s71a9400e2a1",
+     "sca23c458498",
+     "s084852f82e1",
+     "se42362ca801",
+     "s13046fa7ef2"
+    ],
+    "surveys": [
+     "s7564e608c65",
+     "s966743960d3"
+    ],
+    "tutorials": [
+     "s923f8b8ac23",
+     "sd01aa196643",
+     "s08f20e7c30e",
+     "sca0788ae9b0",
+     "s93a243b053c",
+     "s4fe30d79432",
+     "seb90ffccee2",
+     "s1b605f68025"
+    ]
+   }
+  },
+  "agent_tool_interface": {
+   "total": 804,
+   "text_evidence": 719,
+   "primary": 443,
+   "by_group": {
+    "practice": 397,
+    "code": 367,
+    "research": 23,
+    "reference": 16,
+    "artefact": 1
+   },
+   "papers_by_year": {
+    "2024": 2,
+    "2025": 4,
+    "2026": 14
+   },
+   "share_by_period": {
+    "≤2018": 0.0,
+    "2019–2022": 0.0,
+    "2023–2024": 0.00026,
+    "2025–2027": 0.00152
+   },
+   "trend": 16.2,
+   "practice_index": 48.3,
+   "techniques": {
+    "mcp_server": 498,
+    "framework_integration": 308
+   },
+   "domains": {
+    "software": 115,
+    "culture_media": 19,
+    "enterprise": 19,
+    "ecommerce": 14,
+    "healthcare": 14,
+    "finance": 13,
+    "biomedical": 12,
+    "legal": 10
+   },
+   "paradigms": {
+    "agentic": 527,
+    "llm": 237,
+    "symbolic": 25,
+    "deep_learning": 13,
+    "embedding": 11,
+    "gnn": 5,
+    "reinforcement_learning": 2,
+    "statistical_ml": 2
+   },
+   "co_capabilities": {
+    "agent_memory": 160,
+    "graphrag": 130,
+    "graph_storage": 128,
+    "code_graph_construction": 113,
+    "construction_pipeline": 41,
+    "graph_data_model": 35
+   },
+   "top": {
+    "papers": [
+     "sf52ea563465",
+     "s9d1fbee8a75",
+     "s272aa43cc30",
+     "sa46d38bcf58",
+     "s4d00a6fa11a",
+     "s678eeaaf142",
+     "s5fcbfd8d6d1",
+     "saa7c0b5c69f"
+    ],
+    "repositories": [
+     "sdd6a9d14a09",
+     "s4d6fd4c61c0",
+     "s6cc48993434",
+     "sad18a56beee",
+     "s0b6937fb15d",
+     "s6d63d53fca3",
+     "s2daf4eaf9cf",
+     "s245e4f4df03"
+    ],
+    "practice": [
+     "se54c7e28938",
+     "s4270e7e5d23",
+     "s23d20945ce5",
+     "s6483879ef43",
+     "sc5e185e942d",
+     "sbc687b64d48",
+     "s57a821b05ba",
+     "s990c8e2a0e2"
+    ],
+    "artefacts": [
+     "sc72c62be75f"
+    ],
+    "patents": [],
+    "recent_papers": [
+     "s31968a161cc",
+     "s2607f78f2e3",
+     "s360faaffdc5",
+     "s69773cc5e29",
+     "sb114f0fe22f",
+     "se868d2004c8",
+     "s581faa0e95d",
+     "sf52ea563465"
+    ],
+    "surveys": [],
+    "tutorials": [
+     "s6d63d53fca3",
+     "sd01aa196643",
+     "s93a243b053c",
+     "s19949da230d",
+     "se78f0594c11",
+     "s54c61982eef",
+     "sc5e185e942d",
+     "s5523faea616"
+    ]
+   }
+  },
+  "kg_to_text": {
+   "total": 172,
+   "text_evidence": 167,
+   "primary": 140,
+   "by_group": {
+    "research": 157,
+    "code": 11,
+    "patent": 3,
+    "practice": 1
+   },
+   "papers_by_year": {
+    "2015": 1,
+    "2017": 1,
+    "2018": 2,
+    "2019": 8,
+    "2020": 15,
+    "2021": 13,
+    "2022": 18,
+    "2023": 15,
+    "2024": 23,
+    "2025": 26,
+    "2026": 31
+   },
+   "share_by_period": {
+    "≤2018": 0.00259,
+    "2019–2022": 0.00717,
+    "2023–2024": 0.00498,
+    "2025–2027": 0.00482
+   },
+   "trend": 0.68,
+   "practice_index": 0.14,
+   "techniques": {
+    "question_generation": 75,
+    "kg_to_text_generation": 60
+   },
+   "domains": {
+    "healthcare": 9,
+    "culture_media": 7,
+    "education": 5,
+    "software": 5,
+    "biomedical": 4,
+    "agriculture_food": 2,
+    "scholarly": 2,
+    "energy": 1
+   },
+   "paradigms": {
+    "llm": 19,
+    "deep_learning": 12,
+    "gnn": 7,
+    "embedding": 4,
+    "symbolic": 4,
+    "agentic": 2,
+    "reinforcement_learning": 1
+   },
+   "co_capabilities": {
+    "benchmark_datasets": 12,
+    "kgqa": 10,
+    "gnn_reasoning": 7,
+    "complex_query_answering": 6,
+    "construction_pipeline": 6,
+    "graphrag": 6
+   },
+   "top": {
+    "papers": [
+     "s1972be05e65",
+     "s9009eceff9e",
+     "sd9fd384e74d",
+     "s93c9317d86d",
+     "s762e6aea124",
+     "sf3e1c7b3cac",
+     "s7e66f0d1991",
+     "s48ede58656c"
+    ],
+    "repositories": [
+     "s936fbf212f9",
+     "s6d7ccc19bf4",
+     "s591950a62d7",
+     "se1d38bdfc08",
+     "s7d7fd38720b",
+     "sdd1187dc4af",
+     "se47bbe065e9",
+     "s113dcf162c0"
+    ],
+    "practice": [
+     "s0653f3eae8a"
+    ],
+    "artefacts": [],
+    "patents": [
+     "sedfbd58edd4",
+     "s61c6399aae9",
+     "s15131acf716"
+    ],
+    "recent_papers": [
+     "s1af1efc88d8",
+     "sddcc22cb527",
+     "se218bf1e9b3",
+     "s5411425a775",
+     "se2c4c9d878e",
+     "scd6c809942d",
+     "scd2301ac4f8",
+     "s45b1e62d3e5"
+    ],
+    "surveys": [
+     "s16761dd71b3",
+     "s45b1e62d3e5"
+    ],
+    "tutorials": []
+   }
+  },
+  "kg_recommendation": {
+   "total": 2146,
+   "text_evidence": 2122,
+   "primary": 1475,
+   "by_group": {
+    "research": 1889,
+    "practice": 122,
+    "code": 85,
+    "artefact": 25,
+    "reference": 18,
+    "patent": 7
+   },
+   "papers_by_year": {
+    "2015": 1,
+    "2016": 9,
+    "2017": 15,
+    "2018": 26,
+    "2019": 67,
+    "2020": 92,
+    "2021": 176,
+    "2022": 193,
+    "2023": 267,
+    "2024": 289,
+    "2025": 352,
+    "2026": 377,
+    "2027": 2
+   },
+   "share_by_period": {
+    "≤2018": 0.03305,
+    "2019–2022": 0.07011,
+    "2023–2024": 0.0729,
+    "2025–2027": 0.06187
+   },
+   "trend": 0.88,
+   "practice_index": 0.18,
+   "techniques": {
+    "learning_path_recommendation": 163,
+    "explainable_recommendation": 73,
+    "propagation_recommenders": 69
+   },
+   "domains": {
+    "education": 281,
+    "culture_media": 175,
+    "healthcare": 71,
+    "scholarly": 66,
+    "ecommerce": 62,
+    "software": 42,
+    "manufacturing": 38,
+    "geospatial": 36
+   },
+   "paradigms": {
+    "deep_learning": 301,
+    "gnn": 209,
+    "embedding": 163,
+    "llm": 142,
+    "symbolic": 49,
+    "reinforcement_learning": 47,
+    "agentic": 24,
+    "statistical_ml": 21
+   },
+   "co_capabilities": {
+    "gnn_reasoning": 211,
+    "explainability": 163,
+    "kg_embedding": 143,
+    "construction_pipeline": 49,
+    "temporal_kg_reasoning": 43,
+    "kgqa": 39
+   },
+   "top": {
+    "papers": [
+     "s7d813fa15c1",
+     "s283d12ad1d7",
+     "sc944836b205",
+     "s3507700daf9",
+     "s9ba536df1f2",
+     "s7b2169d9551",
+     "s5fba0fbc3b0",
+     "saf124491238"
+    ],
+    "repositories": [
+     "s45fc7c089a6",
+     "se7cd2ef65a4",
+     "sa30856ea316",
+     "sbe3ba6f9df0",
+     "s71233e3e9ab",
+     "sbe7b4100e37",
+     "scbdda0d53dd",
+     "s26b8679b425"
+    ],
+    "practice": [
+     "s67bff4ddc37",
+     "s67e100e3efd",
+     "s682b63e8737",
+     "s9687bf52225",
+     "s038ecfb5176",
+     "sb18b7bebfc1",
+     "sfcdfc9fc9ec",
+     "s040744920a5"
+    ],
+    "artefacts": [
+     "sce715a5bf83",
+     "s8111809f38b",
+     "s1970c4d6c49",
+     "s5e6b071ab88",
+     "scccb831f650",
+     "s496b1da79d9",
+     "s2737a67a7ba",
+     "s4a0786d7659"
+    ],
+    "patents": [
+     "see19e07ba8f",
+     "saba753a3ca8",
+     "sedc666cdc89",
+     "s13729d83c21",
+     "s8b0bd5187b4",
+     "s88ac8987b15",
+     "sbc7f9afb7bf"
+    ],
+    "recent_papers": [
+     "s98be65e32d0",
+     "sa39a66af741",
+     "s687c1a6f1a7",
+     "s8914476ed45",
+     "s07ba12b80c7",
+     "s283ab67b51c",
+     "s02fef9ce919",
+     "s2112d119b64"
+    ],
+    "surveys": [
+     "s3507700daf9",
+     "se94785edcb9",
+     "sf1e1630d05a",
+     "s1f488661ca0",
+     "sf8268077b20",
+     "s4b2d8f9bfb3",
+     "sb459ffcaa6b",
+     "sfe668b083e6"
+    ],
+    "tutorials": [
+     "sc20bafee949",
+     "sa1198b42865",
+     "s6e09376f551",
+     "s8d0efc6c632",
+     "saf18fac40db",
+     "sfefa2df5bf8",
+     "scaafbdd29e1",
+     "s6d705e77c19"
+    ]
+   }
+  },
+  "explainability": {
+   "total": 973,
+   "text_evidence": 953,
+   "primary": 355,
+   "by_group": {
+    "research": 812,
+    "practice": 100,
+    "code": 41,
+    "patent": 10,
+    "reference": 10
+   },
+   "papers_by_year": {
+    "2010": 1,
+    "2016": 1,
+    "2017": 3,
+    "2018": 12,
+    "2019": 29,
+    "2020": 47,
+    "2021": 41,
+    "2022": 74,
+    "2023": 79,
+    "2024": 101,
+    "2025": 155,
+    "2026": 237,
+    "2027": 4
+   },
+   "share_by_period": {
+    "≤2018": 0.01102,
+    "2019–2022": 0.02536,
+    "2023–2024": 0.0236,
+    "2025–2027": 0.03351
+   },
+   "trend": 1.32,
+   "practice_index": 0.29,
+   "techniques": {
+    "path_explanations": 48,
+    "rule_explanations": 39
+   },
+   "domains": {
+    "enterprise": 239,
+    "healthcare": 87,
+    "biomedical": 86,
+    "education": 36,
+    "manufacturing": 36,
+    "culture_media": 25,
+    "cybersecurity": 24,
+    "finance": 23
+   },
+   "paradigms": {
+    "llm": 128,
+    "symbolic": 95,
+    "deep_learning": 72,
+    "embedding": 55,
+    "gnn": 43,
+    "agentic": 33,
+    "statistical_ml": 32,
+    "reinforcement_learning": 24
+   },
+   "co_capabilities": {
+    "kg_recommendation": 163,
+    "link_prediction": 105,
+    "complex_query_answering": 66,
+    "graphrag": 55,
+    "kg_embedding": 49,
+    "gnn_reasoning": 44
+   },
+   "top": {
+    "papers": [
+     "s5fba0fbc3b0",
+     "s788e2908a49",
+     "s18f6f6c0991",
+     "sa96f499b812",
+     "s31029a3f85b",
+     "sda172587f96",
+     "sdcc20322f2f",
+     "s0cdd5c64415"
+    ],
+    "repositories": [
+     "s98438630e63",
+     "s21c61c5b993",
+     "sce45241cefd",
+     "s99a1e6a2a1a",
+     "s41f9851c8a5",
+     "sc20bafee949",
+     "s2b6a2b7c51f",
+     "s2c92a8dc2ad"
+    ],
+    "practice": [
+     "sd9e2ee030e7",
+     "s040744920a5",
+     "sd60c0d9232d",
+     "scc570c5cf64",
+     "sf340761d7e0",
+     "sbc0fe300051",
+     "sed450bcbfc8",
+     "sa034405ce2a"
+    ],
+    "artefacts": [],
+    "patents": [
+     "s617cb58edd7",
+     "see19e07ba8f",
+     "sb490b25afda",
+     "sab4333d5b44",
+     "s5fc8d7a8338",
+     "sd1036a9a12f",
+     "s2cdb8aee7b4",
+     "s911b095e4f9"
+    ],
+    "recent_papers": [
+     "s7ac293e4f53",
+     "s61d45d71fa2",
+     "s77f1e18b9bb",
+     "s42c29015b22",
+     "s0487f315931",
+     "s07ba12b80c7",
+     "sa5e44fcd953",
+     "s02fef9ce919"
+    ],
+    "surveys": [
+     "s18f6f6c0991",
+     "s210461caeed",
+     "se955baa4ec8",
+     "sfe668b083e6",
+     "s885151717ea",
+     "s00a27e9ea65",
+     "sfeacba6c77e",
+     "s75e25b08a2b"
+    ],
+    "tutorials": [
+     "sc20bafee949",
+     "sceb0d25914a",
+     "sd793a421856",
+     "sf34a29aaac1",
+     "sa1e2d08f264",
+     "s9186d65822c",
+     "sc93a151c887",
+     "s06dad7537c8"
+    ]
+   }
+  },
+  "anomaly_detection": {
+   "total": 770,
+   "text_evidence": 761,
+   "primary": 540,
+   "by_group": {
+    "research": 622,
+    "practice": 116,
+    "code": 24,
+    "reference": 6,
+    "artefact": 1,
+    "patent": 1
+   },
+   "papers_by_year": {
+    "2013": 1,
+    "2014": 1,
+    "2018": 3,
+    "2019": 9,
+    "2020": 10,
+    "2021": 27,
+    "2022": 39,
+    "2023": 69,
+    "2024": 116,
+    "2025": 146,
+    "2026": 186,
+    "2027": 3
+   },
+   "share_by_period": {
+    "≤2018": 0.00324,
+    "2019–2022": 0.01129,
+    "2023–2024": 0.02426,
+    "2025–2027": 0.02835
+   },
+   "trend": 2.5,
+   "practice_index": 0.37,
+   "techniques": {
+    "fault_diagnosis": 248,
+    "threat_intelligence": 144,
+    "fraud_rings": 143
+   },
+   "domains": {
+    "manufacturing": 241,
+    "healthcare": 218,
+    "cybersecurity": 159,
+    "finance": 86,
+    "energy": 46,
+    "enterprise": 36,
+    "supply_chain": 24,
+    "culture_media": 23
+   },
+   "paradigms": {
+    "deep_learning": 95,
+    "llm": 82,
+    "gnn": 47,
+    "agentic": 39,
+    "statistical_ml": 31,
+    "symbolic": 26,
+    "embedding": 19,
+    "reinforcement_learning": 6
+   },
+   "co_capabilities": {
+    "construction_pipeline": 73,
+    "gnn_reasoning": 48,
+    "temporal_kg_reasoning": 33,
+    "graph_storage": 32,
+    "graphrag": 23,
+    "explainability": 21
+   },
+   "top": {
+    "papers": [
+     "sfc5504d6e8c",
+     "s08447614ceb",
+     "sf6fb75df96c",
+     "s266e8259f3e",
+     "sa73bd97be89",
+     "seb631f67df2",
+     "s9e04f31e7e1",
+     "s5c0fb3ab7eb"
+    ],
+    "repositories": [
+     "sa645fabc670",
+     "s34741fe19cd",
+     "sa92110d164d",
+     "s1141bad09f3",
+     "scfdc80f3e9b",
+     "s7ba5b52fed0",
+     "s8b4dc44cfd4",
+     "s9ce140875d9"
+    ],
+    "practice": [
+     "s36c00cb771b",
+     "sf28a80f9f51",
+     "sa064fdbc573",
+     "s1463c88b352",
+     "s8eb62b0fa1d",
+     "s8fbbb465603",
+     "s0c6c145f0aa",
+     "s211057b9ec2"
+    ],
+    "artefacts": [
+     "s7ae383eaa09"
+    ],
+    "patents": [
+     "s00c323712f8"
+    ],
+    "recent_papers": [
+     "s42c29015b22",
+     "s0487f315931",
+     "s08aba5bcbff",
+     "s9ca18612440",
+     "s891ca1ede9c",
+     "sc9d6631a28f",
+     "sa80132c5e2a",
+     "sf1475d0bdfb"
+    ],
+    "surveys": [
+     "sa68e2c49378",
+     "sb94cb837908",
+     "s53dd86f6700",
+     "s356c3a538ed",
+     "s0129a05a33e",
+     "sfb071b2a57a",
+     "s758c1eab830",
+     "s8180fab8aaf"
+    ],
+    "tutorials": [
+     "s36c00cb771b",
+     "s66fb8d53ca8",
+     "s360fb5ead2a"
+    ]
+   }
+  },
+  "semantic_search": {
+   "total": 434,
+   "text_evidence": 400,
+   "primary": 287,
+   "by_group": {
+    "research": 204,
+    "practice": 157,
+    "code": 66,
+    "reference": 4,
+    "patent": 2,
+    "artefact": 1
+   },
+   "papers_by_year": {
+    "2010": 2,
+    "2012": 1,
+    "2013": 3,
+    "2014": 5,
+    "2015": 1,
+    "2016": 11,
+    "2017": 13,
+    "2018": 9,
+    "2019": 10,
+    "2020": 13,
+    "2021": 9,
+    "2022": 22,
+    "2023": 18,
+    "2024": 25,
+    "2025": 25,
+    "2026": 35
+   },
+   "share_by_period": {
+    "≤2018": 0.02916,
+    "2019–2022": 0.00717,
+    "2023–2024": 0.00564,
+    "2025–2027": 0.00508
+   },
+   "trend": 0.71,
+   "practice_index": 1.78,
+   "techniques": {
+    "seo_knowledge_panels": 105,
+    "entity_retrieval": 25,
+    "query_expansion": 10
+   },
+   "domains": {
+    "ecommerce": 98,
+    "scholarly": 23,
+    "healthcare": 22,
+    "culture_media": 15,
+    "biomedical": 8,
+    "legal": 8,
+    "software": 8,
+    "energy": 7
+   },
+   "paradigms": {
+    "llm": 41,
+    "agentic": 29,
+    "symbolic": 25,
+    "embedding": 15,
+    "statistical_ml": 4,
+    "deep_learning": 3,
+    "gnn": 3
+   },
+   "co_capabilities": {
+    "graphrag": 31,
+    "open_knowledge_graphs": 20,
+    "agent_tool_interface": 19,
+    "agent_memory": 16,
+    "graph_data_model": 16,
+    "ontology_schema": 16
+   },
+   "top": {
+    "papers": [
+     "s8020cff43a7",
+     "s0a1377a10bc",
+     "s045b86da1fc",
+     "s487c5d2efbe",
+     "s40d963a679f",
+     "sacea1c17b8e",
+     "s518a303a69a",
+     "s762237a78fe"
+    ],
+    "repositories": [
+     "s0b6937fb15d",
+     "scfa28bc2c60",
+     "s28194751aea",
+     "s34b5ca9a0ee",
+     "s3757f94a5ba",
+     "sb931aa2562c",
+     "sc27b4514a75",
+     "sf88ee7a9135"
+    ],
+    "practice": [
+     "sba73ff59332",
+     "s4439129be66",
+     "sdd2cae84c5e",
+     "s0608fc9b143",
+     "s42664279631",
+     "sd635052087c",
+     "s64976990665",
+     "s5a076bb9dd3"
+    ],
+    "artefacts": [
+     "s3bc77353800"
+    ],
+    "patents": [
+     "sbd9aafda1e1",
+     "sc7f45488ab0"
+    ],
+    "recent_papers": [
+     "sd7c5dcdf0ec",
+     "sccb36244f8e",
+     "s5a2b59983a1",
+     "s4cf436da709",
+     "s4ecb8d8fe2e",
+     "sda8b6b58541",
+     "sb65fd8ee9d2",
+     "s6e3fad846cc"
+    ],
+    "surveys": [
+     "s0a1377a10bc",
+     "sc0c1ec68fab",
+     "se8260a83e35",
+     "s6ea31a5c321",
+     "s5cd4f278018",
+     "sad053490536"
+    ],
+    "tutorials": [
+     "s73b4b0c1e69",
+     "s0608fc9b143",
+     "s3f06ee1e682",
+     "sc963958c716",
+     "s977070d41d6",
+     "s2d191ef4ca7",
+     "s2e53b59fb4d",
+     "s56eb20faa72"
+    ]
+   }
+  },
+  "kg_enhanced_prediction": {
+   "total": 602,
+   "text_evidence": 602,
+   "primary": 510,
+   "by_group": {
+    "research": 524,
+    "code": 47,
+    "practice": 13,
+    "patent": 9,
+    "reference": 8,
+    "artefact": 1
+   },
+   "papers_by_year": {
+    "2010": 1,
+    "2014": 1,
+    "2015": 1,
+    "2016": 4,
+    "2017": 8,
+    "2018": 11,
+    "2019": 20,
+    "2020": 36,
+    "2021": 51,
+    "2022": 46,
+    "2023": 71,
+    "2024": 74,
+    "2025": 111,
+    "2026": 79,
+    "2027": 2
+   },
+   "share_by_period": {
+    "≤2018": 0.01685,
+    "2019–2022": 0.02032,
+    "2023–2024": 0.01901,
+    "2025–2027": 0.01625
+   },
+   "trend": 0.8,
+   "practice_index": 0.19,
+   "techniques": {
+    "knowledge_enhanced_nlp": 440,
+    "kg_features": 118,
+    "knowledge_enhanced_vision": 108
+   },
+   "domains": {
+    "biomedical": 40,
+    "healthcare": 38,
+    "culture_media": 27,
+    "geospatial": 23,
+    "enterprise": 22,
+    "scholarly": 21,
+    "manufacturing": 20,
+    "finance": 17
+   },
+   "paradigms": {
+    "deep_learning": 111,
+    "embedding": 53,
+    "gnn": 39,
+    "llm": 34,
+    "symbolic": 27,
+    "statistical_ml": 11,
+    "reinforcement_learning": 5,
+    "agentic": 3
+   },
+   "co_capabilities": {
+    "kg_embedding": 45,
+    "gnn_reasoning": 41,
+    "kgqa": 40,
+    "explainability": 31,
+    "link_prediction": 29,
+    "construction_pipeline": 23
+   },
+   "top": {
+    "papers": [
+     "sbbdf5a5d0de",
+     "sb9b50944fe9",
+     "s2baa8652c32",
+     "sda5bf31f3e2",
+     "s0a18642093a",
+     "sb239b3f0a43",
+     "s2f1749aa69f",
+     "s5af80be92d9"
+    ],
+    "repositories": [
+     "sbd4ea57021a",
+     "s56c64ab5b9f",
+     "s57176e2a370",
+     "s63293787892",
+     "s074e2ad5ea6",
+     "s80e8c6d9df8",
+     "sc28508043ea",
+     "sbc65ac76ea4"
+    ],
+    "practice": [
+     "s9ab51058518",
+     "sc019b355394",
+     "sa26169c366d",
+     "s3b42a8a7c16",
+     "sc9ca097a055",
+     "sc060ffa05cf",
+     "s728decb0fab",
+     "s148d143a4ee"
+    ],
+    "artefacts": [
+     "sa8fed6d9564"
+    ],
+    "patents": [
+     "s9ca5da49afd",
+     "s4ddf6b722b4",
+     "s6b771fb8438",
+     "s30c7a0df37b",
+     "s37361cdacea",
+     "s9618940380f",
+     "s81048696add",
+     "sbf5d3eccb1a"
+    ],
+    "recent_papers": [
+     "sdb250e42e86",
+     "scf63a6efc91",
+     "s5b70cce1c57",
+     "sddcc22cb527",
+     "s26e39150808",
+     "s1ba69c2648f",
+     "see7bf75c83d",
+     "sc3aca2c54fd"
+    ],
+    "surveys": [
+     "s1cac67471d8",
+     "s9a8e3f94475",
+     "sc32b1f5b508",
+     "sff802dada46",
+     "sdf801ff2f50"
+    ],
+    "tutorials": [
+     "sf2340c54c47"
+    ]
+   }
+  },
+  "open_knowledge_graphs": {
+   "total": 1701,
+   "text_evidence": 1446,
+   "primary": 1383,
+   "by_group": {
+    "practice": 604,
+    "research": 465,
+    "artefact": 281,
+    "code": 281,
+    "reference": 68,
+    "patent": 2
+   },
+   "papers_by_year": {
+    "2012": 3,
+    "2014": 2,
+    "2015": 2,
+    "2016": 4,
+    "2017": 10,
+    "2018": 18,
+    "2019": 38,
+    "2020": 52,
+    "2021": 56,
+    "2022": 56,
+    "2023": 65,
+    "2024": 49,
+    "2025": 33,
+    "2026": 59
+   },
+   "share_by_period": {
+    "≤2018": 0.02528,
+    "2019–2022": 0.02682,
+    "2023–2024": 0.01495,
+    "2025–2027": 0.00779
+   },
+   "trend": 0.29,
+   "practice_index": 3.1,
+   "techniques": {
+    "wikidata": 848,
+    "commonsense_kgs": 296,
+    "dbpedia_yago": 115,
+    "scholarly_kgs": 78,
+    "biomedical_kgs": 29
+   },
+   "domains": {
+    "culture_media": 89,
+    "scholarly": 54,
+    "software": 51,
+    "biomedical": 30,
+    "enterprise": 20,
+    "ecommerce": 19,
+    "healthcare": 17,
+    "education": 10
+   },
+   "paradigms": {
+    "symbolic": 120,
+    "llm": 76,
+    "deep_learning": 38,
+    "embedding": 35,
+    "agentic": 26,
+    "statistical_ml": 9,
+    "gnn": 4
+   },
+   "co_capabilities": {
+    "benchmark_datasets": 68,
+    "link_prediction": 55,
+    "construction_pipeline": 54,
+    "ontology_schema": 48,
+    "graph_query": 45,
+    "kgqa": 43
+   },
+   "top": {
+    "papers": [
+     "s4f228fcbe2c",
+     "s29b70672660",
+     "sd5b76acb7c7",
+     "s381c82e8bda",
+     "s79341b3d14b",
+     "s3a537344d55",
+     "s6e28ae310be",
+     "sa2db06c3807"
+    ],
+    "repositories": [
+     "s665af8b55f3",
+     "sae488d8b211",
+     "s931f8edc20c",
+     "sddf3b1ac874",
+     "sbef6e539dae",
+     "s5d1665dfeb1",
+     "sef5ad2a7129",
+     "s3ab10dace07"
+    ],
+    "practice": [
+     "s892551716c2",
+     "sb4a46191a76",
+     "s62905bc773c",
+     "sdc2200f73df",
+     "sc62a8eaf1b8",
+     "sd2399bd627f",
+     "s671fa82d389",
+     "s6c3d2f8bbaa"
+    ],
+    "artefacts": [
+     "sb322c43ed70",
+     "s2aa52a6a9d7",
+     "sae0c40acaa8",
+     "sdf967338553",
+     "s44d1619b168",
+     "sf350420192e",
+     "s7865c401a6a",
+     "s4aeeea61041"
+    ],
+    "patents": [
+     "sba413cfc2b8",
+     "s658367369db"
+    ],
+    "recent_papers": [
+     "s43c00548ef7",
+     "s544bd55203e",
+     "s298e5b27e3d",
+     "s3ae7a731aed",
+     "sa6b88c0689c",
+     "s1fcd9247312",
+     "sc3aca2c54fd",
+     "s10b68efeea1"
+    ],
+    "surveys": [
+     "sb591e52a496",
+     "sa57a5d98578",
+     "s4e73f7e179e",
+     "s9d608e5c005",
+     "sff13b999fe1",
+     "s9fced2836f1",
+     "s716decb83ac"
+    ],
+    "tutorials": [
+     "sb4a46191a76",
+     "sfd7f3077904",
+     "s4e44d2ad558",
+     "s10cb01b5051",
+     "s8a7a835b826",
+     "s958f5281116",
+     "sdda45a38b43",
+     "s49b3e02076d"
+    ]
+   }
+  },
+  "benchmark_datasets": {
+   "total": 1334,
+   "text_evidence": 1276,
+   "primary": 595,
+   "by_group": {
+    "research": 680,
+    "practice": 242,
+    "code": 211,
+    "artefact": 110,
+    "reference": 90,
+    "patent": 1
+   },
+   "papers_by_year": {
+    "2008": 1,
+    "2014": 1,
+    "2015": 2,
+    "2016": 3,
+    "2017": 4,
+    "2018": 10,
+    "2019": 16,
+    "2020": 53,
+    "2021": 47,
+    "2022": 53,
+    "2023": 90,
+    "2024": 82,
+    "2025": 115,
+    "2026": 184
+   },
+   "share_by_period": {
+    "≤2018": 0.01361,
+    "2019–2022": 0.02244,
+    "2023–2024": 0.02255,
+    "2025–2027": 0.0253
+   },
+   "trend": 1.13,
+   "practice_index": 1.09,
+   "techniques": {
+    "completion_benchmarks": 50,
+    "graphrag_benchmarks": 42,
+    "kgqa_benchmarks": 11,
+    "construction_benchmarks": 8
+   },
+   "domains": {
+    "healthcare": 75,
+    "biomedical": 72,
+    "scholarly": 52,
+    "culture_media": 42,
+    "software": 31,
+    "enterprise": 26,
+    "finance": 25,
+    "geospatial": 22
+   },
+   "paradigms": {
+    "llm": 155,
+    "symbolic": 113,
+    "embedding": 55,
+    "agentic": 34,
+    "deep_learning": 30,
+    "statistical_ml": 21,
+    "gnn": 19
+   },
+   "co_capabilities": {
+    "kgqa": 136,
+    "construction_pipeline": 109,
+    "graphrag": 83,
+    "link_prediction": 74,
+    "open_knowledge_graphs": 68,
+    "graph_query": 57
+   },
+   "top": {
+    "papers": [
+     "s0811c6d2a7d",
+     "se7631283c04",
+     "s71c871193c4",
+     "s85f57f998e1",
+     "s83dfbc0fe0a",
+     "s454769533a4",
+     "sade88b1278d",
+     "s938e0128b0f"
+    ],
+    "repositories": [
+     "s02bc81ef7de",
+     "s450ee907eb1",
+     "s1c0da951cb9",
+     "s5d6e4135b13",
+     "s3b6d2421493",
+     "s7913ee52045",
+     "s53da7fbd5c1",
+     "s4667dc016a8"
+    ],
+    "practice": [
+     "s0772fc00c67",
+     "s29e7f6473b8",
+     "s9cd666707c4",
+     "s5b3fd79f58d",
+     "sb6e9ec79c3d",
+     "sc70d4ad41fc",
+     "s9ab51058518",
+     "sa4c33b8df36"
+    ],
+    "artefacts": [
+     "s759c32c0adb",
+     "s7c6769d94f3",
+     "s5f2c675fbd3",
+     "s8f46f4be94f",
+     "s780bbc91811",
+     "s8fc1e3f451c",
+     "sbc5f76b791d",
+     "s72f8b1b1028"
+    ],
+    "patents": [
+     "sc504dba9821"
+    ],
+    "recent_papers": [
+     "se1dbc05a2c1",
+     "sc32e934f0af",
+     "s4a035844d60",
+     "sb28b7b99919",
+     "s41d57c0369d",
+     "s1e2a1ebaacc",
+     "s2393959574c",
+     "se06d6034919"
+    ],
+    "surveys": [
+     "s85f57f998e1",
+     "s83dfbc0fe0a",
+     "s6aa17978062",
+     "s517134f64ec",
+     "se84a038bd55",
+     "s13fee3cd517",
+     "sbd10ce306e2",
+     "s3db7b2e3e3a"
+    ],
+    "tutorials": [
+     "s3b6d2421493",
+     "sd01aa196643",
+     "s119a8dbf577",
+     "seb90ffccee2",
+     "s4e6e094e7aa",
+     "s83bf419293e",
+     "s0e4a1a25931",
+     "s36ff752b508"
+    ]
+   }
+  },
+  "evaluation_metrics": {
+   "total": 444,
+   "text_evidence": 444,
+   "primary": 195,
+   "by_group": {
+    "research": 362,
+    "code": 48,
+    "practice": 24,
+    "reference": 9,
+    "artefact": 1
+   },
+   "papers_by_year": {
+    "2008": 1,
+    "2013": 1,
+    "2017": 3,
+    "2018": 4,
+    "2019": 9,
+    "2020": 11,
+    "2021": 30,
+    "2022": 14,
+    "2023": 43,
+    "2024": 43,
+    "2025": 63,
+    "2026": 129
+   },
+   "share_by_period": {
+    "≤2018": 0.00583,
+    "2019–2022": 0.0085,
+    "2023–2024": 0.01128,
+    "2025–2027": 0.01625
+   },
+   "trend": 1.9,
+   "practice_index": 0.33,
+   "techniques": {
+    "reproducibility": 121,
+    "rag_evaluation": 15,
+    "ranking_metrics": 5,
+    "kg_quality_metrics": 1
+   },
+   "domains": {
+    "healthcare": 36,
+    "education": 26,
+    "scholarly": 21,
+    "finance": 19,
+    "biomedical": 18,
+    "culture_media": 18,
+    "enterprise": 14,
+    "legal": 13
+   },
+   "paradigms": {
+    "llm": 61,
+    "embedding": 38,
+    "symbolic": 33,
+    "agentic": 13,
+    "deep_learning": 11,
+    "gnn": 5,
+    "statistical_ml": 3
+   },
+   "co_capabilities": {
+    "link_prediction": 43,
+    "kgqa": 37,
+    "kg_embedding": 32,
+    "benchmark_datasets": 31,
+    "construction_pipeline": 30,
+    "graphrag": 29
+   },
+   "top": {
+    "papers": [
+     "s220e27e3590",
+     "s4a7403dcac9",
+     "s517134f64ec",
+     "sa8c444cc465",
+     "se927864ed1c",
+     "s4791ad632c2",
+     "s4174143aa64",
+     "s34ac1cd6771"
+    ],
+    "repositories": [
+     "s88c27e65ccf",
+     "s0c792b2b292",
+     "s8ca6bdf86f8",
+     "s30eac4cb49b",
+     "sbac213b0ada",
+     "s21c61c5b993",
+     "s488f4eb2eca",
+     "s88f930ce008"
+    ],
+    "practice": [
+     "s8e15e6f2d89",
+     "sbbb24dfd555",
+     "sdade55876cc",
+     "s98cbb7a3f21",
+     "s0e3c29c4b7d",
+     "s6524d75c6de",
+     "safde6c327b9",
+     "s82c19f9fe23"
+    ],
+    "artefacts": [
+     "sc7cc9030fa6"
+    ],
+    "patents": [],
+    "recent_papers": [
+     "sd737b89f6ce",
+     "sea26160c3f2",
+     "s1e9cbb9d302",
+     "sb6950b32ee7",
+     "scd27b7b625e",
+     "s6b06af029f1",
+     "sc22efd93e14",
+     "sc49038eb0a4"
+    ],
+    "surveys": [
+     "s517134f64ec",
+     "s4868a07e89e",
+     "s53e40a5b81b",
+     "see17ecea7d4",
+     "sf2d72592eef",
+     "s16761dd71b3",
+     "s8fbf92c720d",
+     "scff85b60df8"
+    ],
+    "tutorials": [
+     "s5523faea616",
+     "se4ce2b1f8ee",
+     "s4c0a81e8053"
+    ]
+   }
+  },
+  "semantic_layer_governance": {
+   "total": 856,
+   "text_evidence": 701,
+   "primary": 634,
+   "by_group": {
+    "practice": 567,
+    "research": 189,
+    "code": 50,
+    "reference": 50
+   },
+   "papers_by_year": {
+    "2013": 2,
+    "2015": 1,
+    "2016": 6,
+    "2017": 11,
+    "2018": 6,
+    "2019": 14,
+    "2020": 10,
+    "2021": 9,
+    "2022": 12,
+    "2023": 21,
+    "2024": 29,
+    "2025": 16,
+    "2026": 42,
+    "2027": 1
+   },
+   "share_by_period": {
+    "≤2018": 0.01685,
+    "2019–2022": 0.00598,
+    "2023–2024": 0.00656,
+    "2025–2027": 0.00499
+   },
+   "trend": 0.84,
+   "practice_index": 5.27,
+   "techniques": {
+    "semantic_layer": 260,
+    "data_governance": 85,
+    "master_data_360": 58,
+    "data_catalogue": 15
+   },
+   "domains": {
+    "enterprise": 413,
+    "ecommerce": 64,
+    "culture_media": 21,
+    "software": 21,
+    "manufacturing": 17,
+    "finance": 15,
+    "healthcare": 8,
+    "scholarly": 8
+   },
+   "paradigms": {
+    "symbolic": 133,
+    "agentic": 88,
+    "llm": 57,
+    "statistical_ml": 6,
+    "deep_learning": 4,
+    "gnn": 2,
+    "embedding": 1
+   },
+   "co_capabilities": {
+    "ontology_schema": 136,
+    "construction_pipeline": 51,
+    "graph_storage": 35,
+    "agent_memory": 28,
+    "graphrag": 23,
+    "entity_resolution": 15
+   },
+   "top": {
+    "papers": [
+     "sab12f055eaa",
+     "se6fcaa94056",
+     "s96e2b57b48d",
+     "sc1c0d4788e6",
+     "sb1a80feef32",
+     "sa7f498d4836",
+     "sfe61a69bb68",
+     "s71dfda340ac"
+    ],
+    "repositories": [
+     "s8fc07c88984",
+     "se9333d9b044",
+     "s1841e1e6b64",
+     "s86dc7b3a38a",
+     "s97aeddfaab3",
+     "sd65b0ca4832",
+     "s6ddd34e6e37",
+     "s4b6ea040d0a"
+    ],
+    "practice": [
+     "s0b0333969dd",
+     "s281335bf741",
+     "s5fb8ba21c1b",
+     "sdd582a9d5a7",
+     "s5cb1bbbd3ce",
+     "sb29c16cd51c",
+     "s05386d3e1c9",
+     "s2f70367c22b"
+    ],
+    "artefacts": [],
+    "patents": [],
+    "recent_papers": [
+     "s842d460be91",
+     "s2fb9c2480fc",
+     "s716c0a861f1",
+     "sba45ac66720",
+     "s7996044fedd",
+     "sf3a3111abb9",
+     "s9b0fc51c66d",
+     "s13fdb79ca98"
+    ],
+    "surveys": [
+     "sf8715755dbd",
+     "s5f591274882",
+     "s2b17f74044e",
+     "s842d460be91",
+     "seb77e793e2c",
+     "s9e54382e600",
+     "sf3a3111abb9",
+     "sfb5af4ca976"
+    ],
+    "tutorials": [
+     "s282d57a5981",
+     "s252c4496e95",
+     "s9328683b0ef",
+     "s48e0dfac4a6",
+     "sf366f2ca406",
+     "s4229aeb1e75",
+     "s4763e1e33f7",
+     "sf1346c7277a"
+    ]
+   }
+  },
+  "privacy_federation": {
+   "total": 509,
+   "text_evidence": 509,
+   "primary": 360,
+   "by_group": {
+    "research": 385,
+    "practice": 66,
+    "code": 48,
+    "patent": 4,
+    "reference": 4,
+    "artefact": 2
+   },
+   "papers_by_year": {
+    "2016": 2,
+    "2019": 8,
+    "2020": 17,
+    "2021": 26,
+    "2022": 28,
+    "2023": 49,
+    "2024": 55,
+    "2025": 88,
+    "2026": 101,
+    "2027": 1
+   },
+   "share_by_period": {
+    "≤2018": 0.0013,
+    "2019–2022": 0.01049,
+    "2023–2024": 0.01364,
+    "2025–2027": 0.01608
+   },
+   "trend": 1.53,
+   "practice_index": 0.49,
+   "techniques": {
+    "federated_kg_learning": 219,
+    "privacy_preservation": 175,
+    "access_control": 30
+   },
+   "domains": {
+    "geospatial": 34,
+    "healthcare": 33,
+    "cybersecurity": 26,
+    "legal": 21,
+    "biomedical": 19,
+    "telecom": 19,
+    "culture_media": 16,
+    "government": 15
+   },
+   "paradigms": {
+    "embedding": 52,
+    "llm": 40,
+    "symbolic": 33,
+    "agentic": 29,
+    "deep_learning": 17,
+    "gnn": 15,
+    "statistical_ml": 3,
+    "reinforcement_learning": 1
+   },
+   "co_capabilities": {
+    "kg_embedding": 44,
+    "kg_recommendation": 36,
+    "construction_pipeline": 29,
+    "graph_query": 24,
+    "link_prediction": 24,
+    "graph_storage": 17
+   },
+   "top": {
+    "papers": [
+     "s40066e1834d",
+     "s2fa1feeaf18",
+     "s7e24999e385",
+     "sb7c7e276818",
+     "s0c28b5fde89",
+     "s571035f595c",
+     "s1b7cab70d7e",
+     "sfa150e46e72"
+    ],
+    "repositories": [
+     "s408c8d559aa",
+     "s8fc07c88984",
+     "s3b6d2421493",
+     "s86dc7b3a38a",
+     "saa61f4e5002",
+     "s88b9e4c20c9",
+     "s8e49b1da0d7",
+     "s55db39d4dbd"
+    ],
+    "practice": [
+     "s10e391664b9",
+     "s237d44c49bc",
+     "se91e5494e5f",
+     "s637877be755",
+     "s9fe3e02447a",
+     "s158a3fa9f0f",
+     "sc5d299136db",
+     "s608539d4b7c"
+    ],
+    "artefacts": [
+     "se11e8f91ddb",
+     "s246508f00ca"
+    ],
+    "patents": [
+     "s55e85aaa9f6",
+     "sf6733b07267",
+     "s292dc32589b",
+     "s5a674810ee9"
+    ],
+    "recent_papers": [
+     "s98be65e32d0",
+     "s093b0dfefb6",
+     "s2c0ed92c253",
+     "s69b6b8259f9",
+     "s9384658b936",
+     "sa80132c5e2a",
+     "s7e2ac9b83e8",
+     "sc6da2b91292"
+    ],
+    "surveys": [
+     "s20a91736eb7",
+     "se955baa4ec8",
+     "se6b71827cb3",
+     "s6c060451a85",
+     "s2bbb3729a2e",
+     "s5980dcd7309",
+     "sf1aab4d3971",
+     "s2e3d5ad39b3"
+    ],
+    "tutorials": [
+     "s3b6d2421493",
+     "s557bdb08845"
+    ]
+   }
+  },
+  "human_review": {
+   "total": 125,
+   "text_evidence": 125,
+   "primary": 83,
+   "by_group": {
+    "research": 100,
+    "code": 16,
+    "practice": 6,
+    "patent": 2,
+    "reference": 1
+   },
+   "papers_by_year": {
+    "2012": 1,
+    "2015": 1,
+    "2016": 2,
+    "2017": 2,
+    "2018": 2,
+    "2019": 8,
+    "2020": 10,
+    "2021": 8,
+    "2022": 13,
+    "2023": 13,
+    "2024": 7,
+    "2025": 9,
+    "2026": 20
+   },
+   "share_by_period": {
+    "≤2018": 0.00518,
+    "2019–2022": 0.00518,
+    "2023–2024": 0.00262,
+    "2025–2027": 0.00245
+   },
+   "trend": 0.48,
+   "practice_index": 0.38,
+   "techniques": {
+    "crowdsourcing": 51,
+    "active_learning": 39,
+    "review_queue": 33
+   },
+   "domains": {
+    "culture_media": 8,
+    "scholarly": 8,
+    "manufacturing": 7,
+    "biomedical": 5,
+    "education": 4,
+    "geospatial": 4,
+    "healthcare": 3,
+    "software": 3
+   },
+   "paradigms": {
+    "llm": 16,
+    "symbolic": 9,
+    "agentic": 8,
+    "statistical_ml": 4,
+    "deep_learning": 2,
+    "embedding": 1,
+    "gnn": 1
+   },
+   "co_capabilities": {
+    "construction_pipeline": 27,
+    "entity_alignment": 8,
+    "llm_kg_construction": 7,
+    "explainability": 6,
+    "ontology_schema": 6,
+    "open_knowledge_graphs": 6
+   },
+   "top": {
+    "papers": [
+     "s44b91720029",
+     "sff07f1c51b9",
+     "sb911d6a85a1",
+     "s923c0d00c5e",
+     "se95bb7eef2f",
+     "scf4b94f55d7",
+     "s18c14be1fbd",
+     "scba3a7f51d2"
+    ],
+    "repositories": [
+     "s74d36150eb5",
+     "s4b6ea040d0a",
+     "saa13ae0ccee",
+     "s901181f0fe0",
+     "sa0475773b5f",
+     "s418e76eb365",
+     "sf8680106eee",
+     "s2b6a2b7c51f"
+    ],
+    "practice": [
+     "sa12e8b775e9",
+     "s72371787d11",
+     "s1948af61743",
+     "sbd9cd35bb60",
+     "s91b3f4c2322",
+     "sdf8cb421b10"
+    ],
+    "artefacts": [],
+    "patents": [
+     "s7ef0855917b",
+     "sd30b91b2de2"
+    ],
+    "recent_papers": [
+     "s298e5b27e3d",
+     "s05703e8689f",
+     "s238d2b6304c",
+     "s5331dee9e4e",
+     "sb5336ae2e16",
+     "s53f5922c5e6",
+     "s1d9c36c126d",
+     "s5250d1a8c6d"
+    ],
+    "surveys": [
+     "sc9247630e86",
+     "s0487332af16"
+    ],
+    "tutorials": []
+   }
+  }
+ },
+ "layers": {
+  "model": {
+   "capabilities": [
+    "graph_data_model",
+    "ontology_schema"
+   ],
+   "sources": 4866
+  },
+  "construct": {
+   "capabilities": [
+    "construction_pipeline",
+    "structured_mapping",
+    "virtual_kg",
+    "entity_extraction",
+    "relation_extraction",
+    "event_causal_extraction",
+    "llm_kg_construction",
+    "ontology_learning",
+    "document_ingestion",
+    "code_graph_construction",
+    "incremental_construction"
+   ],
+   "sources": 6952
+  },
+  "curate": {
+   "capabilities": [
+    "entity_resolution",
+    "entity_linking",
+    "entity_alignment",
+    "ontology_matching",
+    "validation_constraints",
+    "quality_refinement",
+    "provenance_versioning"
+   ],
+   "sources": 2287
+  },
+  "store": {
+   "capabilities": [
+    "graph_storage",
+    "graph_query",
+    "graph_analytics",
+    "visualization_exploration"
+   ],
+   "sources": 4378
+  },
+  "learn": {
+   "capabilities": [
+    "symbolic_reasoning",
+    "rule_mining",
+    "kg_embedding",
+    "gnn_reasoning",
+    "link_prediction",
+    "temporal_kg_reasoning",
+    "complex_query_answering",
+    "neuro_symbolic_reasoning",
+    "kg_foundation_models"
+   ],
+   "sources": 9669
+  },
+  "genai": {
+   "capabilities": [
+    "graphrag",
+    "kgqa",
+    "llm_graph_reasoning",
+    "kg_enhanced_llm",
+    "fact_verification",
+    "agent_memory",
+    "agent_tool_interface",
+    "kg_to_text"
+   ],
+   "sources": 8526
+  },
+  "apply": {
+   "capabilities": [
+    "kg_recommendation",
+    "explainability",
+    "anomaly_detection",
+    "semantic_search",
+    "kg_enhanced_prediction"
+   ],
+   "sources": 4676
+  },
+  "evaluate": {
+   "capabilities": [
+    "open_knowledge_graphs",
+    "benchmark_datasets",
+    "evaluation_metrics"
+   ],
+   "sources": 3370
+  },
+  "govern": {
+   "capabilities": [
+    "semantic_layer_governance",
+    "privacy_federation",
+    "human_review"
+   ],
+   "sources": 1481
+  }
+ },
+ "paradigms_by_period": {
+  "llm": {
+   "≤2018": 0.0,
+   "2019–2022": 0.0019,
+   "2023–2024": 0.1032,
+   "2025–2027": 0.1897
+  },
+  "gnn": {
+   "≤2018": 0.0019,
+   "2019–2022": 0.0336,
+   "2023–2024": 0.0439,
+   "2025–2027": 0.0334
+  },
+  "embedding": {
+   "≤2018": 0.1549,
+   "2019–2022": 0.1544,
+   "2023–2024": 0.1049,
+   "2025–2027": 0.0544
+  },
+  "deep_learning": {
+   "≤2018": 0.0305,
+   "2019–2022": 0.0859,
+   "2023–2024": 0.097,
+   "2025–2027": 0.0663
+  },
+  "symbolic": {
+   "≤2018": 0.0894,
+   "2019–2022": 0.0748,
+   "2023–2024": 0.0831,
+   "2025–2027": 0.088
+  },
+  "statistical_ml": {
+   "≤2018": 0.0227,
+   "2019–2022": 0.017,
+   "2023–2024": 0.0147,
+   "2025–2027": 0.0122
+  },
+  "reinforcement_learning": {
+   "≤2018": 0.0026,
+   "2019–2022": 0.0088,
+   "2023–2024": 0.0098,
+   "2025–2027": 0.0118
+  },
+  "agentic": {
+   "≤2018": 0.0019,
+   "2019–2022": 0.0037,
+   "2023–2024": 0.0087,
+   "2025–2027": 0.0475
+  }
+ },
+ "paradigms_by_year": {
+  "llm": {
+   "2013": 0.0,
+   "2014": 0.0,
+   "2015": 0.0,
+   "2016": 0.0,
+   "2017": 0.0,
+   "2018": 0.0,
+   "2019": 0.0,
+   "2020": 0.0006,
+   "2021": 0.0009,
+   "2022": 0.0042,
+   "2023": 0.0463,
+   "2024": 0.1491,
+   "2025": 0.1997,
+   "2026": 0.1816,
+   "2027": 0.22
+  },
+  "gnn": {
+   "2013": 0.0,
+   "2014": 0.0,
+   "2015": 0.0,
+   "2016": 0.0,
+   "2017": 0.0,
+   "2018": 0.0049,
+   "2019": 0.019,
+   "2020": 0.024,
+   "2021": 0.0356,
+   "2022": 0.0443,
+   "2023": 0.0428,
+   "2024": 0.0448,
+   "2025": 0.0403,
+   "2026": 0.0278,
+   "2027": 0.06
+  },
+  "embedding": {
+   "2013": 0.0,
+   "2014": 0.0746,
+   "2015": 0.2266,
+   "2016": 0.1211,
+   "2017": 0.1562,
+   "2018": 0.1921,
+   "2019": 0.1861,
+   "2020": 0.1575,
+   "2021": 0.1485,
+   "2022": 0.1439,
+   "2023": 0.1135,
+   "2024": 0.0979,
+   "2025": 0.0654,
+   "2026": 0.0458,
+   "2027": 0.04
+  },
+  "deep_learning": {
+   "2013": 0.0,
+   "2014": 0.0299,
+   "2015": 0.0156,
+   "2016": 0.0105,
+   "2017": 0.0288,
+   "2018": 0.0476,
+   "2019": 0.0678,
+   "2020": 0.0778,
+   "2021": 0.0914,
+   "2022": 0.0943,
+   "2023": 0.1033,
+   "2024": 0.092,
+   "2025": 0.082,
+   "2026": 0.0531,
+   "2027": 0.14
+  },
+  "symbolic": {
+   "2013": 0.1667,
+   "2014": 0.0448,
+   "2015": 0.0703,
+   "2016": 0.1158,
+   "2017": 0.0625,
+   "2018": 0.0952,
+   "2019": 0.0777,
+   "2020": 0.0778,
+   "2021": 0.0759,
+   "2022": 0.0706,
+   "2023": 0.0862,
+   "2024": 0.0806,
+   "2025": 0.0803,
+   "2026": 0.0939,
+   "2027": 0.12
+  },
+  "statistical_ml": {
+   "2013": 0.0,
+   "2014": 0.0299,
+   "2015": 0.0547,
+   "2016": 0.0421,
+   "2017": 0.0192,
+   "2018": 0.0164,
+   "2019": 0.0163,
+   "2020": 0.0132,
+   "2021": 0.0187,
+   "2022": 0.0183,
+   "2023": 0.0135,
+   "2024": 0.0156,
+   "2025": 0.014,
+   "2026": 0.0107,
+   "2027": 0.02
+  },
+  "reinforcement_learning": {
+   "2013": 0.0,
+   "2014": 0.0,
+   "2015": 0.0,
+   "2016": 0.0,
+   "2017": 0.0048,
+   "2018": 0.0033,
+   "2019": 0.009,
+   "2020": 0.0078,
+   "2021": 0.0117,
+   "2022": 0.0069,
+   "2023": 0.0097,
+   "2024": 0.01,
+   "2025": 0.0121,
+   "2026": 0.0116,
+   "2027": 0.02
+  },
+  "agentic": {
+   "2013": 0.0,
+   "2014": 0.0,
+   "2015": 0.0,
+   "2016": 0.0,
+   "2017": 0.0024,
+   "2018": 0.0016,
+   "2019": 0.0054,
+   "2020": 0.003,
+   "2021": 0.0042,
+   "2022": 0.0031,
+   "2023": 0.0056,
+   "2024": 0.0111,
+   "2025": 0.0343,
+   "2026": 0.0576,
+   "2027": 0.1
+  }
+ },
+ "domains": {
+  "biomedical": {
+   "total": 2189,
+   "capabilities": {
+    "link_prediction": 360,
+    "construction_pipeline": 205,
+    "kg_embedding": 168,
+    "ontology_schema": 118,
+    "gnn_reasoning": 94,
+    "explainability": 86,
+    "benchmark_datasets": 72,
+    "graphrag": 67
+   }
+  },
+  "healthcare": {
+   "total": 2797,
+   "capabilities": {
+    "construction_pipeline": 287,
+    "anomaly_detection": 218,
+    "kgqa": 176,
+    "graphrag": 174,
+    "ontology_schema": 136,
+    "link_prediction": 130,
+    "kg_embedding": 109,
+    "incremental_construction": 95
+   }
+  },
+  "finance": {
+   "total": 931,
+   "capabilities": {
+    "anomaly_detection": 86,
+    "construction_pipeline": 75,
+    "graphrag": 68,
+    "graph_storage": 55,
+    "provenance_versioning": 52,
+    "kgqa": 41,
+    "gnn_reasoning": 29,
+    "ontology_schema": 28
+   }
+  },
+  "legal": {
+   "total": 736,
+   "capabilities": {
+    "graphrag": 109,
+    "construction_pipeline": 73,
+    "ontology_schema": 52,
+    "kgqa": 36,
+    "llm_kg_construction": 29,
+    "graph_storage": 23,
+    "privacy_federation": 21,
+    "agent_memory": 18
+   }
+  },
+  "cybersecurity": {
+   "total": 926,
+   "capabilities": {
+    "anomaly_detection": 159,
+    "construction_pipeline": 106,
+    "ontology_schema": 62,
+    "graphrag": 46,
+    "kg_embedding": 36,
+    "graph_storage": 35,
+    "privacy_federation": 26,
+    "explainability": 24
+   }
+  },
+  "manufacturing": {
+   "total": 1687,
+   "capabilities": {
+    "construction_pipeline": 279,
+    "anomaly_detection": 241,
+    "ontology_schema": 78,
+    "graphrag": 63,
+    "kgqa": 57,
+    "gnn_reasoning": 52,
+    "llm_kg_construction": 51,
+    "graph_data_model": 49
+   }
+  },
+  "energy": {
+   "total": 669,
+   "capabilities": {
+    "construction_pipeline": 136,
+    "anomaly_detection": 46,
+    "ontology_schema": 35,
+    "llm_kg_construction": 23,
+    "graph_data_model": 19,
+    "kgqa": 18,
+    "graphrag": 17,
+    "relation_extraction": 16
+   }
+  },
+  "education": {
+   "total": 1601,
+   "capabilities": {
+    "kg_recommendation": 281,
+    "construction_pipeline": 226,
+    "visualization_exploration": 57,
+    "kgqa": 48,
+    "ontology_schema": 44,
+    "graphrag": 42,
+    "graph_data_model": 39,
+    "llm_kg_construction": 37
+   }
+  },
+  "geospatial": {
+   "total": 1118,
+   "capabilities": {
+    "construction_pipeline": 154,
+    "ontology_schema": 61,
+    "temporal_kg_reasoning": 47,
+    "kg_embedding": 45,
+    "kg_recommendation": 36,
+    "kgqa": 35,
+    "privacy_federation": 34,
+    "graph_data_model": 31
+   }
+  },
+  "scholarly": {
+   "total": 1439,
+   "capabilities": {
+    "construction_pipeline": 195,
+    "ontology_schema": 82,
+    "link_prediction": 73,
+    "kg_recommendation": 66,
+    "kgqa": 60,
+    "open_knowledge_graphs": 54,
+    "graphrag": 53,
+    "benchmark_datasets": 52
+   }
+  },
+  "ecommerce": {
+   "total": 897,
+   "capabilities": {
+    "semantic_search": 98,
+    "construction_pipeline": 88,
+    "semantic_layer_governance": 64,
+    "kg_recommendation": 62,
+    "graphrag": 57,
+    "graph_storage": 43,
+    "ontology_schema": 41,
+    "kgqa": 25
+   }
+  },
+  "enterprise": {
+   "total": 1720,
+   "capabilities": {
+    "semantic_layer_governance": 413,
+    "explainability": 239,
+    "construction_pipeline": 130,
+    "ontology_schema": 126,
+    "graph_storage": 107,
+    "graphrag": 105,
+    "kg_embedding": 56,
+    "graph_data_model": 49
+   }
+  },
+  "software": {
+   "total": 1444,
+   "capabilities": {
+    "code_graph_construction": 522,
+    "agent_memory": 124,
+    "agent_tool_interface": 115,
+    "graphrag": 102,
+    "graph_storage": 78,
+    "construction_pipeline": 70,
+    "ontology_schema": 66,
+    "open_knowledge_graphs": 51
+   }
+  },
+  "culture_media": {
+   "total": 2449,
+   "capabilities": {
+    "construction_pipeline": 288,
+    "kg_recommendation": 175,
+    "ontology_schema": 165,
+    "graph_data_model": 114,
+    "graphrag": 110,
+    "graph_storage": 105,
+    "open_knowledge_graphs": 89,
+    "temporal_kg_reasoning": 86
+   }
+  },
+  "agriculture_food": {
+   "total": 255,
+   "capabilities": {
+    "construction_pipeline": 43,
+    "ontology_schema": 31,
+    "kg_recommendation": 24,
+    "kgqa": 20,
+    "benchmark_datasets": 9,
+    "graph_data_model": 9,
+    "graphrag": 9,
+    "kg_embedding": 8
+   }
+  },
+  "government": {
+   "total": 397,
+   "capabilities": {
+    "construction_pipeline": 85,
+    "kgqa": 21,
+    "ontology_schema": 19,
+    "graphrag": 18,
+    "anomaly_detection": 15,
+    "privacy_federation": 15,
+    "kg_recommendation": 14,
+    "graph_storage": 13
+   }
+  },
+  "supply_chain": {
+   "total": 436,
+   "capabilities": {
+    "construction_pipeline": 47,
+    "anomaly_detection": 24,
+    "graph_storage": 21,
+    "gnn_reasoning": 17,
+    "graphrag": 16,
+    "kg_embedding": 16,
+    "temporal_kg_reasoning": 15,
+    "benchmark_datasets": 14
+   }
+  },
+  "construction_engineering": {
+   "total": 319,
+   "capabilities": {
+    "ontology_schema": 28,
+    "construction_pipeline": 23,
+    "llm_kg_construction": 15,
+    "graphrag": 11,
+    "graph_storage": 9,
+    "agent_memory": 8,
+    "graph_data_model": 8,
+    "kgqa": 7
+   }
+  },
+  "telecom": {
+   "total": 209,
+   "capabilities": {
+    "construction_pipeline": 22,
+    "privacy_federation": 19,
+    "anomaly_detection": 14,
+    "graphrag": 13,
+    "ontology_schema": 12,
+    "kg_recommendation": 9,
+    "kgqa": 8,
+    "relation_extraction": 6
+   }
+  }
+ },
+ "facets": {
+  "domains": {
+   "healthcare": 2797,
+   "culture_media": 2449,
+   "biomedical": 2189,
+   "enterprise": 1720,
+   "manufacturing": 1687,
+   "education": 1601,
+   "software": 1444,
+   "scholarly": 1439,
+   "geospatial": 1118,
+   "finance": 931,
+   "cybersecurity": 926,
+   "ecommerce": 897,
+   "legal": 736,
+   "energy": 669,
+   "supply_chain": 436,
+   "government": 397,
+   "construction_engineering": 319,
+   "agriculture_food": 255,
+   "telecom": 209
+  },
+  "modalities": {
+   "text": 4636,
+   "visual": 2474,
+   "tabular": 1650,
+   "conversation": 1069,
+   "code": 515,
+   "sensor_timeseries": 249,
+   "audio_speech": 108
+  },
+  "genres": {
+   "tool_release": 2346,
+   "tutorial": 1749,
+   "survey": 1316,
+   "opinion": 1135,
+   "case_study": 522,
+   "event_news": 406
+  },
+  "paradigms": {
+   "llm": 5490,
+   "symbolic": 4850,
+   "embedding": 3354,
+   "agentic": 2900,
+   "deep_learning": 2688,
+   "gnn": 1302,
+   "statistical_ml": 587,
+   "reinforcement_learning": 309
+  }
+ },
+ "build_order": [
+  "graph_data_model",
+  "ontology_schema",
+  "document_ingestion",
+  "structured_mapping",
+  "entity_extraction",
+  "relation_extraction",
+  "entity_resolution",
+  "validation_constraints",
+  "graph_storage",
+  "construction_pipeline",
+  "graph_query",
+  "virtual_kg",
+  "event_causal_extraction",
+  "llm_kg_construction",
+  "ontology_learning",
+  "code_graph_construction",
+  "provenance_versioning",
+  "incremental_construction",
+  "open_knowledge_graphs",
+  "entity_linking",
+  "kg_embedding",
+  "gnn_reasoning",
+  "entity_alignment",
+  "ontology_matching",
+  "evaluation_metrics",
+  "quality_refinement",
+  "graph_analytics",
+  "visualization_exploration",
+  "symbolic_reasoning",
+  "rule_mining",
+  "link_prediction",
+  "temporal_kg_reasoning",
+  "complex_query_answering",
+  "neuro_symbolic_reasoning",
+  "kg_foundation_models",
+  "graphrag",
+  "kgqa",
+  "agent_tool_interface",
+  "llm_graph_reasoning",
+  "kg_enhanced_llm",
+  "fact_verification",
+  "agent_memory",
+  "kg_to_text",
+  "kg_recommendation",
+  "explainability",
+  "anomaly_detection",
+  "semantic_search",
+  "kg_enhanced_prediction",
+  "benchmark_datasets",
+  "semantic_layer_governance",
+  "privacy_federation",
+  "human_review"
+ ],
+ "unmatched_terms": [
+  [
+   "large language",
+   429
+  ],
+  [
+   "deep learning",
+   134
+  ],
+  [
+   "machine learning",
+   127
+  ],
+  [
+   "natural language",
+   85
+  ],
+  [
+   "reinforcement learning",
+   77
+  ],
+  [
+   "artificial intelligence",
+   74
+  ],
+  [
+   "cultural heritage",
+   70
+  ],
+  [
+   "digital twin",
+   69
+  ],
+  [
+   "decision support",
+   61
+  ],
+  [
+   "supply chain",
+   58
+  ],
+  [
+   "drug discovery",
+   53
+  ],
+  [
+   "big data",
+   52
+  ],
+  [
+   "ai agents",
+   51
+  ],
+  [
+   "digital twins",
+   48
+  ],
+  [
+   "show hn",
+   46
+  ],
+  [
+   "language processing",
+   41
+  ],
+  [
+   "chinese medicine",
+   37
+  ],
+  [
+   "power grid",
+   37
+  ],
+  [
+   "teaching reform",
+   36
+  ],
+  [
+   "traditional chinese",
+   36
+  ],
+  [
+   "connected data",
+   35
+  ],
+  [
+   "ai agent",
+   34
+  ],
+  [
+   "design implementation",
+   32
+  ],
+  [
+   "generative ai",
+   31
+  ],
+  [
+   "ideological political",
+   31
+  ],
+  [
+   "mo7art stack2graph",
+   31
+  ],
+  [
+   "integrating large",
+   30
+  ],
+  [
+   "agentic ai",
+   29
+  ],
+  [
+   "agritech carbon-neutral",
+   29
+  ],
+  [
+   "ai-safety agritech",
+   29
+  ],
+  [
+   "genetech ai-safety",
+   29
+  ],
+  [
+   "relation extraction",
+   29
+  ],
+  [
+   "literature review",
+   28
+  ],
+  [
+   "systematic review",
+   28
+  ],
+  [
+   "data management",
+   26
+  ],
+  [
+   "higher education",
+   25
+  ],
+  [
+   "operation maintenance",
+   25
+  ],
+  [
+   "use cases",
+   24
+  ],
+  [
+   "decision making",
+   22
+  ],
+  [
+   "international workshop",
+   22
+  ]
+ ]
+}

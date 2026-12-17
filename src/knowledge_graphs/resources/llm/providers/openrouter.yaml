@@ -1,0 +1,19 @@
+provider: openrouter
+implementation: openai_chat
+description: OpenRouter (one key, many models; OpenAI-compatible plus top_k, min_p, repetition_penalty).
+connection:
+  base_url: https://openrouter.ai/api/v1
+  api_key_env: OPENROUTER_API_KEY
+parameters:
+  temperature: temperature
+  top_p: top_p
+  top_k: top_k
+  min_p: min_p
+  max_tokens: max_tokens
+  seed: seed
+  stop: stop
+  repeat_penalty: repetition_penalty
+  presence_penalty: presence_penalty
+  frequency_penalty: frequency_penalty
+fixed:
+  stream: false

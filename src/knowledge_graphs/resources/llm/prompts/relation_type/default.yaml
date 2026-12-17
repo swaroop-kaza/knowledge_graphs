@@ -1,0 +1,32 @@
+task: relation_type
+version: "1"
+description: The one relationship type the text states from a source entity to a target entity, or NONE.
+inputs: [text, source, target, relation_types]
+output:
+  kind: label
+  choices: relation_types
+  none: NONE
+sampling:
+  temperature: 0.0
+  max_tokens: 16
+providers:
+  ollama:
+    sampling: {context_window: 4096}
+messages:
+  - role: system
+    content: |
+      You label relationships for a knowledge graph.
+      Reply with exactly one relationship type from the list, or {none}. Write nothing else.
+  - role: user
+    content: |
+      Text:
+      {text}
+
+      Source: {source}
+      Target: {target}
+
+      Relationship types:
+      {relation_types}
+
+      Which one relationship type does the text state from "{source}" to "{target}"?
+      Reply {none} if the text does not state one of these relationships in that direction.

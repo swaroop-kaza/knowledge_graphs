@@ -1,0 +1,31 @@
+extends: default
+description: Few-shot version for small Qwen3 models.
+messages:
+  - role: system
+    content: |
+      You design entity types for a knowledge graph.
+      Reply with exactly one entity type name of one to three words, or {none}. Write nothing else.
+  - role: user
+    content: |
+      Text:
+      Priya Shah rolled back release 4.2 of the checkout service on 3 March.
+
+      Types already chosen:
+      - Person
+
+      Name one more entity type that has a mention in this text and is not already chosen.
+  - role: assistant
+    content: System
+  - role: user
+    content: |
+      Text:
+      {text}
+
+      Types already chosen:
+      {proposed}
+
+      Types that are often useful: {seed_labels:comma}
+
+      Name one more entity type that has a mention in this text and is not already chosen.
+      Avoid vague types such as Thing, Object, Data, Text, Other or Unknown.
+      Reply {none} if every useful type is already chosen.

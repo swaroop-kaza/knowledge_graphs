@@ -1,0 +1,110 @@
+{
+  "metric": "strict_span_f1",
+  "iterations": 10000,
+  "seed": 13,
+  "techniques": [
+    {
+      "name": "spacy_ner_extractor",
+      "estimate": 0.3517730496453901,
+      "ci95": [
+        0.30940023964241753,
+        0.39328244862302414
+      ],
+      "scores": {
+        "span_precision": 0.3641703377386197,
+        "span_recall": 0.3401920438957476,
+        "span_f1": 0.3517730496453901,
+        "partial_span_f1": 0.5886524822695036
+      },
+      "n": 500
+    },
+    {
+      "name": "transformer_ner_extractor",
+      "estimate": 0.5045170257123002,
+      "ci95": [
+        0.458823111631016,
+        0.5477621910487641
+      ],
+      "scores": {
+        "span_precision": 0.5112676056338028,
+        "span_recall": 0.49794238683127573,
+        "span_f1": 0.5045170257123002,
+        "partial_span_f1": 0.7032661570535094
+      },
+      "n": 500
+    },
+    {
+      "name": "gliner_entity_extractor",
+      "estimate": 0.5634352635003254,
+      "ci95": [
+        0.5194613884366079,
+        0.605552612018035
+      ],
+      "scores": {
+        "span_precision": 0.5358910891089109,
+        "span_recall": 0.5939643347050755,
+        "span_f1": 0.5634352635003254,
+        "partial_span_f1": 0.7273910214703969
+      },
+      "n": 500
+    }
+  ],
+  "comparisons": [
+    {
+      "a": "spacy_ner_extractor",
+      "b": "transformer_ner_extractor",
+      "estimate_a": 0.3517730496453901,
+      "estimate_b": 0.5045170257123002,
+      "difference": -0.1527439760669101,
+      "ci95": [
+        -0.1889020961886488,
+        -0.11702729989674081
+      ],
+      "p_value": 9.999000099990002e-05,
+      "n": 500,
+      "iterations": 10000,
+      "p_holm": 0.00029997000299970003,
+      "significant": true,
+      "equivalent": false
+    },
+    {
+      "a": "spacy_ner_extractor",
+      "b": "gliner_entity_extractor",
+      "estimate_a": 0.3517730496453901,
+      "estimate_b": 0.5634352635003254,
+      "difference": -0.21166221385493528,
+      "ci95": [
+        -0.2526661778644706,
+        -0.17286720635353442
+      ],
+      "p_value": 9.999000099990002e-05,
+      "n": 500,
+      "iterations": 10000,
+      "p_holm": 0.00029997000299970003,
+      "significant": true,
+      "equivalent": false
+    },
+    {
+      "a": "transformer_ner_extractor",
+      "b": "gliner_entity_extractor",
+      "estimate_a": 0.5045170257123002,
+      "estimate_b": 0.5634352635003254,
+      "difference": -0.058918237788025185,
+      "ci95": [
+        -0.08815975992295644,
+        -0.03036204829506903
+      ],
+      "p_value": 0.00019998000199980003,
+      "n": 500,
+      "iterations": 10000,
+      "p_holm": 0.00029997000299970003,
+      "significant": true,
+      "equivalent": false
+    }
+  ],
+  "decision": {
+    "outcome": "best",
+    "named": "gliner_entity_extractor",
+    "statement": "gliner_entity_extractor is ahead of every other technique after Holm correction"
+  }
+}

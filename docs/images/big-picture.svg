@@ -1,0 +1,99 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 520" width="100%" role="img" aria-labelledby="title desc">
+  <title id="title">The three parts of the repository</title>
+  <desc id="desc">Part 1: research appendices are read by make research into the catalog, which the research atlas website shows. Part 2: your data goes into the library, which builds graphs with evidence and stores them in Neo4j, Ladybug or files; the catalog says what the library should build. Part 3: public datasets will feed the benchmarks, which measure the library and write reports; the results join the atlas findings.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#57606a"/>
+    </marker>
+  </defs>
+  <g font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif">
+    <rect x="0" y="0" width="960" height="520" rx="12" fill="#ffffff"/>
+
+    <!-- lanes -->
+    <rect x="12" y="12" width="896" height="150" rx="10" fill="#eef4fb" stroke="#c9d8ea"/>
+    <text x="28" y="37" font-size="13" font-weight="700" fill="#24476b">1  Research, catalog and atlas</text>
+    <rect x="12" y="182" width="896" height="150" rx="10" fill="#eef7f0" stroke="#c6e0cc"/>
+    <text x="28" y="207" font-size="13" font-weight="700" fill="#1f5130">2  Build graphs</text>
+    <rect x="12" y="352" width="896" height="150" rx="10" fill="#fbf4e8" stroke="#e8d6b5"/>
+    <text x="28" y="377" font-size="13" font-weight="700" fill="#6b4a12">3  Measure</text>
+
+    <!-- lane 1 boxes -->
+    <rect x="40" y="58" width="230" height="92" rx="8" fill="#ffffff" stroke="#8c959f" stroke-width="1.2"/>
+    <text x="56" y="84" font-size="15" font-weight="700" fill="#1f2328">Research appendices</text>
+    <text x="56" y="105" font-size="13" fill="#57606a">papers, code, posts, models</text>
+    <text x="56" y="122" font-size="13" fill="#57606a">and patents: about 50,000</text>
+    <text x="56" y="140" font-size="12" fill="#0b5cad" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">research/*.docx</text>
+
+    <rect x="340" y="58" width="230" height="92" rx="8" fill="#ffffff" stroke="#8c959f" stroke-width="1.2"/>
+    <text x="356" y="84" font-size="15" font-weight="700" fill="#1f2328">Catalog</text>
+    <text x="356" y="105" font-size="13" fill="#57606a">52 jobs and their methods,</text>
+    <text x="356" y="122" font-size="13" fill="#57606a">every source sorted onto them</text>
+    <text x="356" y="140" font-size="12" fill="#0b5cad" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">catalog/</text>
+
+    <rect x="640" y="58" width="230" height="92" rx="8" fill="#ffffff" stroke="#8c959f" stroke-width="1.2"/>
+    <text x="656" y="84" font-size="15" font-weight="700" fill="#1f2328">Research atlas</text>
+    <text x="656" y="105" font-size="13" fill="#57606a">a website that explains</text>
+    <text x="656" y="122" font-size="13" fill="#57606a">the findings and methods</text>
+    <text x="656" y="140" font-size="12" fill="#0b5cad" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">atlas/ · make atlas</text>
+
+    <!-- lane 2 boxes -->
+    <rect x="40" y="228" width="230" height="92" rx="8" fill="#ffffff" stroke="#8c959f" stroke-width="1.2"/>
+    <text x="56" y="254" font-size="15" font-weight="700" fill="#1f2328">Your data</text>
+    <text x="56" y="275" font-size="13" fill="#57606a">CSV, JSON, SQL, logs,</text>
+    <text x="56" y="292" font-size="13" fill="#57606a">emails, PDFs and text</text>
+    <text x="56" y="310" font-size="12" fill="#0b5cad" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">examples/ has samples</text>
+
+    <rect x="340" y="228" width="230" height="92" rx="8" fill="#ffffff" stroke="#1a7f37" stroke-width="2"/>
+    <text x="356" y="254" font-size="15" font-weight="700" fill="#1f2328">The library</text>
+    <text x="356" y="275" font-size="13" fill="#57606a">one tested implementation</text>
+    <text x="356" y="292" font-size="13" fill="#57606a">per method, run in order</text>
+    <text x="356" y="310" font-size="12" fill="#0b5cad" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">src/knowledge_graphs/</text>
+
+    <rect x="640" y="228" width="230" height="92" rx="8" fill="#ffffff" stroke="#8c959f" stroke-width="1.2"/>
+    <text x="656" y="254" font-size="15" font-weight="700" fill="#1f2328">Graphs with evidence</text>
+    <text x="656" y="275" font-size="13" fill="#57606a">property, RDF and evidence</text>
+    <text x="656" y="292" font-size="13" fill="#57606a">graphs, plus measurements</text>
+    <text x="656" y="310" font-size="13" fill="#57606a">in Neo4j, Ladybug or files</text>
+
+    <!-- lane 3 boxes -->
+    <rect x="40" y="398" width="230" height="92" rx="8" fill="#ffffff" stroke="#8c959f" stroke-width="1.2"/>
+    <text x="56" y="424" font-size="15" font-weight="700" fill="#1f2328">Public datasets</text>
+    <text x="56" y="445" font-size="13" fill="#57606a">real data, some with the</text>
+    <text x="56" y="462" font-size="13" fill="#57606a">correct answers attached</text>
+    <text x="56" y="480" font-size="12" fill="#0b5cad" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">data/external/</text>
+
+    <rect x="340" y="398" width="230" height="92" rx="8" fill="#ffffff" stroke="#8c959f" stroke-width="1.2"/>
+    <text x="356" y="424" font-size="15" font-weight="700" fill="#1f2328">Benchmarks (planned)</text>
+    <text x="356" y="445" font-size="13" fill="#57606a">which method, model and</text>
+    <text x="356" y="462" font-size="13" fill="#57606a">graph shape works best</text>
+    <text x="356" y="480" font-size="12" fill="#0b5cad" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">docs/benchmarks.md</text>
+
+    <rect x="640" y="398" width="230" height="92" rx="8" fill="#ffffff" stroke="#8c959f" stroke-width="1.2"/>
+    <text x="656" y="424" font-size="15" font-weight="700" fill="#1f2328">Reports</text>
+    <text x="656" y="445" font-size="13" fill="#57606a">every result, each written</text>
+    <text x="656" y="462" font-size="13" fill="#57606a">by one command</text>
+    <text x="656" y="480" font-size="12" fill="#0b5cad" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">reports/</text>
+
+    <!-- arrows within lanes -->
+    <g stroke="#57606a" stroke-width="1.6" fill="none" marker-end="url(#arrow)">
+      <line x1="272" y1="104" x2="336" y2="104"/>
+      <line x1="572" y1="104" x2="636" y2="104"/>
+      <line x1="272" y1="274" x2="336" y2="274"/>
+      <line x1="572" y1="274" x2="636" y2="274"/>
+      <line x1="272" y1="444" x2="336" y2="444"/>
+      <line x1="572" y1="444" x2="636" y2="444"/>
+    </g>
+    <text x="304" y="84" font-size="11" fill="#57606a" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">make</text>
+    <text x="304" y="96" font-size="11" fill="#57606a" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">research</text>
+
+    <!-- arrows between lanes -->
+    <g stroke="#57606a" stroke-width="1.6" fill="none" stroke-dasharray="5 4" marker-end="url(#arrow)">
+      <line x1="455" y1="152" x2="455" y2="224"/>
+      <line x1="455" y1="322" x2="455" y2="394"/>
+      <path d="M872 444 H932 V104 H874"/>
+    </g>
+    <text x="466" y="193" font-size="12" fill="#57606a">says what to build</text>
+    <text x="466" y="363" font-size="12" fill="#57606a">measured by</text>
+    <text x="948" y="274" font-size="12" fill="#57606a" text-anchor="middle" transform="rotate(-90 948 274)">results join the atlas findings</text>
+  </g>
+</svg>

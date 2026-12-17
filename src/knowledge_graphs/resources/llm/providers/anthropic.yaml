@@ -1,0 +1,21 @@
+provider: anthropic
+implementation: anthropic
+description: Anthropic Messages API. max_tokens is required; temperature is 0..1; has top_k, no seed.
+connection:
+  base_url: https://api.anthropic.com
+  api_key_env: ANTHROPIC_API_KEY
+  auth_header: x-api-key
+  auth_scheme: ""
+  headers:
+    anthropic-version: "2023-06-01"
+parameters:
+  temperature: temperature
+  top_p: top_p
+  top_k: top_k
+  max_tokens: max_tokens
+  stop: stop_sequences
+defaults:
+  max_tokens: 256
+ranges:
+  temperature: [0, 1]
+  top_p: [0, 1]

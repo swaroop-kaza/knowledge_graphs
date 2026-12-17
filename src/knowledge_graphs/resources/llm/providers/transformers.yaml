@@ -1,0 +1,22 @@
+provider: transformers
+implementation: transformers
+description: In-process Hugging Face Transformers (AutoModelForCausalLM.generate). temperature 0 = greedy.
+connection:
+  local_files_only: true
+  device: null                   # cpu | cuda | mps; null keeps the model where it loads
+parameters:
+  temperature: temperature
+  top_p: top_p
+  top_k: top_k
+  min_p: min_p
+  max_tokens: max_new_tokens
+  seed: seed
+  repeat_penalty: repetition_penalty
+emulated: [stop]                 # stop strings need the tokenizer inside generate(); the reply is cut instead
+fixed:
+  num_return_sequences: 1
+defaults:
+  max_tokens: 256
+ranges:
+  temperature: [0, 2]
+  top_p: [0, 1]

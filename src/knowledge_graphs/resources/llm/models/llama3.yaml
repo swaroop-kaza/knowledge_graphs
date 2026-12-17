@@ -1,0 +1,8 @@
+family: llama3
+description: Meta Llama 3.x instruct models.
+match: ['llama-?3']
+priority: 10
+system_role: true
+sampling:                        # Meta's generation_config.json defaults
+  temperature: 0.6
+  top_p: 0.9

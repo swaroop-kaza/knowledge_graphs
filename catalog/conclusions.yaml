@@ -1,0 +1,185 @@
+# What the research says — curated conclusions with live evidence.
+#
+# Each conclusion names the insight figures that support it (`evidence`, paths
+# into catalog/generated/insights.json) and flagship sources (catalog ids).
+# Figures are rendered live in the atlas, so when new research shifts them the
+# reader sees the new numbers next to the claim. tests/test_conclusions.py
+# fails if a path or source id stops resolving.
+#
+# format: pct = share shown as %, int = count, x = ratio
+
+conclusions:
+  - id: llm-shift
+    title: The field exploded, and its centre of gravity moved to LLMs
+    claim: >-
+      KG publishing grew roughly tenfold in eight years. Over the same period LLM-based work went from almost
+      nothing to about one in five papers, embedding-centric work halved its share, and symbolic/ontology work held
+      steady — LLMs were added to the toolbox, logic was not removed from it.
+    evidence:
+      - {path: [papers_per_year, "2018"], label: KG papers in 2018, format: int}
+      - {path: [papers_per_year, "2026"], label: KG papers in 2026, format: int}
+      - {path: [paradigms_by_period, llm, "2019–2022"], label: LLM share of papers 2019–22, format: pct}
+      - {path: [paradigms_by_period, llm, "2025–2027"], label: LLM share of papers 2025–27, format: pct}
+      - {path: [paradigms_by_period, embedding, "2019–2022"], label: Embedding share 2019–22, format: pct}
+      - {path: [paradigms_by_period, embedding, "2025–2027"], label: Embedding share 2025–27, format: pct}
+      - {path: [paradigms_by_period, symbolic, "2025–2027"], label: Symbolic share 2025–27, format: pct}
+    sources: [s17b09c6aa77, s846f3d86447]
+    implication: >-
+      LLM-backed variants are first-class, but they sit behind the same ports as deterministic ones, go through one
+      model gateway, and must report cost, latency and determinism next to quality.
+
+  - id: graphrag-breakout
+    title: GraphRAG is the breakout use of knowledge graphs
+    claim: >-
+      Practically absent before 2023, graph-based retrieval-augmented generation is now one of the largest topics in
+      both papers and practice — and one of the few research topics practitioners discuss more than academics.
+    evidence:
+      - {path: [capabilities, graphrag, share_by_period, "2019–2022"], label: Share of papers 2019–22, format: pct}
+      - {path: [capabilities, graphrag, share_by_period, "2025–2027"], label: Share of papers 2025–27, format: pct}
+      - {path: [capabilities, graphrag, total], label: Sources, format: int}
+      - {path: [capabilities, graphrag, practice_index], label: Practice ÷ research share, format: x}
+    sources: [s9ce9e35ab9a, s72825a22f89, se5bd06d8713, sca7e4a43010, sba121cf23ef, s6dfba0a3cee]
+    implication: >-
+      GraphRAG is built as a composition — LLM construction + entity resolution + community detection + retrieval
+      modes over the shared graph — and always benchmarked against chunk-RAG with answer quality reported next to
+      token cost.
+
+  - id: construction-one-pipeline
+    title: Most papers rebuild the same construction pipeline for a new domain
+    claim: >-
+      "Construction and application of a KG for domain X" is the most common paper type, with a stable share for a
+      decade. What changed is the extractor: LLM-based construction grew about tenfold while classic supervised
+      relation extraction lost share.
+    evidence:
+      - {path: [capabilities, construction_pipeline, total], label: Construction-pipeline sources, format: int}
+      - {path: [capabilities, construction_pipeline, share_by_period, "2025–2027"], label: Share of papers 2025–27, format: pct}
+      - {path: [capabilities, llm_kg_construction, trend], label: LLM construction momentum, format: x}
+      - {path: [capabilities, relation_extraction, trend], label: Classic relation-extraction momentum, format: x}
+    sources: [sc06626fc08b, sce1e5bebb1a, s17b09c6aa77, s11cc75ed9f9, s9947a25980f]
+    implication: >-
+      One pipeline orchestrator and one Claim contract (evidence span + provenance). LLM extraction is a variant of
+      relation extraction, not a second pipeline; a new domain is a plan file, ontology and dataset — never a module.
+
+  - id: embeddings-mature
+    title: Embedding-based completion is mature; temporal and foundation models are where it moves
+    claim: >-
+      The classic KGE canon (TransE/TransH, ConvE, RotatE, TuckER) dominates citations but its share of new papers
+      fell by more than half. Growth moved to temporal KG reasoning and to zero-shot foundation models such as ULTRA.
+    evidence:
+      - {path: [capabilities, kg_embedding, share_by_period, "2019–2022"], label: KGE share 2019–22, format: pct}
+      - {path: [capabilities, kg_embedding, share_by_period, "2025–2027"], label: KGE share 2025–27, format: pct}
+      - {path: [capabilities, temporal_kg_reasoning, trend], label: Temporal reasoning momentum, format: x}
+      - {path: [capabilities, kg_foundation_models, trend], label: Foundation-model momentum, format: x}
+    sources: [s150935887c3, sb67b5a603a4, s10dbbbbe4b4, se3c039dfc5b, s136c044a89e, s17031ade2df]
+    implication: >-
+      Do not re-implement forty KGE models: wrap PyKEEN behind the shared TripleScorer port. Invest in one
+      link-prediction harness (filtered ranking, leakage checks) that temporal, rule-based, GNN and foundation-model
+      scorers all reuse.
+
+  - id: practice-gap
+    title: Practitioners build what papers rarely study
+    claim: >-
+      Agent memory, code knowledge graphs, graph databases and agent tool interfaces (MCP) are many times more
+      present in repositories and posts than in papers. The most-starred KG repositories are code graphs and agent
+      memory layers, not research code.
+    evidence:
+      - {path: [capabilities, agent_tool_interface, practice_index], label: Agent tools — practice ÷ research, format: x}
+      - {path: [capabilities, graph_storage, practice_index], label: Graph storage — practice ÷ research, format: x}
+      - {path: [capabilities, agent_memory, practice_index], label: Agent memory — practice ÷ research, format: x}
+      - {path: [capabilities, code_graph_construction, practice_index], label: Code graphs — practice ÷ research, format: x}
+    sources: [sdd6a9d14a09, s52b03674c39, se2d5bfbb2f1, scc2574d8f41, sf52ea563465]
+    implication: >-
+      The GenAI layer gets production-grade priority: one read-only, audited MCP tool surface generated from the
+      graph schema; agent memory as a composition of construction, entity resolution, bitemporal provenance and
+      retrieval rather than a separate store.
+
+  - id: identity-underserved
+    title: Identity — entity resolution and linking — is under-researched relative to its impact
+    claim: >-
+      Entity resolution has few papers but a large tooling ecosystem and heavy practitioner discussion, and its paper
+      share is shrinking even as GraphRAG and agent memory depend on it to avoid fragmented, duplicated entities.
+    evidence:
+      - {path: [capabilities, entity_resolution, by_group, research], label: ER papers, format: int}
+      - {path: [capabilities, entity_resolution, by_group, code], label: ER repositories, format: int}
+      - {path: [capabilities, entity_resolution, practice_index], label: Practice ÷ research, format: x}
+      - {path: [capabilities, entity_resolution, trend], label: Paper-share momentum, format: x}
+    sources: [s3c72991c316, s7cb099e091a, s97aeddfaab3, s46d2795553e]
+    implication: >-
+      Entity resolution is shared infrastructure: one blocking + clustering core with pluggable pair scorers
+      (Splink, Dedupe, LLM), used by construction, GraphRAG and memory alike, and gated by gold cross-source tests.
+
+  - id: trust-rising
+    title: Trust is the rising concern — provenance, verification and neuro-symbolic checks
+    claim: >-
+      As extraction moved to LLMs, work on provenance, hallucination and fact verification, and neuro-symbolic
+      integration grew faster than the field as a whole.
+    evidence:
+      - {path: [capabilities, provenance_versioning, trend], label: Provenance momentum, format: x}
+      - {path: [capabilities, fact_verification, trend], label: Verification momentum, format: x}
+      - {path: [capabilities, neuro_symbolic_reasoning, trend], label: Neuro-symbolic momentum, format: x}
+      - {path: [capabilities, llm_graph_reasoning, trend], label: LLM-on-graph reasoning momentum, format: x}
+    sources: [s846f3d86447, sbb0cb55d4fe, s3432a2d4f72, s01639ab90e0]
+    implication: >-
+      The Evidence/Provenance contract is mandatory from the first commit; nothing is promoted without an exact
+      evidence span and a passing validation gate; the verifier reuses extraction and linking rather than its own NLP.
+
+  - id: domain-is-config
+    title: Domains are configuration, not code
+    claim: >-
+      Healthcare and biomedicine lead, followed by culture and media, enterprise, manufacturing and education — and
+      across all nineteen domains the same handful of capabilities recur.
+    evidence:
+      - {path: [facets, domains, healthcare], label: Healthcare sources, format: int}
+      - {path: [facets, domains, biomedical], label: Biomedical sources, format: int}
+      - {path: [facets, domains, manufacturing], label: Manufacturing sources, format: int}
+      - {path: [facets, domains, finance], label: Finance sources, format: int}
+    sources: [s9947a25980f]
+    implication: >-
+      Domain sources map to recipes (plan + ontology + dataset + evaluation) over the shared capabilities. A
+      "biomedical link prediction" paper adds a recipe and maybe a technique variant — never a biomedical module.
+
+  - id: research-harness
+    title: Academic effort concentrates on benchmarkable tasks — the repo needs a research-grade harness
+    claim: >-
+      Completion, recommendation, entity alignment and KGQA are overwhelmingly academic, benchmark-driven topics.
+      Comparable results there require exactly the same splits, filters and metrics everywhere.
+    evidence:
+      - {path: [capabilities, link_prediction, practice_index], label: Link prediction — practice ÷ research, format: x}
+      - {path: [capabilities, kg_recommendation, practice_index], label: Recommendation — practice ÷ research, format: x}
+      - {path: [capabilities, entity_alignment, practice_index], label: Alignment — practice ÷ research, format: x}
+      - {path: [capabilities, kgqa, total], label: KGQA sources, format: int}
+    sources: [s454769533a4, s7669a38c442, s8807e2a8922]
+    implication: >-
+      The evaluate layer (metrics, benchmark loaders with checksums, leakage checks) is built before the models it
+      evaluates, and every capability's benchmark tier draws from it.
+
+  - id: standards-steady
+    title: Standards are steady infrastructure — RDF/OWL and property graphs coexist
+    claim: >-
+      Ontology, data-model and query-language work holds a constant share across every period while methods change
+      around it; practitioners discuss SPARQL, Cypher and graph stores far more than they publish on them.
+    evidence:
+      - {path: [capabilities, ontology_schema, share_by_period, "≤2018"], label: Ontology share ≤2018, format: pct}
+      - {path: [capabilities, ontology_schema, share_by_period, "2025–2027"], label: Ontology share 2025–27, format: pct}
+      - {path: [capabilities, graph_query, practice_index], label: Query languages — practice ÷ research, format: x}
+      - {path: [capabilities, graph_data_model, total], label: Data-model sources, format: int}
+    sources: [s14a936a8fec]
+    implication: >-
+      One graph model with lossless RDF ⇄ property-graph conversion, and one ontology that projects OWL, SHACL and
+      property-graph constraints — never hand-maintained twice.
+
+  - id: corpus-hygiene
+    title: The research corpus itself needs curation before it can be counted
+    claim: >-
+      One vendor benchmark article was mass-posted hundreds of times, hundreds of papers use "knowledge graph" to mean
+      a CiteSpace bibliometric map, and thousands of entries have generic titles. The same work often appears across
+      several channels.
+    evidence:
+      - {path: [totals, spam_suspect], label: Spam-suspect listings, format: int}
+      - {path: [totals, bibliometric_map], label: Bibliometric "knowledge maps", format: int}
+      - {path: [totals, generic_title], label: Generic titles, format: int}
+      - {path: [totals, multi_channel_works], label: Works seen in several channels, format: int}
+    sources: []
+    implication: >-
+      Intake flags these automatically and every evidence figure in the atlas excludes spam and bibliometric maps,
+      so a campaign cannot move the implementation priorities.

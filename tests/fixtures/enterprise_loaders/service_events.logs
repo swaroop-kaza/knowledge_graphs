@@ -1,0 +1,4 @@
+10.0.0.7 - - [09/Jul/2026:10:21:04 +0000] "GET /recommendations HTTP/1.1" 503 512 "-" "curl/8.4.0"
+{"@timestamp": "2026-07-09T10:21:05Z", "level": "error", "service": "Recommendation API", "incident_id": "INCIDENT-1042", "message": "ranking model timed out after 3000 ms"}
+time=2026-07-09T10:21:09Z level=warn service="Feature Store" msg="cache miss rate above 40 percent"
+2026-07-09 10:22:00 INFO scheduler.rollback Rollback of ranking release started by on-call

@@ -1,0 +1,29 @@
+task: next_entity
+version: "1"
+description: >
+  One more entity mention copied exactly from the text, not among those already
+  found; NONE when there are no more. Call it repeatedly to list mentions one at a time.
+inputs: [text, found]
+output:
+  kind: span
+  within: text
+  none: NONE
+sampling:
+  temperature: 0.0
+  max_tokens: 24
+messages:
+  - role: system
+    content: |
+      You find entity mentions for a knowledge graph.
+      Reply with one mention copied exactly from the text, or {none}. Write nothing else.
+  - role: user
+    content: |
+      Text:
+      {text}
+
+      Already found:
+      {found}
+
+      Copy one more named entity (person, organization, system, product, place, event, date, identifier, ...)
+      exactly as it is written in the text, one that is not already found.
+      Reply {none} if there are no more.

@@ -1,0 +1,111 @@
+{
+  "benchmark": "c2_entities",
+  "spec_version": "1",
+  "spec_sha256": "b21539eb8d2a9c735249b642746b8335e9265245adb62d01a36e434236c53c3f",
+  "spec_path": "benchmarks/c2_entities/spec.yaml",
+  "split": "dev",
+  "dataset": {
+    "id": "wikiann_en",
+    "version": "1",
+    "files": {
+      "rows": {
+        "path": "data/external/experiment_datasets/wikiann/wikiann_en_train.parquet",
+        "sha256": "ea0f7f3ca6e740b2a74159204debd74696447de0d55cb3f4134167cbb75922fd",
+        "bytes": 1495103
+      }
+    },
+    "split": {
+      "seed": 20261217,
+      "dev": 500,
+      "test": 2000
+    },
+    "items": 500
+  },
+  "models": {
+    "spacy_ner_extractor": {
+      "spacy/en_core_web_sm": "8fb6f8155286360bf5486fe399e2738d1df7ded2"
+    },
+    "transformer_ner_extractor": {
+      "dslim/bert-base-NER": "d1a3e8f13f8c3566299d95fcfc9a8d2382a9affc"
+    },
+    "gliner_entity_extractor": {
+      "gliner-community/gliner_small-v2.5": "f227d3cd637bd4e6757ae143935316d062393341"
+    }
+  },
+  "techniques": {
+    "spacy_ner_extractor": {
+      "config": {},
+      "labels": {
+        "Person": "PER",
+        "Organization": "ORG",
+        "Location": "LOC",
+        "Place": "LOC"
+      },
+      "load_seconds": 0.873,
+      "seconds": 1.001,
+      "seconds_per_1k_tokens": 0.2467,
+      "failures": 0
+    },
+    "transformer_ner_extractor": {
+      "config": {
+        "minimum_confidence": 0.5
+      },
+      "labels": {
+        "Person": "PER",
+        "Organization": "ORG",
+        "Location": "LOC"
+      },
+      "load_seconds": 1.987,
+      "seconds": 4.757,
+      "seconds_per_1k_tokens": 1.1728,
+      "failures": 0
+    },
+    "gliner_entity_extractor": {
+      "config": {
+        "labels": [
+          "person",
+          "organization",
+          "location"
+        ],
+        "threshold": 0.5
+      },
+      "labels": {
+        "Person": "PER",
+        "Organization": "ORG",
+        "Location": "LOC"
+      },
+      "load_seconds": 2.216,
+      "seconds": 11.362,
+      "seconds_per_1k_tokens": 2.8013,
+      "failures": 0
+    }
+  },
+  "seeds": {
+    "split": 20261217,
+    "bootstrap": 13
+  },
+  "bootstrap_iterations": 10000,
+  "git": {
+    "commit": "b7900841a4cf00e4d67db2f58902d8b85c1b99bf",
+    "dirty": true
+  },
+  "machine": {
+    "chip": "Apple M4 Pro",
+    "memory_gb": 48.0,
+    "os": "macOS-26.7.3-arm64-arm-64bit",
+    "python": "3.12.9"
+  },
+  "packages": {
+    "knowledge-graphs": null,
+    "numpy": "2.5.1",
+    "pandas": "3.0.5",
+    "torch": "2.13.0",
+    "transformers": "5.6.2",
+    "spacy": "3.8.14",
+    "gliner": "0.2.27",
+    "huggingface-hub": "1.24.0"
+  },
+  "wall_seconds": 22.248,
+  "peak_memory_mb": 2470.4,
+  "run_date": "2026-12-17"
+}

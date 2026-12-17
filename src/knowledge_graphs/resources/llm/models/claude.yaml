@@ -1,0 +1,9 @@
+family: claude
+description: >
+  Anthropic Claude (direct or on Bedrock). Recent models accept temperature or
+  top_p but not both, so top_p is dropped whenever temperature is set.
+match: ['claude']
+priority: 10
+system_role: true
+exclusive:
+  - [temperature, top_p]

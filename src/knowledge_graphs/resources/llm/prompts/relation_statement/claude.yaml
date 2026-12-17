@@ -1,0 +1,16 @@
+extends: default
+description: XML-tagged version for Claude.
+messages:
+  - role: system
+    content: |
+      You check statements against a text for a knowledge graph. Answer with exactly one statement from <statements>, copied as written, or {none}, and nothing else.
+  - role: user
+    content: |
+      <text>
+      {text}
+      </text>
+      <statements>
+      {statements}
+      </statements>
+
+      Which one statement does the text say is true? If it says none of them, answer {none}.

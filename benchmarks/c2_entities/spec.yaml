@@ -1,0 +1,47 @@
+# C2, entity layer (docs/benchmarks.md, "C2 Text to graph"). Written before any run; a change
+# after a run is a new version. Run: make bench BENCH=c2_entities [ARGS=--dry-run | ARGS='--split test']
+id: c2_entities
+version: "1"
+question: >-
+  Which entity technique finds people, organisations and places in English Wikipedia sentences
+  most accurately, as the techniques exist today with their default settings?
+hypotheses:
+  - id: H1
+    statement: transformer_ner_extractor, trained for exactly these three types, has a higher strict span F1 than the spaCy control.
+  - id: H2
+    statement: gliner_entity_extractor, zero-shot with the three type names as labels, has a higher strict span F1 than the spaCy control.
+  - id: H3
+    statement: transformer_ner_extractor and gliner_entity_extractor are equivalent within the margin.
+task: entity_spans
+dataset:
+  id: wikiann_en
+  version: "1"
+unit: sentence
+# Simplest first: on a tie the first is named.
+techniques:
+  - name: spacy_ner_extractor
+    config: {}
+    labels: {Person: PER, Organization: ORG, Location: LOC, Place: LOC}
+  - name: transformer_ner_extractor
+    config: {minimum_confidence: 0.5}
+    labels: {Person: PER, Organization: ORG, Location: LOC}
+  - name: gliner_entity_extractor
+    config: {labels: [person, organization, location], threshold: 0.5}
+    labels: {Person: PER, Organization: ORG, Location: LOC}
+control: spacy_ner_extractor
+metric: strict_span_f1
+margin: 0.02
+alpha: 0.05
+comparisons: all_pairs
+decision_rule: >-
+  The technique with the highest strict span F1 is named if its paired difference to every other
+  technique is significant after Holm correction. If every technique it does not beat is equivalent
+  to it (the whole 95% interval of the difference inside ±2 points), the simplest of those, first in
+  the list, is named. Otherwise the result is "no difference detected at this sample size".
+limits:
+  - One dataset and one kind of text, WikiANN's English Wikipedia sentences with three types. The text is the tokens joined by spaces, so punctuation is spaced, unlike ordinary prose.
+  - WikiANN's labels were derived automatically from Wikipedia links, so some gold spans are wrong or missing; every technique is scored against the same errors.
+  - Both splits are drawn from WikiANN's train split. This run does not check whether any model saw these sentences in training.
+  - The detectors' own type names are scored as they are. spaCy's detector reports NORP (nationalities, religious and political groups) as Organization, which WikiANN does not tag; MISC and spaCy's other types are not scored.
+  - Default settings (confidence 0.5 for BERT and GLiNER); nothing was tuned, so a tuned technique may rank differently.
+  - One machine and one run. Inference is deterministic, so the only seeds are the split's and the bootstrap's.

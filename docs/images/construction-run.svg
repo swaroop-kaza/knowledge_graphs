@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 370" width="100%" role="img" aria-labelledby="title desc">
+  <title id="title">A construction run</title>
+  <desc id="desc">Eight steps in order: load the files, redact personal data, map tables or extract from text, resolve duplicates, validate that every fact has evidence, build the property, RDF and evidence graphs, evaluate them, and apply the publication gate. A draft always returns the graph and every measurement. The publishing workflow also builds twice, reads the graph back from Neo4j and scores held-out claims, and returns the graph only if all five checks pass.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#57606a"/>
+    </marker>
+  </defs>
+  <g font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif">
+    <rect x="0" y="0" width="960" height="370" rx="12" fill="#ffffff"/>
+    <text x="15" y="30" font-size="15" font-weight="700" fill="#1f2328">A construction run, step by step</text>
+
+    <!-- step boxes: x = 15 + i * 118, width 104 -->
+    <g stroke="#8c959f" stroke-width="1.2" fill="#ffffff">
+      <rect x="15" y="46" width="104" height="84" rx="8"/>
+      <rect x="133" y="46" width="104" height="84" rx="8"/>
+      <rect x="251" y="46" width="104" height="84" rx="8"/>
+      <rect x="369" y="46" width="104" height="84" rx="8"/>
+      <rect x="487" y="46" width="104" height="84" rx="8"/>
+      <rect x="605" y="46" width="104" height="84" rx="8"/>
+      <rect x="723" y="46" width="104" height="84" rx="8"/>
+      <rect x="841" y="46" width="104" height="84" rx="8" fill="#fff8e1" stroke="#d4a72c" stroke-width="1.8"/>
+    </g>
+    <g font-size="12" font-weight="700" fill="#0b5cad">
+      <text x="25" y="66">1</text><text x="143" y="66">2</text><text x="261" y="66">3</text><text x="379" y="66">4</text>
+      <text x="497" y="66">5</text><text x="615" y="66">6</text><text x="733" y="66">7</text><text x="851" y="66">8</text>
+    </g>
+    <g font-size="13" font-weight="700" fill="#1f2328">
+      <text x="25" y="86">Load</text>
+      <text x="143" y="86">Redact</text><text x="143" y="103">personal</text><text x="143" y="120">data</text>
+      <text x="261" y="86">Map or</text><text x="261" y="103">extract</text>
+      <text x="379" y="86">Resolve</text><text x="379" y="103">duplicates</text>
+      <text x="497" y="86">Validate</text><text x="497" y="103">evidence</text>
+      <text x="615" y="86">Build</text><text x="615" y="103">graphs</text>
+      <text x="733" y="86">Evaluate</text>
+      <text x="851" y="86">Publication</text><text x="851" y="103">gate</text>
+    </g>
+    <g stroke="#57606a" stroke-width="1.5" fill="none" marker-end="url(#arrow)">
+      <line x1="120" y1="88" x2="131" y2="88"/>
+      <line x1="238" y1="88" x2="249" y2="88"/>
+      <line x1="356" y1="88" x2="367" y2="88"/>
+      <line x1="474" y1="88" x2="485" y2="88"/>
+      <line x1="592" y1="88" x2="603" y2="88"/>
+      <line x1="710" y1="88" x2="721" y2="88"/>
+      <line x1="828" y1="88" x2="839" y2="88"/>
+    </g>
+
+    <!-- what each step produces -->
+    <text x="15" y="154" font-size="11" font-weight="700" fill="#57606a" letter-spacing="0.6">EACH STEP PRODUCES</text>
+    <g font-size="12" fill="#57606a">
+      <text x="15" y="174">source records,</text><text x="15" y="190">one per file</text>
+      <text x="133" y="174">a redacted copy</text><text x="133" y="190">of each source</text>
+      <text x="251" y="174">entities,</text><text x="251" y="190">relationships</text><text x="251" y="206">and claims</text>
+      <text x="369" y="174">entities merged</text><text x="369" y="190">when they are</text><text x="369" y="206">the same thing</text>
+      <text x="487" y="174">findings for</text><text x="487" y="190">facts without</text><text x="487" y="206">evidence</text>
+      <text x="605" y="174">property, RDF</text><text x="605" y="190">and evidence</text><text x="605" y="206">graphs</text>
+      <text x="723" y="174">quality and</text><text x="723" y="190">intended-use</text><text x="723" y="206">reports</text>
+      <text x="841" y="174">pass or fail on</text><text x="841" y="190">five checks,</text><text x="841" y="206">with reasons</text>
+    </g>
+
+    <!-- the two ways to run it -->
+    <g stroke="#57606a" stroke-width="1.5" fill="none">
+      <path d="M893 214 V228 H352"/>
+    </g>
+    <g stroke="#57606a" stroke-width="1.5" fill="none" marker-end="url(#arrow)">
+      <line x1="352" y1="228" x2="352" y2="242"/>
+      <line x1="755" y1="228" x2="755" y2="242"/>
+    </g>
+    <text x="15" y="270" font-size="13" font-weight="700" fill="#57606a">Two ways</text>
+    <text x="15" y="287" font-size="13" font-weight="700" fill="#57606a">to run it</text>
+
+    <rect x="170" y="246" width="365" height="108" rx="8" fill="#f6f8fa" stroke="#8c959f" stroke-width="1.2"/>
+    <text x="186" y="270" font-size="14" font-weight="700" fill="#1f2328">Draft</text>
+    <text x="186" y="289" font-size="12" fill="#0b5cad" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">construct_kg() · kg-construct</text>
+    <text x="186" y="311" font-size="13" fill="#57606a">You always get the graph and every</text>
+    <text x="186" y="328" font-size="13" fill="#57606a">measurement, whatever the gate says.</text>
+    <text x="186" y="345" font-size="13" fill="#57606a">A draft is never published.</text>
+
+    <rect x="565" y="246" width="380" height="108" rx="8" fill="#eef7f0" stroke="#1a7f37" stroke-width="1.6"/>
+    <text x="581" y="270" font-size="14" font-weight="700" fill="#1f2328">Publishing</text>
+    <text x="581" y="289" font-size="12" fill="#0b5cad" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">default_workflow_for_source_type()</text>
+    <text x="581" y="311" font-size="13" fill="#57606a">Also builds twice, reads the graph back from</text>
+    <text x="581" y="328" font-size="13" fill="#57606a">Neo4j and scores held-out claims. Returns the</text>
+    <text x="581" y="345" font-size="13" fill="#57606a">graph only if all five checks pass.</text>
+  </g>
+</svg>

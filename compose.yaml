@@ -1,0 +1,24 @@
+# Local graph stores for the knowledge_graphs library, its notebooks and its real test tier.
+#   docker compose up -d neo4j        # Neo4j on bolt://localhost:7687 (browser: http://localhost:7474)
+#   docker compose up -d memgraph     # Memgraph on bolt://localhost:7688
+# The credentials match the defaults in src/knowledge_graphs/runtime/services.py;
+# override them with NEO4J_USER / NEO4J_PASSWORD in both places if you change them.
+services:
+  neo4j:
+    image: neo4j:5.26-community
+    ports: ["7474:7474", "7687:7687"]
+    environment:
+      NEO4J_AUTH: neo4j/knowledge-graphs
+      # neosemantics (n10s) for RDF import; Neo4j fetches it when the container is created.
+      NEO4J_PLUGINS: '["n10s"]'
+    volumes: ["neo4j-data:/data"]
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://localhost:7474 >/dev/null || exit 1"]
+      interval: 5s
+      retries: 30
+  memgraph:
+    image: memgraph/memgraph:2.21.0
+    ports: ["7688:7687"]
+    profiles: ["memgraph"]
+volumes:
+  neo4j-data:

@@ -1,0 +1,62 @@
+{
+ "taxonomy_sha256": "bfa5ffaf4e0f71852b3cc45d70131c25adc3d53fd8ac7ff29d56a4e3dc717137",
+ "appendices": [
+  {
+   "code": "A1",
+   "file": "Appendix A1  Knowledge Graph Papers, 2025–2027.docx",
+   "sha256": "f0b293bb67f40de4619897de6b004aca437b7c981b77bde46d205208e3849a09",
+   "title": "Appendix A1: Knowledge Graph Papers, 2025–2027",
+   "entries": 14830,
+   "sections": 56,
+   "mismatches": [],
+   "unmapped_sections": []
+  },
+  {
+   "code": "A2",
+   "file": "Appendix A2  Knowledge Graph Papers Through 2024.docx",
+   "sha256": "9e4f063900f98566ffb36e80b986ee663eaf2458c2d78529fac9332ec582262f",
+   "title": "Appendix A2: Knowledge Graph Papers Through 2024",
+   "entries": 15705,
+   "sections": 36,
+   "mismatches": [],
+   "unmapped_sections": []
+  },
+  {
+   "code": "B",
+   "file": "Appendix B  Knowledge Graph GitHub Repositories.docx",
+   "sha256": "772cdfb842d71088c1e194ab59df09f204d11a65f89b7b51b538837ffe8fb098",
+   "title": "Appendix B: Knowledge Graph GitHub Repositories",
+   "entries": 6563,
+   "sections": 22,
+   "mismatches": [
+    {
+     "section": "Wider ecosystem by topic",
+     "declared": 2344,
+     "found": 2753
+    }
+   ],
+   "unmapped_sections": []
+  },
+  {
+   "code": "C",
+   "file": "Appendix C  Knowledge Graph Social Posts.docx",
+   "sha256": "dad5f288a159d91ebc3fa21d1a666ec8da373287ae849f77953081c46301b2bc",
+   "title": "Appendix C: Knowledge Graph Social Posts",
+   "entries": 6866,
+   "sections": 1087,
+   "mismatches": [],
+   "unmapped_sections": []
+  },
+  {
+   "code": "D",
+   "file": "Appendix D  Knowledge Graph Blogs, Community, Models and Patents.docx",
+   "sha256": "43409f15bf285f389a35bb38d3b827ecb3db5002142e50e5c18f7175aacbedae",
+   "title": "Appendix D: Knowledge Graph Blogs, Community, Models, Datasets and Patents",
+   "entries": 8996,
+   "sections": 595,
+   "mismatches": [],
+   "unmapped_sections": []
+  }
+ ],
+ "sources": 50676
+}

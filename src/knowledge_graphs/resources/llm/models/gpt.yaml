@@ -1,0 +1,5 @@
+family: gpt
+description: OpenAI GPT-4-class chat models (non-reasoning).
+match: ['gpt-?4', 'gpt-?3\.5']
+priority: 10
+system_role: true

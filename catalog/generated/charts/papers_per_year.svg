@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 350" width="100%" role="img" aria-labelledby="title desc">
+<title id="title">Knowledge-graph papers per year</title>
+<desc id="desc">Bar chart of knowledge-graph papers per year: 3 in 2000, 6,549 in 2026.</desc>
+<rect x="0.5" y="0.5" width="899" height="349" rx="12" fill="#ffffff" stroke="#e3e0da"/>
+<g font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, &#x27;Segoe UI&#x27;, Roboto, &#x27;Helvetica Neue&#x27;, Arial, sans-serif">
+<text x="16" y="29" font-size="16" font-weight="650" fill="#191919">Knowledge-graph papers per year</text>
+<text x="16" y="50" font-size="13" fill="#5f5f5f">Dated papers in appendices A1 and A2, 2000–2026 (2027 is partial). Every count is in the table below.</text>
+<g transform="translate(16,64)" font-size="12" fill="#5f5f5f">
+<line x1="50" x2="860" y1="242" y2="242" stroke="#ebe8e3"/>
+<text x="44" y="245" text-anchor="end">0</text>
+<line x1="50" x2="860" y1="184" y2="184" stroke="#ebe8e3"/>
+<text x="44" y="187" text-anchor="end">2,000</text>
+<line x1="50" x2="860" y1="126" y2="126" stroke="#ebe8e3"/>
+<text x="44" y="129" text-anchor="end">4,000</text>
+<line x1="50" x2="860" y1="68" y2="68" stroke="#ebe8e3"/>
+<text x="44" y="71" text-anchor="end">6,000</text>
+<line x1="50" x2="860" y1="10" y2="10" stroke="#ebe8e3"/>
+<text x="44" y="13" text-anchor="end">8,000</text>
+<path d="M53.6,242 V242 Q53.6,241 54.6,241 H75.4 Q76.4,241 76.4,242 V242 Z" fill="#257de0"/>
+<text x="65" y="261" text-anchor="middle">2000</text>
+<path d="M83.6,242 V242 Q83.6,241 84.6,241 H105.4 Q106.4,241 106.4,242 V242 Z" fill="#257de0"/>
+<path d="M113.6,242 V242 Q113.6,241 114.6,241 H135.4 Q136.4,241 136.4,242 V242 Z" fill="#257de0"/>
+<path d="M143.6,242 V242 Q143.6,241 144.6,241 H165.4 Q166.4,241 166.4,242 V242 Z" fill="#257de0"/>
+<path d="M173.6,242 V242 Q173.6,241 174.6,241 H195.4 Q196.4,241 196.4,242 V242 Z" fill="#257de0"/>
+<text x="185" y="261" text-anchor="middle">2004</text>
+<path d="M203.6,242 V242 Q203.6,241 204.6,241 H225.4 Q226.4,241 226.4,242 V242 Z" fill="#257de0"/>
+<path d="M233.6,242 V242 Q233.6,241 234.6,241 H255.4 Q256.4,241 256.4,242 V242 Z" fill="#257de0"/>
+<path d="M263.6,242 V242 Q263.6,241 264.6,241 H285.4 Q286.4,241 286.4,242 V242 Z" fill="#257de0"/>
+<path d="M293.6,242 V242 Q293.6,241 294.6,241 H315.4 Q316.4,241 316.4,242 V242 Z" fill="#257de0"/>
+<text x="305" y="261" text-anchor="middle">2008</text>
+<path d="M323.6,242 V242 Q323.6,241 324.6,241 H345.4 Q346.4,241 346.4,242 V242 Z" fill="#257de0"/>
+<path d="M353.6,242 V242 Q353.6,241 354.6,241 H375.4 Q376.4,241 376.4,242 V242 Z" fill="#257de0"/>
+<path d="M383.6,242 V242 Q383.6,241 384.6,241 H405.4 Q406.4,241 406.4,242 V242 Z" fill="#257de0"/>
+<path d="M413.6,242 V242 Q413.6,241 414.6,241 H435.4 Q436.4,241 436.4,242 V242 Z" fill="#257de0"/>
+<text x="425" y="261" text-anchor="middle">2012</text>
+<path d="M443.6,242 V242 Q443.6,240.8 444.8,240.8 H465.2 Q466.4,240.8 466.4,242 V242 Z" fill="#257de0"/>
+<path d="M473.6,242 V242 Q473.6,240.1 475.5,240.1 H494.5 Q496.4,240.1 496.4,242 V242 Z" fill="#257de0"/>
+<path d="M503.6,242 V242 Q503.6,238.3 507.3,238.3 H522.7 Q526.4,238.3 526.4,242 V242 Z" fill="#257de0"/>
+<path d="M533.6,242 V240.5 Q533.6,236.5 537.6,236.5 H552.4 Q556.4,236.5 556.4,240.5 V242 Z" fill="#257de0"/>
+<text x="545" y="261" text-anchor="middle">2016</text>
+<path d="M563.6,242 V233.9 Q563.6,229.9 567.6,229.9 H582.4 Q586.4,229.9 586.4,233.9 V242 Z" fill="#257de0"/>
+<path d="M593.6,242 V228.3 Q593.6,224.3 597.6,224.3 H612.4 Q616.4,224.3 616.4,228.3 V242 Z" fill="#257de0"/>
+<path d="M623.6,242 V213.9 Q623.6,209.9 627.6,209.9 H642.4 Q646.4,209.9 646.4,213.9 V242 Z" fill="#257de0"/>
+<path d="M653.6,242 V197.6 Q653.6,193.6 657.6,193.6 H672.4 Q676.4,193.6 676.4,197.6 V242 Z" fill="#257de0"/>
+<text x="665" y="261" text-anchor="middle">2020</text>
+<path d="M683.6,242 V184.1 Q683.6,180.1 687.6,180.1 H702.4 Q706.4,180.1 706.4,184.1 V242 Z" fill="#257de0"/>
+<path d="M713.6,242 V170 Q713.6,166 717.6,166 H732.4 Q736.4,166 736.4,170 V242 Z" fill="#257de0"/>
+<path d="M743.6,242 V147.1 Q743.6,143.1 747.6,143.1 H762.4 Q766.4,143.1 766.4,147.1 V242 Z" fill="#257de0"/>
+<path d="M773.6,242 V123.7 Q773.6,119.7 777.6,119.7 H792.4 Q796.4,119.7 796.4,123.7 V242 Z" fill="#257de0"/>
+<text x="785" y="261" text-anchor="middle">2024</text>
+<path d="M803.6,242 V94.7 Q803.6,90.7 807.6,90.7 H822.4 Q826.4,90.7 826.4,94.7 V242 Z" fill="#257de0"/>
+<path d="M833.6,242 V56.1 Q833.6,52.1 837.6,52.1 H852.4 Q856.4,52.1 856.4,56.1 V242 Z" fill="#257de0"/>
+<text x="845" y="261" text-anchor="middle">2026</text>
+<line x1="50" x2="860" y1="242" y2="242" stroke="#e3e0da"/>
+</g>
+</g>
+</svg>

@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 232" width="100%" role="img" aria-labelledby="title desc">
+  <title id="title">From a fresh clone to your first graph</title>
+  <desc id="desc">Six steps: install the package and its tools; check the machine with make doctor; start Neo4j and Ollama; fetch the default models once; build a first graph with kg-construct; then explore the notebooks, examples and the atlas.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#57606a"/>
+    </marker>
+  </defs>
+  <g font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif">
+    <rect x="0" y="0" width="960" height="232" rx="12" fill="#ffffff"/>
+    <text x="15" y="30" font-size="15" font-weight="700" fill="#1f2328">From a fresh clone to your first graph</text>
+    <rect x="15.0" y="46" width="143.3" height="170" rx="8" fill="#ffffff" stroke="#8c959f" stroke-width="1.2"/>
+    <text x="25.0" y="66" font-size="12" font-weight="700" fill="#0b5cad">1</text>
+    <text x="25.0" y="86" font-size="13" font-weight="700" fill="#1f2328">Install</text>
+    <text x="25.0" y="124" font-size="11" fill="#0b5cad" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">make venv</text>
+    <text x="25.0" y="140" font-size="11" fill="#0b5cad" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">make install</text>
+    <text x="25.0" y="162" font-size="12" fill="#57606a">the package, its</text>
+    <text x="25.0" y="178" font-size="12" fill="#57606a">tools and the</text>
+    <text x="25.0" y="194" font-size="12" fill="#57606a">kg-* commands</text>
+    <line x1="159.3" y1="82" x2="170.3" y2="82" stroke="#57606a" stroke-width="1.5" marker-end="url(#arrow)"/>
+    <rect x="172.3" y="46" width="143.3" height="170" rx="8" fill="#ffffff" stroke="#8c959f" stroke-width="1.2"/>
+    <text x="182.3" y="66" font-size="12" font-weight="700" fill="#0b5cad">2</text>
+    <text x="182.3" y="86" font-size="13" font-weight="700" fill="#1f2328">Check the</text>
+    <text x="182.3" y="103" font-size="13" font-weight="700" fill="#1f2328">machine</text>
+    <text x="182.3" y="124" font-size="11" fill="#0b5cad" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">make doctor</text>
+    <text x="182.3" y="162" font-size="12" fill="#57606a">every problem</text>
+    <text x="182.3" y="178" font-size="12" fill="#57606a">printed with the</text>
+    <text x="182.3" y="194" font-size="12" fill="#57606a">command to fix it</text>
+    <line x1="316.7" y1="82" x2="327.7" y2="82" stroke="#57606a" stroke-width="1.5" marker-end="url(#arrow)"/>
+    <rect x="329.7" y="46" width="143.3" height="170" rx="8" fill="#ffffff" stroke="#8c959f" stroke-width="1.2"/>
+    <text x="339.7" y="66" font-size="12" font-weight="700" fill="#0b5cad">3</text>
+    <text x="339.7" y="86" font-size="13" font-weight="700" fill="#1f2328">Start the</text>
+    <text x="339.7" y="103" font-size="13" font-weight="700" fill="#1f2328">services</text>
+    <text x="339.7" y="124" font-size="11" fill="#0b5cad" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">docker compose</text>
+    <text x="339.7" y="140" font-size="11" fill="#0b5cad" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">ollama serve</text>
+    <text x="339.7" y="162" font-size="12" fill="#57606a">Neo4j in Docker;</text>
+    <text x="339.7" y="178" font-size="12" fill="#57606a">Ollama for the</text>
+    <text x="339.7" y="194" font-size="12" fill="#57606a">language model</text>
+    <line x1="474.0" y1="82" x2="485.0" y2="82" stroke="#57606a" stroke-width="1.5" marker-end="url(#arrow)"/>
+    <rect x="487.0" y="46" width="143.3" height="170" rx="8" fill="#ffffff" stroke="#8c959f" stroke-width="1.2"/>
+    <text x="497.0" y="66" font-size="12" font-weight="700" fill="#0b5cad">4</text>
+    <text x="497.0" y="86" font-size="13" font-weight="700" fill="#1f2328">Get the</text>
+    <text x="497.0" y="103" font-size="13" font-weight="700" fill="#1f2328">models</text>
+    <text x="497.0" y="124" font-size="11" fill="#0b5cad" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">ollama pull</text>
+    <text x="497.0" y="140" font-size="11" fill="#0b5cad" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">hf download</text>
+    <text x="497.0" y="162" font-size="12" fill="#57606a">once; the library</text>
+    <text x="497.0" y="178" font-size="12" fill="#57606a">never downloads</text>
+    <text x="497.0" y="194" font-size="12" fill="#57606a">at run time</text>
+    <line x1="631.3" y1="82" x2="642.3" y2="82" stroke="#57606a" stroke-width="1.5" marker-end="url(#arrow)"/>
+    <rect x="644.3" y="46" width="143.3" height="170" rx="8" fill="#ffffff" stroke="#8c959f" stroke-width="1.2"/>
+    <text x="654.3" y="66" font-size="12" font-weight="700" fill="#0b5cad">5</text>
+    <text x="654.3" y="86" font-size="13" font-weight="700" fill="#1f2328">Build a</text>
+    <text x="654.3" y="103" font-size="13" font-weight="700" fill="#1f2328">first graph</text>
+    <text x="654.3" y="124" font-size="11" fill="#0b5cad" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">kg-construct</text>
+    <text x="654.3" y="162" font-size="12" fill="#57606a">the graph, its RDF</text>
+    <text x="654.3" y="178" font-size="12" fill="#57606a">and evidence, and</text>
+    <text x="654.3" y="194" font-size="12" fill="#57606a">quality reports</text>
+    <line x1="788.7" y1="82" x2="799.7" y2="82" stroke="#57606a" stroke-width="1.5" marker-end="url(#arrow)"/>
+    <rect x="801.7" y="46" width="143.3" height="170" rx="8" fill="#ffffff" stroke="#8c959f" stroke-width="1.2"/>
+    <text x="811.7" y="66" font-size="12" font-weight="700" fill="#0b5cad">6</text>
+    <text x="811.7" y="86" font-size="13" font-weight="700" fill="#1f2328">Explore</text>
+    <text x="811.7" y="124" font-size="11" fill="#0b5cad" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">make quickstart</text>
+    <text x="811.7" y="140" font-size="11" fill="#0b5cad" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">make atlas</text>
+    <text x="811.7" y="162" font-size="12" fill="#57606a">notebooks,</text>
+    <text x="811.7" y="178" font-size="12" fill="#57606a">examples and</text>
+    <text x="811.7" y="194" font-size="12" fill="#57606a">the atlas</text>
+  </g>
+</svg>

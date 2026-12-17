@@ -1,0 +1,18 @@
+extends: default
+description: XML-tagged version; Claude separates instructions from data best with tags.
+messages:
+  - role: system
+    content: |
+      You label relationships for a knowledge graph. Answer with exactly one type from <relation_types>, or {none}, and nothing else.
+  - role: user
+    content: |
+      <text>
+      {text}
+      </text>
+      <source>{source}</source>
+      <target>{target}</target>
+      <relation_types>
+      {relation_types}
+      </relation_types>
+
+      Which one relationship type does the text state from the source to the target? If it states none of them in that direction, answer {none}.

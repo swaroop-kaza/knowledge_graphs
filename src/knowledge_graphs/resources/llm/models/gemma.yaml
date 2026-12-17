@@ -1,0 +1,11 @@
+family: gemma
+description: >
+  Google Gemma 2/3. The chat template has no system role, so the system prompt is
+  folded into the first user turn.
+match: ['gemma']
+priority: 10
+system_role: false
+sampling:                        # Gemma 3 recommended settings
+  temperature: 1.0
+  top_k: 64
+  top_p: 0.95

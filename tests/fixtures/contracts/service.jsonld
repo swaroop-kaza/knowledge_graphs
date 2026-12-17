@@ -1,0 +1,7 @@
+{
+  "@context": {"@vocab": "https://schema.org/"},
+  "@id": "urn:service:recommendation-api",
+  "@type": "SoftwareApplication",
+  "name": "Recommendation API",
+  "provider": {"@id": "urn:team:platform", "@type": "Organization", "name": "Platform Team"}
+}

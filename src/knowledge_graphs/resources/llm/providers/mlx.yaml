@@ -1,0 +1,22 @@
+provider: mlx
+implementation: mlx
+description: In-process MLX-LM on Apple Silicon. Sampling becomes an mlx_lm sampler and logits processors.
+connection:
+  local_files_only: true         # never download; pass connection.model_path or a local model id
+parameters:
+  temperature: sampler.temp
+  top_p: sampler.top_p
+  top_k: sampler.top_k
+  min_p: sampler.min_p
+  max_tokens: max_tokens
+  seed: seed
+  repeat_penalty: logits.repetition_penalty
+  presence_penalty: logits.presence_penalty
+  frequency_penalty: logits.frequency_penalty
+emulated: [stop]                 # mlx_lm.generate has no stop strings: the reply is cut at the first one
+defaults:
+  max_tokens: 256
+ranges:
+  temperature: [0, 2]
+  top_p: [0, 1]
+  min_p: [0, 1]

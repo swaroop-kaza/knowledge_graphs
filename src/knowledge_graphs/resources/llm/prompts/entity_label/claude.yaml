@@ -1,0 +1,17 @@
+extends: default
+description: XML-tagged version for Claude.
+messages:
+  - role: system
+    content: |
+      You design entity types for a knowledge graph. Answer with exactly one entity type name of one to three words, or {none}, and nothing else.
+  - role: user
+    content: |
+      <text>
+      {text}
+      </text>
+      <already_chosen>
+      {proposed}
+      </already_chosen>
+      <often_useful>{seed_labels:comma}</often_useful>
+
+      Name one more reusable entity type that has a mention in the text and is not already chosen (not a vague type such as Thing, Object, Data or Other). If every useful type is chosen, answer {none}.

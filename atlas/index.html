@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Knowledge Graph Research Atlas</title>
+  <meta name="description" content="What the collected knowledge-graph research says, what has been measured here, the concepts and techniques it covers, how this repository implements and tests each one without duplication, and how to use it.">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap header-row">
+      <a class="brand" href="#/" aria-label="Knowledge Graph Research Atlas — home">
+        <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><circle cx="7" cy="9" r="3.2"/><circle cx="25" cy="7" r="3.2"/><circle cx="16" cy="24" r="3.2"/><circle cx="26" cy="22" r="2.4"/><path d="M7 9 L25 7 M7 9 L16 24 M25 7 L16 24 M16 24 L26 22"/></svg>
+        <span>KG Research Atlas</span>
+      </a>
+      <nav aria-label="Primary">
+        <ul class="nav">
+          <li><a href="#/" data-route="overview">Findings</a></li>
+          <li><a href="#/landscape" data-route="landscape">Concepts &amp; techniques</a></li>
+          <li><a href="#/sources" data-route="sources">Sources</a></li>
+          <li><a href="#/plan" data-route="plan">Plan</a></li>
+          <li><a href="#/guide" data-route="guide">Guide</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+  <main id="main" class="wrap" tabindex="-1">
+    <p class="loading">Loading the research catalog…</p>
+  </main>
+  <footer class="site-footer wrap" id="footer">
+    <p>Generated from <code>research/*.docx</code> by <code>make research</code>. Classification uses each source's title and description, not its full text. Figures exclude spam-suspect listings and bibliometric "knowledge maps".</p>
+  </footer>
+  <div id="tooltip" class="tooltip" role="status" aria-live="polite" hidden></div>
+  <script src="app.js"></script>
+</body>
+</html>

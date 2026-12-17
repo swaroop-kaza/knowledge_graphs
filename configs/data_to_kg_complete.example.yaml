@@ -1,0 +1,127 @@
+pipeline:
+  name: complete_data_to_kg
+  graph_model: hybrid
+  evidence_required: true
+  validation_required: true
+  validation_policy: reject
+  structured_mapping: semantic
+  schema_version: v1
+
+# This complete example is bound to the sample CSV fixture. Pass the text
+# fixture explicitly when constructing examples/data_to_kg/sample.txt.
+evaluation_suite_path: configs/graph_evaluation_suite.sample_csv.yaml
+
+# The structured product path is declaration-aware. This example is directly
+# usable with examples/data_to_kg/sample.csv. Identity, foreign keys, datatypes,
+# and closed categorical values are authoritative; profiling only fills
+# decisions that are not declared.
+structured:
+  require_declarations: true
+  tables:
+    - table_name: examples/data_to_kg/sample.csv
+      record_type: Person
+      primary_key: [id]
+      foreign_keys:
+        - columns: [manager_id]
+          target_table: examples/data_to_kg/sample.csv
+          target_key: [id]
+          relationship_name: reports_to
+      datatypes:
+        id: string
+        name: string
+        email: string
+        manager_id: string
+        team: string
+      column_mappings:
+        team:
+          role: categorical_dimension
+          materialization: node
+          target: Team
+          relationship_name: has_team
+          controlled_vocabulary: Team
+          concept_scheme: urn:kg:scheme:team
+          canonicalization:
+            unicode_nfkc: true
+            trim: true
+            collapse_whitespace: true
+            casefold: true
+      identity_scope: source
+      controlled_vocabularies:
+        - name: Team
+          permissible_values: [Compiler, Flight, Research]
+          closed: true
+          aliases:
+            compiler: Compiler
+            flight: Flight
+            research: Research
+          description: Governed team concepts collapse to one node per canonical value.
+      table_kind: entity
+
+# The LLM the model-backed text runtime asks (one single-answer question per
+# mention pair; see knowledge_graphs.llm). Any provider works: ollama, mlx,
+# transformers, openai, anthropic, ... Sampling comes from the prompt and
+# model-family YAML; override it here with `sampling: {temperature: 0}`.
+llm:
+  provider: ollama
+  model: qwen3:1.7b-q4_K_M
+
+# Local models the model-backed text runtime loads from the Hugging Face cache.
+# A model that is not cached fails with its `hf download` command.
+# Set an optional model to null to leave that provider out.
+unstructured:
+  gliner: gliner-community/gliner_small-v2.5
+  gliner_relex: knowledgator/gliner-relex-large-v1.0
+  transformer_ner: dslim/bert-base-NER
+  spacy: spacy/en_core_web_sm
+  embedding: sentence-transformers/all-MiniLM-L6-v2
+  cross_encoder: cross-encoder/stsb-roberta-base
+  # Wikidata/DBpedia/OpenRefine lookups send entity names over the network.
+  external_linking: false
+  # null uses the packaged governed ontology.
+  governed_schema_path: null
+
+# runtime_profile picks the text runtime: deterministic (rules only) or
+# model_backed (the models above plus the llm). A provider failure fails the
+# run; it never falls back to deterministic.
+extraction:
+  runtime_profile: model_backed
+  entity_labels:
+    - Person
+    - Organization
+    - Location
+    - Event
+    - Product
+    - Date
+    - Concept
+    - System
+    - Service
+    - Incident
+
+production:
+  # kg-construct sets up logging from this block; KG_LOG_LEVEL / KG_LOG_FORMAT override it.
+  logging:
+    level: INFO        # DEBUG adds every model call and provider result
+    format: text       # json: one object per line, for log shippers
+    redact_pii: true
+  run_manifest:
+    enabled: true
+    output_dir: data/processed/manifests
+  incremental_sync:
+    enabled: true
+    watermark_path: data/processed/watermarks.json
+    watermark_field: updated_at
+  error_quarantine:
+    enabled: true
+    path: data/processed/quarantine.jsonl
+  human_review_queue:
+    enabled: true
+    path: data/processed/human_review_queue.json
+  pii_redaction:
+    enabled: true
+    replacement: "[REDACTED]"
+    redact_emails: true
+    redact_phone_numbers: true
+    redact_ssn: true
+    redact_ip_addresses: true
+    redact_api_keys: true
+  continue_on_error: false

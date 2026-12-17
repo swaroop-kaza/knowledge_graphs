@@ -1,0 +1,9 @@
+family: gemini
+description: >
+  Google Gemini 2.5+ models think by default, and the thinking tokens count against
+  maxOutputTokens, so the budget is raised or a short task returns no text.
+match: ['gemini-?(2\.5|[3-9])']
+priority: 10
+system_role: true
+force:
+  max_tokens: 2048

@@ -1,0 +1,14 @@
+provider: bedrock
+implementation: bedrock_converse
+description: AWS Bedrock Converse API (boto3). top_k is model-specific, sent as an additional model field.
+connection:
+  region: null                   # null = boto3's configured region
+  timeout_seconds: 120
+parameters:
+  temperature: inferenceConfig.temperature
+  top_p: inferenceConfig.topP
+  max_tokens: inferenceConfig.maxTokens
+  stop: inferenceConfig.stopSequences
+  top_k: additionalModelRequestFields.top_k
+defaults:
+  max_tokens: 256

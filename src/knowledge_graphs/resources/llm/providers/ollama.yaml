@@ -1,0 +1,26 @@
+provider: ollama
+implementation: ollama
+description: Local Ollama server (native /api/chat). Sampling lives under `options`.
+connection:
+  base_url: http://localhost:11434
+  base_url_env: OLLAMA_BASE_URL
+  default_model: qwen3:1.7b-q4_K_M
+  timeout_seconds: 120
+parameters:                      # canonical name -> where Ollama expects it
+  temperature: options.temperature
+  top_p: options.top_p
+  top_k: options.top_k
+  min_p: options.min_p
+  max_tokens: options.num_predict
+  seed: options.seed
+  stop: options.stop
+  repeat_penalty: options.repeat_penalty
+  presence_penalty: options.presence_penalty
+  frequency_penalty: options.frequency_penalty
+  context_window: options.num_ctx
+fixed:                           # always sent: one non-streamed reply
+  stream: false
+ranges:
+  temperature: [0, 2]
+  top_p: [0, 1]
+  min_p: [0, 1]

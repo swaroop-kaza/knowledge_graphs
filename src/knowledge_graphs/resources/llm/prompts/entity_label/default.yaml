@@ -1,0 +1,34 @@
+task: entity_label
+version: "1"
+description: >
+  One new entity-type name worth extracting from the text (for a GLiNER pass),
+  given the names already chosen; NONE when nothing useful is left. Call it
+  repeatedly to build a label set one label at a time.
+inputs: [text, seed_labels, proposed]
+output:
+  kind: text
+  max_words: 3
+  pattern: '[A-Za-z][A-Za-z0-9 _-]*'
+  none: NONE
+sampling:
+  temperature: 0.0
+  max_tokens: 12
+messages:
+  - role: system
+    content: |
+      You design entity types for a knowledge graph.
+      Reply with exactly one entity type name of one to three words, or {none}. Write nothing else.
+  - role: user
+    content: |
+      Text:
+      {text}
+
+      Types already chosen:
+      {proposed}
+
+      Types that are often useful: {seed_labels:comma}
+
+      Name one more entity type that has a mention in this text and is not already chosen.
+      Prefer reusable types such as Person, Organization, System, Incident, Date, Product, Location, Metric.
+      Avoid vague types such as Thing, Object, Data, Text, Other or Unknown.
+      Reply {none} if every useful type is already chosen.

@@ -1,0 +1,17 @@
+provider: xai
+implementation: openai_chat
+description: xAI Grok API (OpenAI-compatible).
+connection:
+  base_url: https://api.x.ai/v1
+  api_key_env: XAI_API_KEY
+parameters:
+  temperature: temperature
+  top_p: top_p
+  max_tokens: max_tokens
+  seed: seed
+  stop: stop
+  presence_penalty: presence_penalty
+  frequency_penalty: frequency_penalty
+fixed:
+  stream: false
+  n: 1
