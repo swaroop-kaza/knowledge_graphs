@@ -10,3 +10,6 @@
 *.csv text eol=lf
 *.ttl text eol=lf
 *.nq text eol=lf
+
+# Written by `make lock`; GitHub folds them in diffs.
+requirements/*.txt linguist-generated=true

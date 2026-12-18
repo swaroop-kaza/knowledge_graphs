@@ -179,7 +179,8 @@ class UnstructuredPipelineConfig(BaseModel):
 
 @runtime_checkable
 class Segmenter(Protocol):
-    def segment(self, document: DocumentRef, text: str) -> tuple[Evidence, ...]: ...
+    def segment(self, document: DocumentRef, text: str) -> tuple[Evidence, ...]:
+        """Split ``text`` into evidence segments that point back into ``document``."""
 
 
 @runtime_checkable
@@ -189,12 +190,14 @@ class MentionDetector(Protocol):
         document: DocumentRef,
         text: str,
         segments: tuple[Evidence, ...],
-    ) -> tuple[Mention, ...]: ...
+    ) -> tuple[Mention, ...]:
+        """Find the entity mentions in ``text``, each tied to one of ``segments``."""
 
 
 @runtime_checkable
 class CoreferenceResolver(Protocol):
-    def cluster(self, mentions: tuple[Mention, ...]) -> tuple[Mention, ...]: ...
+    def cluster(self, mentions: tuple[Mention, ...]) -> tuple[Mention, ...]:
+        """Return ``mentions`` with those that name the same thing in one coreference cluster."""
 
 
 @runtime_checkable
@@ -205,12 +208,14 @@ class ClaimExtractor(Protocol):
         text: str,
         segments: tuple[Evidence, ...],
         mentions: tuple[Mention, ...],
-    ) -> tuple[Claim, ...]: ...
+    ) -> tuple[Claim, ...]:
+        """Extract the claims ``text`` makes about ``mentions``, each backed by ``segments``."""
 
 
 @runtime_checkable
 class AttributeExtractor(Protocol):
-    def annotate(self, text: str, claims: tuple[Claim, ...]) -> tuple[Claim, ...]: ...
+    def annotate(self, text: str, claims: tuple[Claim, ...]) -> tuple[Claim, ...]:
+        """Return ``claims`` annotated with the attributes found in ``text``."""
 
 
 class IdentityResolution(BaseModel):
@@ -267,7 +272,8 @@ def nil_decision(
 
 @runtime_checkable
 class IdentityResolver(Protocol):
-    def resolve(self, mentions: tuple[Mention, ...]) -> IdentityResolution: ...
+    def resolve(self, mentions: tuple[Mention, ...]) -> IdentityResolution:
+        """Give ``mentions`` canonical identities, or record why each stays unresolved."""
 
 
 class EntityLink(BaseModel):
@@ -291,7 +297,8 @@ class EntityLinkProvider(Protocol):
         canonical_name: str,
         entity_type: str,
         mentions: tuple[Mention, ...],
-    ) -> EntityLink | None: ...
+    ) -> EntityLink | None:
+        """The external entity this name, type and mentions denote, or ``None`` when none fits."""
 
 
 class PipelineResult(BaseModel):

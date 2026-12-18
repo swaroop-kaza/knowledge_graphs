@@ -20,6 +20,7 @@ Every folder, what is in it, and whether you edit it by hand or a command writes
 | [`README.md`](../README.md) | the front page: what the repository is, a quick start, and the reading order | hand |
 | [`Makefile`](../Makefile) | every common command (`make help` lists them; [commands.md](commands.md) explains each) | hand |
 | [`pyproject.toml`](../pyproject.toml) | the package, its dependencies, the `kg-*` command-line tools, and the settings for pytest, ruff and mypy | hand |
+| [`requirements/`](../requirements/) | `ci.txt`, every package CI installs at one version with its SHA-256 hashes, and `tools.txt`, the few a small workflow job needs (from `tools.in`) | `make lock` |
 | [`compose.yaml`](../compose.yaml) | Neo4j (with the n10s plugin for RDF import) and, optionally, Memgraph, in Docker | hand |
 | [`research/`](../research/) | the five research appendices (Word documents of links) the catalog is built from | hand (new research is added here) |
 | [`catalog/`](../catalog/) | `taxonomy.yaml` (the map of layers, capabilities and techniques) and `conclusions.yaml` (the research findings), both by hand; `generated/` is written by `make research`, including the atlas's views as Markdown for GitHub (`findings.md`, `landscape.md`, `capabilities/`, `sources.md`, `plan.md`) | hand and `make research` |
@@ -34,7 +35,7 @@ Every folder, what is in it, and whether you edit it by hand or a command writes
 | [`data/`](../data/) | local workspace: [`external/`](../data/external/README.md) for downloaded datasets, [`processed/`](../data/processed/README.md) for outputs | commands |
 | [`docs/`](README.md) | these pages, and `docs/images/` for the diagrams. The atlas shows the same pages as its Guide, Plan and Concepts, from `atlas/data/docs.json` (written by `make docs`) | hand, except `techniques.md` (`make docs`) |
 | [`tests/`](../tests/) | the tests; see [below](#-tests) | hand |
-| [`.github/`](../.github/) | the CI workflow (`workflows/ci.yml`), code scanning, Dependabot and the pull request template | hand |
+| [`.github/`](../.github/) | the workflows (tests, security, CodeQL, OpenSSF Scorecard and the weekly dependency updates), the code owner, the issue forms and the pull request template | hand |
 
 ## 📦 The library: src/knowledge_graphs
 

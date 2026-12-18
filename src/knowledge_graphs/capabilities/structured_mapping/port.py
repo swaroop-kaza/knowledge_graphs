@@ -16,4 +16,3 @@ class SourceMapper(Protocol):
 
     def map_source(self, source: SourceRecord) -> ConstructionBatch:
         """Map one source record into construction candidates."""
-        ...

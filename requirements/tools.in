@@ -1,0 +1,5 @@
+# The tools a workflow job runs without installing the whole project (pip-audit, zizmor and the
+# update check's packaging). `make lock` compiles this into tools.txt, held to the versions in ci.txt.
+packaging
+pip-audit
+zizmor

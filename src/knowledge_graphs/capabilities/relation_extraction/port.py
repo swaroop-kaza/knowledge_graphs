@@ -16,4 +16,3 @@ class RelationExtractor(Protocol):
 
     def extract(self, source: SourceRecord) -> ConstructionBatch:
         """Return extracted relation candidates in a construction batch."""
-        ...

@@ -16,4 +16,3 @@ class GraphValidator(Protocol):
 
     def validate(self, batch: ConstructionBatch) -> ValidationReport:
         """Return validation findings and status."""
-        ...

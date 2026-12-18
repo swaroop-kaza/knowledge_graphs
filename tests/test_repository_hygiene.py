@@ -6,6 +6,8 @@ from pathlib import Path
 
 import pytest
 import yaml
+from packaging.requirements import Requirement
+from packaging.utils import canonicalize_name
 
 from knowledge_graphs.common.http import request
 
@@ -54,6 +56,68 @@ def test_no_workflow_keeps_the_checkout_token_or_runs_untrusted_pull_request_cod
                 assert (step.get("with") or {}).get("persist-credentials") is False, (
                     f"{path.name}: job {name} leaves the token in .git/config; set persist-credentials: false"
                 )
+
+
+_PIP_INSTALL = re.compile(r"\bpip install\b(?P<args>[^\n]*)")
+_LOCK_ENTRY = re.compile(r"^(?P<name>[A-Za-z0-9][A-Za-z0-9._-]*)==(?P<version>[^\s;\\]+)(?:\s*;\s*(?P<marker>[^\\]+?))?\s*\\$", re.M)
+LOCKS = {name: ROOT / "requirements" / f"{name}.txt" for name in ("ci", "tools")}
+
+
+def _locked(name: str) -> dict[str, list[tuple[str, str]]]:
+    """``{package: [(version, marker), ...]}`` from ``requirements/<name>.txt``."""
+
+    found: dict[str, list[tuple[str, str]]] = {}
+    for match in _LOCK_ENTRY.finditer(LOCKS[name].read_text(encoding="utf-8")):
+        found.setdefault(canonicalize_name(match["name"]), []).append((match["version"], (match["marker"] or "").strip()))
+    return found
+
+
+@pytest.mark.parametrize("path", WORKFLOWS, ids=lambda path: path.name)
+def test_every_pip_install_in_a_workflow_is_pinned_by_hash(path):
+    """A version number can be re-published under another file; a hash cannot (OpenSSF Scorecard's Pinned-Dependencies)."""
+
+    for match in _PIP_INSTALL.finditer(path.read_text(encoding="utf-8")):
+        args = match["args"].split()
+        hashed = "--require-hashes" in args and "-r" in args and args[args.index("-r") + 1].startswith("requirements/")
+        this_repository = args == ["--no-deps", "-e", "."]  # its dependencies come from the hashed lock before it
+        assert hashed or this_repository, f"{path.name}: `pip install{match['args']}` is not pinned by hash"
+
+
+@pytest.mark.parametrize("name", sorted(LOCKS))
+def test_every_locked_package_has_an_exact_version_and_its_hashes(name):
+    text = LOCKS[name].read_text(encoding="utf-8")
+    entries = [line for line in text.splitlines() if line and not line.startswith((" ", "#"))]
+    assert entries and all(_LOCK_ENTRY.match(line) for line in entries), f"{name}.txt has an entry with no exact version"
+    assert text.count("--hash=sha256:") >= len(entries)
+
+
+def test_the_lock_holds_every_requirement_at_a_version_its_range_allows():
+    """``make lock`` after a change to pyproject.toml keeps CI on the dependencies it declares."""
+
+    pyproject = tomllib.loads((ROOT / "pyproject.toml").read_text(encoding="utf-8"))
+    groups = pyproject["dependency-groups"]
+
+    def expand(entries: list) -> list[str]:
+        return [item for entry in entries
+                for item in (expand(groups[entry["include-group"]]) if isinstance(entry, dict) else [entry])]
+
+    locked = _locked("ci")
+    for entry in pyproject["project"]["dependencies"] + expand(groups["dev"]):
+        requirement = Requirement(entry)
+        versions = locked.get(canonicalize_name(requirement.name))
+        assert versions, f"{requirement.name} is not in requirements/ci.txt: run `make lock`"
+        for version, _marker in versions:
+            assert requirement.specifier.contains(version, prereleases=True), \
+                f"requirements/ci.txt locks {requirement.name}=={version}, outside {requirement.specifier}: run `make lock`"
+
+
+def test_the_tools_lock_uses_the_versions_of_the_main_lock():
+    ci, tools = _locked("ci"), _locked("tools")
+    wanted = {canonicalize_name(line.strip()) for line in (ROOT / "requirements" / "tools.in").read_text(encoding="utf-8").splitlines()
+              if line.strip() and not line.startswith("#")}
+    assert wanted <= set(tools)
+    for name, pins in tools.items():
+        assert {version for version, _ in pins} <= {version for version, _ in ci.get(name, [])}, f"{name}: run `make lock`"
 
 
 def test_no_bot_opens_pull_requests():

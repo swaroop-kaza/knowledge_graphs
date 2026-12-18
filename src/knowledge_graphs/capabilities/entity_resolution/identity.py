@@ -63,7 +63,8 @@ class ClusterIdentityProvider(Protocol):
         canonical_name: str,
         entity_type: str,
         mentions: tuple[Mention, ...],
-    ) -> IdentityVote: ...
+    ) -> IdentityVote:
+        """This provider's vote on the identity of one cluster of ``mentions``."""
 
 
 class ExactClusterIdentityProvider:

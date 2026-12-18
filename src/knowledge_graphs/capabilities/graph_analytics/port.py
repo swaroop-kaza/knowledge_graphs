@@ -16,4 +16,3 @@ class GraphEnricher(Protocol):
 
     def enrich(self, graph: PropertyGraph) -> PropertyGraph:
         """Return an enriched graph."""
-        ...

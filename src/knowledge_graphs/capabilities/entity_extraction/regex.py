@@ -4,7 +4,6 @@ from __future__ import annotations
 
 import re
 from dataclasses import dataclass
-from re import Pattern
 
 from knowledge_graphs.core.registry import variant
 from knowledge_graphs.domain.evidence import span_evidence
@@ -16,7 +15,7 @@ class RegexPattern:
     """A compiled regex pattern and output entity type."""
 
     entity_type: str
-    pattern: Pattern[str]
+    pattern: re.Pattern[str]
     confidence: float = 0.98
 
 

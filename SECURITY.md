@@ -44,13 +44,14 @@ This is a project maintained by one person, so these are aims, not guarantees; y
 |---|---|---|
 | 🔎 [CodeQL](https://codeql.github.com/) | security and reliability bugs in the Python, the atlas's JavaScript and the workflows | every push and pull request, and weekly |
 | 🐍 ruff's `S` rules ([bandit](https://bandit.readthedocs.io/)) | risky Python: shell commands, unsafe deserialisation, weak hashes, hard-coded secrets | `make quality`, and CI on every push |
-| 📦 [pip-audit](https://pypi.org/project/pip-audit/) | installed packages with a published vulnerability | `make audit`, and CI on every push and weekly |
+| 📦 [pip-audit](https://pypi.org/project/pip-audit/) | a locked package (`requirements/ci.txt`) with a published vulnerability | `make audit`, and CI on every push and weekly |
+| 🔒 Hash-pinned installs | a package file replaced on PyPI under the same version: CI installs only the versions and SHA-256 hashes in [`requirements/`](requirements/), which `make lock` writes from `pyproject.toml` | every CI job |
 | 🧾 [Dependency review](https://github.com/actions/dependency-review-action) | a pull request that adds a vulnerable dependency | every pull request |
 | ⚙️ [zizmor](https://docs.zizmor.sh/) | mistakes in the GitHub Actions workflows, such as unpinned actions or excess permissions | `make workflow-check`, and CI on every push |
-| 📌 Repository hygiene tests | actions pinned to a full commit, least-privilege workflow permissions, the licence and these policy files | `make test` ([`tests/test_repository_hygiene.py`](tests/test_repository_hygiene.py)) |
+| 📌 Repository hygiene tests | actions pinned to a full commit, every `pip install` pinned by hash, a lock that matches `pyproject.toml`, least-privilege workflow permissions, the licence and these policy files | `make test` ([`tests/test_repository_hygiene.py`](tests/test_repository_hygiene.py)) |
 | 🏅 [OpenSSF Scorecard](https://scorecard.dev/) | supply-chain practices: pinning, permissions, branch rules, maintenance | weekly, and on every push to `main` |
 | 🔑 Secret scanning with push protection | credentials in a commit, blocked before they reach GitHub | GitHub, on every push |
-| 🔄 Dependency updates | new releases outside the allowed ranges, and newer versions of the pinned actions, listed in one issue | weekly ([`scripts/check_dependency_updates.py`](scripts/check_dependency_updates.py)) |
+| 🔄 Dependency updates | new releases outside the allowed ranges or newer than the lock, and newer versions of the pinned actions, listed in one issue | weekly ([`scripts/check_dependency_updates.py`](scripts/check_dependency_updates.py)) |
 
 `make security` runs the local ones together. [CONTRIBUTING.md](CONTRIBUTING.md) says what a pull request needs to pass.
 

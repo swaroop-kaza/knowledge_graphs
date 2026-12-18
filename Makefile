@@ -12,9 +12,10 @@ export PYTHONPATH
 # zizmor is a program, not a Python module: the project virtualenv's, else the one on PATH.
 ZIZMOR ?= $(shell [ -x "$(VENV)/bin/zizmor" ] && echo "$(VENV)/bin/zizmor" || echo zizmor)
 ZIZMOR_FORMAT ?= plain
+UV ?= uv
 
 .DEFAULT_GOAL := help
-.PHONY: test-real all-checks atlas audit bench check clean compile config-check docs-check docs doctor help install next notebook-check package-check product-smoke quality quickstart research security smoke test updates venv verify workflow-check
+.PHONY: test-real all-checks atlas audit bench check clean compile config-check docs-check docs doctor help install lock next notebook-check package-check product-smoke quality quickstart research security smoke test updates venv verify workflow-check
 
 help:
 	@echo "knowledge-graphs — common tasks"
@@ -37,9 +38,10 @@ help:
 	@echo ""
 	@echo "Security (SECURITY.md)"
 	@echo "  make security      ruff's security rules, pip-audit and zizmor together"
-	@echo "  make audit         pip-audit: installed packages with a published vulnerability"
+	@echo "  make audit         pip-audit: locked packages (requirements/ci.txt) with a published vulnerability"
 	@echo "  make workflow-check zizmor: mistakes in the GitHub Actions workflows"
-	@echo "  make updates       Dependency releases outside the allowed ranges, and newer pinned actions"
+	@echo "  make updates       Dependency releases the ranges or the lock miss, and newer pinned actions"
+	@echo "  make lock          Rewrite the hash-pinned requirements/*.txt that CI installs (needs uv)"
 	@echo ""
 	@echo "Benchmarks (docs/benchmarks.md)"
 	@echo "  make bench BENCH=<id>               Run benchmarks/<id>/spec.yaml on its development split"
@@ -148,8 +150,14 @@ security: audit workflow-check
 	@# The bandit rules (S) are in the lint config; --select on the command line would drop its ignores.
 	$(PYTHON) -m ruff check src tests scripts
 
+# What CI installs, so the answer does not depend on this machine's environment.
 audit:
-	$(PYTHON) -m pip_audit --skip-editable --progress-spinner off
+	$(PYTHON) -m pip_audit -r requirements/ci.txt --require-hashes --disable-pip --progress-spinner off
+
+# CI installs only these hash-pinned versions; run after changing a dependency in pyproject.toml (needs uv).
+lock:
+	$(UV) pip compile pyproject.toml --group dev --universal --python-version 3.11 --generate-hashes -q -o requirements/ci.txt
+	$(UV) pip compile requirements/tools.in -c requirements/ci.txt --universal --python-version 3.11 --generate-hashes -q -o requirements/tools.txt
 
 workflow-check:
 	$(ZIZMOR) --no-progress --format $(ZIZMOR_FORMAT) .github/workflows

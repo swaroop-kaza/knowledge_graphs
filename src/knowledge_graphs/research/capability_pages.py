@@ -138,7 +138,7 @@ def render_capability(atlas: dict[str, Any], capability: dict[str, Any]) -> str:
         f"## {HEADING['techniques']} Techniques in the research",
         "",
         "Each technique is one variant behind this capability's port, implemented once. *Sources* counts the sources "
-        "that mention it.",
+        + "that mention it.",
         "",
         *table(["Technique", "Sources", "Implemented"], [
             (md(t["name"]), fmt_int(e["techniques"].get(t["id"], 0)), f"{STATUS['done']} done" if t["id"] in done else "")

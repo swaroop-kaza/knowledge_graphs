@@ -54,6 +54,11 @@
 
   const statusPill = (s) => `<span class="pill ${esc(s)}">${ico(I().status[s])}${esc(s)}</span>`;
 
+  // A tooltip's HTML is built here, from escaped values, and kept in this list; the element that shows it
+  // holds only its index, so nothing read back from the page is ever parsed as HTML. route() empties it.
+  const tips = [];
+  const tipAttr = (html) => `data-tip="${tips.push(html) - 1}"`;
+
   function showTip(evt, html) {
     tooltip.innerHTML = html;
     tooltip.hidden = false;
@@ -68,9 +73,11 @@
 
   function bindTips(root) {
     root.querySelectorAll("[data-tip]").forEach((el) => {
-      el.addEventListener("mousemove", (e) => showTip(e, el.getAttribute("data-tip")));
+      const html = tips[Number(el.dataset.tip)];
+      if (html === undefined) return;
+      el.addEventListener("mousemove", (e) => showTip(e, html));
       el.addEventListener("mouseleave", hideTip);
-      el.addEventListener("focus", (e) => { const r = el.getBoundingClientRect(); showTip({ clientX: r.right, clientY: r.top }, el.getAttribute("data-tip")); });
+      el.addEventListener("focus", (e) => { const r = el.getBoundingClientRect(); showTip({ clientX: r.right, clientY: r.top }, html); });
       el.addEventListener("blur", hideTip);
     });
     root.querySelectorAll("[data-table-toggle]").forEach((btn) => {
@@ -96,13 +103,6 @@
     return { max: top, ticks };
   }
 
-  function niceMax(v) {
-    if (v <= 0) return 1;
-    const p = Math.pow(10, Math.floor(Math.log10(v)));
-    const m = v / p;
-    return (m <= 1 ? 1 : m <= 2 ? 2 : m <= 2.5 ? 2.5 : m <= 5 ? 5 : 10) * p;
-  }
-
   function tableHtml(id, headers, rows) {
     return `<button class="table-toggle" data-table-toggle="${id}" aria-expanded="false" aria-controls="${id}">${I().heading.table} Show as table</button>
       <table class="data" id="${id}" hidden><thead><tr>${headers.map((h, i) => `<th class="${i ? "num" : ""}">${esc(h)}</th>`).join("")}</tr></thead>
@@ -125,7 +125,7 @@
       const y = m.t + ih - h;
       const r = Math.min(4, w / 2, h);
       s += `<path class="bar" d="M${x},${m.t + ih} V${y + r} Q${x},${y} ${x + r},${y} H${x + w - r} Q${x + w},${y} ${x + w},${y + r} V${m.t + ih} Z" fill="${color}"/>`;
-      s += `<rect class="hit" x="${m.l + i * bw}" y="${m.t}" width="${bw}" height="${ih}" data-tip="${esc(tip(d))}" tabindex="-1"/>`;
+      s += `<rect class="hit" x="${m.l + i * bw}" y="${m.t}" width="${bw}" height="${ih}" ${tipAttr(tip(d))} tabindex="-1"/>`;
       const every = data.length > 24 ? 4 : data.length > 12 ? 2 : 1;
       if (i % every === 0 || i === data.length - 1) s += `<text x="${m.l + i * bw + bw / 2}" y="${height - 8}" text-anchor="middle">${esc(d.k)}</text>`;
     });
@@ -158,7 +158,7 @@
     const step = iw / Math.max(1, xs.length - 1);
     xs.forEach((x) => {
       const rows = series.map((se) => { const p = se.points.find((q) => q.x === x); return p ? `<div><i style="display:inline-block;width:10px;height:3px;background:${se.color};margin-right:6px;vertical-align:middle"></i>${esc(se.name)}: <b>${esc(yFormat(p.y))}</b></div>` : ""; }).join("");
-      s += `<rect class="hit" x="${X(x) - step / 2}" y="${m.t}" width="${step}" height="${ih}" data-tip="${esc(`<div><b>${x}</b></div>${rows}`)}"/>`;
+      s += `<rect class="hit" x="${X(x) - step / 2}" y="${m.t}" width="${step}" height="${ih}" ${tipAttr(`<div><b>${esc(x)}</b></div>${rows}`)}/>`;
     });
     s += `<line x1="${m.l}" x2="${m.l + iw}" y1="${m.t + ih}" y2="${m.t + ih}" stroke="var(--border)"/></svg>`;
     return s;
@@ -201,7 +201,7 @@
         : `M${x1},${by} H${x1 - w + rr} Q${x1 - w},${by} ${x1 - w},${by + rr} V${by + bh - rr} Q${x1 - w},${by + bh} ${x1 - w + rr},${by + bh} H${x1} Z`;
       s += `<path class="bar" d="${d}" fill="${color}"/>`;
       s += `<text x="${r.v >= 1 ? x1 + 6 : x0 - 6}" y="${y + rowH / 2 + 4}" text-anchor="${r.v >= 1 ? "start" : "end"}">${esc(fmtX(r.v))}</text>`;
-      s += `<rect class="hit" x="${m.l}" y="${y}" width="${iw}" height="${rowH}" data-tip="${esc(r.tip)}"/>`;
+      s += `<rect class="hit" x="${m.l}" y="${y}" width="${iw}" height="${rowH}" ${tipAttr(r.tip)}/>`;
     });
     s += `<line x1="${mid}" x2="${mid}" y1="${m.t - 4}" y2="${height - m.b}" stroke="var(--text-tertiary)" stroke-dasharray="2 3"/></svg>`;
     return s;
@@ -273,7 +273,7 @@
       <div class="card chart-card">
         <div class="chart-title">Knowledge-graph papers per year</div>
         <div class="chart-sub">Dated papers in appendices A1 and A2, 2000–2026 (2027 is partial). Hover a bar for its count.</div>
-        ${barChart({ data: ppy, tip: (d) => `<b>${d.k}</b><br>${fmtInt(d.v)} papers` })}
+        ${barChart({ data: ppy, tip: (d) => `<b>${esc(d.k)}</b><br>${fmtInt(d.v)} papers` })}
         ${tableHtml("tbl-ppy", ["Year", "Papers"], ppy.map((d) => [d.k, fmtInt(d.v)]))}
       </div>
       <h2>${ico(I().heading.findings)}Findings</h2>
@@ -287,7 +287,7 @@
   }
 
   function viewLandscape() {
-    const a = state.atlas, caps = capById();
+    const a = state.atlas;
     const maxEv = Math.max(...a.capabilities.map((c) => ins().capabilities[c.id].total));
     const primer = (a.concepts || []).map((c) => `<div class="card"><dl><dt><a href="#/c/${esc(c.capability)}">${esc(c.term)}</a></dt><dd>${esc(c.definition)}</dd></dl></div>`).join("");
     const layers = a.layers.map((l, i) => {
@@ -411,7 +411,6 @@
   }
 
   function viewSources(params) {
-    const a = state.atlas;
     main.innerHTML = `<section class="hero"><div class="eyebrow">Sources</div><h1>${ico(I().view.Sources)}Every source, classified</h1>
       <p class="lede">Search all ${fmtInt(ins().totals.sources)} sources by text, capability, type, domain and year. Each row links to the original.</p></section>
       <p class="loading">Loading ${fmtInt(ins().totals.sources)} sources…</p>`;
@@ -419,7 +418,7 @@
   }
 
   function renderSources(table, params) {
-    const a = state.atlas, codes = table.codes, caps = capById();
+    const codes = table.codes, caps = capById();
     const C = Object.fromEntries(table.columns.map((c, i) => [c, i]));
     const opts = (list, nameOf) => list.map((v, i) => `<option value="${i}">${esc(nameOf(v))}</option>`).join("");
     const capOrder = codes.capabilities.map((id, i) => ({ id, i })).sort((p, q) => caps[p.id].name.localeCompare(caps[q.id].name));
@@ -596,6 +595,7 @@
   // ───────────────────────── router ─────────────────────────
   function route() {
     hideTip();
+    tips.length = 0;
     const hash = location.hash.replace(/^#/, "") || "/";
     const [path, query] = hash.split("?");
     const params = Object.fromEntries(new URLSearchParams(query || ""));

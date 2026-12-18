@@ -80,10 +80,12 @@ class OpenRefineReconcilerConfig(BaseModel):
 
 class _LinkerConfig(Protocol):
     @property
-    def min_confidence(self) -> float: ...
+    def min_confidence(self) -> float:
+        """Candidates scoring below this are dropped."""
 
     @property
-    def review_threshold(self) -> float: ...
+    def review_threshold(self) -> float:
+        """Links scoring below this are marked for human review."""
 
 
 class _KnowledgeBaseLinker:

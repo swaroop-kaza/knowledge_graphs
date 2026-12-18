@@ -13,7 +13,6 @@ any other mapper while remaining declaration-driven.
 
 from __future__ import annotations
 
-import logging
 import re
 from typing import Any, Literal
 
@@ -53,8 +52,6 @@ from knowledge_graphs.domain.models import (
     SourceRecord,
 )
 from knowledge_graphs.domain.schema import JsonType
-
-logger = logging.getLogger(__name__)
 
 
 class DeclaredForeignKey(BaseModel):

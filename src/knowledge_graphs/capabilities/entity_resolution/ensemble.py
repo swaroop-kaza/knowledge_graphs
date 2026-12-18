@@ -32,7 +32,8 @@ class Resolver(Protocol):
 
     name: str
 
-    def resolve(self, batch: ConstructionBatch) -> ConstructionBatch: ...
+    def resolve(self, batch: ConstructionBatch) -> ConstructionBatch:
+        """Return ``batch`` with its duplicate entities resolved."""
 
 
 class ExternalIdentityPromotionPolicy(BaseModel):

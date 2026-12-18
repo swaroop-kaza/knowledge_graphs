@@ -16,4 +16,3 @@ class EntityResolver(Protocol):
 
     def resolve(self, batch: ConstructionBatch) -> ConstructionBatch:
         """Return a batch with canonicalized candidates and audit metadata."""
-        ...

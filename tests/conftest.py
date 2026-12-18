@@ -56,8 +56,8 @@ class HashVectorStandIn:
 
     backend_id = "unit-test-hash-vector"
 
-    def prepare(self, graph):
-        del graph
+    def prepare(self, _graph):
+        """Nothing to load or index: hashing needs no model."""
 
     def snapshot_id(self, graph_sha256):
         return f"{self.backend_id}:{graph_sha256}"

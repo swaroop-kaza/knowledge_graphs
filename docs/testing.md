@@ -90,11 +90,11 @@ jupyter nbconvert --to notebook --execute 04_text_extraction_gliner_ollama_label
 make quality      # ruff, mypy, vulture (dead code), duplicated code, config examples, markdown links and layout, notebook hygiene and coverage
 make verify       # registry check + fast tests + product smoke (kg-construct on the CSV and text samples)
 make all-checks   # quality + verify + the research comparison smoke
-make security     # ruff's security rules, pip-audit on the installed packages, zizmor on the workflows
+make security     # ruff's security rules, pip-audit on the locked packages, zizmor on the workflows
 ```
 
 - **`scripts/check_markdown_docs.py`** checks that every link in every Markdown file resolves (files and anchors) and that each paragraph is one line.
-- **`tests/test_repository_hygiene.py`** fails when a workflow uses an action not pinned to a full commit, starts with more than read access, or keeps the checkout's token, and when a policy file such as `SECURITY.md` is missing.
+- **`tests/test_repository_hygiene.py`** fails when a workflow uses an action not pinned to a full commit, installs a package not pinned by hash, starts with more than read access, or keeps the checkout's token; when `requirements/ci.txt` no longer matches `pyproject.toml`; and when a policy file such as `SECURITY.md` is missing.
 - **`make docs-check`** also fails when `docs/techniques.md` or the atlas's copy of the pages differs from what `make docs` would write; CI runs it.
 
 <!-- pager -->

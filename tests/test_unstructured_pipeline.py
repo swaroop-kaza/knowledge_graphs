@@ -324,8 +324,8 @@ class SemanticPreservationTests(unittest.TestCase):
         self,
     ) -> None:
         class DuplicateEvidenceProvider:
-            def extract(inner_self, document, text, segments, mentions):
-                del inner_self
+            @staticmethod
+            def extract(document, text, segments, mentions):
                 base = next(
                     claim
                     for claim in PatternClaimExtractor().extract(
@@ -396,8 +396,8 @@ class SemanticPreservationTests(unittest.TestCase):
         self,
     ) -> None:
         class MixedConfidenceProvider:
-            def extract(inner_self, document, text, segments, mentions):
-                del inner_self
+            @staticmethod
+            def extract(document, text, segments, mentions):
                 base = next(
                     claim
                     for claim in PatternClaimExtractor().extract(
@@ -475,8 +475,8 @@ class SemanticPreservationTests(unittest.TestCase):
         self,
     ) -> None:
         class QualifiedDuplicateProvider:
-            def extract(inner_self, document, text, segments, mentions):
-                del inner_self
+            @staticmethod
+            def extract(document, text, segments, mentions):
                 asserted = next(
                     claim
                     for claim in PatternClaimExtractor().extract(
@@ -700,8 +700,9 @@ class ClaimArgumentResolutionTests(unittest.TestCase):
         self,
     ) -> None:
         class AmbiguousProvider:
-            def extract(inner_self, document, text, segments, mentions):
-                del inner_self, mentions
+            @staticmethod
+            def extract(document, text, segments, mentions):
+                del mentions
                 return (
                     Claim(
                         document=document,
@@ -740,8 +741,9 @@ class ClaimArgumentResolutionTests(unittest.TestCase):
         self,
     ) -> None:
         class AnchoredProvider:
-            def extract(inner_self, document, text, segments, mentions):
-                del inner_self, text
+            @staticmethod
+            def extract(document, text, segments, mentions):
+                del text
                 ada_mentions = sorted(
                     (mention for mention in mentions if mention.surface == "Ada"),
                     key=lambda mention: mention.span.start,
@@ -779,8 +781,9 @@ class ClaimArgumentResolutionTests(unittest.TestCase):
         self,
     ) -> None:
         class FirstOccurrenceProvider:
-            def extract(inner_self, document, text, segments, mentions):
-                del inner_self, text, mentions
+            @staticmethod
+            def extract(document, text, segments, mentions):
+                del text, mentions
                 return (
                     Claim(
                         document=document,
@@ -814,8 +817,9 @@ class ClaimArgumentResolutionTests(unittest.TestCase):
         self,
     ) -> None:
         class AdversarialProvider:
-            def extract(inner_self, document, text, segments, mentions):
-                del inner_self, text, mentions
+            @staticmethod
+            def extract(document, text, segments, mentions):
+                del text, mentions
                 return (
                     Claim(
                         document=document,
@@ -861,12 +865,12 @@ class ConstructionWorkflowContractTests(unittest.TestCase):
         batch = UnstructuredPipeline().extract(source)
         entity_types = {entity.entity_type for entity in batch.entities}
 
-        self.assertTrue({"Document", "Mention", "Claim", "Event"} <= entity_types)
+        self.assertLessEqual({"Document", "Mention", "Claim", "Event"}, entity_types)
         self.assertTrue(any(entity.properties.get("identity_layer") == "observed" for entity in batch.entities))
         self.assertEqual(len(batch.facts), 1)
-        self.assertTrue(
-            {"WORKS_AT", "WORKS_WITH", "DESIGNED", "CREATED", "PUBLISH"}
-            <= {relation.relation_type for relation in batch.relations}
+        self.assertLessEqual(
+            {"WORKS_AT", "WORKS_WITH", "DESIGNED", "CREATED", "PUBLISH"},
+            {relation.relation_type for relation in batch.relations},
         )
         self.assertTrue(all(entity.evidence for entity in batch.entities))
         self.assertTrue(all(relation.evidence for relation in batch.relations))

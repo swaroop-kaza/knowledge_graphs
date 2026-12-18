@@ -181,7 +181,8 @@ class _WriteStats:
 
 class _StoreConfig(Protocol):
     @property
-    def raise_on_failure(self) -> bool: ...
+    def raise_on_failure(self) -> bool:
+        """Whether a write that still fails after its retries raises, rather than only being reported."""
 
 
 class _PropertyGraphStoreAdapter:

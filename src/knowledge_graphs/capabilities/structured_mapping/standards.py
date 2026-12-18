@@ -42,10 +42,8 @@ ReferenceFormulation = Literal["csv", "jsonpath", "xpath", "sql2008table", "sql2
 RR_NS = "http://www.w3.org/ns/r2rml#"
 RML_LEGACY_NS = "http://semweb.mmlab.be/ns/rml#"
 RML_NS = "http://w3id.org/rml/"
-QL_LEGACY_NS = "http://semweb.mmlab.be/ns/ql#"
 RDF_NS = "http://www.w3.org/1999/02/22-rdf-syntax-ns#"
 XSD_NS = "http://www.w3.org/2001/XMLSchema#"
-CSVW_NS = "http://www.w3.org/ns/csvw#"
 
 RDF_TYPE = f"{RDF_NS}type"
 XSD_STRING = f"{XSD_NS}string"
@@ -420,7 +418,7 @@ class R2RMLMapper:
                     technique=self.technique,
                     schema_version=self.config.schema_version,
                     standard="R2RML",
-                    reference_getter=lambda row, reference: _row_reference(row, reference),
+                    reference_getter=_row_reference,
                     context_evidence=lambda row_index, row, _path: row_evidence(source, row_index, row),
                     row_label=lambda triples_map: _entity_label_from_triples_map(triples_map, "RelationalRow"),
                 ),

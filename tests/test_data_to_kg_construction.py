@@ -815,14 +815,14 @@ class DataToKGConstructionTests(unittest.TestCase):
             },
         )
         comparison_names = {row.technique for row in result.comparisons}
-        self.assertTrue(
+        self.assertLessEqual(
             {
                 "llm_labels_plus_gliner",
                 "regex_entity_extractor",
                 "gazetteer_entity_extractor",
                 "llm_graph_extractor",
-            }
-            <= comparison_names
+            },
+            comparison_names,
         )
 
     def test_config_loads_complete_example(self) -> None:

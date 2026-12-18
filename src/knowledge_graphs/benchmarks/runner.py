@@ -365,7 +365,7 @@ def _conclusion(spec: BenchmarkSpec, record: dict[str, Any], analysis: Analysis)
         *(f"- {limit}" for limit in spec.limits or ["none stated in the spec"]),
         "",
         "**What would overturn it.** A test run of a newer spec version (other data, other text, tuned settings) "
-        "that reaches a different decision.",
+        + "that reaches a different decision.",
         "",
     ])
 

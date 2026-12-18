@@ -276,13 +276,15 @@ class RelationInference(BaseModel):
 class MentionInferenceBackend(Protocol):
     """Injectable client used by model-specific mention detectors."""
 
-    def infer(self, text: str) -> tuple[MentionInference, ...]: ...
+    def infer(self, text: str) -> tuple[MentionInference, ...]:
+        """Run the model on ``text`` and return the mentions it detects."""
 
 
 class RelationInferenceBackend(Protocol):
     """Injectable client used by model-specific relation extractors."""
 
-    def infer(self, text: str) -> tuple[RelationInference, ...]: ...
+    def infer(self, text: str) -> tuple[RelationInference, ...]:
+        """Run the model on ``text`` and return the relations it extracts."""
 
 
 def require_local_directory(path: Path, *, model_name: str) -> None:

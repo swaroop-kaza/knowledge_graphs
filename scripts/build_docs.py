@@ -103,10 +103,10 @@ def techniques_markdown() -> str:
         "# 🛠️ Techniques: what is implemented",
         "",
         "Every technique the library implements, by the layers and capabilities of the taxonomy. `make docs` "
-        "generates this page from the registry ([`scripts/build_docs.py`](../scripts/build_docs.py)), and the atlas "
-        "shows the same page, so do not edit it by hand. A capability's name (the heading rows) opens its folder; in "
-        "the atlas it opens the capability's page, with the research behind it. [glossary.md](glossary.md) has the words and "
-        "[implementation-pattern.md](implementation-pattern.md) the rules.",
+        + "generates this page from the registry ([`scripts/build_docs.py`](../scripts/build_docs.py)), and the atlas "
+        + "shows the same page, so do not edit it by hand. A capability's name (the heading rows) opens its folder; in "
+        + "the atlas it opens the capability's page, with the research behind it. [glossary.md](glossary.md) has the words and "
+        + "[implementation-pattern.md](implementation-pattern.md) the rules.",
         "",
         f"In total: **{len(variants)} implementations** in **{len(by_capability)} of {len(capabilities)} capabilities**, "
         f"covering **{len(covered)} of the {len(technique_names)} techniques** in "

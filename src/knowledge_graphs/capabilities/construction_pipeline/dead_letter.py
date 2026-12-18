@@ -22,11 +22,9 @@ class DeadLetterWriter(Protocol):
 
     def write_property_graph(self, graph: PropertyGraph) -> object:
         """Write a property graph."""
-        ...
 
     def write_rdf_graph(self, graph: RDFGraph) -> object:
         """Write an RDF graph."""
-        ...
 
 
 class DeadLetterRecord(BaseModel):

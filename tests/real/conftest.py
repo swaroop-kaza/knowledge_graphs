@@ -28,7 +28,7 @@ def ollama_models() -> set[str]:
         with urllib.request.urlopen(f"{OLLAMA_URL}/api/tags", timeout=3) as response:
             return {m["name"] for m in json.load(response).get("models", [])}
     except OSError as exc:
-        pytest.fail(f"Ollama is not reachable at {OLLAMA_URL} ({exc}). Fix: run `ollama serve`.")
+        raise pytest.fail.Exception(f"Ollama is not reachable at {OLLAMA_URL} ({exc}). Fix: run `ollama serve`.") from exc
 
 
 @pytest.fixture(scope="session")

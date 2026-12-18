@@ -100,9 +100,10 @@ Each benchmark is a spec in `benchmarks/<id>/spec.yaml`; [benchmarks.md](benchma
 | Command | What it does | Time | Needs |
 |---|---|---|---|
 | `make security` | ruff's security rules (bandit), then `make audit` and `make workflow-check` | about 30 s | the network |
-| `make audit` | pip-audit: fails when an installed package has a published vulnerability | about 20 s | the network |
+| `make audit` | pip-audit: fails when a package in `requirements/ci.txt` (what CI installs) has a published vulnerability | about 10 s | the network |
+| `make lock` | rewrites `requirements/ci.txt` and `requirements/tools.txt`, the versions and SHA-256 hashes CI installs, from `pyproject.toml`; run it after changing a dependency | seconds | [uv](https://docs.astral.sh/uv/), the network |
 | `make workflow-check` | zizmor: unpinned actions, excess permissions and other mistakes in `.github/workflows/` | seconds | nothing |
-| `make updates` | lists dependency releases outside the ranges in `pyproject.toml`, and newer releases of the pinned actions; the weekly *Dependency updates* workflow puts the same list in one issue | about 20 s | the network |
+| `make updates` | lists dependency releases outside the ranges in `pyproject.toml` or newer than the lock, and newer releases of the pinned actions; the weekly *Dependency updates* workflow puts the same list in one issue | about 20 s | the network |
 
 ## 📖 Documentation
 

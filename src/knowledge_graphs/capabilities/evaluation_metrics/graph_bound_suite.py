@@ -535,15 +535,16 @@ class VectorWorkloadBackend(Protocol):
 
     def prepare(self, graph: PropertyGraph) -> None:
         """Load models and index ``graph`` before any query is timed."""
-        ...
 
-    def snapshot_id(self, graph_sha256: str) -> str: ...
+    def snapshot_id(self, graph_sha256: str) -> str:
+        """An identifier for the indexed snapshot of the graph whose hash is ``graph_sha256``."""
 
     def query(
         self,
         graph: PropertyGraph,
         query: VectorSearchQuery,
-    ) -> VectorWorkloadObservation: ...
+    ) -> VectorWorkloadObservation:
+        """Run one vector search against the prepared index and record what it returned."""
 
 
 class GraphWorkloadBackend(Protocol):
@@ -551,18 +552,22 @@ class GraphWorkloadBackend(Protocol):
 
     backend_id: str
 
-    def materialize(self, graph: PropertyGraph) -> PropertyGraph: ...
+    def materialize(self, graph: PropertyGraph) -> PropertyGraph:
+        """Load ``graph`` into the backend and return what reads back from it."""
 
-    def snapshot_id(self, graph_sha256: str) -> str: ...
+    def snapshot_id(self, graph_sha256: str) -> str:
+        """An identifier for the backend's snapshot of the graph whose hash is ``graph_sha256``."""
 
     def execute(
         self,
         family: IntendedUse,
         graph: PropertyGraph,
         operation: Callable[[], Any],
-    ) -> Any: ...
+    ) -> Any:
+        """Run ``operation`` as one ``family`` workload over ``graph`` and return its result."""
 
-    def executed_families(self) -> tuple[IntendedUse, ...]: ...
+    def executed_families(self) -> tuple[IntendedUse, ...]:
+        """The workload families run so far, in sorted order."""
 
 
 class GraphAnswerBackend(Protocol):
@@ -576,7 +581,8 @@ class GraphAnswerBackend(Protocol):
         *,
         query: LexicalRetrievalQuery,
         retrieved_context_ids: Sequence[str],
-    ) -> GraphAnswerObservation: ...
+    ) -> GraphAnswerObservation:
+        """Answer ``query`` from the retrieved context and record the answer's provenance."""
 
 
 class WorkloadFamilyRecorder:

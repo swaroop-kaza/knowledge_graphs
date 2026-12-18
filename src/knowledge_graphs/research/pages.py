@@ -92,7 +92,7 @@ def _paradigm_chart(atlas: dict[str, Any]) -> tuple[list[str], str]:
     )
     rows = [(year, *(fmt_pct(dict(points).get(year, 0)) for _, _, points in series)) for year in years]
     return ["![Line chart: share of each year's papers using LLMs, embeddings, symbolic methods and agents]"
-            "(charts/llm-shift.svg)", "",
+            + "(charts/llm-shift.svg)", "",
             *folded_table(["Year", *(name for _, name in PARADIGMS)], rows, "l" + "r" * len(PARADIGMS))], svg
 
 
@@ -112,7 +112,7 @@ def _momentum_chart(atlas: dict[str, Any]) -> tuple[list[str], str]:
              fmt_pct(evidence[c["id"]]["share_by_period"].get("2025–2027")), fmt_x(evidence[c["id"]]["trend"]))
             for c in caps]
     return ["![Diverging bar chart: momentum of each capability, growing or shrinking share of papers]"
-            "(charts/graphrag-breakout.svg)", "",
+            + "(charts/graphrag-breakout.svg)", "",
             *folded_table(["Capability", "2019–22", "2025–27", "Momentum"], rows, "lrrr")], svg
 
 
@@ -182,7 +182,7 @@ def render_findings(atlas: dict[str, Any]) -> dict[str, str]:
     papers, files = _papers_per_year(insights)
     lines += [*papers, "", f"## {HEADING['findings']} Findings", "",
               "Each finding states a claim, the live figures behind it, and the design decision it drives in this "
-              "repository.", ""]
+              + "repository.", ""]
     for number, item in enumerate(atlas["conclusions"].get("conclusions", []), 1):
         lines += [f"### {HEADING['finding']} Finding {number}: {md(item['title'])}", "", md(item["claim"]), ""]
         lines += [*table(["Evidence", "Value"], [
@@ -201,7 +201,7 @@ def render_findings(atlas: dict[str, Any]) -> dict[str, str]:
         f"## {HEADING['measured']} Measured on this machine",
         "",
         "The findings above come from the research. Measured results come from benchmarks run here by `make bench`, "
-        "each decided by a rule written before it ran; one is never presented as the other.",
+        + "each decided by a rule written before it ran; one is never presented as the other.",
         "",
         f"- **The results:** [`reports/benchmarks/`]({REPO}/reports/benchmarks/README.md), one folder per run, with "
         "each benchmark's latest decision.",
@@ -305,7 +305,7 @@ def render_plan(atlas: dict[str, Any]) -> str:
         "",
         "- **Dependencies first:** a capability is **ready** once everything it builds on is implemented.",
         "- **Then priority:** √evidence × momentum, where momentum is the capability's share of papers in 2025–27 "
-        "against 2019–22.",
+        + "against 2019–22.",
         f"- **Ready now:** {ready} capabilities; `make next` prints the same list, with the techniques each still lacks.",
         "",
         *table(["#", "Capability", "Layer", "Status", "Builds on", "Evidence", "Momentum", "Priority"], rows, "rllllrrr"),

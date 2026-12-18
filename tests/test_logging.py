@@ -32,8 +32,12 @@ def test_step_logs_start_and_finish_with_the_counts(stream):
 
 def test_a_failure_is_logged_once_with_its_fix_and_enclosing_steps_only_note_it(stream):
     log = logging.getLogger("knowledge_graphs.test")
-    with pytest.raises(ModelNotAvailable), step(log, "run"), step(log, "load model"):
-        raise ModelNotAvailable("x/y is not cached. Fix: `hf download x/y`")
+
+    def load_a_model_that_is_not_cached():
+        with step(log, "run"), step(log, "load model"):
+            raise ModelNotAvailable("x/y is not cached. Fix: `hf download x/y`")
+
+    pytest.raises(ModelNotAvailable, load_a_model_that_is_not_cached)
     text = stream.getvalue()
     assert text.count("fix: `hf download x/y`") == 1
     assert "load model failed: ModelNotAvailable: x/y is not cached." in text
@@ -73,14 +77,18 @@ def test_a_wrapper_of_logged_failures_is_not_logged_again(stream):
     from knowledge_graphs.runtime.model_contracts import MandatoryProviderError
 
     log = logging.getLogger("knowledge_graphs.test")
-    with pytest.raises(MandatoryProviderError), step(log, "extract claims"):
-        failures = {}
-        try:
-            with step(log, "claims from llm"):
-                raise RuntimeError("model 'x' not found")
-        except RuntimeError as exc:
-            failures["llm"] = exc
-        raise MandatoryProviderError("claim extraction", failures)
+
+    def extract_claims_after_the_llm_fails():
+        with step(log, "extract claims"):
+            failures = {}
+            try:
+                with step(log, "claims from llm"):
+                    raise RuntimeError("model 'x' not found")
+            except RuntimeError as exc:
+                failures["llm"] = exc
+            raise MandatoryProviderError("claim extraction", failures)
+
+    pytest.raises(MandatoryProviderError, extract_claims_after_the_llm_fails)
     text = stream.getvalue()
     assert text.count("model 'x' not found") == 1
     assert "extract claims stopped (cause logged above)" in text

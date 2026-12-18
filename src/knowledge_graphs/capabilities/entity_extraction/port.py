@@ -16,4 +16,3 @@ class EntityExtractor(Protocol):
 
     def extract(self, source: SourceRecord) -> ConstructionBatch:
         """Return extracted entity candidates in a construction batch."""
-        ...

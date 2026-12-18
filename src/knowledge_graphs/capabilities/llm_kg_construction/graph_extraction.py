@@ -38,7 +38,8 @@ from knowledge_graphs.llm import LLM, OutputError
 class MentionExtractor(Protocol):
     """Any entity extractor: ``extract(source)`` returns a batch whose entities name their mentions."""
 
-    def extract(self, source: SourceRecord) -> ConstructionBatch: ...
+    def extract(self, source: SourceRecord) -> ConstructionBatch:
+        """Return the entities in ``source``, each naming its mentions."""
 
 
 class LLMGraphExtractionConfig(LLMRelationTypingSettings):

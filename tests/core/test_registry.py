@@ -8,13 +8,16 @@ def spec(technique, factory, name, capability="kg_embedding", role="enricher"):
     return VariantSpec(capability, technique, name, "native", factory, module="tests", role=role)
 
 
-class TransE: ...
+class TransE:
+    """A stand-in variant class."""
 
 
-class DistMult: ...
+class DistMult:
+    """A stand-in variant class."""
 
 
-class RotatE: ...
+class RotatE:
+    """A stand-in variant class."""
 
 
 def test_a_name_is_registered_once():
@@ -78,7 +81,8 @@ def test_variant_decorator_registers_once(monkeypatch):
     monkeypatch.setattr(registry_module, "REGISTRY", fresh)
 
     @registry_module.variant("kg_embedding", "translational", role="enricher", kind="embedding", sources=["s123"])
-    class TransEModel: ...
+    class TransEModel:
+        """A stand-in variant class."""
 
     (registered,) = fresh.variants("kg_embedding")
     assert registered.factory is TransEModel and registered.sources == ("s123",)

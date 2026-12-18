@@ -77,7 +77,7 @@ class BatchRetryPolicy:
         self.config = config or RetryPolicyConfig()
 
     def run(self, operation: Callable[[], T], *, operation_name: str) -> RetryOutcome[T]:
-        last_error: BaseException | None = None
+        last_error: Exception | None = None
         for attempt in range(1, self.config.max_attempts + 1):
             try:
                 return RetryOutcome(
@@ -85,7 +85,7 @@ class BatchRetryPolicy:
                     attempts=attempt,
                     retry_count=attempt - 1,
                 )
-            except BaseException as exc:
+            except Exception as exc:
                 last_error = exc
                 if attempt >= self.config.max_attempts or not self.should_retry(exc):
                     raise RetryExhaustedError(operation_name, attempt, exc) from exc

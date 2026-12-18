@@ -29,7 +29,8 @@ class MetricSuite(Protocol):
     """A family of related metrics computed together from one pass over the data."""
 
     @property
-    def metric_names(self) -> tuple[str, ...]: ...
+    def metric_names(self) -> tuple[str, ...]:
+        """The names of the metrics ``compute`` returns."""
 
     def compute(self, predictions: Any, gold: Any) -> dict[str, MetricValue]:
         """Return one :class:`MetricValue` per name in :attr:`metric_names`.
@@ -37,7 +38,6 @@ class MetricSuite(Protocol):
         Raises ``ValueError`` on empty or inconsistent inputs rather than
         returning a number that looks valid.
         """
-        ...
 
 
 @runtime_checkable
@@ -48,4 +48,3 @@ class ConstructionEvaluator(Protocol):
 
     def evaluate(self, predicted: ConstructionBatch, expected: ConstructionBatch | None = None) -> dict[str, float]:
         """Return evaluation metrics."""
-        ...

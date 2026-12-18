@@ -17,7 +17,6 @@ class SourceLoader(Protocol):
 
     def load(self, path: str | Path) -> list[SourceRecord]:
         """Load source records from a path."""
-        ...
 
 
 @runtime_checkable
@@ -28,4 +27,3 @@ class SourcePreprocessor(Protocol):
 
     def preprocess(self, source: SourceRecord) -> list[SourceRecord]:
         """Return preprocessed records."""
-        ...

@@ -33,7 +33,7 @@ Run them before you push; CI runs the same commands, and a pull request is merge
 |---|---|---|
 | `make quality` | ruff (style, bugs and the `S` security rules), mypy, dead code, duplicated code, example configs, the docs and the notebooks | about 1 min |
 | `make test` | the fast tests, with small stand-ins for models, including the repository hygiene tests | about 30 s |
-| `make security` | pip-audit on the installed packages and zizmor on the workflows | about 30 s |
+| `make security` | pip-audit on the locked packages and zizmor on the workflows | about 30 s |
 | `make test-real` | the real tier, when a model, provider, store or the construction workflow changed | about 20 s |
 | `make docs` | rewrites the generated pages and the atlas's copy; commit what it changes | seconds |
 
@@ -43,7 +43,7 @@ Run them before you push; CI runs the same commands, and a pull request is merge
 
 - **🧩 One technique, one place:** a technique is one variant behind its capability's port, tested against the capability's shared contract; never a second copy of something that exists.
 - **📚 Docs with the code:** a change that alters behaviour updates the page that describes it, in the same pull request; each topic is written once, in Markdown, and `make docs` copies it to the atlas.
-- **📦 Dependencies:** add a library only when a technique needs it, with a version range, in `pyproject.toml`; say why in the pull request.
+- **📦 Dependencies:** add a library only when a technique needs it, with a version range, in `pyproject.toml`; say why in the pull request. Then run `make lock` (it needs [uv](https://docs.astral.sh/uv/)) and commit the rewritten `requirements/*.txt`: CI installs only the versions and hashes they pin.
 - **🔐 Nothing private:** never commit secrets, `.env` files, notebook outputs, local paths, personal data, downloaded datasets or model files.
 - **✍️ Commits:** one logical change per commit, with a subject line that says what changed in the imperative ("Add …", "Fix …").
 

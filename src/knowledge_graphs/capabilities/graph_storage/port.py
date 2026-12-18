@@ -15,11 +15,9 @@ class GraphWriter(Protocol):
 
     def export_property_graph(self, graph: PropertyGraph) -> object:
         """Export a property graph."""
-        ...
 
     def export_rdf_graph(self, graph: RDFGraph) -> object:
         """Export an RDF graph."""
-        ...
 
 
 @runtime_checkable
@@ -30,8 +28,6 @@ class GraphStore(Protocol):
 
     def write_property_graph(self, graph: PropertyGraph) -> None:
         """Write a property graph."""
-        ...
 
     def write_rdf_graph(self, graph: RDFGraph) -> None:
         """Write an RDF graph."""
-        ...

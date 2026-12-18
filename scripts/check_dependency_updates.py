@@ -1,13 +1,15 @@
 """List the dependency updates that need a person, for the weekly issue that replaces a bot's pull requests.
 
 No bot opens branches or pull requests in this repository: the weekly *Dependency updates*
-workflow runs this script and keeps one issue listing what to update by hand. Two kinds of
-update need a person:
+workflow runs this script and keeps one issue listing what to update by hand. CI installs only
+the versions ``requirements/ci.txt`` pins by hash (``make lock`` writes it from ``pyproject.toml``),
+so three kinds of update need a person:
 
-- **a Python package whose newest release is outside the range ``pyproject.toml`` allows.**
-  CI installs the newest release inside each range on every run, so a release inside the
-  range needs nothing; one outside it (a new major version, or past a cap such as
-  ``torch<2.16``) needs the range changed and the tests run;
+- **a Python package whose newest release is outside the range ``pyproject.toml`` allows**
+  (a new major version, or past a cap such as ``torch<2.16``): the range has to change, then
+  ``make lock`` and the tests;
+- **a Python package whose newest release is inside its range but newer than the lock**:
+  ``make lock`` moves the lock to it, then the tests;
 - **a GitHub Action with a newer release than the commit it is pinned to.** Every action is
   pinned to a full commit, with its version in a comment (``uses: owner/repo@<sha> # v1.2.3``),
   and the report gives the newer release's commit to pin instead.
@@ -31,7 +33,7 @@ import tomllib
 import urllib.error
 import urllib.request
 from collections.abc import Callable, Iterable
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any
 
@@ -41,6 +43,7 @@ from packaging.version import InvalidVersion, Version
 
 ROOT = Path(__file__).resolve().parents[1]
 PYPROJECT = ROOT / "pyproject.toml"
+LOCK = ROOT / "requirements" / "ci.txt"
 WORKFLOWS = ROOT / ".github" / "workflows"
 TIMEOUT = 20
 _USES = re.compile(
@@ -48,6 +51,7 @@ _USES = re.compile(
     re.M,
 )
 _RELEASE_TAG = re.compile(r"^v?\d+\.\d+\.\d+$")
+_LOCKED = re.compile(r"^(?P<name>[A-Za-z0-9][A-Za-z0-9._-]*)==(?P<version>[^\s;\\]+)", re.M)
 
 
 @dataclass(frozen=True)
@@ -55,7 +59,7 @@ class Update:
     """One dependency a person has to update."""
 
     name: str
-    current: str  # the range pyproject.toml allows, or the version an action is pinned to
+    current: str  # the range pyproject.toml allows, the version the lock pins, or the one an action is pinned to
     newest: str
     where: str  # the dependency group, or the workflows that pin the action
     pin: str = ""  # an action's newest release, as the line to pin it with
@@ -63,9 +67,10 @@ class Update:
 
 @dataclass(frozen=True)
 class Report:
-    packages: list[Update]
+    packages: list[Update]  # newest release outside the range
     actions: list[Update]
     unchecked: list[str]
+    locked: list[Update] = field(default_factory=list)  # newest release inside the range, newer than the lock
 
 
 # ---------------------------------------------------------------- what the repository asks for
@@ -77,6 +82,15 @@ def requirements(pyproject: dict[str, Any]) -> list[tuple[Requirement, str]]:
     found = [(Requirement(entry), "dependencies") for entry in pyproject["project"].get("dependencies", [])]
     for group, entries in pyproject.get("dependency-groups", {}).items():
         found += [(Requirement(entry), group) for entry in entries if isinstance(entry, str)]
+    return found
+
+
+def locked_versions(lock: str) -> dict[str, list[str]]:
+    """Every version ``requirements/ci.txt`` pins for a package (one per Python version where they differ)."""
+
+    found: dict[str, list[str]] = {}
+    for match in _LOCKED.finditer(lock):
+        found.setdefault(canonicalize_name(match["name"]), []).append(match["version"])
     return found
 
 
@@ -102,23 +116,34 @@ def _version(text: str) -> Version | None:
         return None
 
 
-def package_updates(pyproject: dict[str, Any], newest_release: Callable[[str], str | None],
-                    unchecked: list[str]) -> list[Update]:
-    """The packages whose newest release on PyPI is outside the range ``pyproject.toml`` allows."""
+def _behind(locked: list[str], newest: str) -> bool:
+    """Whether every locked version is older than ``newest`` (a package missing from the lock is behind too)."""
 
-    updates: list[Update] = []
+    newest_version = _version(newest)
+    versions = [_version(version) for version in locked]
+    return newest_version is not None and all(v is not None and v < newest_version for v in versions)
+
+
+def package_updates(pyproject: dict[str, Any], locked: dict[str, list[str]], newest_release: Callable[[str], str | None],
+                    unchecked: list[str]) -> tuple[list[Update], list[Update]]:
+    """The packages whose newest release on PyPI is outside their range, and those the lock is behind on."""
+
+    outside: list[Update] = []
+    behind: list[Update] = []
     seen: set[str] = set()
     for requirement, group in requirements(pyproject):
         name = canonicalize_name(requirement.name)
-        if name in seen or not requirement.specifier:
+        if name in seen:
             continue
         seen.add(name)
         newest = newest_release(requirement.name)
         if newest is None:
             unchecked.append(requirement.name)
-        elif not requirement.specifier.contains(newest, prereleases=True):
-            updates.append(Update(requirement.name, str(requirement.specifier), newest, group))
-    return updates
+        elif requirement.specifier and not requirement.specifier.contains(newest, prereleases=True):
+            outside.append(Update(requirement.name, str(requirement.specifier), newest, group))
+        elif _behind(locked.get(name, []), newest):
+            behind.append(Update(requirement.name, ", ".join(locked.get(name, [])) or "not locked", newest, group))
+    return outside, behind
 
 
 def action_updates(pins: dict[tuple[str, str], list[str]], newest_release: Callable[[str], tuple[str, str] | None],
@@ -178,32 +203,38 @@ def github_newest(repo: str) -> tuple[str, str] | None:
 # ---------------------------------------------------------------- the report
 
 
-def check(pyproject: Path = PYPROJECT, workflows: Path = WORKFLOWS, *,
+def check(pyproject: Path = PYPROJECT, workflows: Path = WORKFLOWS, lock: Path = LOCK, *,
           newest_package: Callable[[str], str | None] = pypi_newest,
           newest_action: Callable[[str], tuple[str, str] | None] = github_newest) -> Report:
     unchecked: list[str] = []
     data = tomllib.loads(pyproject.read_text(encoding="utf-8"))
-    packages = package_updates(data, newest_package, unchecked)
+    locked = locked_versions(lock.read_text(encoding="utf-8")) if lock.exists() else {}
+    packages, behind = package_updates(data, locked, newest_package, unchecked)
     actions = action_updates(pinned_actions(workflows.glob("*.yml")), newest_action, unchecked)
-    return Report(packages, actions, unchecked)
+    return Report(packages, actions, unchecked, behind)
 
 
 def render(report: Report) -> str:
     """The issue's body as Markdown, or ``""`` when nothing needs a person."""
 
-    if not report.packages and not report.actions:
+    if not report.packages and not report.locked and not report.actions:
         return ""
     lines = [
-        "These dependencies have a newer release than the repository allows. Update them by hand, run "
+        "These dependencies have a newer release than the repository installs. Update them by hand, run "
         "`make quality test security`, and commit; the weekly *Dependency updates* workflow rewrites this list, and "
         "closes it once nothing is left. `make updates` runs the same check on your machine.",
     ]
     if report.packages:
-        lines += ["", "## 🐍 Python packages", "",
-                  "CI already installs the newest release inside each range; these are outside it, so the range in "
-                  "`pyproject.toml` has to change.", "",
+        lines += ["", "## 🐍 Python packages outside their range", "",
+                  "Change the range in `pyproject.toml`, then run `make lock`.", "",
                   "| Package | Allowed now | Newest | Group |", "|---|---|---|---|",
                   *(f"| `{u.name}` | `{u.current}` | **{u.newest}** | {u.where} |" for u in report.packages)]
+    if report.locked:
+        lines += ["", "## 🔒 Python packages behind the lock", "",
+                  "Inside the allowed range, but newer than the version `requirements/ci.txt` pins, which is all CI "
+                  + "installs. `make lock` moves the lock to them, and to the newest of what they depend on.", "",
+                  "| Package | Locked | Newest | Group |", "|---|---|---|---|",
+                  *(f"| `{u.name}` | {u.current} | **{u.newest}** | {u.where} |" for u in report.locked)]
     if report.actions:
         lines += ["", "## ⚙️ GitHub Actions", "",
                   "Pin the newer release by its commit, as every action here is pinned.", "",
@@ -224,8 +255,9 @@ def main(argv: list[str] | None = None) -> int:
         args.output.write_text(body, encoding="utf-8")
     elif body:
         print(body, end="")
-    total = len(report.packages) + len(report.actions)
-    print(f"dependency-updates: {total} to make ({len(report.packages)} packages, {len(report.actions)} actions)"
+    total = len(report.packages) + len(report.locked) + len(report.actions)
+    print(f"dependency-updates: {total} to make ({len(report.packages)} outside their range, "
+          f"{len(report.locked)} behind the lock, {len(report.actions)} actions)"
           + (f"; {len(report.unchecked)} could not be checked" if report.unchecked else ""), file=sys.stderr)
     return 0
 
