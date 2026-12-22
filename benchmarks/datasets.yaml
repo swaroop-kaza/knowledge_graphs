@@ -1,5 +1,5 @@
 # Every dataset a benchmark may read. The files stay local (data/external/ is ignored by git);
-# this card pins their bytes, so a run refuses files that differ from what was recorded here.
+# a card pins their bytes, so a run refuses files that differ from what was recorded here.
 # A card never changes in place: new data, a new split or a new reader is a new version.
 # The reader and the split rule are explained in src/knowledge_graphs/capabilities/benchmark_datasets/.
 datasets:
@@ -24,3 +24,136 @@ datasets:
       draws its own development and test splits from it, so a technique trained on WikiANN would be
       scored on data it has seen. Text is the tokens joined by single spaces, so punctuation is
       spaced ("( St. Lawrence River )"); gold spans are character offsets into that text.
+      Seven test texts are also in the development split and nine more repeat inside the test split;
+      version 2 removes them. This version stays so that the runs which used it can be checked.
+
+  - id: wikiann_en
+    version: "2"
+    name: WikiANN English named entities (PER, ORG, LOC), no repeated texts
+    source_url: https://huggingface.co/datasets/unimelb-nlp/wikiann/resolve/main/en/train-00000-of-00001.parquet
+    licence: not stated by the source; check the dataset page before redistributing. The file is only read locally
+    reader: wikiann_parquet
+    files:
+      rows:
+        path: data/external/experiment_datasets/wikiann/wikiann_en_train.parquet
+        sha256: ea0f7f3ca6e740b2a74159204debd74696447de0d55cb3f4134167cbb75922fd
+        bytes: 1495103
+    split:
+      seed: 20261217
+      dev: 500
+      test: 2000
+      distinct: true
+    fetch: python scripts/download_experiment_datasets.py
+    notes: >-
+      Version 1 with the same shuffle, skipping any text an earlier item already had: the development
+      split is identical, and 16 test items are replaced by the next ones. New specs use this version.
+
+  - id: loghub_hdfs
+    version: "1"
+    name: Loghub HDFS, 2,000 log lines with their published parse
+    source_url: https://github.com/logpai/loghub/tree/master/HDFS
+    licence: free for research and academic work, as the Loghub README states; cite it. Only read locally
+    reader: loghub
+    files:
+      raw:
+        path: data/external/experiment_datasets/loghub/HDFS_2k.log
+        sha256: 7c967000980c086ed55fa6544ba4f05fe66d44622795e890c68caf8bbb635035
+        bytes: 287848
+      structured:
+        path: data/external/experiment_datasets/loghub/HDFS_2k.log_structured.csv
+        sha256: 729df59774e3dde934044028546d2a55d5e3d4370b9d12fcebbe4c087b2bf7b4
+        bytes: 414635
+    split:
+      seed: 20261222
+      dev: 400
+      test: 1600
+    fetch: python scripts/download_experiment_datasets.py
+    notes: >-
+      EventId and EventTemplate are Loghub's labels, not text of the line. The 2,000 lines have only 14
+      templates and the development split shows 11 of them, so this set cannot say how a technique does
+      on templates it has not seen.
+
+  - id: nyc_311
+    version: "1"
+    name: NYC 311 service requests, 1,000 rows
+    source_url: https://data.cityofnewyork.us/resource/erm2-nwe9.csv
+    licence: NYC Open Data terms of use; check them before redistributing. Only read locally
+    reader: csv_rows
+    files:
+      rows:
+        path: data/external/experiment_datasets/nyc_311/nyc_311_service_requests_sample.csv
+        sha256: 129110f25d162d89c92bdf23b4460133f1f7c5737fc1aea538be0669c5b51d06
+        bytes: 234140
+    split:
+      seed: 20261222
+      dev: 200
+      test: 800
+    fetch: python scripts/download_experiment_datasets.py
+    notes: >-
+      The newest 1,000 rows of a live table on the day they were fetched, so a new download differs. If
+      the file is lost, record the new one as a new version.
+
+  - id: sec_apple_facts
+    version: "1"
+    name: SEC EDGAR company facts for Apple, 131 reported facts of 7 concepts
+    source_url: https://data.sec.gov/api/xbrl/companyfacts/CIK0000320193.json
+    licence: United States government data; see the SEC's site policies. Only read locally
+    reader: sec_companyfacts
+    files:
+      facts:
+        path: data/external/experiment_datasets/sec/apple_companyfacts_sample.json
+        sha256: c963dc6606bf09085fd4dae55f8c0d96e83e3d172f5df45461fdd2f372ad6868
+        bytes: 42942
+    split:
+      seed: 20261222
+      dev: 31
+      test: 100
+    fetch: python scripts/download_experiment_datasets.py
+    notes: >-
+      At most 20 facts per concept and unit, sampled from a file the SEC updates with every filing, so a
+      new download differs. If the file is lost, record the new one as a new version.
+
+  - id: pubmed_articles
+    version: "1"
+    name: PubMed 2026 baseline, the first 50 articles
+    source_url: https://ftp.ncbi.nlm.nih.gov/pubmed/baseline/pubmed26n0001.xml.gz
+    licence: NLM terms for PubMed data; publishers may hold copyright in abstracts. Only read locally
+    reader: pubmed_articles
+    files:
+      articles:
+        path: data/external/experiment_datasets/pubmed/pubmed26n0001_sample.xml
+        sha256: 0503ad0c9a582a4764a4f182db8248a1bded8f90e0bc39308c67abc33a95b7d5
+        bytes: 343247
+    split:
+      seed: 20261222
+      dev: 10
+      test: 40
+    fetch: python scripts/download_experiment_datasets.py
+    notes: >-
+      Articles from 1975, about 140 values each. Forty test articles give wide intervals, so a small
+      difference between two techniques will not show. NLM replaces the baseline every year.
+
+  - id: w3c_rdb2rdf
+    version: "1"
+    name: W3C RDB2RDF direct mapping test cases (D001 only)
+    source_url: https://dvcs.w3.org/hg/rdb2rdf-tests/file/default/D001-1table1column1row
+    licence: W3C test suite licences; see the source. Only read locally
+    reader: rdb2rdf_cases
+    files:
+      D001.sql:
+        path: data/external/experiment_datasets/w3c_rdb2rdf/D001-1table1column1row/create.sql
+        sha256: 5847572661badc27dea033e66a5714c4359a808adbfa584971cf730d659a5154
+        bytes: 100
+      D001.graph:
+        path: data/external/experiment_datasets/w3c_rdb2rdf/D001-1table1column1row/directGraph.ttl
+        sha256: 67f1d5601d4e2776578bc18c5c428db817f196724edaa1acc58f37b7f92511d2
+        bytes: 134
+    split:
+      seed: 20261222
+      dev: 0
+      test: 1
+    fetch: python scripts/download_experiment_datasets.py
+    notes: >-
+      A conformance suite: a case passes or fails, and nothing is tuned on it. One case is on disk, which
+      is a smoke test and not evidence of conformance; the whole suite needs a download. The database is
+      built from the SQL, because SQLite files made by different versions differ in their bytes.

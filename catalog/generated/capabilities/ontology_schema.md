@@ -31,8 +31,8 @@ Each technique is one variant behind this capability's port, implemented once. *
 | Technique | Sources | Implemented |
 |---|---:|---|
 | OWL ontologies | 196 | ✅ done |
-| RDFS schemas | 16 |  |
-| SKOS vocabularies & taxonomies | 112 |  |
+| RDFS schemas | 16 | ✅ done |
+| SKOS vocabularies & taxonomies | 112 | ✅ done |
 | schema.org markup | 12 |  |
 | Upper / foundational ontologies | 15 |  |
 | Ontology design patterns & modular ontologies | 14 |  |
@@ -89,7 +89,7 @@ Each technique is one variant behind this capability's port, implemented once. *
 | **Builds on** | [Graph data models](graph_data_model.md) |
 | **Used by** | [Structured & semi-structured mapping](structured_mapping.md), [Relation & triple extraction](relation_extraction.md), [Ontology learning & LLM-assisted ontology engineering](ontology_learning.md), [Ontology & schema matching](ontology_matching.md), [Validation & constraints](validation_constraints.md), [Symbolic reasoning & rules](symbolic_reasoning.md), [KG question answering & text-to-query](kgqa.md), [Semantic layer, enterprise KG & governance](semantic_layer_governance.md) |
 | **Often studied with** | [End-to-end construction pipelines](construction_pipeline.md), [Ontology learning & LLM-assisted ontology engineering](ontology_learning.md), [Semantic layer, enterprise KG & governance](semantic_layer_governance.md), [Graph data models](graph_data_model.md), [LLM-based KG construction](llm_kg_construction.md), [GraphRAG](graphrag.md) |
-| **Registered variants** | `owl` → [`knowledge_graphs.capabilities.ontology_schema.structured_ontology.structured_ontology_proposal`](../../../src/knowledge_graphs/capabilities/ontology_schema/structured_ontology.py) (native) |
+| **Registered variants** | `owl` → [`knowledge_graphs.capabilities.ontology_schema.structured_ontology.structured_ontology_proposal`](../../../src/knowledge_graphs/capabilities/ontology_schema/structured_ontology.py) (native)<br>`rdfs` → [`knowledge_graphs.capabilities.ontology_schema.rdfs.rdfs_schema_projection`](../../../src/knowledge_graphs/capabilities/ontology_schema/rdfs.py) (native)<br>`skos` → [`knowledge_graphs.capabilities.ontology_schema.skos.skos_vocabulary_projection`](../../../src/knowledge_graphs/capabilities/ontology_schema/skos.py) (native) |
 
 ## 📚 Key sources
 

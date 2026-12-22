@@ -69,12 +69,14 @@ class DryRun:
 def dry_run(spec: BenchmarkSpec, root: Path) -> DryRun:
     """Every dataset file present with its recorded digest, every technique registered, every model cached."""
 
-    card = load_cards(root).get(spec.dataset.id)
+    card = load_cards(root).get((spec.dataset.id, spec.dataset.version))
     check = DryRun(spec, card)
     if card is None:
-        check.problems.append(f"no dataset card {spec.dataset.id!r} in benchmarks/datasets.yaml")
-    elif card.version != spec.dataset.version:
-        check.problems.append(f"the spec wants {card.id} version {spec.dataset.version}; the card is {card.version}")
+        check.problems.append(
+            f"no card for dataset {spec.dataset.id!r} version {spec.dataset.version} in benchmarks/datasets.yaml"
+        )
+    elif card.task != spec.task:
+        check.problems.append(f"{card.id} holds {card.task} items ({card.reader}), not the {spec.task} items the spec needs")
     else:
         check.problems += [f"{p.path} {p.problem}. Fix: `{p.fix}`" for p in dataset_problems(card, root)]
     if spec.metric not in SPAN_STATISTICS:
@@ -105,10 +107,8 @@ def run(
             f"Fix: change the spec and raise its version before testing again"
         )
     items = list(load_split(check.card, split, root))
-    if not all(isinstance(item, SpanItem) for item in items):
-        raise RunRefused(f"the {check.card.reader} reader does not produce span items, which {spec.task} needs")
     started = time.perf_counter()
-    span_items = cast(list[SpanItem], items)
+    span_items = cast(list[SpanItem], items)  # dry_run checked that the card's task is the spec's
     outputs = {entry.name: _run_technique(entry.name, entry.config, entry.labels, span_items, predictor_factory)
                for entry in spec.techniques}
     seconds = round(time.perf_counter() - started, 3)

@@ -30,7 +30,7 @@ There are two kinds of test run:
 | Contract (`tests/capabilities/test_<capability>_contract.py`) | `make test` | the port's invariants (shapes, determinism, order independence, refusal of bad input) for every variant | stand-ins |
 | Golden and pitfall (`tests/capabilities/test_<technique>.py`) | `make test` | hand-computed outputs on tiny inputs; one regression test per pitfall the sources document | stand-ins |
 | Workflow and API (`tests/test_*.py`) | `make test` | construction, evaluation, the publication gate, logging, config loading, CLIs | stand-ins, embedded Ladybug |
-| Real (`tests/real/`) | `make test-real` | the same paths with the real models and stores: the model-backed text runtime, REBEL, the publishing workflow on Neo4j, store round trips, RDF import through n10s, semantic search, neural resolvers, `kg-llm` | real: Ollama, Hugging Face cache, Neo4j with n10s |
+| Real (`tests/real/`) | `make test-real` | the same paths with the real models and stores: the model-backed text runtime, REBEL, the publishing workflow on Neo4j, store round trips, the query contract on Neo4j, RDF import through n10s, semantic search, neural resolvers, `kg-llm` | real: Ollama, Hugging Face cache, Neo4j with n10s |
 | Notebooks (`notebooks/`) | see below | every registered technique, run end to end with real output | real |
 | Benchmarks (`benchmarks/`) | `make bench BENCH=<id>` ([benchmarks.md](benchmarks.md)) | which technique, model and representation is best, with confidence intervals | real |
 

@@ -6,11 +6,11 @@ import random
 from collections.abc import Sequence
 from dataclasses import dataclass
 from pathlib import Path
-from typing import Any, Literal
+from typing import Literal
 
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 
-from knowledge_graphs.capabilities.benchmark_datasets.readers import READERS
+from knowledge_graphs.capabilities.benchmark_datasets.readers import READERS, BenchmarkItem
 from knowledge_graphs.common.files import file_digest, load_mapping
 
 DATASET_CARDS = Path("benchmarks/datasets.yaml")
@@ -31,14 +31,17 @@ class SplitRule(BaseModel):
     """Shuffle every item with ``seed``, then take ``dev`` items for development and the next ``test`` for testing.
 
     Prompts, thresholds and settings are chosen on ``dev`` only; ``test`` is read
-    once per version of a benchmark's spec.
+    once per version of a benchmark's spec. ``distinct`` skips an item whose
+    content an earlier one already had, so the splits cannot share a text.
+    ``dev: 0`` is for a conformance suite, where there is nothing to tune.
     """
 
     model_config = ConfigDict(extra="forbid", frozen=True)
 
     seed: int
-    dev: int = Field(gt=0)
+    dev: int = Field(ge=0)
     test: int = Field(gt=0)
+    distinct: bool = False
 
 
 class DatasetCard(BaseModel):
@@ -65,16 +68,31 @@ class DatasetCard(BaseModel):
             raise ValueError(f"{self.id}: a dataset card lists at least one file")
         return self
 
+    @property
+    def task(self) -> str:
+        """What the items are for, such as ``entity_spans``; a benchmark's spec must name the same task."""
 
-def load_cards(root: Path) -> dict[str, DatasetCard]:
-    """Every card in ``benchmarks/datasets.yaml`` under ``root``, by id."""
+        return READERS[self.reader].task
+
+    @property
+    def unit(self) -> str:
+        """What one item is: the independent unit that intervals and tests resample."""
+
+        return READERS[self.reader].unit
+
+
+def load_cards(root: Path) -> dict[tuple[str, str], DatasetCard]:
+    """Every card in ``benchmarks/datasets.yaml`` under ``root``, by id and version.
+
+    An old version stays beside the new one, so a published run can still be checked.
+    """
 
     payload = load_mapping(root / DATASET_CARDS, required=True)
     cards = [DatasetCard.model_validate(entry) for entry in payload.get("datasets", [])]
-    by_id = {card.id: card for card in cards}
-    if len(by_id) != len(cards):
-        raise ValueError(f"{DATASET_CARDS}: dataset ids must be unique")
-    return by_id
+    by_version = {(card.id, card.version): card for card in cards}
+    if len(by_version) != len(cards):
+        raise ValueError(f"{DATASET_CARDS}: each dataset id and version must be unique")
+    return by_version
 
 
 @dataclass(frozen=True)
@@ -112,18 +130,44 @@ def dataset_problems(card: DatasetCard, root: Path) -> list[DatasetProblem]:
     return problems
 
 
-def load_split(card: DatasetCard, split: Split, root: Path) -> Sequence[Any]:
+def load_split(card: DatasetCard, split: Split, root: Path) -> Sequence[BenchmarkItem]:
     """The items of one split, after checking every file against the card."""
+
+    dev, test = _splits(card, root)
+    if split == "dev" and not dev:
+        raise ValueError(f"{card.id} has no development split: it is a conformance suite, so there is nothing to tune")
+    return dev if split == "dev" else test
+
+
+def split_leaks(card: DatasetCard, root: Path) -> list[str]:
+    """Ids of test items whose content the development split, or an earlier test item, already has."""
+
+    dev, test = _splits(card, root)
+    seen = {item.content for item in dev}
+    leaks = []
+    for item in test:
+        if item.content in seen:
+            leaks.append(item.item_id)
+        seen.add(item.content)
+    return leaks
+
+
+def _splits(card: DatasetCard, root: Path) -> tuple[list[BenchmarkItem], list[BenchmarkItem]]:
 
     problems = dataset_problems(card, root)
     if problems:
         raise FileNotFoundError("; ".join(str(problem) for problem in problems))
-    items = list(READERS[card.reader]({name: root / file.path for name, file in card.files.items()}))
+    items = list(READERS[card.reader].read({name: root / file.path for name, file in card.files.items()}))
     rule = card.split
+    random.Random(rule.seed).shuffle(items)  # noqa: S311 (seeded, for a reproducible sample; never a secret)
+    if rule.distinct:
+        first: dict[str, BenchmarkItem] = {}
+        for item in items:
+            first.setdefault(item.content, item)
+        items = list(first.values())
     if rule.dev + rule.test > len(items):
         raise ValueError(f"{card.id}: split needs {rule.dev + rule.test} items, the files hold {len(items)}")
-    random.Random(rule.seed).shuffle(items)  # noqa: S311 (seeded, for a reproducible sample; never a secret)
-    return items[: rule.dev] if split == "dev" else items[rule.dev : rule.dev + rule.test]
+    return items[: rule.dev], items[rule.dev : rule.dev + rule.test]
 
 
 __all__ = [
@@ -136,4 +180,5 @@ __all__ = [
     "dataset_problems",
     "load_cards",
     "load_split",
+    "split_leaks",
 ]

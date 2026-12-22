@@ -2,19 +2,24 @@
 
 from __future__ import annotations
 
+import json
 import shutil
 from pathlib import Path
 
 import pytest
+import yaml
 
 from knowledge_graphs.capabilities.benchmark_datasets import (
+    ConstructionBenchmarkLoader,
     SpanItem,
     dataset_problems,
     iob_spans,
     load_cards,
     load_split,
+    split_leaks,
 )
 from knowledge_graphs.capabilities.benchmark_datasets.cards import DATASET_CARDS, DatasetCard
+from knowledge_graphs.capabilities.benchmark_datasets.readers import READERS
 from knowledge_graphs.common.files import file_digest
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -96,7 +101,7 @@ def test_a_split_larger_than_the_dataset_is_refused(tmp_path: Path):
 
 def test_the_committed_cards_are_valid():
     cards = load_cards(ROOT)
-    assert "wikiann_en" in cards, f"{DATASET_CARDS} lists the datasets the benchmarks read"
+    assert ("wikiann_en", "1") in cards, f"{DATASET_CARDS} keeps the version the published c2_entities runs used"
 
 
 def test_wikiann_gold_spans_match_the_datasets_own_span_column():
@@ -104,7 +109,7 @@ def test_wikiann_gold_spans_match_the_datasets_own_span_column():
 
     import pandas as pd
 
-    card = load_cards(ROOT)["wikiann_en"]
+    card = load_cards(ROOT)["wikiann_en", "1"]
     path = ROOT / card.files["rows"].path
     if not path.exists():
         pytest.skip(f"{path} is not on disk; fetch it with `{card.fetch}`")
@@ -119,3 +124,118 @@ def test_wikiann_gold_spans_match_the_datasets_own_span_column():
         text = " ".join(tokens)
         spans = iob_spans(tokens, [int(tag) for tag in row.ner_tags], labels=WIKIANN_LABELS, begin=WIKIANN_BEGIN)
         assert [f"{label}: {text[start:end]}" for start, end, label in spans] == list(row.spans), row.Index
+
+
+def test_a_repeated_text_is_found_as_a_leak_and_distinct_removes_it(tmp_path: Path):
+    """The pitfall of the first WikiANN split: the same sentence in both splits."""
+
+    rows = ["Ada", "Bob", "Ada", "Cyd", "Ada", "Dee", "Bob", "Eve"]
+    (tmp_path / "rows.csv").write_text("name\n" + "\n".join(rows) + "\n", encoding="utf-8")
+    digest, size = file_digest(tmp_path / "rows.csv")
+    fields = {"id": "names", "version": "1", "name": "names", "source_url": "local", "licence": "test fixture",
+              "reader": "csv_rows", "files": {"rows": {"path": "rows.csv", "sha256": digest, "bytes": size}},
+              "fetch": "rebuild the fixture"}
+    leaky = DatasetCard.model_validate({**fields, "split": {"seed": 1, "dev": 3, "test": 5}})
+    clean = DatasetCard.model_validate({**fields, "split": {"seed": 1, "dev": 2, "test": 3, "distinct": True}})
+    assert split_leaks(leaky, tmp_path)
+    assert split_leaks(clean, tmp_path) == []
+    texts = [item.content for split in ("dev", "test") for item in load_split(clean, split, tmp_path)]
+    assert len(texts) == len(set(texts)) == 5
+
+    # Same shuffle, later repeats skipped: what stays keeps its order, so little else moves between the splits.
+    everything = DatasetCard.model_validate({**fields, "split": {"seed": 1, "dev": 0, "test": 8}})
+    shuffled = [item.content for item in load_split(everything, "test", tmp_path)]
+    assert texts == list(dict.fromkeys(shuffled))
+
+
+def test_a_conformance_suite_has_no_development_split(tmp_path: Path):
+    (tmp_path / "c.sql").write_text("CREATE TABLE t (a int);", encoding="utf-8")
+    (tmp_path / "c.ttl").write_text("# empty graph\n", encoding="utf-8")
+    files = {}
+    for key, name in (("C1.sql", "c.sql"), ("C1.graph", "c.ttl")):
+        digest, size = file_digest(tmp_path / name)
+        files[key] = {"path": name, "sha256": digest, "bytes": size}
+    card = DatasetCard.model_validate(
+        {"id": "suite", "version": "1", "name": "suite", "source_url": "local", "licence": "test fixture",
+         "reader": "rdb2rdf_cases", "files": files, "split": {"seed": 1, "dev": 0, "test": 1}, "fetch": "rebuild"})
+    assert [case.item_id for case in load_split(card, "test", tmp_path)] == ["C1"]
+    with pytest.raises(ValueError, match="nothing to tune"):
+        load_split(card, "dev", tmp_path)
+
+
+def test_the_log_reader_pairs_each_line_with_its_own_parse(tmp_path: Path):
+    header = "LineId,Date,Content,EventTemplate\n"
+    raw, structured = tmp_path / "a.log", tmp_path / "a.csv"
+    raw.write_text("0811 INFO start 1\n0811 INFO stop 1\n", encoding="utf-8")
+    structured.write_text(header + "1,0811,start 1,start <*>\n2,0811,stop 1,stop <*>\n", encoding="utf-8")
+    items = READERS["loghub"].read({"raw": raw, "structured": structured})
+    assert [(item.source, item.values["Content"]) for item in items] == [
+        ("0811 INFO start 1", "start 1"), ("0811 INFO stop 1", "stop 1")]
+    structured.write_text(header + "1,0811,stop 1,stop <*>\n2,0811,start 1,start <*>\n", encoding="utf-8")
+    with pytest.raises(ValueError, match="not of that line"):
+        READERS["loghub"].read({"raw": raw, "structured": structured})
+
+
+def test_the_csv_reader_keeps_quoting_and_leaves_empty_fields_out(tmp_path: Path):
+    (tmp_path / "rows.csv").write_text('id,note,zip\n1,"a, b",\n', encoding="utf-8")
+    (item,) = READERS["csv_rows"].read({"rows": tmp_path / "rows.csv"})
+    assert item.values == {"id": "1", "note": "a, b"}
+    assert item.source == 'id,note,zip\n1,"a, b",\n'
+
+
+def test_the_xml_reader_keeps_repeats_attributes_and_text_with_markup_inside(tmp_path: Path):
+    (tmp_path / "a.xml").write_text(
+        "<Set><PubmedArticle><MedlineCitation><PMID Version='1'>7</PMID><Au>Li</Au><Au>Oz</Au>"
+        "<T>H<sub>2</sub>O and <i>E. coli</i></T></MedlineCitation></PubmedArticle></Set>", encoding="utf-8")
+    (item,) = READERS["pubmed_articles"].read({"articles": tmp_path / "a.xml"})
+    base = "PubmedArticle/MedlineCitation[1]"
+    assert item.item_id == "pmid-7"
+    assert item.values == {f"{base}/PMID[1]/@Version": "1", f"{base}/PMID[1]": "7", f"{base}/Au[1]": "Li",
+                           f"{base}/Au[2]": "Oz", f"{base}/T[1]": "H2O and E. coli"}
+
+
+def test_the_company_facts_reader_puts_each_fact_with_its_concept_and_unit(tmp_path: Path):
+    payload = {"cik": 1, "entityName": "Acme", "facts": {"us-gaap": {"Assets": {"units": {"USD": [
+        {"end": "2025-12-31", "val": 5}, {"end": "2026-12-31", "val": 7}]}}}}}
+    (tmp_path / "f.json").write_text(json.dumps(payload), encoding="utf-8")
+    items = READERS["sec_companyfacts"].read({"facts": tmp_path / "f.json"})
+    assert [item.item_id for item in items] == ["us-gaap/Assets/USD/0000", "us-gaap/Assets/USD/0001"]
+    assert items[1].values == {"cik": "1", "entityName": "Acme", "taxonomy": "us-gaap", "concept": "Assets",
+                               "unit": "USD", "end": "2026-12-31", "val": "7"}
+
+
+# The first WikiANN card leaks, which is why version 2 exists; it stays for the runs that used it.
+KNOWN_LEAKS = {("wikiann_en", "1"): 16}
+
+
+@pytest.mark.parametrize("key", sorted(load_cards(ROOT)), ids=lambda key: "-v".join(key))
+def test_every_dataset_on_disk_matches_its_card_and_its_splits_do_not_leak(key):
+    """Checksums, split sizes and leakage, on the real files (skipped where they are not downloaded)."""
+
+    card = load_cards(ROOT)[key]
+    if not all((ROOT / file.path).exists() for file in card.files.values()):
+        pytest.skip(f"{card.id} is not on disk; fetch it with `{card.fetch}`")
+    loader = ConstructionBenchmarkLoader(ROOT)
+    assert key in loader.datasets()
+    protocol = loader.protocol(*key)
+    assert (protocol.task, protocol.unit) == (card.task, card.unit)
+    test = loader.load(*key, "test")
+    dev = loader.load(*key, "dev") if card.split.dev else []
+    assert (len(dev), len(test)) == (protocol.dev, protocol.test)
+    ids = [item.item_id for item in (*dev, *test)]
+    assert len(ids) == len(set(ids))
+    assert len(split_leaks(card, ROOT)) == KNOWN_LEAKS.get(key, 0)
+
+
+def test_an_unknown_dataset_or_version_names_the_ones_there_are():
+    with pytest.raises(KeyError, match="wikiann_en v2"):
+        ConstructionBenchmarkLoader(ROOT).protocol("wikiann_en", "3")
+
+
+def test_no_new_spec_uses_a_dataset_version_known_to_leak():
+    """Only the c2_entities spec that already ran may name it; its next version must move to version 2."""
+
+    using = {(spec["id"], spec["version"]) for path in sorted((ROOT / "benchmarks").glob("*/spec.yaml"))
+             for spec in [yaml.safe_load(path.read_text(encoding="utf-8"))]
+             if (spec["dataset"]["id"], spec["dataset"]["version"]) in KNOWN_LEAKS}
+    assert using <= {("c2_entities", "1")}

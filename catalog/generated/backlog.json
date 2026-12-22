@@ -34,7 +34,7 @@
   "practice_index": 1.28,
   "priority_score": 58.6,
   "techniques_total": 6,
-  "techniques_done": 1,
+  "techniques_done": 3,
   "in_progress": true
  },
  {
@@ -219,7 +219,7 @@
   "capability": "graph_query",
   "name": "Graph query languages",
   "layer": "store",
-  "status": "planned",
+  "status": "partial",
   "build_order": 11,
   "depends_on": [
    "graph_storage"
@@ -233,8 +233,8 @@
   "practice_index": 4.05,
   "priority_score": 33.9,
   "techniques_total": 5,
-  "techniques_done": 0,
-  "in_progress": false
+  "techniques_done": 2,
+  "in_progress": true
  },
  {
   "capability": "virtual_kg",
@@ -1067,7 +1067,7 @@
   "capability": "benchmark_datasets",
   "name": "Benchmarks & datasets",
   "layer": "evaluate",
-  "status": "planned",
+  "status": "partial",
   "build_order": 49,
   "depends_on": [
    "evaluation_metrics"
@@ -1081,8 +1081,8 @@
   "practice_index": 1.09,
   "priority_score": 38.4,
   "techniques_total": 4,
-  "techniques_done": 0,
-  "in_progress": false
+  "techniques_done": 1,
+  "in_progress": true
  },
  {
   "capability": "semantic_layer_governance",

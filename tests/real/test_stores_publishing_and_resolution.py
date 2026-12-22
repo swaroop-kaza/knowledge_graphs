@@ -39,26 +39,8 @@ from knowledge_graphs.capabilities.graph_storage.synthetic_graph import syntheti
 from knowledge_graphs.domain.evidence import span_evidence
 from knowledge_graphs.domain.graph_objects import PropertyGraph, PropertyNode, RDFGraph, RDFTriple
 from knowledge_graphs.domain.models import ConstructionBatch, EntityCandidate, SourceRecord
-from knowledge_graphs.runtime.services import ServiceSettings
 
 ROOT = Path(__file__).resolve().parents[2]
-
-
-@pytest.fixture(scope="module")
-def services() -> ServiceSettings:
-    settings = ServiceSettings.from_environment()
-    from neo4j import GraphDatabase
-
-    try:
-        with GraphDatabase.driver(
-            settings.neo4j_uri, auth=(settings.neo4j_user, settings.neo4j_password)
-        ) as driver:
-            driver.verify_connectivity()
-    except Exception as exc:  # noqa: BLE001 - any connection failure has the same fix
-        pytest.fail(
-            f"Neo4j is not reachable at {settings.neo4j_uri} ({exc}). Fix: `docker compose up -d neo4j`."
-        )
-    return settings
 
 
 @pytest.fixture(autouse=True)
@@ -123,7 +105,7 @@ def test_neo4j_and_ladybug_store_and_read_back_the_same_graph(services, tmp_path
 
     ladybug = LadybugIngestionAdapter(LadybugIngestionConfig(database_path=str(tmp_path / "graph")))
     ladybug_report = ladybug.write_property_graph(graph)
-    edges = ladybug._connection_instance().execute("MATCH ()-[e]->() RETURN count(e)").get_next()[0]
+    edges = ladybug.connection().execute("MATCH ()-[e]->() RETURN count(e)").get_next()[0]
 
     assert neo4j_report.node_count == ladybug_report.node_count == len(graph.nodes)
     assert stored == len(graph.nodes)

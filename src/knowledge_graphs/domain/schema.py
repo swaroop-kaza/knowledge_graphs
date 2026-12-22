@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+from collections import defaultdict
+from dataclasses import dataclass
 from datetime import UTC, datetime
 from typing import Literal
 
@@ -46,8 +48,25 @@ def xsd_local_name(value_type: str) -> str:
     return _XSD_LOCAL_NAMES.get(value_type, "string")
 
 
-def _xsd_datatype(value_type: JsonType) -> str:
-    return f"xsd:{xsd_local_name(value_type)}"
+@dataclass(frozen=True, slots=True)
+class VocabularyProperty:
+    """A property as a vocabulary declares it; names are local names, and no names means "not constrained"."""
+
+    name: str
+    is_object: bool
+    domains: tuple[str, ...]
+    ranges: tuple[str, ...]
+    description: str | None = None
+
+
+def _all_or_none(uses: list[list[str]]) -> tuple[str, ...]:
+    """The names of every use, each once, or none when one use leaves them open."""
+
+    return tuple(dict.fromkeys(name for use in uses for name in use)) if all(uses) else ()
+
+
+def _owl_any_of(names: list[str], kind: str) -> str:
+    return names[0] if len(names) == 1 else f"[ a {kind} ; owl:unionOf ( {' '.join(names)} ) ]"
 
 
 class PropertyDefinition(BaseModel):
@@ -178,14 +197,15 @@ class GraphSchema(BaseModel):
                 )
                 for item in node.properties
             ]
-            properties.extend(
-                PropertyShape(
-                    kg[local_name(relationship.name)],
-                    value_class=kg[local_name(relationship.target_types[0])] if relationship.target_types else None,
+            for name, targets in self._targets_from(node.name).items():
+                classes = tuple(kg[target] for target in targets)
+                properties.append(
+                    PropertyShape(
+                        kg[name],
+                        value_class=classes[0] if len(classes) == 1 else None,
+                        any_of_classes=classes if len(classes) > 1 else (),
+                    )
                 )
-                for relationship in self.relationship_types
-                if node.name in relationship.source_types
-            )
             shapes.append(
                 NodeShape(
                     kg[f"{local_name(node.name)}Shape"],
@@ -195,8 +215,45 @@ class GraphSchema(BaseModel):
             )
         return shapes_turtle(shapes, prefixes={"kg": self.namespace})
 
+    def vocabulary_properties(self) -> list[VocabularyProperty]:
+        """Every property once, with all the classes and value types it is used with.
+
+        Two node types may both have a ``name``. In RDF that is one property, and stating
+        ``rdfs:domain`` once per use would say that whatever has a name is both types.
+        """
+
+        uses: dict[tuple[str, bool], list[tuple[list[str], list[str], str | None]]] = defaultdict(list)
+        for node in self.node_types:
+            for item in node.properties:
+                uses[local_name(item.name), False].append(
+                    ([local_name(node.name)], [xsd_local_name(item.value_type)], item.description))
+        for relationship in self.relationship_types:
+            uses[local_name(relationship.name), True].append(
+                ([local_name(name) for name in relationship.source_types],
+                 [local_name(name) for name in relationship.target_types], relationship.description))
+        return [
+            VocabularyProperty(
+                name, is_object, _all_or_none([use[0] for use in entries]), _all_or_none([use[1] for use in entries]),
+                next((use[2] for use in entries if use[2]), None))
+            for (name, is_object), entries in uses.items()
+        ]
+
+    def _targets_from(self, node_type: str) -> dict[str, tuple[str, ...]]:
+        """The classes each relationship of ``node_type`` may point to; none means any."""
+
+        targets: dict[str, list[list[str]]] = defaultdict(list)
+        for relationship in self.relationship_types:
+            if node_type in relationship.source_types:
+                targets[local_name(relationship.name)].append([local_name(name) for name in relationship.target_types])
+        return {name: _all_or_none(entries) for name, entries in targets.items()}
+
     def to_owl_turtle(self) -> str:
-        """Serialize an OWL-lite/RDFS vocabulary for classes and properties."""
+        """An OWL vocabulary of the classes and properties.
+
+        A property used with several classes gets their union as its domain or range, and
+        one whose classes are unknown gets no domain or range, so that a reasoner never
+        gives a node a type the schema does not.
+        """
 
         lines = [
             "@prefix owl: <http://www.w3.org/2002/07/owl#> .",
@@ -211,27 +268,15 @@ class GraphSchema(BaseModel):
             lines.append(f"kg:{local_name(node.name)} a owl:Class .")
         if self.node_types:
             lines.append("")
-        for node in self.node_types:
-            for property_definition in node.properties:
-                lines.extend(
-                    [
-                        f"kg:{local_name(property_definition.name)} a owl:DatatypeProperty ;",
-                        f"  rdfs:domain kg:{local_name(node.name)} ;",
-                        f"  rdfs:range {_xsd_datatype(property_definition.value_type)} .",
-                        "",
-                    ]
-                )
-        for relationship in self.relationship_types:
-            domain = relationship.source_types[0] if relationship.source_types else "Thing"
-            range_type = relationship.target_types[0] if relationship.target_types else "Thing"
-            lines.extend(
-                [
-                    f"kg:{local_name(relationship.name)} a owl:ObjectProperty ;",
-                    f"  rdfs:domain kg:{local_name(domain)} ;",
-                    f"  rdfs:range kg:{local_name(range_type)} .",
-                    "",
-                ]
-            )
+        for item in self.vocabulary_properties():
+            statements = [f"kg:{item.name} a owl:{'ObjectProperty' if item.is_object else 'DatatypeProperty'}"]
+            if item.domains:
+                statements.append(f"rdfs:domain {_owl_any_of([f'kg:{name}' for name in item.domains], 'owl:Class')}")
+            if item.ranges and item.is_object:
+                statements.append(f"rdfs:range {_owl_any_of([f'kg:{name}' for name in item.ranges], 'owl:Class')}")
+            elif item.ranges:
+                statements.append(f"rdfs:range {_owl_any_of([f'xsd:{name}' for name in item.ranges], 'rdfs:Datatype')}")
+            lines.extend([" ;\n  ".join(statements) + " .", ""])
         return "\n".join(lines).rstrip() + "\n"
 
 
@@ -374,5 +419,6 @@ __all__ = [
     "SchemaDiffReport",
     "SchemaLifecycleStatus",
     "SchemaRegistry",
+    "VocabularyProperty",
     "diff_graph_schemas",
 ]

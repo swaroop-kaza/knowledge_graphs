@@ -19,10 +19,10 @@ Last brought up to date on 2026-12-17, on an Apple M4 Pro with 48 GB of memory.
 
 | Area | State |
 |---|---|
-| Techniques | 88 implementations in 24 of the 52 capabilities; [techniques.md](techniques.md) has the live list |
-| Fast tests (`make test`) | 943 pass, in about 25 seconds |
-| Real tests (`make test-real`) | 13 pass, in about 20 seconds, with Ollama, the Hugging Face cache and Neo4j |
-| Notebooks | 11, stored without outputs; together they use all 88 implementations (`make notebook-check`) |
+| Techniques | 94 implementations in 26 of the 52 capabilities; [techniques.md](techniques.md) has the live list |
+| Fast tests (`make test`) | 1,168 pass, in about 35 seconds |
+| Real tests (`make test-real`) | 22 pass, in about 30 seconds, with Ollama, the Hugging Face cache and Neo4j |
+| Notebooks | 11, stored without outputs; together they use all 94 implementations (`make notebook-check`) |
 | Benchmarks | one has run: `c2_entities`, the entity layer of C2 (see below) |
 
 ## 📏 Benchmarks

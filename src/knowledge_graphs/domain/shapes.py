@@ -27,6 +27,8 @@ class PropertyShape:
     path: URIRef
     datatype: URIRef | None = None
     value_class: URIRef | None = None
+    any_of_classes: tuple[URIRef, ...] = ()
+    """``sh:or`` over ``sh:class`` constraints: each value is an instance of one of these classes."""
     node_kind: URIRef | None = None
     node: URIRef | None = None
     in_values: tuple[Literal, ...] | None = None
@@ -123,10 +125,12 @@ class _Writer:
             if value is not None
         ]
         if shape.any_of_classes:
-            options = " ".join(f"[ sh:class {self.iri(value)} ]" for value in shape.any_of_classes)
-            statements.append(f"sh:or ( {options} )")
+            statements.append(self.any_of(shape.any_of_classes))
         statements.extend(f"sh:property {self.property_block(item)}" for item in shape.properties)
         return statements
+
+    def any_of(self, classes: tuple[URIRef, ...]) -> str:
+        return f"sh:or ( {' '.join(f'[ sh:class {self.iri(value)} ]' for value in classes)} )"
 
     def property_block(self, shape: PropertyShape) -> str:
         parts = [f"sh:path {self.iri(shape.path)}"]
@@ -138,6 +142,8 @@ class _Writer:
         ):
             if value is not None:
                 parts.append(f"sh:{name} {self.iri(value)}")
+        if shape.any_of_classes:
+            parts.append(self.any_of(shape.any_of_classes))
         if shape.in_values is not None:
             parts.append(f"sh:in ( {' '.join(self.literal(value) for value in shape.in_values)} )")
         if shape.has_value is not None:

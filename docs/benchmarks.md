@@ -102,7 +102,7 @@ make bench BENCH=c2_entities ARGS="--split test"  # the test split, once per spe
 | Part | Where it lives | What it reuses |
 |---|---|---|
 | Spec | `benchmarks/<id>/spec.yaml`: id and version, question, hypotheses, dataset (id and version), techniques (registry names, configs and how their output types map to the gold types), control, metric, unit, margin, planned comparisons, decision rule and limits. `knowledge_graphs/benchmarks/spec.py` validates it | the registry's variant names, so a spec can only name techniques that exist |
-| Datasets | `benchmarks/datasets.yaml` has one card per dataset: its files with SHA-256 and size, the split seed and sizes, and the command that fetches it. The `benchmark_datasets` capability reads a card, refuses a missing or changed file, and returns the fixed development or test split | `common/files.py` for digests, `data/external/` for storage and `scripts/download_experiment_datasets.py` for the download |
+| Datasets | `benchmarks/datasets.yaml` has one card per dataset: its files with SHA-256 and size, the split seed and sizes, and the command that fetches it. `construction_benchmark_loader` reads a card, refuses a missing or changed file, and returns the fixed development or test split | `common/files.py` for digests, `data/external/` for storage and `scripts/download_experiment_datasets.py` for the download |
 | Runner | `python -m knowledge_graphs.benchmarks run <id>` and `make bench BENCH=<id>`, with `--dry-run` and `--split dev` (the default) or `--split test` | it only orchestrates: techniques come from the registry and run through their role's own interface (`benchmarks/tasks.py`), metrics from `evaluation_metrics`, statistics from `statistics.py`, model calls from `knowledge_graphs.llm` |
 | Results | `reports/benchmarks/<id>/<date>_<split>/`: `run.json` (the run record), `items.jsonl` (every item's predictions and counts, so any statistic can be recomputed), `results.json` (estimates, intervals, comparisons and the decision), `report.md` and, for a test run, `conclusion.md`. Item text is not stored, so results never redistribute a dataset | the run logs from `runtime/logs.py` |
 
@@ -225,16 +225,17 @@ make bench BENCH=c2_entities ARGS="--split test"  # the test split, once per spe
 
 - **Nothing is downloaded without your permission.**
 - **Each request** states the file names, the source and the size, and the licence is checked at that point.
+- **A name in the last column** is a card in [`benchmarks/datasets.yaml`](../benchmarks/datasets.yaml): the files, their checksums, the fixed split and what the dataset cannot show.
 
 | Dataset | Used by | Gold it provides | On disk |
 |---|---|---|---|
-| W3C RDB2RDF test suite | C1 | an expected graph per test case | one case (D001) |
+| W3C RDB2RDF test suite | C1 | an expected graph per test case | one case (D001): `w3c_rdb2rdf` |
 | SemTab (2023 to 2025 rounds) | C1 | column types, cell links and column relations against Wikidata | no |
-| Loghub HDFS 2k | C1 | the structured CSV is the gold parse of the raw log | yes |
-| SEC companyfacts, PubMed, NYC 311 samples | C1 | round-trip checks; PubMed abstracts also get hand labels for C2 | yes |
-| Chinook | Q2, S1 | none; the questions and gold results are written by hand | yes |
-| WikiANN English | C2, M1 | person, organisation and location spans | yes |
-| Enron sample | C2, G1 | none; a sample is labelled by hand | yes |
+| Loghub HDFS 2k | C1 | the structured CSV is the gold parse of the raw log | `loghub_hdfs` |
+| SEC companyfacts, PubMed, NYC 311 samples | C1 | round-trip checks; PubMed abstracts also get hand labels for C2 | `sec_apple_facts`, `pubmed_articles`, `nyc_311` |
+| Chinook | Q2, S1 | none; the questions and gold results are written by hand | yes; its card comes with the questions |
+| WikiANN English | C2, M1 | person, organisation and location spans | `wikiann_en`, version 2 |
+| Enron sample | C2, G1 | none; a sample is labelled by hand | yes; its card comes with the labels |
 | CrossNER | C2 | entity spans in five domains | no |
 | Re-DocRED | C2 | document-level relation triples | no |
 | Text2KGBench | C2, M1 | triples and an ontology per sentence | no |
@@ -248,6 +249,8 @@ make bench BENCH=c2_entities ARGS="--split test"  # the test split, once per spe
 | FB15k-237, WN18RR, CoDEx | L1 | standard splits (PyKEEN downloads them on first use, so that also needs permission) | no |
 | Synthetic property graphs | S1 | none needed; made by `synthetic_property_graph` | generated |
 | Governance scenarios | G1 | constructed scenarios with their answers | to build |
+
+**A correction.** In version 1 of the WikiANN split, 7 of the 2,000 test sentences are also in the development split and 9 more repeat inside the test split. Version 2 has none. The published `c2_entities` run used version 1. Scored again without those 16 sentences, strict F1 is 36.74 instead of 36.66 for spaCy, 49.32 instead of 49.27 for BERT and 56.15 instead of 55.99 for GLiNER. Nothing was tuned on the development split, and the conclusion stands. Its next spec version uses version 2; a test refuses any new spec that uses version 1.
 
 ## 🔢 Build and run order
 

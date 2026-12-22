@@ -39,7 +39,7 @@ The research describes thousands of methods, but most are variations of the same
 | 8 | [Validation & constraints](capabilities/validation_constraints.md) | 🔗 Integrate & curate | 🚧 partial | Ontologies & schemas | 147 | ×1.1 | 12.7 |
 | 9 | [Graph databases & triple stores](capabilities/graph_storage.md) | 🗄️ Store & query | 🚧 partial | Graph data models | 2,454 | ↓ ×0.80 | 45.6 |
 | 10 | [End-to-end construction pipelines](capabilities/construction_pipeline.md) | 🏗️ Construct | 🚧 partial | Document & multimodal ingestion, Structured & semi-structured mapping, Relation & triple extraction, Entity resolution & deduplication, Validation & constraints, Graph databases & triple stores | 3,983 | ×0.99 | 62.9 |
-| 11 | [Graph query languages](capabilities/graph_query.md) | 🗄️ Store & query | ⏳ planned | Graph databases & triple stores | 1,039 | ×1.1 | 33.9 |
+| 11 | [Graph query languages](capabilities/graph_query.md) | 🗄️ Store & query | 🚧 partial | Graph databases & triple stores | 1,039 | ×1.1 | 33.9 |
 | 12 | [Virtual knowledge graphs (OBDA)](capabilities/virtual_kg.md) | 🏗️ Construct | 🚧 partial | Structured & semi-structured mapping, Graph query languages | 89 | ↓ ×0.58 | 7.8 |
 | 13 | [Events, causality & temporal facts from text](capabilities/event_causal_extraction.md) | 🏗️ Construct | ⏳ planned | Relation & triple extraction | 405 | ↓ ×0.81 | 18.6 |
 | 14 | [LLM-based KG construction](capabilities/llm_kg_construction.md) | 🏗️ Construct | 🚧 partial | Relation & triple extraction, Entity resolution & deduplication | 1,064 | ↑ ×9.8 | 84.8 |
@@ -77,7 +77,7 @@ The research describes thousands of methods, but most are variations of the same
 | 46 | [Anomaly, fraud & risk detection](capabilities/anomaly_detection.md) | 🧰 Apply | ⏳ planned | Graph algorithms & analytics, Graph neural networks on KGs | 770 | ↑ ×2.5 | 44.4 |
 | 47 | [Semantic & entity-centric search](capabilities/semantic_search.md) | 🧰 Apply | ⏳ planned | Entity linking, Graph algorithms & analytics | 434 | ↓ ×0.71 | 18.4 |
 | 48 | [KG-enhanced prediction & NLP](capabilities/kg_enhanced_prediction.md) | 🧰 Apply | ⏳ planned | Knowledge graph embeddings, Graph algorithms & analytics, Entity linking | 602 | ↓ ×0.80 | 22.6 |
-| 49 | [Benchmarks & datasets](capabilities/benchmark_datasets.md) | 📊 Evaluate | ⏳ planned | Evaluation metrics & methodology | 1,334 | ×1.1 | 38.4 |
+| 49 | [Benchmarks & datasets](capabilities/benchmark_datasets.md) | 📊 Evaluate | 🚧 partial | Evaluation metrics & methodology | 1,334 | ×1.1 | 38.4 |
 | 50 | [Semantic layer, enterprise KG & governance](capabilities/semantic_layer_governance.md) | 🏛️ Operate & govern | ⏳ planned | Ontologies & schemas, Structured & semi-structured mapping, Provenance, evidence & versioning | 856 | ↓ ×0.84 | 27.4 |
 | 51 | [Privacy, security & federated KGs](capabilities/privacy_federation.md) | 🏛️ Operate & govern | 🚧 partial | Graph query languages, Knowledge graph embeddings | 509 | ↑ ×1.5 | 27.3 |
 | 52 | [Human-in-the-loop curation](capabilities/human_review.md) | 🏛️ Operate & govern | 🚧 partial | Provenance, evidence & versioning | 125 | ↓ ×0.48 | 8.9 |

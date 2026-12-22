@@ -285,7 +285,7 @@ class NextStageUpgradeTests(unittest.TestCase):
                 LadybugIngestionConfig(database_path=str(Path(tmpdir) / "db"))
             )
             bulk_report = ladybug.bulk_import_property_graph(graph, Path(tmpdir) / "csv")
-            connection = ladybug._connection_instance()
+            connection = ladybug.connection()
             nodes = connection.execute("MATCH (n:KGNode) RETURN count(n)").get_next()[0]
             edges = connection.execute("MATCH ()-[e:KGEdge]->() RETURN count(e)").get_next()[0]
 

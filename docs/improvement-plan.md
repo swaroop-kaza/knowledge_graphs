@@ -8,11 +8,11 @@
 
 The plan for the next stage of the library, written on 2026-12-16 after the earlier benchmarks were removed. Every item says why (the evidence), what changes, and how we will know it is done.
 
-| Phase | Goal | State on 2026-12-17 |
+| Phase | Goal | State on 2026-12-22 |
 |---|---|---|
 | [0](#-phase-0-remove-duplicated-code) | remove the duplicated code, so every later change has one place to go | done: all 14 items, and `make quality` now fails on a new copy |
-| [1](#-phase-1-improve-what-is-implemented) | improve each implemented capability, each change judged by a benchmark | under way: the harness and the first baseline (`c2_entities`) are done |
-| [2](#️-phase-2-build-next) | build new capabilities, in the catalog's order | not started |
+| [1](#-phase-1-improve-what-is-implemented) | improve each implemented capability, each change judged by a benchmark | under way: the harness, the first baseline (`c2_entities`) and the dataset cards are done |
+| [2](#️-phase-2-build-next) | build new capabilities, in the catalog's order | under way: [the first three of ten](#phase-2-progress-2026-12-22) are built |
 
 - **Measuring:** [benchmarks.md](benchmarks.md) is the matching plan for measuring the results.
 - **Not a result:** nothing on this page is a measured conclusion about this repository.
@@ -32,7 +32,7 @@ The plan for the next stage of the library, written on 2026-12-16 after the earl
 | Your research collection (`catalog/`) | for each of the 52 capabilities: the techniques done and missing, the pitfalls the research warns about, the number of sources, the trend and the build order (`make next`) |
 | A survey of 2025–2026 work | papers, shared tasks and benchmarks for each implemented area, listed under [Sources](#-sources). Numbers a vendor reports about its own product are marked as such |
 
-Today the library has 87 implementations in 23 of the 52 capabilities, covering 45 of the 196 techniques in the taxonomy ([techniques.md](techniques.md) has the live list).
+When this plan was written, the library had 87 implementations in 23 of the 52 capabilities, covering 45 of the 196 techniques in the taxonomy ([techniques.md](techniques.md) has the live list).
 
 ## 🧹 Phase 0: remove duplicated code
 
@@ -110,14 +110,14 @@ Tests changed only where an interface moved:
 
 ## 📈 Phase 1: improve what is implemented
 
-### Phase 1 progress (2026-12-17)
+### Phase 1 progress (2026-12-22)
 
 | Step | State |
 |---|---|
 | The measurement every improvement is judged by: the paired comparison, Holm's correction and the equivalence check in `statistics.py`, dataset cards with pinned digests, and the harness behind `make bench` ([benchmarks.md](benchmarks.md#-the-harness)) | done |
 | The first baseline, `c2_entities` | done; its result is in [`reports/benchmarks/`](../reports/benchmarks/README.md) |
-| Dataset cards for the other data on disk (Loghub, the W3C case, the SEC, PubMed and NYC 311 samples) | next |
-| The C1, E1, M1 and S1 baselines | after the cards |
+| Dataset cards for the other data on disk (Loghub, the W3C case, the SEC, PubMed and NYC 311 samples) | done, with the first item of [Phase 2](#phase-2-progress-2026-12-22) |
+| The C1, E1, M1 and S1 baselines | next |
 | The improvements below, each measured against its baseline | after the baselines |
 
 How to read the tables below:
@@ -135,7 +135,7 @@ How to read the tables below:
 | Relation extraction (803 sources) | REBEL, GLiNER RelEx, OpenIE, dependency patterns, and GLiNER mentions typed by an LLM | the catalog warns that "may cause" becomes "causes" when negation and modality are dropped, and that OpenIE phrases get promoted into the schema. GLiREL only classifies relations between given mentions | (1) record negation, modality and hedging on every claim and refuse to promote hedged claims as plain facts; (2) GLiREL as a relation classifier over mentions the entity step already found; (3) cross-sentence relations, which need the coreference work below | C2 |
 | LLM-based construction (1,064 sources, trend 9.8) | `llm_graph_extractor`, built only from single-answer prompts: a `next_entity` call per sentence until NONE, then a `relation_statement` call per pair of mentions in a sentence | the catalog warns about triples with no supporting span, schema drift between chunks and duplicate entities. Extract–Define–Canonicalize (EMNLP 2024) extracts openly, then maps each relation onto the schema. Text2KGBench scores ontology conformance and three hallucination rates. Recent studies find that forcing small models to fill a JSON schema makes their answers worse, which supports the single-answer design | (1) a canonicalisation step: each extracted relation is matched against the schema's relation definitions by embedding retrieval, then confirmed with one yes/no prompt; unmatched relations are kept apart, never promoted; (2) validation in the loop: SHACL violations go back to the model once as a correction prompt; (3) count calls per sentence and cap them, because the per-sentence loop grows with sentences times entities | C2, M1 |
 | Structured mapping (226 sources) | 12 implementations: direct, semantic table, CSVW, R2RML, RML, JSONPath, dotted path, JSON-LD, logs, events, HTML metadata, and a column profiler | the catalog lists multi-source integration as missing and warns about guessing node-or-property from cardinality and inventing placeholder nodes for missing foreign keys. At SemTab 2025, every participant used an LLM for table-to-KG matching | (1) an LLM-assisted column-role variant of the profiler, asked one question per column; (2) multi-source integration: join keys across sources found by the entity-resolution step, not by name equality; (3) D3 above | C1 |
-| Virtual KG (89 sources) | OBDA rewriting | the catalog's test: the same SPARQL over the materialised and the virtual graph returns identical answers | add that equivalence test; it needs a SPARQL engine from `graph_query` (Phase 2) | C1 |
+| Virtual KG (89 sources) | OBDA rewriting | the catalog's test: the same SPARQL over the materialised and the virtual graph returns identical answers | done: `tests/test_virtual_graph_equivalence.py` runs 15 query shapes on SQLite and DuckDB. Next: join the patterns of a query, which today get one SQL statement each | C1 |
 | Incremental construction (165 sources, trend 2.0) | change detection with watermarks | the catalog warns about forgetting to retract facts derived from deleted sources. Graphiti (Zep, 2025) keeps two times per fact (when it was true, when it was recorded) and invalidates contradicted facts instead of deleting them | (1) delete propagation: retracting a source retracts every fact whose only evidence it was; (2) invalidation with a timestamp instead of deletion, shared with the provenance work below | C2, G1 |
 | Construction pipeline (3,983 sources) | the evidence-first unstructured pipeline; `unstructured_pipeline.py` is 2,398 lines | the catalog warns about domain-specific forks of the pipeline | split the module by stage (load, mention, claim, resolve, validate, build) without changing behaviour, so each stage can be swapped and measured | all |
 
@@ -189,6 +189,26 @@ The order follows three things:
 
 - **After these**, the catalog's order continues with symbolic reasoning (`owlrl` is already installed), rule mining, temporal reasoning and graph neural networks.
 - **The current order** is always what `make next` prints.
+
+### Phase 2 progress (2026-12-22)
+
+| Order | Built | Shown to work by | Left for later |
+|---|---|---|---|
+| 1 | `construction_benchmark_loader`, and cards for five more datasets: Loghub, NYC 311, SEC, PubMed and the W3C case | checksum, split-size and leakage tests on the real files | a card for Chinook, written with its Q2 questions; a card for Enron, once a sample has been labelled by hand; loaders for the datasets that need a download |
+| 2 | `rdflib_sparql_engine`, `neo4j_cypher_engine` and `ladybug_cypher_engine`, which only read and have a row and a time limit | [one contract](../tests/capabilities/test_graph_query_contract.py): the same questions get the same rows from all three, and every attempt to write, call a procedure or reach another server is refused | an embedded SPARQL store (Oxigraph), which is a new dependency |
+| 3 | `rdfs_schema_projection` and `skos_vocabulary_projection`, beside the OWL and SHACL outputs | a reasoner infers no type the data does not have; the four outputs state the same domains and ranges; a SKOS concept has the IRI of the node in the data | class hierarchies (a subclass, a broader concept), which the schema model cannot express yet |
+
+These tests also found faults in code that was already there. Each is fixed:
+
+| Fault | Effect |
+|---|---|
+| Ladybug's client reads text that looks like a list or an object as one, so `["Entity"]` was stored as `[Entity]` | labels, and properties holding a simple object, could not be read back from a graph written with `write_property_graph`. Bulk import was not affected. A graph stored that way must be written again |
+| The rewritten SQL of `obda_virtual_graph_mapper` kept rows with missing values, repeated triples and did not percent-encode IRIs | the virtual graph gave other answers than the materialised one for 6 of the first 11 query shapes tried |
+| `to_owl_turtle` wrote one `rdfs:domain` per class for a property two classes share | a reasoner typed every person with a `name` as a company too |
+| `to_owl_turtle` and `to_shacl_turtle` kept only the first target type of a relationship | valid data failed SHACL validation |
+| Version 1 of the WikiANN split has 7 test sentences that are also in the development split, and 9 that repeat inside the test split | see [the datasets](benchmarks.md#️-the-datasets) |
+
+One fault is known and open: `materialize_structured_rdf` builds a node's IRI from letters and digits only, so the values `C` and `C++` become one node. `skos_vocabulary_projection` refuses such a vocabulary. The fix would change published IRIs.
 
 ## 🙋 Decisions for you
 

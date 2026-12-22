@@ -13,6 +13,8 @@ import urllib.request
 
 import pytest
 
+from knowledge_graphs.runtime.services import ServiceSettings
+
 OLLAMA_URL = os.environ.get("OLLAMA_BASE_URL", "http://localhost:11434").rstrip("/")
 OLLAMA_MODEL = os.environ.get("KG_REAL_OLLAMA_MODEL", "qwen3:1.7b-q4_K_M")
 
@@ -43,3 +45,20 @@ def ollama_llm(ollama_model):
     from knowledge_graphs.llm import LLM
 
     return LLM("ollama", ollama_model)
+
+
+@pytest.fixture(scope="session")
+def services() -> ServiceSettings:
+    settings = ServiceSettings.from_environment()
+    from neo4j import GraphDatabase
+
+    try:
+        with GraphDatabase.driver(
+            settings.neo4j_uri, auth=(settings.neo4j_user, settings.neo4j_password)
+        ) as driver:
+            driver.verify_connectivity()
+    except Exception as exc:  # noqa: BLE001 - any connection failure has the same fix
+        pytest.fail(
+            f"Neo4j is not reachable at {settings.neo4j_uri} ({exc}). Fix: `docker compose up -d neo4j`."
+        )
+    return settings

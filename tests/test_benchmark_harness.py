@@ -166,6 +166,15 @@ def test_a_run_scores_every_item_counts_failures_and_records_everything(tiny_roo
     assert not (out / "conclusion.md").exists()
 
 
+def test_a_spec_whose_dataset_holds_another_kind_of_item_is_refused_before_anything_runs(tiny_root: Path):
+    path = tiny_root / "benchmarks" / "datasets.yaml"
+    cards = yaml.safe_load(path.read_text(encoding="utf-8"))
+    cards["datasets"][0]["reader"] = "csv_rows"
+    path.write_text(yaml.safe_dump(cards), encoding="utf-8")
+    with pytest.raises(RunRefused, match="holds record_to_graph items"):
+        run(_spec(["partial", "right"]), "dev", tiny_root, iterations=500, predictor_factory=_predictor)
+
+
 def test_the_test_split_is_used_once_per_spec_version(tiny_root: Path):
     spec = _spec(["partial", "right"])
     out = run(spec, "test", tiny_root, iterations=500, predictor_factory=_predictor)

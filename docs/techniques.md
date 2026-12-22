@@ -8,7 +8,7 @@
 
 Every technique the library implements, by the layers and capabilities of the taxonomy. `make docs` generates this page from the registry ([`scripts/build_docs.py`](../scripts/build_docs.py)), and the atlas shows the same page, so do not edit it by hand. A capability's name (the heading rows) opens its folder; in the atlas it opens the capability's page, with the research behind it. [glossary.md](glossary.md) has the words and [implementation-pattern.md](implementation-pattern.md) the rules.
 
-In total: **88 implementations** in **24 of 52 capabilities**, covering **46 of the 196 techniques** in [`catalog/taxonomy.yaml`](../catalog/taxonomy.yaml). *Kind* says how a technique works, *Reads* is the input it accepts and *Needs* the models or services it loads (`hf:` is a model in the Hugging Face cache).
+In total: **94 implementations** in **26 of 52 capabilities**, covering **51 of the 196 techniques** in [`catalog/taxonomy.yaml`](../catalog/taxonomy.yaml). *Kind* says how a technique works, *Reads* is the input it accepts and *Needs* the models or services it loads (`hf:` is a model in the Hugging Face cache).
 
 ## 📐 Model & represent
 
@@ -19,6 +19,8 @@ In total: **88 implementations** in **24 of 52 capabilities**, covering **46 of 
 | [`rdf_graph_builder`](../src/knowledge_graphs/capabilities/graph_data_model/rdf_graph.py) | RDF triples & quads | ontology | any | nothing |
 | **[Ontologies & schemas](../src/knowledge_graphs/capabilities/ontology_schema/)** | | | | |
 | [`structured_ontology_proposal`](../src/knowledge_graphs/capabilities/ontology_schema/structured_ontology.py) | OWL ontologies | deterministic | csv, sql, excel | nothing |
+| [`rdfs_schema_projection`](../src/knowledge_graphs/capabilities/ontology_schema/rdfs.py) | RDFS schemas | deterministic | any | nothing |
+| [`skos_vocabulary_projection`](../src/knowledge_graphs/capabilities/ontology_schema/skos.py) | SKOS vocabularies & taxonomies | deterministic | any | nothing |
 
 ## 🏗️ Construct
 
@@ -120,6 +122,10 @@ Not implemented yet in this layer: Entity alignment across KGs, Quality assessme
 | [`neo4j_exporter`](../src/knowledge_graphs/capabilities/graph_storage/exporters.py) | Property-graph databases (Neo4j, Memgraph, Kuzu, FalkorDB…) | deterministic | any | nothing |
 | [`neo4j_ingestion_adapter`](../src/knowledge_graphs/capabilities/graph_storage/ingestion.py) | Property-graph databases (Neo4j, Memgraph, Kuzu, FalkorDB…) | deterministic | any | `neo4j` |
 | [`rdf_exporter`](../src/knowledge_graphs/capabilities/graph_storage/exporters.py) | RDF triple stores (GraphDB, Stardog, Jena, Virtuoso…) | ontology | any | nothing |
+| **[Graph query languages](../src/knowledge_graphs/capabilities/graph_query/)** | | | | |
+| [`ladybug_cypher_engine`](../src/knowledge_graphs/capabilities/graph_query/cypher.py) | Cypher / openCypher / ISO GQL | deterministic | any | `ladybug` |
+| [`neo4j_cypher_engine`](../src/knowledge_graphs/capabilities/graph_query/cypher.py) | Cypher / openCypher / ISO GQL | deterministic | any | `neo4j` |
+| [`rdflib_sparql_engine`](../src/knowledge_graphs/capabilities/graph_query/sparql.py) | SPARQL | deterministic | any | nothing |
 | **[Graph algorithms & analytics](../src/knowledge_graphs/capabilities/graph_analytics/)** | | | | |
 | [`pagerank_enricher`](../src/knowledge_graphs/capabilities/graph_analytics/graph_ml.py) | Centrality & PageRank | ml | any | nothing |
 | [`community_detection_enricher`](../src/knowledge_graphs/capabilities/graph_analytics/graph_ml.py) | Community detection (Leiden/Louvain) | ml | any | nothing |
@@ -128,7 +134,7 @@ Not implemented yet in this layer: Entity alignment across KGs, Quality assessme
 | [`node2vec_embedder`](../src/knowledge_graphs/capabilities/graph_analytics/node2vec.py) | Graph features & node embeddings (node2vec) | ml | any | `torch` |
 | [`node_embedding_enricher`](../src/knowledge_graphs/capabilities/graph_analytics/graph_ml.py) | Graph features & node embeddings (node2vec) | deterministic | any | nothing |
 
-Not implemented yet in this layer: Graph query languages, Visualisation & exploration.
+Not implemented yet in this layer: Visualisation & exploration.
 
 ## 🧠 Reason & learn
 
@@ -155,6 +161,8 @@ Not implemented yet in this layer: KG question answering & text-to-query, LLM re
 
 | Implementation | Technique | Kind | Reads | Needs |
 |---|---|---|---|---|
+| **[Benchmarks & datasets](../src/knowledge_graphs/capabilities/benchmark_datasets/)** | | | | |
+| [`construction_benchmark_loader`](../src/knowledge_graphs/capabilities/benchmark_datasets/construction.py) | Construction / extraction benchmarks | deterministic | any | nothing |
 | **[Evaluation metrics & methodology](../src/knowledge_graphs/capabilities/evaluation_metrics/)** | | | | |
 | [`claim_evaluation_suite`](../src/knowledge_graphs/capabilities/evaluation_metrics/claim_evaluations.py) | Knowledge graph quality and construction metrics | deterministic | any | nothing |
 | [`construction_metrics_evaluator`](../src/knowledge_graphs/capabilities/evaluation_metrics/construction_metrics.py) | Knowledge graph quality and construction metrics | deterministic | any | nothing |
@@ -163,7 +171,7 @@ Not implemented yet in this layer: KG question answering & text-to-query, LLM re
 | [`intended_use_metrics_evaluator`](../src/knowledge_graphs/capabilities/evaluation_metrics/intended_use_metrics.py) | RAG / LLM-as-judge evaluation | deterministic | any | nothing |
 | [`ranking_metrics`](../src/knowledge_graphs/capabilities/evaluation_metrics/ranking.py) | Ranking metrics (MRR, Hits@k) | deterministic | any | nothing |
 
-Not implemented yet in this layer: Open & reference knowledge graphs, Benchmarks & datasets.
+Not implemented yet in this layer: Open & reference knowledge graphs.
 
 ## 🏛️ Operate & govern
 

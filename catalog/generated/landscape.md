@@ -91,7 +91,7 @@ More on the words and the techniques:
 | Capability | Sources | Momentum | Status |
 |---|---:|---:|---|
 | [Graph databases & triple stores](capabilities/graph_storage.md) | 2,454 | ↓ ×0.80 | 🚧 partial |
-| [Graph query languages](capabilities/graph_query.md) | 1,039 | ×1.1 | ⏳ planned |
+| [Graph query languages](capabilities/graph_query.md) | 1,039 | ×1.1 | 🚧 partial |
 | [Graph algorithms & analytics](capabilities/graph_analytics.md) | 273 | ×0.91 | 🚧 partial |
 | [Visualisation & exploration](capabilities/visualization_exploration.md) | 835 | ×1.1 | ⏳ planned |
 
@@ -145,7 +145,7 @@ More on the words and the techniques:
 | Capability | Sources | Momentum | Status |
 |---|---:|---:|---|
 | [Open & reference knowledge graphs](capabilities/open_knowledge_graphs.md) | 1,701 | ↓ ×0.29 | ⏳ planned |
-| [Benchmarks & datasets](capabilities/benchmark_datasets.md) | 1,334 | ×1.1 | ⏳ planned |
+| [Benchmarks & datasets](capabilities/benchmark_datasets.md) | 1,334 | ×1.1 | 🚧 partial |
 | [Evaluation metrics & methodology](capabilities/evaluation_metrics.md) | 444 | ↑ ×1.9 | 🚧 partial |
 
 ### 🏛️ 9. Operate & govern

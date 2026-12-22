@@ -55,6 +55,9 @@ ROLES: dict[str, tuple[str, str] | None] = {
     "graph_builder": None,
     "store": None,
     "retriever": None,
+    "dataset_loader": ("knowledge_graphs.capabilities.benchmark_datasets.port", "BenchmarkDatasets"),
+    "query_engine": ("knowledge_graphs.capabilities.graph_query.port", "QueryEngine"),
+    "ontology_projection": ("knowledge_graphs.capabilities.ontology_schema.port", "OntologyProjection"),
     "pipeline": None,
     "operations": None,
 }

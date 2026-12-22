@@ -6,7 +6,7 @@ import json
 import re
 import tempfile
 from collections import defaultdict
-from collections.abc import Sequence
+from collections.abc import Mapping, Sequence
 from dataclasses import dataclass
 from math import ceil
 from pathlib import Path
@@ -29,6 +29,7 @@ from knowledge_graphs.domain.graph_objects import (
     RDFGraph,
 )
 from knowledge_graphs.domain.models import JsonDict, canonical_json
+from knowledge_graphs.runtime.ladybug import exact_text_parameters
 from knowledge_graphs.runtime.neo4j import Neo4jConnection, consume
 from knowledge_graphs.runtime.services import (
     DEFAULT_NEO4J_DATABASE,
@@ -109,6 +110,16 @@ def _neo4j_properties(value: JsonDict) -> JsonDict:
             encoded.append(key)
     if encoded:
         properties[_NEO4J_JSON_PROPERTIES_KEY] = sorted(encoded)
+    return properties
+
+
+def decode_neo4j_properties(stored: Mapping[str, object]) -> JsonDict:
+    """The properties a graph object had before :func:`_neo4j_properties` encoded its nested values."""
+
+    properties = {str(key): value for key, value in stored.items()}
+    encoded = properties.pop(_NEO4J_JSON_PROPERTIES_KEY, ())
+    for key in encoded if isinstance(encoded, list | tuple) else ():
+        properties[key] = json.loads(str(properties[key]))
     return properties
 
 
@@ -582,7 +593,7 @@ class LadybugIngestionAdapter(_PropertyGraphStoreAdapter):
         node_path = directory / f"{self._node_table}.csv"
         edge_path = directory / f"{self._edge_table}.csv"
         self._write_bulk_csv(graph, node_path, edge_path)
-        connection = self._connection_instance()
+        connection = self.connection()
         statement_count = 0
         if self.config.create_schema:
             statement_count += self._ensure_schema(connection)
@@ -605,7 +616,9 @@ class LadybugIngestionAdapter(_PropertyGraphStoreAdapter):
             },
         )
 
-    def _connection_instance(self) -> Any:
+    def connection(self) -> Any:
+        """The open Ladybug connection; its database is opened on first use."""
+
         if self._connection is not None:
             return self._connection
         try:
@@ -619,7 +632,7 @@ class LadybugIngestionAdapter(_PropertyGraphStoreAdapter):
         return self._connection
 
     def _write_property_graph_once(self, graph: PropertyGraph) -> IngestionWriteReport:
-        connection = self._connection_instance()
+        connection = self.connection()
         statement_count = 0
         if self.config.create_schema:
             statement_count += self._ensure_schema(connection)
@@ -733,6 +746,7 @@ class LadybugIngestionAdapter(_PropertyGraphStoreAdapter):
     def _execute(connection: Any, query: str, parameters: JsonDict | None = None) -> Any:
         if parameters is None:
             return connection.execute(query)
+        query, parameters = exact_text_parameters(query, parameters)
         try:
             return connection.execute(query, parameters=parameters)
         except TypeError:
@@ -762,4 +776,5 @@ __all__ = [
     "LadybugIngestionConfig",
     "Neo4jIngestionAdapter",
     "Neo4jIngestionConfig",
+    "decode_neo4j_properties",
 ]

@@ -55,10 +55,15 @@ class Neo4jConnection:
             self._driver = open_driver(self.uri, self.user, self.password, missing_message=self.missing_message)
         return self._driver
 
-    def session(self) -> Any:
-        """A session on the configured database (the server default when none is configured)."""
+    def session(self, *, read_only: bool = False) -> Any:
+        """A session on the configured database (the server default when none is configured).
+
+        In a ``read_only`` session the server itself refuses every write.
+        """
 
         session_kwargs = {"database": self.database} if self.database else {}
+        if read_only:
+            session_kwargs["default_access_mode"] = "READ"
         return self.driver().session(**session_kwargs)
 
     def close(self) -> None:

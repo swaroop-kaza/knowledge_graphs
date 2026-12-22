@@ -46,6 +46,8 @@ The one owner of each shared concern:
 | Calling a language model | `knowledge_graphs.llm.LLM` | one client for every provider; prompts are YAML |
 | HTTP | `common/http.py` | no direct `urllib` or `requests` elsewhere |
 | Neo4j | `runtime/neo4j.py` | drivers, sessions and retries come from there |
+| Text sent to Ladybug | `runtime/ladybug.py` | parameters pass through `exact_text_parameters`; without it, text that holds JSON is stored changed |
+| Questions to a graph | the engines in `graph_query` | they only read, and every one answers with a `ResultSet`; a query written by a model or an agent goes through them |
 | Ids and digests | `domain/models.py` | `stable_id` and `canonical_sha256` |
 | Confidence intervals and significance tests | `evaluation_metrics/statistics.py` | no other module computes them |
 | Turning matches into clusters | `common/union_find.py` and `decisions_from_pair_scores` in `entity_resolution/common.py` | resolvers return scored pairs; clustering happens in one place |

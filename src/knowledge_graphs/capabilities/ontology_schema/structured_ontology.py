@@ -62,6 +62,22 @@ def _slug(value: str) -> str:
     return slug or content_hash(value, length=12)
 
 
+def vocabularies_by_class(ontology: OntologySchema) -> dict[str, ControlledVocabulary]:
+    """The vocabulary whose values become the instances of each reference class."""
+
+    vocabularies = {vocabulary.name: vocabulary for vocabulary in ontology.controlled_vocabularies}
+    by_class: dict[str, ControlledVocabulary] = {}
+    for predicate in ontology.predicates:
+        if predicate.kind == "object" and predicate.controlled_vocabulary in vocabularies:
+            by_class[predicate.range] = vocabularies[predicate.controlled_vocabulary]
+    # Backward-compatible inference for non-strict policies.  Product
+    # declarations carry the explicit predicate binding above.
+    for ontology_class in ontology.classes:
+        if ontology_class.name in vocabularies:
+            by_class.setdefault(ontology_class.name, vocabularies[ontology_class.name])
+    return by_class
+
+
 def generate_shacl_shapes(ontology: OntologySchema, *, namespace: str = "urn:kg:schema:") -> str:
     """Generate SHACL node/property shapes from an ontology (Astrea-style)."""
 
@@ -73,22 +89,7 @@ def generate_shacl_shapes(ontology: OntologySchema, *, namespace: str = "urn:kg:
         vocabulary.name: vocabulary
         for vocabulary in ontology.controlled_vocabularies
     }
-    concept_vocabulary_by_class: dict[str, ControlledVocabulary] = {}
-    for predicate in ontology.predicates:
-        if predicate.kind != "object" or not predicate.controlled_vocabulary:
-            continue
-        vocabulary = vocabularies.get(predicate.controlled_vocabulary)
-        if vocabulary is not None:
-            concept_vocabulary_by_class[predicate.range] = vocabulary
-    # Backward-compatible inference for non-strict policies.  Product
-    # declarations carry the explicit predicate binding above.
-    for ontology_class in ontology.classes:
-        vocabulary = vocabularies.get(ontology_class.name)
-        if vocabulary is not None:
-            concept_vocabulary_by_class.setdefault(
-                ontology_class.name,
-                vocabulary,
-            )
+    concept_vocabulary_by_class = vocabularies_by_class(ontology)
 
     shapes = []
     for ontology_class in sorted(ontology.classes, key=lambda item: item.name):
@@ -231,7 +232,9 @@ def _predicate_iri(namespace: str, name: str) -> str:
     return f"{namespace}{local_name(name)}"
 
 
-def _instance_iri(instance_namespace: str, class_name: str, value: str) -> str:
+def instance_iri(instance_namespace: str, class_name: str, value: str) -> str:
+    """The IRI of the node a value of ``class_name`` becomes, in the data and in its SKOS concept scheme."""
+
     return f"{instance_namespace}{local_name(class_name)}/{_slug(value)}"
 
 
@@ -268,7 +271,7 @@ def materialize_structured_rdf(
 
     for index, row in enumerate(records):
         identity_value = str(row.get(id_column)) if id_column and row.get(id_column) not in (None, "") else str(index)
-        record_iri = _instance_iri(instance_namespace, policy.record_type, identity_value)
+        record_iri = instance_iri(instance_namespace, policy.record_type, identity_value)
         type_node(record_iri, policy.record_type)
 
         for predicate in predicates:
@@ -289,7 +292,7 @@ def materialize_structured_rdf(
             vocabulary: ControlledVocabulary | None = None
             canonical = ""
             if is_self_reference:
-                target_iri = _instance_iri(instance_namespace, policy.record_type, str(value))
+                target_iri = instance_iri(instance_namespace, policy.record_type, str(value))
             else:
                 vocabulary_name = (
                     (column_policy.controlled_vocabulary if column_policy else None)
@@ -308,7 +311,7 @@ def materialize_structured_rdf(
                         f"not permitted by closed vocabulary {vocabulary_name!r}"
                     )
                 canonical = resolved_code
-                target_iri = _instance_iri(instance_namespace, predicate.range, canonical)
+                target_iri = instance_iri(instance_namespace, predicate.range, canonical)
             type_node(target_iri, predicate.range)
             if not is_self_reference and vocabulary is not None:
                 add(
@@ -399,6 +402,8 @@ __all__ = [
     "StructuredOntologyProposal",
     "StructuredReleaseGate",
     "generate_shacl_shapes",
+    "instance_iri",
     "materialize_structured_rdf",
     "propose_structured_ontology",
+    "vocabularies_by_class",
 ]

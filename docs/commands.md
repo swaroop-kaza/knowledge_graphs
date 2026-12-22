@@ -81,7 +81,7 @@ Each benchmark is a spec in `benchmarks/<id>/spec.yaml`; [benchmarks.md](benchma
 | Command | What it does | Time | Needs |
 |---|---|---|---|
 | `make test` | the fast tier, with small stand-ins for models | about 30 s | nothing |
-| `make test-real` | the real tier: real models, Ollama and Neo4j, no stand-ins | about 20 s | models (and REBEL), Ollama, Neo4j |
+| `make test-real` | the real tier: real models, Ollama and Neo4j, no stand-ins | about 30 s | models (and REBEL), Ollama, Neo4j |
 | `make quality` | ruff (with the bandit security rules), mypy, vulture (dead code), duplicated code (`scripts/check_duplication.py`), config examples, docs (Markdown and HTML), notebook hygiene and coverage | about 1 min | nothing |
 | `make verify` | `make check`, `make test` and `make product-smoke` | about 1 min | models, Ollama |
 | `make all-checks` | `make quality` and `make verify` | a few minutes | models, Ollama |
