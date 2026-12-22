@@ -12,6 +12,7 @@ from collections.abc import Mapping
 from dataclasses import dataclass
 from datetime import date, datetime, time
 from decimal import Decimal
+from math import isnan
 from typing import Any, Literal, Protocol, runtime_checkable
 
 QueryLanguage = Literal["sparql", "cypher"]
@@ -118,7 +119,7 @@ def _comparable(value: Any) -> tuple[Any, ...]:
     if isinstance(value, bool) or value is None:
         return (type(value).__name__, value)
     if isinstance(value, int | float):
-        return ("number", "nan" if value != value else value)
+        return ("number", "nan" if isnan(value) else value)
     if isinstance(value, Mapping):
         return ("map", frozenset((str(key), _comparable(item)) for key, item in value.items()))
     if isinstance(value, list | tuple):

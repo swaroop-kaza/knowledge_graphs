@@ -1,7 +1,10 @@
 """The repository's own safety rules (SECURITY.md): pinned actions, least-privilege workflows, the policy files."""
 
+import ast
 import re
+import sys
 import tomllib
+from importlib.metadata import packages_distributions
 from pathlib import Path
 
 import pytest
@@ -110,6 +113,22 @@ def test_the_lock_holds_every_requirement_at_a_version_its_range_allows():
         for version, _marker in versions:
             assert requirement.specifier.contains(version, prereleases=True), \
                 f"requirements/ci.txt locks {requirement.name}=={version}, outside {requirement.specifier}: run `make lock`"
+
+
+def test_every_module_imported_at_the_top_of_a_file_is_installed_in_ci():
+    """A package that is on one machine by chance passes there and stops pytest in CI, before any test runs."""
+
+    owners, locked = packages_distributions(), set(_locked("ci"))
+    own = {"knowledge_graphs", "scripts", "tests", *(path.stem for path in (ROOT / "scripts").glob("*.py"))}
+    missing = []
+    for path in sorted(path for folder in ("src", "tests", "scripts") for path in (ROOT / folder).rglob("*.py")):
+        for node in ast.parse(path.read_text(encoding="utf-8")).body:
+            names = [alias.name for alias in node.names] if isinstance(node, ast.Import) else (
+                [node.module or ""] if isinstance(node, ast.ImportFrom) and not node.level else [])
+            for module in {name.partition(".")[0] for name in names} - own - sys.stdlib_module_names:
+                if not {canonicalize_name(owner) for owner in owners.get(module, ())} & locked:
+                    missing.append(f"{path.relative_to(ROOT)}:{node.lineno} imports {module}")
+    assert not missing, "declare it in pyproject.toml and run `make lock`, or import it where it is used: " + "; ".join(missing)
 
 
 def test_make_lock_moves_the_lock_to_the_newest_allowed_versions():

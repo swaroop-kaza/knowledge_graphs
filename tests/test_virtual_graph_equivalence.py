@@ -1,5 +1,6 @@
 """The catalog's test for virtual knowledge graphs: the same query over the virtual and the
-materialised graph gives the same rows.
+materialised graph gives the same rows. DuckDB is not a dependency of this project, so its
+cases run only where it is installed; SQLite's always run.
 
 The rewritten SQL runs on the tables; the SPARQL runs on the graph ``map_source``
 builds from the same tables. The rows hold the cases where the two can part: a NULL, an
@@ -12,7 +13,6 @@ import sqlite3
 from collections.abc import Callable
 from typing import Any
 
-import duckdb
 import pytest
 
 from knowledge_graphs.capabilities.graph_query import ResultSet
@@ -65,7 +65,11 @@ QUERIES = {
 
 
 def _connect(database: str, rows: list[tuple[Any, ...]]) -> Callable[[str], list[tuple[Any, ...]]]:
-    connection: Any = sqlite3.connect(":memory:") if database == "sqlite" else duckdb.connect(":memory:")
+    connection: Any
+    if database == "sqlite":
+        connection = sqlite3.connect(":memory:")
+    else:
+        connection = pytest.importorskip("duckdb", reason="DuckDB is not installed").connect(":memory:")
     connection.execute("CREATE TABLE people (id INTEGER, name VARCHAR, team VARCHAR, age INTEGER)")
     connection.executemany("INSERT INTO people VALUES (?, ?, ?, ?)", rows)
     return lambda sql: connection.execute(sql).fetchall()

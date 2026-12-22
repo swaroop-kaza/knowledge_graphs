@@ -24,7 +24,8 @@ class BenchmarkItem(Protocol):
     """What every item offers, whatever its task: a stable id, and the content a technique reads."""
 
     @property
-    def item_id(self) -> str: ...
+    def item_id(self) -> str:
+        """The same for the same item on every run."""
 
     @property
     def content(self) -> str:
