@@ -35,7 +35,7 @@ class PIIRedactionPolicy(BaseModel):
     redact_ssn: bool = True
     redact_ip_addresses: bool = True
     redact_api_keys: bool = True
-    transformation_version: str = "pii-redaction-v1"
+    transformation_version: str = "pii-redaction-v2"
 
     def redact_text(self, text: str) -> str:
         """Redact configured sensitive patterns from text."""
@@ -46,11 +46,13 @@ class PIIRedactionPolicy(BaseModel):
         redacted = text
         if self.redact_emails:
             redacted = re.sub(
-                r"\b[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}\b",
+                r"\b[\w.%+-]+@[\w.-]+\.[^\W\d_]{2,}\b",
                 self.replacement,
                 redacted,
             )
         if self.redact_phone_numbers:
+            # With a country code any grouping is possible: +46 08-651 52 52, +351 (213) 466-111.
+            redacted = re.sub(r"(?<![\w+])\+\d(?:[-.\s()/]*\d){8,14}(?!\d)", self.replacement, redacted)
             redacted = re.sub(
                 r"(?<!\d)(?:\+?1[-.\s]?)?(?:\(?\d{3}\)?[-.\s]?)\d{3}[-.\s]?\d{4}(?!\d)",
                 self.replacement,

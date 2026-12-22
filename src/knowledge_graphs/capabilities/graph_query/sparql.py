@@ -12,7 +12,7 @@ from rdflib import BNode, Dataset, Graph, Literal
 from rdflib.plugins.sparql import prepareQuery, prepareUpdate
 from rdflib.plugins.sparql.parserutils import CompValue
 from rdflib.plugins.sparql.sparql import Query
-from rdflib.term import Identifier, Variable
+from rdflib.term import Identifier, URIRef, Variable
 
 from knowledge_graphs.capabilities.graph_query.port import (
     QueryInvalid,
@@ -104,6 +104,25 @@ class RdflibSparqlEngine:
         return prepared
 
 
+def triple_patterns(query: str, namespaces: Mapping[str, str]) -> list[tuple[str, str, str]]:
+    """Every triple a query looks for: an IRI as its text, a variable as ``?name``, a value in quotes.
+
+    A triple whose predicate is a path of several is left out.
+    """
+
+    try:
+        algebra = prepareQuery(query, initNs=dict(namespaces)).algebra
+    except Exception as exc:  # rdflib reports an unknown prefix as a bare Exception
+        raise QueryInvalid(f"not valid SPARQL: {exc}") from exc
+    triples = [triple for node in _nodes(algebra) if "triples" in node for triple in node.triples]
+    return [(_term(subject), _term(predicate), _term(value)) for subject, predicate, value in dict.fromkeys(triples)
+            if isinstance(predicate, URIRef | Variable)]
+
+
+def _term(term: Any) -> str:
+    return str(term) if isinstance(term, URIRef) else str(term.n3())
+
+
 def _is_update(query: str, namespaces: Mapping[str, str]) -> bool:
     try:
         prepareUpdate(query, initNs=namespaces)
@@ -113,7 +132,13 @@ def _is_update(query: str, namespaces: Mapping[str, str]) -> bool:
 
 
 def _until(deadline: float, rows: Iterator[Any], limits: QueryLimits) -> Iterator[Any]:
-    for row in rows:
+    while True:
+        try:
+            row = next(rows)
+        except StopIteration:
+            return
+        except Exception as exc:  # rdflib finds some mistakes, such as COUNT in a FILTER, only now, as a bare Exception
+            raise QueryInvalid(f"rdflib cannot evaluate this query: {exc}") from exc
         if time.monotonic() > deadline:
             raise QueryTimeout(f"no complete answer within {limits.timeout_seconds:g} s")
         yield row
@@ -160,7 +185,7 @@ def _is_cartesian(node: CompValue) -> bool:
 def _describe(node: Any, depth: int, lines: list[str]) -> None:
     if isinstance(node, CompValue):
         lines.append("  " * depth + node.name)
-        for triple in node.get("triples") or ():
+        for triple in node.triples if "triples" in node else ():
             lines.append("  " * (depth + 1) + " ".join(term.n3() if hasattr(term, "n3") else "(path)" for term in triple))
         for key, item in node.items():
             if key not in ("_vars", "triples", "PV"):
@@ -170,4 +195,4 @@ def _describe(node: Any, depth: int, lines: list[str]) -> None:
             _describe(item, depth, lines)
 
 
-__all__ = ["RdflibSparqlEngine"]
+__all__ = ["RdflibSparqlEngine", "triple_patterns"]

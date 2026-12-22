@@ -48,6 +48,7 @@ The one owner of each shared concern:
 | Neo4j | `runtime/neo4j.py` | drivers, sessions and retries come from there |
 | Text sent to Ladybug | `runtime/ladybug.py` | parameters pass through `exact_text_parameters`; without it, text that holds JSON is stored changed |
 | Questions to a graph | the engines in `graph_query` | they only read, and every one answers with a `ResultSet`; a query written by a model or an agent goes through them |
+| What a graph says, without the records of its making | `knowledge_view` in `graph_data_model/knowledge_view.py` | retrieval, question answering and anything shown to a model start from it, never from the built graph |
 | Ids and digests | `domain/models.py` | `stable_id` and `canonical_sha256` |
 | Confidence intervals and significance tests | `evaluation_metrics/statistics.py` | no other module computes them |
 | Turning matches into clusters | `common/union_find.py` and `decisions_from_pair_scores` in `entity_resolution/common.py` | resolvers return scored pairs; clustering happens in one place |

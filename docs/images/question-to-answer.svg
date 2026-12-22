@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 262" width="100%" role="img" aria-labelledby="title desc">
+  <title id="title">How a question becomes a query and an answer</title>
+  <desc id="desc">Six steps: read the question and find its words among the stored values; let a language model write a query; check that every name in it exists; check that every compared text is stored where the query looks for it; run it read-only within limits; answer with the rows and the query, or say why there is no answer. What a check finds wrong goes back to the model, up to three attempts.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#57606a"/>
+    </marker>
+  </defs>
+  <g font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif">
+    <rect x="0" y="0" width="960" height="262" rx="12" fill="#ffffff"/>
+    <text x="15" y="30" font-size="15" font-weight="700" fill="#1f2328">How a question becomes a query and an answer</text>
+    <rect x="15.0" y="46" width="139.0" height="154" rx="8" fill="#ffffff" stroke="#8c959f" stroke-width="1.2"/>
+    <text x="25.0" y="66" font-size="12" font-weight="700" fill="#0b5cad">1</text>
+    <text x="25.0" y="86" font-size="13" font-weight="700" fill="#1f2328">Read the</text>
+    <text x="25.0" y="103" font-size="13" font-weight="700" fill="#1f2328">question</text>
+    <text x="25.0" y="124" font-size="11" fill="#0b5cad" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">graph.values</text>
+    <text x="25.0" y="146" font-size="12" fill="#57606a">finds its words</text>
+    <text x="25.0" y="162" font-size="12" fill="#57606a">among the values</text>
+    <text x="25.0" y="178" font-size="12" fill="#57606a">the graph stores</text>
+    <line x1="155.0" y1="82" x2="171.2" y2="82" stroke="#57606a" stroke-width="1.5" marker-end="url(#arrow)"/>
+    <rect x="173.2" y="46" width="139.0" height="154" rx="8" fill="#ffffff" stroke="#8c959f" stroke-width="1.2"/>
+    <text x="183.2" y="66" font-size="12" font-weight="700" fill="#0b5cad">2</text>
+    <text x="183.2" y="86" font-size="13" font-weight="700" fill="#1f2328">Write a</text>
+    <text x="183.2" y="103" font-size="13" font-weight="700" fill="#1f2328">query</text>
+    <text x="183.2" y="124" font-size="11" fill="#0b5cad" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">text_to_query</text>
+    <text x="183.2" y="146" font-size="12" fill="#57606a">a language model,</text>
+    <text x="183.2" y="162" font-size="12" fill="#57606a">shown the graph's</text>
+    <text x="183.2" y="178" font-size="12" fill="#57606a">own names</text>
+    <line x1="313.2" y1="82" x2="329.4" y2="82" stroke="#57606a" stroke-width="1.5" marker-end="url(#arrow)"/>
+    <rect x="331.4" y="46" width="139.0" height="154" rx="8" fill="#ffffff" stroke="#8c959f" stroke-width="1.2"/>
+    <text x="341.4" y="66" font-size="12" font-weight="700" fill="#0b5cad">3</text>
+    <text x="341.4" y="86" font-size="13" font-weight="700" fill="#1f2328">Check the</text>
+    <text x="341.4" y="103" font-size="13" font-weight="700" fill="#1f2328">names</text>
+    <text x="341.4" y="124" font-size="11" fill="#0b5cad" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">schema.problems</text>
+    <text x="341.4" y="146" font-size="12" fill="#57606a">types, properties,</text>
+    <text x="341.4" y="162" font-size="12" fill="#57606a">links and their</text>
+    <text x="341.4" y="178" font-size="12" fill="#57606a">direction exist</text>
+    <line x1="471.4" y1="82" x2="487.6" y2="82" stroke="#57606a" stroke-width="1.5" marker-end="url(#arrow)"/>
+    <rect x="489.6" y="46" width="139.0" height="154" rx="8" fill="#ffffff" stroke="#8c959f" stroke-width="1.2"/>
+    <text x="499.6" y="66" font-size="12" font-weight="700" fill="#0b5cad">4</text>
+    <text x="499.6" y="86" font-size="13" font-weight="700" fill="#1f2328">Check the</text>
+    <text x="499.6" y="103" font-size="13" font-weight="700" fill="#1f2328">values</text>
+    <text x="499.6" y="124" font-size="11" fill="#0b5cad" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">unknown_values</text>
+    <text x="499.6" y="146" font-size="12" fill="#57606a">each text is</text>
+    <text x="499.6" y="162" font-size="12" fill="#57606a">stored where the</text>
+    <text x="499.6" y="178" font-size="12" fill="#57606a">query looks</text>
+    <line x1="629.6" y1="82" x2="645.8" y2="82" stroke="#57606a" stroke-width="1.5" marker-end="url(#arrow)"/>
+    <rect x="647.8" y="46" width="139.0" height="154" rx="8" fill="#ffffff" stroke="#8c959f" stroke-width="1.2"/>
+    <text x="657.8" y="66" font-size="12" font-weight="700" fill="#0b5cad">5</text>
+    <text x="657.8" y="86" font-size="13" font-weight="700" fill="#1f2328">Run it,</text>
+    <text x="657.8" y="103" font-size="13" font-weight="700" fill="#1f2328">read-only</text>
+    <text x="657.8" y="124" font-size="11" fill="#0b5cad" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">engine.execute</text>
+    <text x="657.8" y="146" font-size="12" fill="#57606a">row and time</text>
+    <text x="657.8" y="162" font-size="12" fill="#57606a">limits; writes</text>
+    <text x="657.8" y="178" font-size="12" fill="#57606a">are refused</text>
+    <line x1="787.8" y1="82" x2="804.0" y2="82" stroke="#57606a" stroke-width="1.5" marker-end="url(#arrow)"/>
+    <rect x="806.0" y="46" width="139.0" height="154" rx="8" fill="#ffffff" stroke="#8c959f" stroke-width="1.2"/>
+    <text x="816.0" y="66" font-size="12" font-weight="700" fill="#0b5cad">6</text>
+    <text x="816.0" y="86" font-size="13" font-weight="700" fill="#1f2328">Answer with</text>
+    <text x="816.0" y="103" font-size="13" font-weight="700" fill="#1f2328">its grounds</text>
+    <text x="816.0" y="124" font-size="11" fill="#0b5cad" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">Answer</text>
+    <text x="816.0" y="146" font-size="12" fill="#57606a">rows and the query</text>
+    <text x="816.0" y="162" font-size="12" fill="#57606a">behind them, or</text>
+    <text x="816.0" y="178" font-size="12" fill="#57606a">why there is none</text>
+    <path d="M717.3,201 V226 H242.7 V203" fill="none" stroke="#57606a" stroke-width="1.5" stroke-dasharray="5 4" marker-end="url(#arrow)"/>
+    <line x1="400.9" y1="201" x2="400.9" y2="226" stroke="#57606a" stroke-width="1.5" stroke-dasharray="5 4"/>
+    <line x1="559.1" y1="201" x2="559.1" y2="226" stroke="#57606a" stroke-width="1.5" stroke-dasharray="5 4"/>
+    <text x="480.0" y="246" font-size="12" fill="#57606a" text-anchor="middle">what is wrong goes back to the model, with the closest names or values: three attempts at most</text>
+  </g>
+</svg>

@@ -23,6 +23,7 @@ A knowledge graph stores facts as things and the relationships between them: "IN
 |---|---|
 | **Input** | ordinary data: spreadsheets, databases, JSON, logs, emails, PDFs and plain text |
 | **Output** | knowledge graphs in which every fact traces back to the exact place in the source it came from |
+| **Questions** | asked of a finished graph in Cypher, SPARQL or plain words; every answer shows what it rests on ([questions.md](questions.md)) |
 | **Built from** | a collection of about 50,000 research sources on how to do each step |
 | **The promise** | each published method is implemented once, tested with the same contract as the methods it competes with, and measured on real data |
 | **Runs on** | your own machine: local language models (Ollama, MLX), local machine-learning models (GLiNER, spaCy, BERT, sentence-transformers) and local graph databases (Neo4j in Docker, Ladybug inside Python) |
@@ -35,7 +36,7 @@ A knowledge graph stores facts as things and the relationships between them: "IN
 | Part | What it is | Where it lives | Start with |
 |---|---|---|---|
 | 1. Research, catalog and atlas | the research collection, sorted into a map of every job and method in knowledge-graph work, and a website that explains it | [`research/`](../research/), [`catalog/`](../catalog/), [`atlas/`](../atlas/) | `make research`, then `make atlas` |
-| 2. The library | the code that turns data into graphs, one implementation per method, plus the layer that calls language models | [`src/knowledge_graphs/`](../src/knowledge_graphs/) | [getting-started.md](getting-started.md), then [construction.md](construction.md) |
+| 2. The library | the code that turns data into graphs, one implementation per method, plus the layer that calls language models | [`src/knowledge_graphs/`](../src/knowledge_graphs/) | [getting-started.md](getting-started.md), then [construction.md](construction.md) and [questions.md](questions.md) |
 | 3. Benchmarks and reports | the measurements that say which method, model and graph shape works best, run by one harness, with a report for every run | [`benchmarks/`](../benchmarks/), [`reports/benchmarks/`](../reports/benchmarks/README.md) | [benchmarks.md](benchmarks.md) |
 
 How the parts feed each other:

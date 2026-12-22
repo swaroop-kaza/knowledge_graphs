@@ -1,0 +1,23 @@
+extends: default
+description: XML-tagged version for Claude.
+messages:
+  - role: system
+    content: |
+      You write {language} queries that answer questions about a graph. Use only the names in <graph>, spelled as listed and in the direction listed. Return what the question asks for and nothing more. Reply with one query and no explanation. If the graph has no type, property or relationship for what is asked, reply {none}.
+  - role: user
+    content: |
+      <graph>
+      {graph}
+      </graph>
+      <stored_values>
+      {stored}
+      </stored_values>
+      <examples>
+      {examples}
+      </examples>
+      <feedback>
+      {feedback}
+      </feedback>
+      <question>{question}</question>
+
+      Write the {language} query.

@@ -6,7 +6,7 @@
 
 # 🧾 Examples
 
-One script and three sample inputs. Everything here runs the real models on your machine; [getting-started.md](../docs/getting-started.md) lists what to install and pull first.
+One script, three sample inputs and a set of questions. Everything here runs the real models on your machine; [getting-started.md](../docs/getting-started.md) lists what to install and pull first.
 
 [Project overview](../README.md) · [Getting started](../docs/getting-started.md) · [Construction](../docs/construction.md) · [Generated output](../data/processed/README.md)
 
@@ -16,6 +16,7 @@ One script and three sample inputs. Everything here runs the real models on your
 | [`data_to_kg/sample.csv`](data_to_kg/sample.csv) | six people with a manager foreign key and a shared team column |
 | [`data_to_kg/sample.json`](data_to_kg/sample.json) | nested service and owner records |
 | [`data_to_kg/sample.txt`](data_to_kg/sample.txt) | four sentences about an incident, with a date, a team, an email address, a URL and a version |
+| [`question_answering/chinook.yaml`](question_answering/chinook.yaml) | 62 questions about the Chinook sample database, each with the SQL that answers it; [questions.md](../docs/questions.md#-how-well-it-works) says how they are used |
 
 ## 🚀 Quickstart
 

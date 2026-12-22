@@ -8,7 +8,7 @@
 
 A dated snapshot of where the repository stands: what runs, what has been measured, and what is known to be wrong or missing.
 
-Last brought up to date on 2026-12-17, on an Apple M4 Pro with 48 GB of memory.
+Last brought up to date on 2026-12-22, on an Apple M4 Pro with 48 GB of memory.
 
 - [At a glance](#-at-a-glance)
 - [Benchmarks](#-benchmarks)
@@ -19,10 +19,10 @@ Last brought up to date on 2026-12-17, on an Apple M4 Pro with 48 GB of memory.
 
 | Area | State |
 |---|---|
-| Techniques | 94 implementations in 26 of the 52 capabilities; [techniques.md](techniques.md) has the live list |
-| Fast tests (`make test`) | 1,168 pass, in about 35 seconds |
-| Real tests (`make test-real`) | 22 pass, in about 30 seconds, with Ollama, the Hugging Face cache and Neo4j |
-| Notebooks | 11, stored without outputs; together they use all 94 implementations (`make notebook-check`) |
+| Techniques | 103 implementations in 28 of the 52 capabilities; [techniques.md](techniques.md) has the live list |
+| Fast tests (`make test`) | 1,351 pass, in under a minute; two of them need the Wikidata copy and are skipped without it |
+| Real tests (`make test-real`) | 31 pass, in about 30 seconds, with Ollama, the Hugging Face cache and Neo4j |
+| Notebooks | 12, stored without outputs; together they use all 103 implementations (`make notebook-check`) |
 | Benchmarks | one has run: `c2_entities`, the entity layer of C2 (see below) |
 
 ## 📏 Benchmarks
@@ -50,6 +50,7 @@ Last brought up to date on 2026-12-17, on an Apple M4 Pro with 48 GB of memory.
 |---|---|---|
 | DBLP answers automated downloads with a "not a bot" check page | `download_experiment_datasets.py` records DBLP as failed and skips it | a manual download, or another source of publication metadata |
 | Small local models are weak at open-ended steps | the text sample fails the held-out check; label proposal and entity discovery are poor with `qwen3:1.7b` | a larger model under `llm:` in the config |
+| Question answering is only checked on one small database | the numbers in [questions.md](questions.md#-how-well-it-works) say nothing about other graphs, and a small model gives valid queries that answer another question | Q1 and Q2 of the benchmark plan |
 | Few benchmarks | only the entity layer of C2 is measured, so most choices between techniques have no evidence yet | run the rest of [benchmarks.md](benchmarks.md#-build-and-run-order) through `make bench` |
 | spaCy's detector maps NORP to Organization | nationalities and political groups ("American", "Democrats") become organisation mentions | map NORP to its own type, then measure the change with a new version of `c2_entities` |
 

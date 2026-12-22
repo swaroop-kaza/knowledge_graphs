@@ -28,7 +28,7 @@ Every folder, what is in it, and whether you edit it by hand or a command writes
 | [`src/knowledge_graphs/`](../src/knowledge_graphs/) | the library; see [below](#-the-library-srcknowledge_graphs) | hand |
 | [`configs/`](../configs/) | example configuration files; each is loaded by `make quality`, so none can go stale | hand |
 | [`examples/`](../examples/README.md) | three small sample inputs (CSV, JSON, text) and two scripts that run them | hand |
-| [`notebooks/`](../notebooks/README.md) | eleven notebooks that together run every implemented technique | hand, stored without outputs |
+| [`notebooks/`](../notebooks/README.md) | twelve notebooks that together run every implemented technique | hand, stored without outputs |
 | [`scripts/`](../scripts/) | checks, the dataset downloader and the docs builder; [commands.md](commands.md#-scripts) lists each | hand |
 | [`benchmarks/`](../benchmarks/) | `datasets.yaml` (one card per dataset: files with SHA-256 digests, split seed and sizes, fetch command) and one `<id>/spec.yaml` per benchmark, each written before it runs | hand |
 | [`reports/`](../reports/README.md) | benchmark results, one folder per run under `benchmarks/<id>/`, each written by `make bench` | commands |

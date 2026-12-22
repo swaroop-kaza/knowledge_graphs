@@ -1,0 +1,13 @@
+extends: default
+description: XML-tagged version for Claude.
+messages:
+  - role: system
+    content: |
+      You summarise facts from a knowledge graph. Use only the facts in <facts>, and copy names and numbers exactly as written. Write two or three plain sentences on one line: no list, no introduction.
+  - role: user
+    content: |
+      <facts>
+      {facts}
+      </facts>
+
+      What are these facts about, and what connects the things in them?

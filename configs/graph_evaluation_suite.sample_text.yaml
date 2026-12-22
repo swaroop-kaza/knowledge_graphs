@@ -1,10 +1,10 @@
 version: kg-graph-evaluation-suite-v1
 construction_profile: unstructured
 fixture_id: sample-text-publication-v3
-fixture_sha256: 400c3dc5c4ba2876c2a48ef48b64fd72c4cdd0cff406d719bb8e69ce31afca43
+fixture_sha256: 0b8b2727c2a39cfc9dbd67de86461cc77804f529476e488f5a130b3c19dd97b5
 
-# Curated occurrence gold for source_7cbdc1a5851256d53232, the immutable
-# pii-redaction-v1 child of source_4d6ae89675d00a5386ee produced from
+# Curated occurrence gold for source_85bcc5f6e77c30d29cc5, the immutable
+# pii-redaction-v2 child of source_4d6ae89675d00a5386ee produced from
 # examples/data_to_kg/sample.txt by the complete profile. Internal gold IDs are
 # fixture-local; matching uses the derived source snapshot/version, exact
 # offsets, surface/type semantics, relation direction, and semantic qualifiers.
@@ -15,16 +15,16 @@ quality:
       - candidate_id: gold-date
         entity_type: Date
         name: "2026-07-09"
-        properties: {document_version: source_7cbdc1a5851256d53232}
+        properties: {document_version: source_85bcc5f6e77c30d29cc5}
         evidence:
           - &date_evidence
             evidence_id: gold-evidence-date
-            source_id: source_7cbdc1a5851256d53232
+            source_id: source_85bcc5f6e77c30d29cc5
             source_type: text
             source_name: examples/data_to_kg/sample.txt
             location: {kind: span, start: 3, end: 13}
             text: "2026-07-09"
-            metadata: {document_version: source_7cbdc1a5851256d53232}
+            metadata: {document_version: source_85bcc5f6e77c30d29cc5}
             created_at: "2026-07-24T00:00:00Z"
         confidence: 1
         extractor_name: curator
@@ -35,15 +35,15 @@ quality:
       - candidate_id: gold-platform-team
         entity_type: Person
         name: Platform Team
-        properties: {document_version: source_7cbdc1a5851256d53232}
+        properties: {document_version: source_85bcc5f6e77c30d29cc5}
         evidence:
           - evidence_id: gold-evidence-platform-team
-            source_id: source_7cbdc1a5851256d53232
+            source_id: source_85bcc5f6e77c30d29cc5
             source_type: text
             source_name: examples/data_to_kg/sample.txt
             location: {kind: span, start: 15, end: 28}
             text: Platform Team
-            metadata: {document_version: source_7cbdc1a5851256d53232}
+            metadata: {document_version: source_85bcc5f6e77c30d29cc5}
             created_at: "2026-07-24T00:00:00Z"
         confidence: 1
         extractor_name: curator
@@ -54,15 +54,15 @@ quality:
       - candidate_id: gold-incident-first
         entity_type: Identifier
         name: INCIDENT-1042
-        properties: {document_version: source_7cbdc1a5851256d53232}
+        properties: {document_version: source_85bcc5f6e77c30d29cc5}
         evidence:
           - evidence_id: gold-evidence-incident-first
-            source_id: source_7cbdc1a5851256d53232
+            source_id: source_85bcc5f6e77c30d29cc5
             source_type: text
             source_name: examples/data_to_kg/sample.txt
             location: {kind: span, start: 38, end: 51}
             text: INCIDENT-1042
-            metadata: {document_version: source_7cbdc1a5851256d53232}
+            metadata: {document_version: source_85bcc5f6e77c30d29cc5}
             created_at: "2026-07-24T00:00:00Z"
         confidence: 1
         extractor_name: curator
@@ -73,15 +73,15 @@ quality:
       - candidate_id: gold-contact
         entity_type: Entity
         name: Contact
-        properties: {document_version: source_7cbdc1a5851256d53232}
+        properties: {document_version: source_85bcc5f6e77c30d29cc5}
         evidence:
           - evidence_id: gold-evidence-contact
-            source_id: source_7cbdc1a5851256d53232
+            source_id: source_85bcc5f6e77c30d29cc5
             source_type: text
             source_name: examples/data_to_kg/sample.txt
             location: {kind: span, start: 53, end: 60}
             text: Contact
-            metadata: {document_version: source_7cbdc1a5851256d53232}
+            metadata: {document_version: source_85bcc5f6e77c30d29cc5}
             created_at: "2026-07-24T00:00:00Z"
         confidence: 1
         extractor_name: curator
@@ -92,15 +92,15 @@ quality:
       - candidate_id: gold-redacted-contact
         entity_type: Entity
         name: REDACTED
-        properties: {document_version: source_7cbdc1a5851256d53232}
+        properties: {document_version: source_85bcc5f6e77c30d29cc5}
         evidence:
           - evidence_id: gold-evidence-redacted-contact
-            source_id: source_7cbdc1a5851256d53232
+            source_id: source_85bcc5f6e77c30d29cc5
             source_type: text
             source_name: examples/data_to_kg/sample.txt
             location: {kind: span, start: 62, end: 70}
             text: REDACTED
-            metadata: {document_version: source_7cbdc1a5851256d53232}
+            metadata: {document_version: source_85bcc5f6e77c30d29cc5}
             created_at: "2026-07-24T00:00:00Z"
         confidence: 1
         extractor_name: curator
@@ -111,15 +111,15 @@ quality:
       - candidate_id: gold-version
         entity_type: Version
         name: v2.4.1
-        properties: {document_version: source_7cbdc1a5851256d53232}
+        properties: {document_version: source_85bcc5f6e77c30d29cc5}
         evidence:
           - evidence_id: gold-evidence-version
-            source_id: source_7cbdc1a5851256d53232
+            source_id: source_85bcc5f6e77c30d29cc5
             source_type: text
             source_name: examples/data_to_kg/sample.txt
             location: {kind: span, start: 132, end: 138}
             text: v2.4.1
-            metadata: {document_version: source_7cbdc1a5851256d53232}
+            metadata: {document_version: source_85bcc5f6e77c30d29cc5}
             created_at: "2026-07-24T00:00:00Z"
         confidence: 1
         extractor_name: curator
@@ -130,15 +130,15 @@ quality:
       - candidate_id: gold-incident-second
         entity_type: Identifier
         name: INCIDENT-1042
-        properties: {document_version: source_7cbdc1a5851256d53232}
+        properties: {document_version: source_85bcc5f6e77c30d29cc5}
         evidence:
           - evidence_id: gold-evidence-incident-second
-            source_id: source_7cbdc1a5851256d53232
+            source_id: source_85bcc5f6e77c30d29cc5
             source_type: text
             source_name: examples/data_to_kg/sample.txt
             location: {kind: span, start: 140, end: 153}
             text: INCIDENT-1042
-            metadata: {document_version: source_7cbdc1a5851256d53232}
+            metadata: {document_version: source_85bcc5f6e77c30d29cc5}
             created_at: "2026-07-24T00:00:00Z"
         confidence: 1
         extractor_name: curator
@@ -149,15 +149,15 @@ quality:
       - candidate_id: gold-recommendation-api
         entity_type: Artifact
         name: Recommendation API
-        properties: {document_version: source_7cbdc1a5851256d53232}
+        properties: {document_version: source_85bcc5f6e77c30d29cc5}
         evidence:
           - evidence_id: gold-evidence-recommendation-api
-            source_id: source_7cbdc1a5851256d53232
+            source_id: source_85bcc5f6e77c30d29cc5
             source_type: text
             source_name: examples/data_to_kg/sample.txt
             location: {kind: span, start: 163, end: 181}
             text: Recommendation API
-            metadata: {document_version: source_7cbdc1a5851256d53232}
+            metadata: {document_version: source_85bcc5f6e77c30d29cc5}
             created_at: "2026-07-24T00:00:00Z"
         confidence: 1
         extractor_name: curator
@@ -181,12 +181,12 @@ quality:
           event_roles: []
         evidence:
           - evidence_id: gold-evidence-affected
-            source_id: source_7cbdc1a5851256d53232
+            source_id: source_85bcc5f6e77c30d29cc5
             source_type: text
             source_name: examples/data_to_kg/sample.txt
             location: {kind: span, start: 140, end: 183}
             text: INCIDENT-1042 affected Recommendation API.
-            metadata: {document_version: source_7cbdc1a5851256d53232}
+            metadata: {document_version: source_85bcc5f6e77c30d29cc5}
             created_at: "2026-07-24T00:00:00Z"
         confidence: 1
         extractor_name: curator
@@ -197,23 +197,23 @@ quality:
     facts: []
     metadata: {}
   coreference_clusters:
-    '["source_7cbdc1a5851256d53232","source_7cbdc1a5851256d53232",3,13,"date"]': date
-    '["source_7cbdc1a5851256d53232","source_7cbdc1a5851256d53232",15,28,"person"]': platform-team
-    '["source_7cbdc1a5851256d53232","source_7cbdc1a5851256d53232",38,51,"identifier"]': incident
-    '["source_7cbdc1a5851256d53232","source_7cbdc1a5851256d53232",53,60,"entity"]': contact
-    '["source_7cbdc1a5851256d53232","source_7cbdc1a5851256d53232",62,70,"entity"]': redacted-contact
-    '["source_7cbdc1a5851256d53232","source_7cbdc1a5851256d53232",132,138,"version"]': version
-    '["source_7cbdc1a5851256d53232","source_7cbdc1a5851256d53232",140,153,"identifier"]': incident
-    '["source_7cbdc1a5851256d53232","source_7cbdc1a5851256d53232",163,181,"artifact"]': recommendation-api
+    '["source_85bcc5f6e77c30d29cc5","source_85bcc5f6e77c30d29cc5",3,13,"date"]': date
+    '["source_85bcc5f6e77c30d29cc5","source_85bcc5f6e77c30d29cc5",15,28,"person"]': platform-team
+    '["source_85bcc5f6e77c30d29cc5","source_85bcc5f6e77c30d29cc5",38,51,"identifier"]': incident
+    '["source_85bcc5f6e77c30d29cc5","source_85bcc5f6e77c30d29cc5",53,60,"entity"]': contact
+    '["source_85bcc5f6e77c30d29cc5","source_85bcc5f6e77c30d29cc5",62,70,"entity"]': redacted-contact
+    '["source_85bcc5f6e77c30d29cc5","source_85bcc5f6e77c30d29cc5",132,138,"version"]': version
+    '["source_85bcc5f6e77c30d29cc5","source_85bcc5f6e77c30d29cc5",140,153,"identifier"]': incident
+    '["source_85bcc5f6e77c30d29cc5","source_85bcc5f6e77c30d29cc5",163,181,"artifact"]': recommendation-api
   entity_links:
-    '["source_7cbdc1a5851256d53232","source_7cbdc1a5851256d53232",3,13,"date"]': null
-    '["source_7cbdc1a5851256d53232","source_7cbdc1a5851256d53232",15,28,"person"]': null
-    '["source_7cbdc1a5851256d53232","source_7cbdc1a5851256d53232",38,51,"identifier"]': null
-    '["source_7cbdc1a5851256d53232","source_7cbdc1a5851256d53232",53,60,"entity"]': null
-    '["source_7cbdc1a5851256d53232","source_7cbdc1a5851256d53232",62,70,"entity"]': null
-    '["source_7cbdc1a5851256d53232","source_7cbdc1a5851256d53232",132,138,"version"]': null
-    '["source_7cbdc1a5851256d53232","source_7cbdc1a5851256d53232",140,153,"identifier"]': null
-    '["source_7cbdc1a5851256d53232","source_7cbdc1a5851256d53232",163,181,"artifact"]': null
+    '["source_85bcc5f6e77c30d29cc5","source_85bcc5f6e77c30d29cc5",3,13,"date"]': null
+    '["source_85bcc5f6e77c30d29cc5","source_85bcc5f6e77c30d29cc5",15,28,"person"]': null
+    '["source_85bcc5f6e77c30d29cc5","source_85bcc5f6e77c30d29cc5",38,51,"identifier"]': null
+    '["source_85bcc5f6e77c30d29cc5","source_85bcc5f6e77c30d29cc5",53,60,"entity"]': null
+    '["source_85bcc5f6e77c30d29cc5","source_85bcc5f6e77c30d29cc5",62,70,"entity"]': null
+    '["source_85bcc5f6e77c30d29cc5","source_85bcc5f6e77c30d29cc5",132,138,"version"]': null
+    '["source_85bcc5f6e77c30d29cc5","source_85bcc5f6e77c30d29cc5",140,153,"identifier"]': null
+    '["source_85bcc5f6e77c30d29cc5","source_85bcc5f6e77c30d29cc5",163,181,"artifact"]': null
 
 sql_like:
   max_p95_latency_ms: 1000
@@ -238,33 +238,33 @@ nosql:
   cases:
     - case_id: mention-denotation
       query:
-        start: {node_ids: [entity_00c08e8ef154af1d8339]}
+        start: {node_ids: [entity_2e85b945b7e2697a9f03]}
         relationship_types: [DENOTES_OBSERVED_ENTITY]
         max_depth: 1
       expected_node_ids:
-        - entity_d1a467f70561ad3f30bb
-        - entity_00c08e8ef154af1d8339
+        - entity_5083ec81de068ed02d3c
+        - entity_2e85b945b7e2697a9f03
       expected_paths:
-        - [entity_00c08e8ef154af1d8339, DENOTES_OBSERVED_ENTITY, entity_d1a467f70561ad3f30bb]
+        - [entity_2e85b945b7e2697a9f03, DENOTES_OBSERVED_ENTITY, entity_5083ec81de068ed02d3c]
 
 graphrag:
   cases:
     - case_id: evidence-grounded-date-answer
       query:
         query_text: "2026-07-09"
-        candidates: {node_ids: [entity_d1a467f70561ad3f30bb]}
+        candidates: {node_ids: [entity_5083ec81de068ed02d3c]}
         k: 1
         path_query: &date_path
-          start: {node_ids: [entity_81bdc454cff572c856fa]}
-          end: {node_ids: [entity_d1a467f70561ad3f30bb]}
+          start: {node_ids: [entity_2ab0c61998f68c2b1a32]}
+          end: {node_ids: [entity_5083ec81de068ed02d3c]}
           relationship_types: [HAS_MENTION, DENOTES_OBSERVED_ENTITY]
           max_depth: 2
         answer_query: *date_path
-      context_relevance: {entity_d1a467f70561ad3f30bb: 3}
+      context_relevance: {entity_5083ec81de068ed02d3c: 3}
       expected_paths:
-        - [entity_81bdc454cff572c856fa, HAS_MENTION, entity_00c08e8ef154af1d8339, DENOTES_OBSERVED_ENTITY, entity_d1a467f70561ad3f30bb]
-      expected_answer_node_ids: [entity_d1a467f70561ad3f30bb]
-      expected_citation_ids: [source_7cbdc1a5851256d53232]
+        - [entity_2ab0c61998f68c2b1a32, HAS_MENTION, entity_2e85b945b7e2697a9f03, DENOTES_OBSERVED_ENTITY, entity_5083ec81de068ed02d3c]
+      expected_answer_node_ids: [entity_5083ec81de068ed02d3c]
+      expected_citation_ids: [source_85bcc5f6e77c30d29cc5]
       requires_multi_hop: true
 
 vector:
@@ -274,38 +274,38 @@ vector:
     - case_id: date-vector-search
       query:
         query_text: "2026-07-09"
-        candidates: {node_ids: [entity_d1a467f70561ad3f30bb]}
-        allowed: {node_ids: [entity_d1a467f70561ad3f30bb]}
+        candidates: {node_ids: [entity_5083ec81de068ed02d3c]}
+        allowed: {node_ids: [entity_5083ec81de068ed02d3c]}
         k: 1
-      relevance: {entity_d1a467f70561ad3f30bb: 3}
+      relevance: {entity_5083ec81de068ed02d3c: 3}
 
 link_prediction:
   cases:
     - case_id: date-denotation
       query: &date_neighbor
-        source: {node_ids: [entity_00c08e8ef154af1d8339]}
+        source: {node_ids: [entity_2e85b945b7e2697a9f03]}
         relationship_type: DENOTES_OBSERVED_ENTITY
         candidates: &observed_candidates
           node_ids:
-            - entity_d1a467f70561ad3f30bb
-            - entity_b260cc6c9b85727d07b4
-            - entity_09b93dbe4a2c93c227b9
+            - entity_5083ec81de068ed02d3c
+            - entity_854276ec12bed1ff1b07
+            - entity_4244f75b64a5d649addb
         k: 3
-      true_entity_id: entity_d1a467f70561ad3f30bb
+      true_entity_id: entity_5083ec81de068ed02d3c
     - case_id: incident-denotation
       query: &incident_neighbor
-        source: {node_ids: [entity_2ce17d9917f0739117d8]}
+        source: {node_ids: [entity_64d207992a073d5b6f3b]}
         relationship_type: DENOTES_OBSERVED_ENTITY
         candidates: *observed_candidates
         k: 3
-      true_entity_id: entity_b260cc6c9b85727d07b4
+      true_entity_id: entity_854276ec12bed1ff1b07
     - case_id: version-denotation
       query: &version_neighbor
-        source: {node_ids: [entity_50d15c30333f1bd9859d]}
+        source: {node_ids: [entity_46223445b0e4b9781c91]}
         relationship_type: DENOTES_OBSERVED_ENTITY
         candidates: *observed_candidates
         k: 3
-      true_entity_id: entity_09b93dbe4a2c93c227b9
+      true_entity_id: entity_4244f75b64a5d649addb
 
 recommendation:
   catalog: *observed_candidates
@@ -313,24 +313,24 @@ recommendation:
   cases:
     - case_id: date-neighbor-recommendation
       query: *date_neighbor
-      relevant_item_ids: [entity_d1a467f70561ad3f30bb]
+      relevant_item_ids: [entity_5083ec81de068ed02d3c]
     - case_id: incident-neighbor-recommendation
       query: *incident_neighbor
-      relevant_item_ids: [entity_b260cc6c9b85727d07b4]
+      relevant_item_ids: [entity_854276ec12bed1ff1b07]
     - case_id: version-neighbor-recommendation
       query: *version_neighbor
-      relevant_item_ids: [entity_09b93dbe4a2c93c227b9]
+      relevant_item_ids: [entity_4244f75b64a5d649addb]
 
 reasoning:
   max_p95_runtime_ms: 1000
   cases:
     - case_id: mention-denotes-date
       query:
-        start: {node_ids: [entity_00c08e8ef154af1d8339]}
+        start: {node_ids: [entity_2e85b945b7e2697a9f03]}
         relationship_type_sequence: [DENOTES_OBSERVED_ENTITY]
         inferred_predicate: denotes_date
-      expected_answers: [entity_d1a467f70561ad3f30bb]
+      expected_answers: [entity_5083ec81de068ed02d3c]
       expected_inferred_facts:
-        - subject: entity_00c08e8ef154af1d8339
+        - subject: entity_2e85b945b7e2697a9f03
           predicate: denotes_date
-          object: entity_d1a467f70561ad3f30bb
+          object: entity_5083ec81de068ed02d3c

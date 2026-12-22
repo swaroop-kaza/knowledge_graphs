@@ -95,6 +95,9 @@ _MARKERS = {
     "Which one entity type": "entity_type",
     "Name one more entity type": "entity_label",
     "Copy one more named entity": "next_entity",
+    "What are these facts about, and what connects the things in them?": "community_summary",
+    "Words of the question that the graph stores as values:": "text_to_query",
+    "Answer in as few words as possible": "answer_from_context",
 }
 
 __all__ = ["Reply", "ScriptedProvider", "by_task", "field_value", "question", "scripted_llm", "sequence_reply", "task_of"]

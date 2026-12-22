@@ -187,6 +187,7 @@ class SourceCatalog:
 
     def __init__(self, *, profiler: SemanticColumnProfiler | None = None) -> None:
         self.declarations: dict[str, TableDeclaration] = {}
+        self._table_of_source: dict[str, str] = {}
         self.profiler = profiler or SemanticColumnProfiler()
 
     # -- Declaration intake -----------------------------------------------------
@@ -198,7 +199,7 @@ class SourceCatalog:
     def declaration_for(self, source_or_table_name: str) -> TableDeclaration | None:
         """Return one unambiguous declaration by full name, basename, or stem."""
 
-        exact = self.declarations.get(source_or_table_name)
+        exact = self.declarations.get(self._table_of_source.get(source_or_table_name, source_or_table_name))
         if exact is not None:
             return exact
         normalized = _catalog_name(source_or_table_name)
@@ -208,6 +209,35 @@ class SourceCatalog:
             if _catalog_name(name) == normalized
         ]
         return matches[0] if len(matches) == 1 else None
+
+    def with_database_tables(self, sources: list[SourceRecord]) -> SourceCatalog:
+        """This catalog, plus the keys a database declares for its tables, where nobody declared them here.
+
+        ``sources`` are tables as ``sql_database_loader`` reads them. Ids are scoped by the
+        database's name and the table's, not by where the file lies or how the server is reached.
+        """
+
+        catalog = SourceCatalog(profiler=self.profiler)
+        catalog.declarations = dict(self.declarations)
+        for source in sources:
+            table, keys = source.metadata.get("table"), source.metadata.get("primary_key")
+            if not (table and keys and source.metadata.get("database_url")) or self.declaration_for(source.source_name):
+                continue
+            scope = _database_name(source.metadata["database_url"])
+            declaration = self.from_database_metadata({
+                "table_name": f"{scope}#{table}",
+                "record_type": _record_type(source.source_name),
+                "primary_key": keys,
+                "foreign_keys": [
+                    {"columns": key["constrained_columns"], "target_table": f"{scope}#{key['referred_table']}",
+                     "target_key": key["referred_columns"],
+                     "relationship_name": _meaning_of_key(key["constrained_columns"], key["referred_table"])}
+                    for key in source.metadata.get("foreign_keys", ())
+                ],
+            })
+            catalog.declare(declaration)
+            catalog._table_of_source[source.source_name] = declaration.table_name
+        return catalog
 
     @staticmethod
     def from_database_metadata(metadata: JsonDict) -> TableDeclaration:
@@ -485,8 +515,17 @@ class SourceCatalog:
             }
         )
 
-    @staticmethod
+    def _is_referenced(self, declaration: TableDeclaration) -> bool:
+        """Whether another table's foreign key points at this one."""
+
+        return any(
+            self.declaration_for(foreign_key.target_table) is declaration
+            for other in self.declarations.values() if other is not declaration
+            for foreign_key in other.foreign_keys
+        )
+
     def _apply_table_kind(
+        self,
         plan: ResolvedModelingPlan,
         declaration: TableDeclaration,
         records: list[JsonDict],
@@ -498,9 +537,11 @@ class SourceCatalog:
             }
             observed_columns = {column for row in records for column in row}
             qualifiers = observed_columns - foreign_columns - set(declaration.primary_key)
+            # A table that others point at (a track: album, genre, media type) is a thing of its
+            # own, however many keys it holds; one that nothing points at links the others.
             kind = (
                 "association"
-                if len(declaration.foreign_keys) >= 2 and qualifiers
+                if len(declaration.foreign_keys) >= 2 and qualifiers and not self._is_referenced(declaration)
                 else "entity"
             )
         if kind in {"edge", "entity"}:
@@ -807,6 +848,7 @@ class CatalogTableMapper:
                 raise ValueError(
                     f"structured sources have no authoritative declaration: {sorted(missing)}"
                 )
+        self.catalog = self.catalog.with_database_tables(sources)
         self._prepared_plans = {
             source.source_id: self.catalog.resolved_plan(
                 source,
@@ -1050,8 +1092,35 @@ def _metadata_alternate_keys(metadata: JsonDict) -> list[list[str]]:
     return result
 
 
+def _table_part(source_name: str) -> str | None:
+    """``album`` of ``sqlite:///shop.sqlite#album``, as ``sql_database_loader`` names a table; else ``None``."""
+
+    address, _, table = source_name.rpartition("#")
+    return table if "://" in address and table and table != "query" else None
+
+
+def _database_name(database_url: str) -> str:
+    """``sqlite://shop.sqlite``: the kind of database and its name, without folders, host or credentials."""
+
+    return f"{database_url.partition('://')[0]}://{database_url.rpartition('/')[2].partition('?')[0]}"
+
+
+def _meaning_of_key(columns: list[str], target_table: str) -> str | None:
+    """``reports_to`` for a column ``ReportsTo`` that points at ``Employee``.
+
+    ``None`` when the column only repeats the table's name, as ``AlbumId`` does for ``Album``:
+    the usual name for a link to that class says as much.
+    """
+
+    if len(columns) != 1:
+        return None
+    words = re.sub(r"(?<=[a-z0-9])(?=[A-Z])", "_", columns[0]).casefold()
+    meaning = re.sub(r"_?(id|key|fk)$", "", words) or words
+    return None if _catalog_name(meaning) in {_catalog_name(target_table), _catalog_name(singularize(target_table))} else meaning
+
+
 def _record_type(source_name: str) -> str:
-    stem = source_name.rsplit("/", 1)[-1].split(".")[0]
+    stem = _table_part(source_name) or source_name.rsplit("/", 1)[-1].split(".")[0]
     tokens = [token for token in stem.replace("-", "_").split("_") if token]
     singular = singularize(tokens[-1]) if tokens else "Record"
     tokens = tokens[:-1] + [singular] if tokens else ["Record"]
@@ -1059,12 +1128,12 @@ def _record_type(source_name: str) -> str:
 
 
 def _catalog_name(source_name: str) -> str:
-    stem = source_name.replace("\\", "/").rsplit("/", 1)[-1].rsplit(".", 1)[0]
+    stem = _table_part(source_name) or source_name.replace("\\", "/").rsplit("/", 1)[-1].rsplit(".", 1)[0]
     return "".join(character for character in stem.casefold() if character.isalnum())
 
 
 def _association_relationship_name(table_name: str) -> str:
-    stem = table_name.replace("\\", "/").rsplit("/", 1)[-1].rsplit(".", 1)[0]
+    stem = _table_part(table_name) or table_name.replace("\\", "/").rsplit("/", 1)[-1].rsplit(".", 1)[0]
     value = re.sub(r"[^a-z0-9]+", "_", stem.casefold()).strip("_")
     if value.endswith("ies"):
         value = value[:-3] + "y"

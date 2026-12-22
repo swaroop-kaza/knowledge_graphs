@@ -118,7 +118,7 @@ More on the words and the techniques:
 | Capability | Sources | Momentum | Status |
 |---|---:|---:|---|
 | [GraphRAG](capabilities/graphrag.md) | 3,389 | ↑ ×203 | 🚧 partial |
-| [KG question answering & text-to-query](capabilities/kgqa.md) | 2,475 | ↑ ×1.1 | ⏳ planned |
+| [KG question answering & text-to-query](capabilities/kgqa.md) | 2,475 | ↑ ×1.1 | 🚧 partial |
 | [LLM reasoning on graphs](capabilities/llm_graph_reasoning.md) | 345 | ↑ ×5.0 | ⏳ planned |
 | [Knowledge-enhanced & knowledge-edited LLMs](capabilities/kg_enhanced_llm.md) | 195 | ↑ ×4.9 | ⏳ planned |
 | [Hallucination detection & fact verification](capabilities/fact_verification.md) | 543 | ↑ ×4.8 | ⏳ planned |
@@ -144,7 +144,7 @@ More on the words and the techniques:
 
 | Capability | Sources | Momentum | Status |
 |---|---:|---:|---|
-| [Open & reference knowledge graphs](capabilities/open_knowledge_graphs.md) | 1,701 | ↓ ×0.29 | ⏳ planned |
+| [Open & reference knowledge graphs](capabilities/open_knowledge_graphs.md) | 1,701 | ↓ ×0.29 | 🚧 partial |
 | [Benchmarks & datasets](capabilities/benchmark_datasets.md) | 1,334 | ×1.1 | 🚧 partial |
 | [Evaluation metrics & methodology](capabilities/evaluation_metrics.md) | 444 | ↑ ×1.9 | 🚧 partial |
 

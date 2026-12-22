@@ -184,6 +184,6 @@ Ids are content-addressed, so the same input always gives the same graph.
 
 ---
 
-← [🚀 Getting started](getting-started.md) · ↑ [📖 Guide](README.md) · [⌨️ Commands](commands.md) →
+← [🚀 Getting started](getting-started.md) · ↑ [📖 Guide](README.md) · [💬 Asking a graph questions](questions.md) →
 
 <!-- /pager -->

@@ -25,6 +25,7 @@ How to use the repository.
 | [overview.md](overview.md) | see what the repository does, its three parts, and how data travels through it |
 | [getting-started.md](getting-started.md) | install everything, start the services, fetch the models and build a first graph |
 | [construction.md](construction.md) | follow each step of a run, see how a draft differs from a published graph, and what each setting changes |
+| [questions.md](questions.md) | query a graph, retrieve from it, and let a language model answer questions from it |
 | [commands.md](commands.md) | find the command for a task, what it needs and where it writes |
 | [repo-map.md](repo-map.md) | find which folder or file holds something |
 | [llm-providers.md](llm-providers.md) | add or configure a language-model provider, model family or prompt |

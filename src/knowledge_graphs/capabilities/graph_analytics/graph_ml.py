@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 from collections import Counter, deque
+from collections.abc import Mapping
 from dataclasses import dataclass
 from math import sqrt
 from typing import Any, Literal
@@ -143,7 +144,9 @@ def _nx_or_none() -> Any | None:
         return None
 
 
-def _to_networkx_graph(graph: PropertyGraph, *, directed: bool) -> Any:
+def to_networkx_graph(graph: PropertyGraph, *, directed: bool) -> Any:
+    """The graph for NetworkX: parallel edges become one edge of that weight, and loops are left out."""
+
     nx = _nx_or_none()
     if nx is None:
         raise AdapterNotConfigured("NetworkX is required for this graph ML backend.")
@@ -158,6 +161,28 @@ def _to_networkx_graph(graph: PropertyGraph, *, directed: bool) -> Any:
         else:
             nx_graph.add_edge(edge.source_id, edge.target_id, weight=1.0, type=edge.type)
     return nx_graph
+
+
+def pagerank_scores(nx_graph: Any, config: PageRankConfig, *, start: Mapping[str, float] | None = None) -> dict[str, float]:
+    """The share of time a random walk spends at each node.
+
+    With ``start`` the walk returns only to those nodes, in those proportions, so the
+    scores say what is close to them (personalised PageRank) instead of what is central.
+    """
+
+    import networkx as nx
+
+    if nx_graph.number_of_nodes() == 0:
+        return {}
+    scores: dict[str, float] = nx.pagerank(
+        nx_graph,
+        alpha=config.alpha,
+        personalization=dict(start) if start else None,
+        max_iter=config.max_iter,
+        tol=config.tol,
+        weight="weight",
+    )
+    return scores
 
 
 def _pagerank_fallback(graph: PropertyGraph, config: PageRankConfig) -> dict[str, float]:
@@ -275,17 +300,7 @@ class PageRankEnricher:
         if nx is None:
             scores = _pagerank_fallback(graph, self.config)
         else:
-            nx_graph = _to_networkx_graph(graph, directed=True)
-            if nx_graph.number_of_nodes() == 0:
-                scores = {}
-            else:
-                scores = nx.pagerank(
-                    nx_graph,
-                    alpha=self.config.alpha,
-                    max_iter=self.config.max_iter,
-                    tol=self.config.tol,
-                    weight="weight",
-                )
+            scores = pagerank_scores(to_networkx_graph(graph, directed=True), self.config)
             backend = "networkx_pagerank"
 
         rounded_scores = {
@@ -370,7 +385,7 @@ class CommunityDetectionEnricher:
         elif nx is None or not any(adjacency.values()):
             communities = _weak_components(adjacency)
         else:
-            nx_graph = _to_networkx_graph(graph, directed=False)
+            nx_graph = to_networkx_graph(graph, directed=False)
             communities, backend = self._detect(nx_graph)
             communities.sort(key=lambda item: (-len(item), sorted(item)[0] if item else ""))
             modularity = nx.community.modularity(nx_graph, communities, weight="weight")

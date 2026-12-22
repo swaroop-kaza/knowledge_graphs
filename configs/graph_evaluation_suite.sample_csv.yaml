@@ -1,7 +1,7 @@
 version: kg-graph-evaluation-suite-v1
 construction_profile: structured
 fixture_id: sample-csv-publication-v1
-fixture_sha256: bfecc13a1d2d27119ce1829512c712c0918ab294d89d27937bd275d56e52893b
+fixture_sha256: 04b1dfee5ee14fafa4d4a05ef420be600acc4f0fc764e4ab5699ee1bd54066fd
 quality:
   structured_formation:
     record_label: Person
@@ -76,7 +76,7 @@ graphrag:
       expected_paths:
         - [canonical_entity_ab47d808a80383042e91, reports_to, canonical_entity_9bc22b3686b86d75c502, has_team, canonical_entity_a84deae536684b6dc9d8]
       expected_answer_node_ids: [canonical_entity_a84deae536684b6dc9d8]
-      expected_citation_ids: [source_6d2482dbaa6506417232]
+      expected_citation_ids: [source_476db805b6104267576e]
       requires_multi_hop: true
 vector:
   max_p95_latency_ms: 10000

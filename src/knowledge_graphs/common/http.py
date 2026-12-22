@@ -17,13 +17,17 @@ from typing import Any
 
 
 class HTTPError(RuntimeError):
-    """A non-2xx response, with the server's own message attached."""
+    """A non-2xx response, with the server's own message attached.
 
-    def __init__(self, url: str, status: int, body: str) -> None:
+    ``retry_after`` is the number of seconds the server asks a client to wait, when it says so.
+    """
+
+    def __init__(self, url: str, status: int, body: str, *, retry_after: float | None = None) -> None:
         super().__init__(f"HTTP {status} from {url}: {body[:500]}")
         self.url = url
         self.status = status
         self.body = body
+        self.retry_after = retry_after
 
 
 @dataclass(frozen=True)
@@ -86,7 +90,8 @@ def request(
             )
     except urllib.error.HTTPError as exc:
         body = exc.read().decode("utf-8", errors="replace") if exc.fp else ""
-        raise HTTPError(target, exc.code, body) from exc
+        wait = (exc.headers.get("Retry-After") or "") if exc.headers else ""
+        raise HTTPError(target, exc.code, body, retry_after=float(wait) if wait.isdigit() else None) from exc
 
 
 def get_json(url: str, *, headers: Mapping[str, str] | None = None, timeout: float = 60) -> Any:

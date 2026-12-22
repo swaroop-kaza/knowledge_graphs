@@ -226,6 +226,7 @@ make bench BENCH=c2_entities ARGS="--split test"  # the test split, once per spe
 - **Nothing is downloaded without your permission.**
 - **Each request** states the file names, the source and the size, and the licence is checked at that point.
 - **A name in the last column** is a card in [`benchmarks/datasets.yaml`](../benchmarks/datasets.yaml): the files, their checksums, the fixed split and what the dataset cannot show.
+- **A public graph to look things up in** has its card in [`benchmarks/reference_graphs.yaml`](../benchmarks/reference_graphs.yaml): so far 500 Wikidata entities, `wikidata_slice` ([questions.md](questions.md#-look-things-up-in-wikidata-offline)).
 
 | Dataset | Used by | Gold it provides | On disk |
 |---|---|---|---|
@@ -233,7 +234,7 @@ make bench BENCH=c2_entities ARGS="--split test"  # the test split, once per spe
 | SemTab (2023 to 2025 rounds) | C1 | column types, cell links and column relations against Wikidata | no |
 | Loghub HDFS 2k | C1 | the structured CSV is the gold parse of the raw log | `loghub_hdfs` |
 | SEC companyfacts, PubMed, NYC 311 samples | C1 | round-trip checks; PubMed abstracts also get hand labels for C2 | `sec_apple_facts`, `pubmed_articles`, `nyc_311` |
-| Chinook | Q2, S1 | none; the questions and gold results are written by hand | yes; its card comes with the questions |
+| Chinook | Q2, S1 | none; the questions and gold results are written by hand. [62 development questions](questions.md#-how-well-it-works) exist; Q2 needs its own | yes; its card comes with the Q2 questions |
 | WikiANN English | C2, M1 | person, organisation and location spans | `wikiann_en`, version 2 |
 | Enron sample | C2, G1 | none; a sample is labelled by hand | yes; its card comes with the labels |
 | CrossNER | C2 | entity spans in five domains | no |

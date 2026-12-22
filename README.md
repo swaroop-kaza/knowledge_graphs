@@ -22,7 +22,7 @@ The repository has five parts, the same five as its website, the atlas (`make at
 | [🧩 Concepts & techniques](catalog/generated/landscape.md) | the core ideas, the nine layers and 52 capabilities with a page each, and every implemented technique | [the glossary](docs/glossary.md), [the techniques](docs/techniques.md) |
 | [📚 Sources](catalog/generated/sources.md) | the most-cited, most-starred and most-discussed sources, and how to search all of them | |
 | [🗺️ Plan](catalog/generated/plan.md) | how a method becomes code, how new research turns into work, the build order and the benchmarks | [the implementation pattern](docs/implementation-pattern.md) |
-| [📖 Guide](docs/README.md) | how to install, build a graph, find a command or a file, and fix an error | [the overview](docs/overview.md), then [getting started](docs/getting-started.md) |
+| [📖 Guide](docs/README.md) | how to install, build a graph, ask it questions, find a command or a file, and fix an error | [the overview](docs/overview.md), then [getting started](docs/getting-started.md) |
 
 👋 New here? Read [the overview](docs/overview.md) first. 🚦 [The status page](docs/status.md) says what works today.
 

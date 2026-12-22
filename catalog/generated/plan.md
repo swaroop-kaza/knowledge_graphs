@@ -47,7 +47,7 @@ The research describes thousands of methods, but most are variations of the same
 | 16 | [Code knowledge graphs](capabilities/code_graph_construction.md) | 🏗️ Construct | ⏳ planned | Graph data models | 673 | ↑ ×1.2 | 28.0 |
 | 17 | [Provenance, evidence & versioning](capabilities/provenance_versioning.md) | 🔗 Integrate & curate | 🚧 partial | Graph data models | 296 | ↑ ×5.3 | 44.7 |
 | 18 | [Incremental & streaming construction](capabilities/incremental_construction.md) | 🏗️ Construct | 🚧 partial | Graph data models, Provenance, evidence & versioning | 165 | ↑ ×2.0 | 18.0 |
-| 19 | [Open & reference knowledge graphs](capabilities/open_knowledge_graphs.md) **🟢 ready** | 📊 Evaluate | ⏳ planned | — | 1,701 | ↓ ×0.29 | 29.5 |
+| 19 | [Open & reference knowledge graphs](capabilities/open_knowledge_graphs.md) **🟢 ready** | 📊 Evaluate | 🚧 partial | — | 1,701 | ↓ ×0.29 | 29.5 |
 | 20 | [Entity linking](capabilities/entity_linking.md) | 🔗 Integrate & curate | 🚧 partial | Entity extraction & typing, Open & reference knowledge graphs | 323 | ↓ ×0.33 | 13.2 |
 | 21 | [Knowledge graph embeddings](capabilities/kg_embedding.md) | 🧠 Reason & learn | 🚧 partial | Graph data models | 2,764 | ↓ ×0.36 | 39.1 |
 | 22 | [Graph neural networks on KGs](capabilities/gnn_reasoning.md) | 🧠 Reason & learn | ⏳ planned | Knowledge graph embeddings | 1,471 | ×1.0 | 38.7 |
@@ -65,7 +65,7 @@ The research describes thousands of methods, but most are variations of the same
 | 34 | [Neuro-symbolic integration](capabilities/neuro_symbolic_reasoning.md) | 🧠 Reason & learn | ⏳ planned | Symbolic reasoning & rules, Rule mining & learning, Knowledge graph embeddings | 402 | ↑ ×2.7 | 33.8 |
 | 35 | [KG & graph foundation models](capabilities/kg_foundation_models.md) | 🧠 Reason & learn | ⏳ planned | Link prediction & KG completion | 231 | ↑ ×14 | 39.5 |
 | 36 | [GraphRAG](capabilities/graphrag.md) | ✨ Retrieve & generate | 🚧 partial | LLM-based KG construction, Entity resolution & deduplication, Graph algorithms & analytics, Evaluation metrics & methodology | 3,389 | ↑ ×203 | 151.4 |
-| 37 | [KG question answering & text-to-query](capabilities/kgqa.md) | ✨ Retrieve & generate | ⏳ planned | Graph query languages, Ontologies & schemas | 2,475 | ↑ ×1.1 | 52.7 |
+| 37 | [KG question answering & text-to-query](capabilities/kgqa.md) | ✨ Retrieve & generate | 🚧 partial | Graph query languages, Ontologies & schemas | 2,475 | ↑ ×1.1 | 52.7 |
 | 38 | [Graph tools for agents (MCP & frameworks)](capabilities/agent_tool_interface.md) | ✨ Retrieve & generate | ⏳ planned | Graph query languages, Graph databases & triple stores | 804 | ↑ ×16 | 73.7 |
 | 39 | [LLM reasoning on graphs](capabilities/llm_graph_reasoning.md) | ✨ Retrieve & generate | ⏳ planned | Graph tools for agents (MCP & frameworks), KG question answering & text-to-query | 345 | ↑ ×5.0 | 48.3 |
 | 40 | [Knowledge-enhanced & knowledge-edited LLMs](capabilities/kg_enhanced_llm.md) | ✨ Retrieve & generate | ⏳ planned | Graph data models, Evaluation metrics & methodology | 195 | ↑ ×4.9 | 35.8 |

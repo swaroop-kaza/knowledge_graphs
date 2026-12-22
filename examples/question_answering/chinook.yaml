@@ -1,0 +1,187 @@
+# Questions about the Chinook sample database, to check question answering over the graph built from it.
+#
+# Each gold answer is SQL run on the database itself, so it does not depend on the graph. A
+# question without gold cannot be answered from this data: the right reply is no answer.
+#
+# This is a development check, not a benchmark: one small database, questions written by the
+# author of the code, and no claim about other data. The code was changed after looking at the
+# answers to `seen`. `fresh` was written afterwards and asked once before its results were read;
+# from then on it is seen as well, so write new questions before measuring another change.
+#
+#     python scripts/check_question_answering.py --model qwen3:8b --language cypher
+
+seen:
+  - question: How many albums did Iron Maiden make?
+    gold: >-
+      select count(*) from Album a join Artist r using(ArtistId) where r.Name='Iron Maiden'
+  - question: Which artist made the album Big Ones?
+    gold: >-
+      select r.Name from Album a join Artist r using(ArtistId) where a.Title='Big Ones'
+  - question: How many tracks are in the genre Jazz?
+    gold: >-
+      select count(*) from Track t join Genre g using(GenreId) where g.Name='Jazz'
+  - question: Which customers live in Brazil?
+    gold: >-
+      select c.FirstName||' '||c.LastName from Customer c where c.Country='Brazil'
+  - question: Who does Jane Peacock report to?
+    gold: >-
+      select m.FirstName||' '||m.LastName from Employee e join Employee m on e.ReportsTo=m.EmployeeId where e.LastName='Peacock'
+  - question: Who supports the customer Aaron Mitchell?
+    gold: >-
+      select e.FirstName||' '||e.LastName from Customer c join Employee e on c.SupportRepId=e.EmployeeId where c.LastName='Mitchell' and c.FirstName='Aaron'
+  - question: Which track is the longest?
+    gold: >-
+      select Name from Track order by Milliseconds desc limit 1
+  - question: Which genre has the most tracks?
+    gold: >-
+      select g.Name from Track t join Genre g using(GenreId) group by 1 order by count(*) desc limit 1
+  - question: How many customers does Margaret Park support?
+    gold: >-
+      select count(*) from Customer c join Employee e on c.SupportRepId=e.EmployeeId where e.LastName='Park'
+  - question: What is the sum of the totals of all invoices?
+    gold: >-
+      select round(sum(Total),2) from Invoice
+  - question: How much has the customer Luis Rojas spent in total?
+    gold: >-
+      select round(sum(Total),2) from Invoice i join Customer c using(CustomerId) where c.LastName='Rojas'
+  - question: Which billing country has the highest total of invoices?
+    gold: >-
+      select BillingCountry from Invoice group by 1 order by sum(Total) desc limit 1
+  - question: Which playlists contain the track Balls to the Wall?
+    gold: >-
+      select distinct p.Name from Playlist p join PlaylistTrack using(PlaylistId) join Track t using(TrackId) where t.Name='Balls to the Wall'
+  - question: Which albums have more than 30 tracks?
+    gold: >-
+      select a.Title from Album a join Track t using(AlbumId) group by a.AlbumId having count(*)>30
+  - question: In which city does the employee Laura Callahan live?
+    gold: >-
+      select City from Employee where LastName='Callahan'
+  - question: Which tracks are on the album Restless and Wild?
+    gold: >-
+      select t.Name from Album a join Track t using(AlbumId) where a.Title='Restless and Wild'
+  - question: Which media type do the most tracks have?
+    gold: >-
+      select m.Name from Track t join MediaType m using(MediaTypeId) group by 1 order by count(*) desc limit 1
+  - question: How many tracks have a unit price above 1?
+    gold: >-
+      select count(*) from Track where UnitPrice>1
+  - question: Who composed the track Fast As a Shark?
+    gold: >-
+      select Composer from Track where Name='Fast As a Shark'
+  - question: How many invoices are dated 2022?
+    gold: >-
+      select count(*) from Invoice where InvoiceDate like '2022%'
+  - question: Which artists have albums with tracks in the genre Opera?
+    gold: >-
+      select distinct r.Name from Track t join Genre g using(GenreId) join Album a using(AlbumId) join Artist r using(ArtistId) where g.Name='Opera'
+  - question: What is the star rating of the album Big Ones?
+    gold: null
+  - question: Which record label released the album Back to Black?
+    gold: null
+  - question: How many albums did Taylor Swift make?
+    gold: null
+  - question: Which customers are married?
+    gold: null
+  - question: In which year was the artist Aerosmith founded?
+    gold: null
+  - question: How many tracks does the album Big Ones have?
+    gold: >-
+      select count(*) from Track t join Album a using(AlbumId) where a.Title='Big Ones'
+  - question: Which albums did the artist Queen make?
+    gold: >-
+      select a.Title from Album a join Artist r using(ArtistId) where r.Name='Queen'
+  - question: Who is the general manager?
+    gold: >-
+      select FirstName||' '||LastName from Employee where Title='General Manager'
+  - question: Which employees report to Andrew Adams?
+    gold: >-
+      select e.FirstName||' '||e.LastName from Employee e join Employee m on e.ReportsTo=m.EmployeeId where m.LastName='Adams'
+  - question: How many customers live in Canada?
+    gold: >-
+      select count(*) from Customer where Country='Canada'
+  - question: What genre is the track Wrathchild?
+    gold: >-
+      select distinct g.Name from Track t join Genre g using(GenreId) where t.Name='Wrathchild'
+  - question: How many playlists are there?
+    gold: >-
+      select count(*) from Playlist
+  - question: What is the average length in milliseconds of tracks in the genre Metal?
+    gold: >-
+      select avg(Milliseconds) from Track t join Genre g using(GenreId) where g.Name='Metal'
+  - question: Which customer has spent the most?
+    gold: >-
+      select c.FirstName||' '||c.LastName from Invoice i join Customer c using(CustomerId) group by c.CustomerId order by sum(Total) desc limit 1
+  - question: How many invoice lines sold tracks by the artist AC/DC?
+    gold: >-
+      select count(*) from InvoiceLine l join Track t using(TrackId) join Album a using(AlbumId) join Artist r using(ArtistId) where r.Name='AC/DC'
+  - question: Which customers in France are supported by Jane Peacock?
+    gold: >-
+      select c.FirstName||' '||c.LastName from Customer c join Employee e on c.SupportRepId=e.EmployeeId where c.Country='France' and e.LastName='Peacock'
+  - question: Which album is the track Bohemian Rhapsody on?
+    gold: >-
+      select distinct a.Title from Album a join Track t using(AlbumId) where t.Name='Bohemian Rhapsody'
+  - question: What is the salary of Nancy Edwards?
+    gold: null
+  - question: Which studio recorded the album Restless and Wild?
+    gold: null
+  - question: Which albums did Miles Beethoven make?
+    gold: null
+  - question: How many concerts did U2 play?
+    gold: null
+
+fresh:
+  - question: How many albums did Led Zeppelin make?
+    gold: >-
+      select count(*) from Album a join Artist r using(ArtistId) where r.Name='Led Zeppelin'
+  - question: Which artist made the album Facelift?
+    gold: >-
+      select r.Name from Album a join Artist r using(ArtistId) where a.Title='Facelift'
+  - question: Which tracks did Neil Peart compose?
+    gold: >-
+      select Name from Track where Composer like '%Neil Peart%'
+  - question: How many employees are there?
+    gold: >-
+      select count(*) from Employee
+  - question: In which country does the customer Helena Holý live?
+    gold: >-
+      select Country from Customer where LastName='Holý'
+  - question: Which genres do the tracks of the artist Lenny Kravitz have?
+    gold: >-
+      select distinct g.Name from Track t join Genre g using(GenreId) join Album a using(AlbumId) join Artist r using(ArtistId) where r.Name='Lenny Kravitz'
+  - question: How many tracks are in the playlist Grunge?
+    gold: >-
+      select count(*) from PlaylistTrack join Playlist p using(PlaylistId) where p.Name='Grunge'
+  - question: What is the longest track of the artist Deep Purple?
+    gold: >-
+      select t.Name from Track t join Album a using(AlbumId) join Artist r using(ArtistId) where r.Name='Deep Purple' order by Milliseconds desc limit 1
+  - question: Which artist has the most albums?
+    gold: >-
+      select r.Name from Album a join Artist r using(ArtistId) group by 1 order by count(*) desc limit 1
+  - question: How many invoices does the customer Mark Taylor have?
+    gold: >-
+      select count(*) from Invoice i join Customer c using(CustomerId) where c.LastName='Taylor'
+  - question: Which employees have the title Sales Support Agent?
+    gold: >-
+      select FirstName||' '||LastName from Employee where Title='Sales Support Agent'
+  - question: Which support agent has the most customers?
+    gold: >-
+      select e.FirstName||' '||e.LastName from Customer c join Employee e on c.SupportRepId=e.EmployeeId group by e.EmployeeId order by count(*) desc limit 1
+  - question: Which customers bought the track Dazed and Confused?
+    gold: >-
+      select distinct c.FirstName||' '||c.LastName from Customer c join Invoice using(CustomerId) join InvoiceLine l using(InvoiceId) join Track t using(TrackId) where t.Name='Dazed and Confused'
+  - question: What is the average total of the invoices billed to Germany?
+    gold: >-
+      select avg(Total) from Invoice where BillingCountry='Germany'
+  - question: Which genres have fewer than 15 tracks?
+    gold: >-
+      select g.Name from Track t join Genre g using(GenreId) group by 1 having count(*)<15
+  - question: Which instrument does Eric Clapton play?
+    gold: null
+  - question: How many copies of the album Facelift are in stock?
+    gold: null
+  - question: What discount did the customer Mark Taylor get?
+    gold: null
+  - question: How many tracks did Amadeus Lindqvist compose?
+    gold: null
+  - question: Which albums won a Grammy?
+    gold: null

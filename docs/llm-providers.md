@@ -134,9 +134,10 @@ A prompt's `output` block declares the one value it asks for:
 |---|---|---|
 | `label` | one of `choices` (an input list), matched ignoring case, spaces and underscores | `relation_statement`, `relation_type`, `entity_type` |
 | `span` | text copied from the input named by `within`; returned exactly as written there | `next_entity` |
-| `text` | one short line (`max_words`, `pattern`) | `entity_label` |
+| `text` | one short line (`max_words`, `pattern`) | `entity_label`, `community_summary`, `answer_from_context` |
 | `boolean` | yes / no | |
 | `number` | one number within `min`/`max` | |
+| `query` | one query or other code, on as many lines as it needs; a code fence around it is removed | `text_to_query` |
 
 How a reply becomes one value:
 

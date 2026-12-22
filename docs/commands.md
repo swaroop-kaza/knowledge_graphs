@@ -125,6 +125,8 @@ Read the documentation on GitHub or in the atlas (`make atlas`): both show the s
 | [`check_notebook_hygiene.py`](../scripts/check_notebook_hygiene.py) | notebooks are saved without outputs or machine-specific metadata |
 | [`check_notebook_coverage.py`](../scripts/check_notebook_coverage.py) | every registered technique is used in some notebook (`--report` prints the map) |
 | [`download_experiment_datasets.py`](../scripts/download_experiment_datasets.py) | downloads the public datasets into `data/external/experiment_datasets/` and records names, sizes and digests in a manifest |
+| [`fetch_wikidata_slice.py`](../scripts/fetch_wikidata_slice.py) | copies a few hundred Wikidata entities into `data/external/`, slowly and resumably, for `wikidata_slice`; sends only public names and entity ids |
+| [`check_question_answering.py`](../scripts/check_question_answering.py) | asks 62 questions about the Chinook database and compares the answers with SQL ([questions.md](questions.md#-how-well-it-works)); needs Ollama |
 
 ## 🎛️ Options every tool shares
 
@@ -139,6 +141,6 @@ Read the documentation on GitHub or in the atlas (`make atlas`): both show the s
 
 ---
 
-← [🏗️ What happens in a construction run](construction.md) · ↑ [📖 Guide](README.md) · [🗂️ Repository map](repo-map.md) →
+← [💬 Asking a graph questions](questions.md) · ↑ [📖 Guide](README.md) · [🗂️ Repository map](repo-map.md) →
 
 <!-- /pager -->

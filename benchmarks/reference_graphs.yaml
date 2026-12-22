@@ -1,0 +1,21 @@
+# Copies of public knowledge graphs that techniques and benchmarks may look things up in. The files
+# stay local (data/external/ is ignored by git); a card pins their bytes, so a changed file is refused.
+# A public graph changes every day, so fetching again gives other data: that is a new version here,
+# never a replacement. The reader is explained in src/knowledge_graphs/capabilities/open_knowledge_graphs/.
+reference_graphs:
+  - id: wikidata_slice
+    version: "1"
+    name: Wikidata, 500 entities that names in WikiANN may mean
+    source_url: https://www.wikidata.org/w/api.php
+    licence: CC0-1.0
+    files:
+      slice:
+        path: data/external/experiment_datasets/wikidata/wikidata_slice_v1.jsonl.gz
+        sha256: ca3122ab2346b6c76e6573c2d943a8fb03fdf13c0dd3b2cee94071780b06cf58
+        bytes: 361384
+    fetch: python scripts/fetch_wikidata_slice.py --candidates 5 --cache data/external/experiment_datasets/wikidata/cache
+    notes: >-
+      Copied on 2026-12-22 for 149 names from the development split of wikiann_en version 2, with up to
+      five entities per name as Wikidata's own search ranks them. Things that are only mentioned in a
+      statement are known by name, without facts. A name with no answer here may well be in Wikidata,
+      so this copy cannot show how often a linker finds "not in the knowledge base".

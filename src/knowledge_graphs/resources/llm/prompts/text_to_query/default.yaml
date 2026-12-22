@@ -1,0 +1,36 @@
+task: text_to_query
+version: "1"
+description: >
+  One read-only Cypher or SPARQL query that answers a question about a graph, given the
+  names the graph has, or NONE when the graph does not hold what is asked. The caller
+  checks every name and value before it runs the query, and sends back what was wrong.
+inputs: [language, graph, stored, examples, feedback, question]
+output:
+  kind: query
+  none: NONE
+sampling:
+  temperature: 0.0
+  max_tokens: 400
+messages:
+  - role: system
+    content: |
+      You write {language} queries that answer questions about a graph.
+      Use only the types, properties and relationships that are listed, spelled as listed and in the direction listed.
+      Return what the question asks for and nothing more. Reply with one query and no explanation.
+      If the graph has no type, property or relationship for what is asked, reply {none}.
+  - role: user
+    content: |
+      The graph:
+      {graph}
+
+      Words of the question that the graph stores as values:
+      {stored}
+
+      What {language} looks like for this graph:
+      {examples}
+
+      {feedback}
+
+      Question: {question}
+
+      Write the {language} query.

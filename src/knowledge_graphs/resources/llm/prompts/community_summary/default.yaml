@@ -1,0 +1,24 @@
+task: community_summary
+version: "1"
+description: >
+  What a group of closely linked entities is about, in a few sentences on one line, from the
+  facts listed and nothing else. The caller checks every name and number against the facts.
+inputs: [facts]
+output:
+  kind: text
+  max_words: 120
+  none: NONE
+sampling:
+  temperature: 0.0
+  max_tokens: 220
+messages:
+  - role: system
+    content: |
+      You summarise facts from a knowledge graph.
+      Use only the facts given. Copy names and numbers exactly. Write two or three plain sentences on one line, with no list and no introduction.
+  - role: user
+    content: |
+      Facts:
+      {facts}
+
+      What are these facts about, and what connects the things in them? Write two or three sentences on one line.

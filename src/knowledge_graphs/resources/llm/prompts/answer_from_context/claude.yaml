@@ -1,0 +1,12 @@
+extends: default
+description: XML-tagged version for Claude.
+messages:
+  - role: system
+    content: |
+      You answer questions from <context> and from nothing else you know. Reply with the answer alone, copied as it is written there; separate several answers with a semicolon. Give no explanation. If <context> does not hold the answer, reply {none}.
+  - role: user
+    content: |
+      <context>
+      {context}
+      </context>
+      <question>{question}</question>

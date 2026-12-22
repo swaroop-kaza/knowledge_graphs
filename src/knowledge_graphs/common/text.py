@@ -1,10 +1,12 @@
-"""Deterministic text helpers: label singularisation, list coercion, sentence spans."""
+"""Deterministic text helpers: label singularisation, list coercion, sentences, words and names in a text."""
 
 from __future__ import annotations
 
 import re
+from collections.abc import Container, Iterator, Sequence
 from typing import Any
 
+_WORD_RE = re.compile(r"[^\W_]+(?:[.'’&/-][^\W_]+)*[+#]*")
 _SENTENCE_END_RE = re.compile(r"[.!?]+(?=\s|$)|\n")
 
 
@@ -31,6 +33,33 @@ def sentence_spans(text: str) -> list[tuple[int, int]]:
         start = match.end()
     add(start, len(text))
     return spans
+
+
+def words(text: str) -> list[str]:
+    """The words of ``text`` as written. ``C++``, ``AC/DC``, ``O'Brien`` and ``4.2`` are one word each."""
+
+    return _WORD_RE.findall(text)
+
+
+def longest_names(
+    text: Sequence[str], names: Container[tuple[str, ...]], *, max_words: int
+) -> Iterator[tuple[int, tuple[str, ...]]]:
+    """Each name in a text and the place of its first word; where several fit, the longest, and none twice over.
+
+    Both the text and the names are given as words, in the same letter case.
+    """
+
+    place = 0
+    while place < len(text):
+        for length in range(min(max_words, len(text) - place), 0, -1):
+            name = tuple(text[place : place + length])
+            if name in names:
+                yield place, name
+                place += length
+                break
+        else:
+            place += 1
+
 
 _INVARIANT_ENDINGS = ("ss", "us", "is", "sis", "series", "species")
 _ES_ENDINGS = ("ses", "xes", "zes", "ches", "shes")

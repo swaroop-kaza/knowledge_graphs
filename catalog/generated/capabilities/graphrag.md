@@ -30,10 +30,10 @@ Each technique is one variant behind this capability's port, implemented once. *
 
 | Technique | Sources | Implemented |
 |---|---:|---|
-| Community-summary GraphRAG (global search) | 42 |  |
-| Local subgraph / neighbourhood retrieval | 74 |  |
+| Community-summary GraphRAG (global search) | 42 | ✅ done |
+| Local subgraph / neighbourhood retrieval | 74 | ✅ done |
 | Dual-level keyword-graph retrieval (LightRAG) | 165 |  |
-| Personalised-PageRank retrieval (HippoRAG) | 68 |  |
+| Personalised-PageRank retrieval (HippoRAG) | 68 | ✅ done |
 | Hybrid vector + graph retrieval | 203 | ✅ done |
 | GNN-based retrieval (GNN-RAG) | 31 |  |
 | Agentic GraphRAG | 122 |  |
@@ -82,7 +82,7 @@ Each technique is one variant behind this capability's port, implemented once. *
 | **Builds on** | [LLM-based KG construction](llm_kg_construction.md), [Entity resolution & deduplication](entity_resolution.md), [Graph algorithms & analytics](graph_analytics.md), [Evaluation metrics & methodology](evaluation_metrics.md) |
 | **Used by** | [Agent memory & context graphs](agent_memory.md) |
 | **Often studied with** | [Graph databases & triple stores](graph_storage.md), [KG question answering & text-to-query](kgqa.md), [End-to-end construction pipelines](construction_pipeline.md), [Agent memory & context graphs](agent_memory.md), [Graph tools for agents (MCP & frameworks)](agent_tool_interface.md), [Benchmarks & datasets](benchmark_datasets.md) |
-| **Registered variants** | `hybrid_vector_graph` → [`knowledge_graphs.capabilities.graphrag.vector_store.neo4j_vector_store_adapter`](../../../src/knowledge_graphs/capabilities/graphrag/vector_store.py) (native) |
+| **Registered variants** | `community_summary_rag` → [`knowledge_graphs.capabilities.graphrag.communities.community_retriever`](../../../src/knowledge_graphs/capabilities/graphrag/communities.py) (native)<br>`hybrid_vector_graph` → [`knowledge_graphs.capabilities.graphrag.retrievers.hybrid_retriever`](../../../src/knowledge_graphs/capabilities/graphrag/retrievers.py) (native)<br>`hybrid_vector_graph` → [`knowledge_graphs.capabilities.graphrag.vector_store.neo4j_vector_store_adapter`](../../../src/knowledge_graphs/capabilities/graphrag/vector_store.py) (native)<br>`hybrid_vector_graph` → [`knowledge_graphs.capabilities.graphrag.retrievers.passage_retriever`](../../../src/knowledge_graphs/capabilities/graphrag/retrievers.py) (native)<br>`local_subgraph_rag` → [`knowledge_graphs.capabilities.graphrag.retrievers.neighbourhood_retriever`](../../../src/knowledge_graphs/capabilities/graphrag/retrievers.py) (native)<br>`ppr_rag` → [`knowledge_graphs.capabilities.graphrag.retrievers.pagerank_retriever`](../../../src/knowledge_graphs/capabilities/graphrag/retrievers.py) (native) |
 
 ## 📚 Key sources
 

@@ -484,7 +484,7 @@ def test_sample_text_quality_gold_is_bound_to_the_actual_redacted_snapshot() -> 
     )[0]
     redacted = PIIRedactionPolicy().redact_source_record(original)
 
-    assert redacted.source_id == "source_7cbdc1a5851256d53232"
+    assert redacted.source_id == "source_85bcc5f6e77c30d29cc5"
     assert redacted.source_id != original.source_id
     assert (
         redacted.metadata["_source_lineage"]["parent_document_version"]

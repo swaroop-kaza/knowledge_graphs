@@ -314,7 +314,16 @@ def test_a_plan_says_when_nothing_connects_two_parts(name, tmp_path):
         connected = ["MATCH (a:KGNode)-[]->(b:KGNode) RETURN a.id, b.id"]
     assert all(engine.explain(query).cartesian for query in disconnected)
     assert not any(engine.explain(query).cartesian for query in connected)
-    assert engine.explain(connected[0]).text
+    text = engine.explain(connected[0]).text
+    assert text and "(path)" not in text, "no query here follows a path"
+
+
+def test_a_mistake_that_shows_only_while_answering_is_an_invalid_query(tmp_path):
+    engine = _engine("rdflib_sparql_engine", tmp_path)
+    query = "SELECT ?a (COUNT(?b) AS ?n) WHERE { ?a c:CALLS ?b FILTER(COUNT(?b) > 1) } GROUP BY ?a"
+    assert engine.explain(query).text, "it parses"
+    with pytest.raises(QueryInvalid, match="cannot evaluate"):
+        engine.execute(query)
 
 
 @pytest.mark.parametrize("name", LOCAL)

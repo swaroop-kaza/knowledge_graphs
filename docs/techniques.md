@@ -8,7 +8,7 @@
 
 Every technique the library implements, by the layers and capabilities of the taxonomy. `make docs` generates this page from the registry ([`scripts/build_docs.py`](../scripts/build_docs.py)), and the atlas shows the same page, so do not edit it by hand. A capability's name (the heading rows) opens its folder; in the atlas it opens the capability's page, with the research behind it. [glossary.md](glossary.md) has the words and [implementation-pattern.md](implementation-pattern.md) the rules.
 
-In total: **94 implementations** in **26 of 52 capabilities**, covering **51 of the 196 techniques** in [`catalog/taxonomy.yaml`](../catalog/taxonomy.yaml). *Kind* says how a technique works, *Reads* is the input it accepts and *Needs* the models or services it loads (`hf:` is a model in the Hugging Face cache).
+In total: **103 implementations** in **28 of 52 capabilities**, covering **58 of the 196 techniques** in [`catalog/taxonomy.yaml`](../catalog/taxonomy.yaml). *Kind* says how a technique works, *Reads* is the input it accepts and *Needs* the models or services it loads (`hf:` is a model in the Hugging Face cache).
 
 ## 📐 Model & represent
 
@@ -61,6 +61,7 @@ In total: **94 implementations** in **26 of 52 capabilities**, covering **51 of 
 | [`llm_label_proposal`](../src/knowledge_graphs/capabilities/ontology_learning/label_proposal.py) | LLM-assisted ontology engineering | llm | text | `llm` |
 | [`schema_proposal_workflow`](../src/knowledge_graphs/capabilities/ontology_learning/schema_proposal.py) | Ontology population | deterministic | csv, sql, excel | nothing |
 | **[Document & multimodal ingestion](../src/knowledge_graphs/capabilities/document_ingestion/)** | | | | |
+| [`sentence_chunker`](../src/knowledge_graphs/capabilities/document_ingestion/chunking.py) | Chunking & segmentation | rules | text | nothing |
 | [`pdf_loader`](../src/knowledge_graphs/capabilities/document_ingestion/enterprise.py) | PDF & layout-aware parsing | rules | pdf | nothing |
 | [`report_loader`](../src/knowledge_graphs/capabilities/document_ingestion/enterprise.py) | PDF & layout-aware parsing | rules | report | nothing |
 | [`scientific_paper_loader`](../src/knowledge_graphs/capabilities/document_ingestion/enterprise.py) | PDF & layout-aware parsing | rules | scientific_paper | nothing |
@@ -153,14 +154,24 @@ Not implemented yet in this layer: Symbolic reasoning & rules, Rule mining & lea
 | Implementation | Technique | Kind | Reads | Needs |
 |---|---|---|---|---|
 | **[GraphRAG](../src/knowledge_graphs/capabilities/graphrag/)** | | | | |
+| [`community_retriever`](../src/knowledge_graphs/capabilities/graphrag/communities.py) | Community-summary GraphRAG (global search) | hybrid | any | nothing |
+| [`hybrid_retriever`](../src/knowledge_graphs/capabilities/graphrag/retrievers.py) | Hybrid vector + graph retrieval | hybrid | any | nothing |
 | [`neo4j_vector_store_adapter`](../src/knowledge_graphs/capabilities/graphrag/vector_store.py) | Hybrid vector + graph retrieval | embedding | any | `neo4j`, `hf:sentence-transformers/all-MiniLM-L6-v2` |
+| [`passage_retriever`](../src/knowledge_graphs/capabilities/graphrag/retrievers.py) | Hybrid vector + graph retrieval | embedding | any | nothing |
+| [`neighbourhood_retriever`](../src/knowledge_graphs/capabilities/graphrag/retrievers.py) | Local subgraph / neighbourhood retrieval | hybrid | any | nothing |
+| [`pagerank_retriever`](../src/knowledge_graphs/capabilities/graphrag/retrievers.py) | Personalised-PageRank retrieval (HippoRAG) | hybrid | any | nothing |
+| **[KG question answering & text-to-query](../src/knowledge_graphs/capabilities/kgqa/)** | | | | |
+| [`retrieval_answerer`](../src/knowledge_graphs/capabilities/kgqa/retrieval.py) | Retrieval-based KGQA | llm | any | `ollama` |
+| [`text_to_query_answerer`](../src/knowledge_graphs/capabilities/kgqa/text_to_query.py) | Text-to-SPARQL / text-to-Cypher | llm | any | `ollama` |
 
-Not implemented yet in this layer: KG question answering & text-to-query, LLM reasoning on graphs, Knowledge-enhanced & knowledge-edited LLMs, Hallucination detection & fact verification, Agent memory & context graphs, Graph tools for agents (MCP & frameworks), Graph-to-text generation.
+Not implemented yet in this layer: LLM reasoning on graphs, Knowledge-enhanced & knowledge-edited LLMs, Hallucination detection & fact verification, Agent memory & context graphs, Graph tools for agents (MCP & frameworks), Graph-to-text generation.
 
 ## 📊 Evaluate
 
 | Implementation | Technique | Kind | Reads | Needs |
 |---|---|---|---|---|
+| **[Open & reference knowledge graphs](../src/knowledge_graphs/capabilities/open_knowledge_graphs/)** | | | | |
+| [`wikidata_slice`](../src/knowledge_graphs/capabilities/open_knowledge_graphs/wikidata.py) | Wikidata | deterministic | any | nothing |
 | **[Benchmarks & datasets](../src/knowledge_graphs/capabilities/benchmark_datasets/)** | | | | |
 | [`construction_benchmark_loader`](../src/knowledge_graphs/capabilities/benchmark_datasets/construction.py) | Construction / extraction benchmarks | deterministic | any | nothing |
 | **[Evaluation metrics & methodology](../src/knowledge_graphs/capabilities/evaluation_metrics/)** | | | | |
@@ -170,8 +181,6 @@ Not implemented yet in this layer: KG question answering & text-to-query, LLM re
 | [`schema_quality_evaluator`](../src/knowledge_graphs/capabilities/evaluation_metrics/schema_quality.py) | Knowledge graph quality and construction metrics | deterministic | any | nothing |
 | [`intended_use_metrics_evaluator`](../src/knowledge_graphs/capabilities/evaluation_metrics/intended_use_metrics.py) | RAG / LLM-as-judge evaluation | deterministic | any | nothing |
 | [`ranking_metrics`](../src/knowledge_graphs/capabilities/evaluation_metrics/ranking.py) | Ranking metrics (MRR, Hits@k) | deterministic | any | nothing |
-
-Not implemented yet in this layer: Open & reference knowledge graphs.
 
 ## 🏛️ Operate & govern
 

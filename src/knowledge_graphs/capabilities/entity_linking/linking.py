@@ -15,6 +15,7 @@ from knowledge_graphs.capabilities.entity_resolution.common import (
     current_canonical_name,
     resolution_key,
 )
+from knowledge_graphs.capabilities.open_knowledge_graphs.port import ReferenceKG
 from knowledge_graphs.common.http import request, verified_tls_context
 from knowledge_graphs.common.numbers import unit_score
 from knowledge_graphs.core.registry import variant
@@ -159,7 +160,11 @@ class _KnowledgeBaseLinker:
     ],
 )
 class WikidataLinker(_KnowledgeBaseLinker):
-    """Attach Wikidata candidate links to entity candidates."""
+    """Attach Wikidata candidate links to entity candidates.
+
+    With a ``reference`` graph the candidates come from that local copy and nothing is sent
+    anywhere: the same names always get the same answer, which the live search does not promise.
+    """
 
     name = "wikidata_linker"
     technique = "wikidata_external_kb_linking"
@@ -171,11 +176,24 @@ class WikidataLinker(_KnowledgeBaseLinker):
         config: WikidataLinkerConfig | None = None,
         *,
         transport: JsonTransport | None = None,
+        reference: ReferenceKG | None = None,
     ) -> None:
         self.config = config or WikidataLinkerConfig()
         self.transport = transport or http_json_transport
+        self.reference = reference
 
     def _search(self, text: str) -> list[JsonDict]:
+        if self.reference is not None:
+            return [
+                {
+                    "id": match.entity.entity_id,
+                    "label": match.entity.label,
+                    "description": match.entity.description,
+                    "concepturi": match.entity.iri,
+                    "match": {"type": match.kind, "text": match.matched},
+                }
+                for match in self.reference.lookup(text, limit=self.config.limit)
+            ]
         payload = self.transport(
             self.config.endpoint_url,
             params={

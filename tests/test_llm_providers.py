@@ -48,6 +48,12 @@ SAMPLE_INPUTS: dict[str, dict[str, Any]] = {
         "text": RELATION["text"],
         "statements": ["INCIDENT-1042 AFFECTED Recommendation API", "Recommendation API AFFECTED INCIDENT-1042"],
     },
+    "community_summary": {"facts": ["INCIDENT-1042 affected Recommendation API."]},
+    "text_to_query": {
+        "language": "Cypher", "graph": "Incident: name (text)", "stored": ["'INCIDENT-1042' is Incident.name"],
+        "examples": "MATCH (a:Incident) RETURN a.name", "feedback": "", "question": "Which incidents are there?",
+    },
+    "answer_from_context": {"context": "[1] INCIDENT-1042 affected Recommendation API.", "question": "What was affected?"},
 }
 KEYS = {
     "OPENAI_API_KEY": "k-openai",

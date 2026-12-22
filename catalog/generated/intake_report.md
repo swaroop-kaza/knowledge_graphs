@@ -37,8 +37,8 @@ Ready = every dependency implemented. Priority = √evidence × momentum (2025�
 |---:|---|---|---|---:|---:|---|
 | 1 | Graph data models | model | partial | 2,196 | ×1.53 | — |
 | 2 | Document & multimodal ingestion | construct | partial | 394 | ×2.22 | — |
-| 3 | Evaluation metrics & methodology | evaluate | partial | 444 | ×1.9 | — |
-| 4 | Open & reference knowledge graphs | evaluate | planned | 1,701 | ×0.29 | — |
+| 3 | Open & reference knowledge graphs | evaluate | partial | 1,701 | ×0.29 | — |
+| 4 | Evaluation metrics & methodology | evaluate | partial | 444 | ×1.9 | — |
 
 ## ❓ Unclassified — most frequent word pairs
 

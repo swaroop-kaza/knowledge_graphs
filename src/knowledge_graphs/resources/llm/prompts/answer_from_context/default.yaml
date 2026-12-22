@@ -1,0 +1,26 @@
+task: answer_from_context
+version: "1"
+description: >
+  The short answer to a question, copied from numbered facts and passages, or NONE when they
+  do not say. The caller looks the answer up in them and refuses one that is not there.
+inputs: [context, question]
+output:
+  kind: text
+  max_words: 60
+  none: NONE
+sampling:
+  temperature: 0.0
+  max_tokens: 120
+messages:
+  - role: system
+    content: |
+      You answer questions from the facts and passages given, and from nothing else you know.
+      Reply with the answer alone, copied as it is written there. Separate several answers with a semicolon. Give no explanation.
+      If they do not hold the answer, reply {none}.
+  - role: user
+    content: |
+      {context}
+
+      Question: {question}
+
+      Answer in as few words as possible, or {none} if the text above does not say.

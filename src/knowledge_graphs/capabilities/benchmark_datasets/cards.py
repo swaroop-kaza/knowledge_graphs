@@ -6,7 +6,7 @@ import random
 from collections.abc import Sequence
 from dataclasses import dataclass
 from pathlib import Path
-from typing import Literal
+from typing import Literal, TypeVar
 
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 
@@ -44,8 +44,8 @@ class SplitRule(BaseModel):
     distinct: bool = False
 
 
-class DatasetCard(BaseModel):
-    """A dataset the benchmarks may use: its files, where it came from and how it is split."""
+class PinnedFiles(BaseModel):
+    """Data copied from elsewhere: its files with their digests, where it came from and what it cannot show."""
 
     model_config = ConfigDict(extra="forbid", frozen=True)
 
@@ -54,18 +54,21 @@ class DatasetCard(BaseModel):
     name: str = Field(min_length=1)
     source_url: str = Field(min_length=1)
     licence: str = Field(min_length=1)
-    reader: str
-    files: dict[str, DatasetFile]
-    split: SplitRule
+    files: dict[str, DatasetFile] = Field(min_length=1)
     fetch: str = Field(min_length=1, description="the command that downloads the files again")
     notes: str = ""
+
+
+class DatasetCard(PinnedFiles):
+    """A dataset the benchmarks may use: its files, how they are read and how they are split."""
+
+    reader: str
+    split: SplitRule
 
     @model_validator(mode="after")
     def _known_reader(self) -> DatasetCard:
         if self.reader not in READERS:
             raise ValueError(f"{self.id}: unknown reader {self.reader!r}; expected one of {sorted(READERS)}")
-        if not self.files:
-            raise ValueError(f"{self.id}: a dataset card lists at least one file")
         return self
 
     @property
@@ -81,18 +84,26 @@ class DatasetCard(BaseModel):
         return READERS[self.reader].unit
 
 
-def load_cards(root: Path) -> dict[tuple[str, str], DatasetCard]:
-    """Every card in ``benchmarks/datasets.yaml`` under ``root``, by id and version.
+Card = TypeVar("Card", bound=PinnedFiles)
+
+
+def load_pinned(path: Path, key: str, model: type[Card]) -> dict[tuple[str, str], Card]:
+    """Every card listed under ``key`` in a YAML file, by id and version.
 
     An old version stays beside the new one, so a published run can still be checked.
     """
 
-    payload = load_mapping(root / DATASET_CARDS, required=True)
-    cards = [DatasetCard.model_validate(entry) for entry in payload.get("datasets", [])]
+    cards = [model.model_validate(entry) for entry in load_mapping(path, required=True).get(key, [])]
     by_version = {(card.id, card.version): card for card in cards}
     if len(by_version) != len(cards):
-        raise ValueError(f"{DATASET_CARDS}: each dataset id and version must be unique")
+        raise ValueError(f"{path}: each id and version must be unique")
     return by_version
+
+
+def load_cards(root: Path) -> dict[tuple[str, str], DatasetCard]:
+    """Every dataset card in ``benchmarks/datasets.yaml`` under ``root``."""
+
+    return load_pinned(root / DATASET_CARDS, "datasets", DatasetCard)
 
 
 @dataclass(frozen=True)
@@ -108,7 +119,7 @@ class DatasetProblem:
         return f"{self.dataset}: {self.path} {self.problem}. Fix: {self.fix}"
 
 
-def dataset_problems(card: DatasetCard, root: Path) -> list[DatasetProblem]:
+def dataset_problems(card: PinnedFiles, root: Path) -> list[DatasetProblem]:
     """Missing files and files whose digest or size differs from the card; empty when all match."""
 
     problems: list[DatasetProblem] = []
@@ -175,10 +186,12 @@ __all__ = [
     "DatasetCard",
     "DatasetFile",
     "DatasetProblem",
+    "PinnedFiles",
     "Split",
     "SplitRule",
     "dataset_problems",
     "load_cards",
+    "load_pinned",
     "load_split",
     "split_leaks",
 ]

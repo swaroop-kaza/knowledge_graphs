@@ -16,6 +16,7 @@ Output kinds:
 ``text``     one short phrase (``max_words``, optional ``pattern``)
 ``boolean``  yes or no
 ``number``   one number (optional ``min``/``max``)
+``query``    one query or other code, as many lines as it needs, with or without a code fence
 
 Any kind may also be answered with the ``none`` token (default ``NONE``), which
 becomes ``Answer.value is None``.
@@ -34,7 +35,7 @@ from typing import Any
 from .config import check_params, deep_merge, find_file, iter_dirs, iter_files, load_yaml
 from .types import ConfigError, Message, OutputError
 
-OUTPUT_KINDS = ("label", "span", "text", "boolean", "number")
+OUTPUT_KINDS = ("label", "span", "text", "boolean", "number", "query")
 _TRUE = {"yes", "true", "y"}
 _FALSE = {"no", "false", "n"}
 _PREFIX_RE = re.compile(r"^(?:final answer|answer|label|type|output|result)\s*[:\-]\s*", re.IGNORECASE)
@@ -176,6 +177,9 @@ class PromptSpec:
         out = self.output
         if _norm(answer) == _norm(out.none) or (out.none and _norm(answer).startswith(_norm(out.none) + " ")):
             return None
+        if out.kind == "query":
+            fenced = re.search(r"```[\w-]*\s*\n(.*?)(?:```|\Z)", text, flags=re.DOTALL)
+            return (fenced[1] if fenced else text).strip().strip("`").rstrip("; \n")
         if out.kind == "label":
             allowed = out.allowed(variables)
             by_norm = {_norm(choice): choice for choice in allowed}
@@ -219,6 +223,7 @@ _DEFAULT_RETRY = {
     "text": "Reply with one short answer on a single line, or {none}. Nothing else.",
     "boolean": "Reply with yes or no. Nothing else.",
     "number": "Reply with one number. Nothing else.",
+    "query": "Reply with the query alone, or {none}.",
 }
 
 

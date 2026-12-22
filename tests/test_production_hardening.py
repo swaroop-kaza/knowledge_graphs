@@ -50,6 +50,14 @@ class FailingExtractor:
 
 
 class ProductionHardeningTests(unittest.TestCase):
+    def test_contact_details_are_redacted_however_a_country_writes_them(self) -> None:
+        policy = PIIRedactionPolicy()
+        for value in ("stanisław.wójcik@example.pl", "jörg@müller.example", "+49 0711 2842222", "+46 08-651 52 52",
+                      "+55 (11) 3033-5446", "+351 (213) 466-111", "+44 20 7946 0958", "(555) 010-4477"):
+            self.assertEqual(policy.redact_text(f"Reach {value} today"), "Reach [REDACTED] today")
+        for text in ("C++ 11 and 2+2", "temperature +12345", "profit rose by +10 000 000 EUR", "release 4.2 @ 10:30"):
+            self.assertEqual(policy.redact_text(text), text)
+
     def test_pii_policy_redacts_text_records_metadata_and_structured_logs(self) -> None:
         policy = PIIRedactionPolicy()
         source = SourceRecord.from_text(
