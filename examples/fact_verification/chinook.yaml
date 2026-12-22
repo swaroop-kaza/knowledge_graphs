@@ -1,0 +1,77 @@
+# Claims about the Chinook sample database, a third each supported, refuted and unknown.
+#
+# An unknown claim is one the database does not settle; some are true in the world. The verdicts were
+# read off the database with SQL. This is a development check, not a benchmark: the claims and the
+# verifiers have the same author.
+#
+#     python scripts/check_fact_verification.py
+
+relations:
+  # What a track, album, invoice or customer has only one of, by the design of the database.
+  single_valued: [has album, has artist, has genre, has mediatype, has customer, has country, has city, support rep, reports to,
+                  milliseconds, unit price, total, invoice date, birth date, hire date, title, email, composer]
+  phrases:
+    has artist: [is by, was recorded by]
+    has mediatype: [is sold as, has format]
+    has country: [lives in]
+    has city: [lives in the city of]
+    support rep: [is looked after by, has support agent]
+    title: [works as, has the job]
+    birth date: [was born on]
+    hire date: [was hired on]
+    composer: [was written by, was composed by]
+  inverses:
+    has artist: [recorded, made the album]
+    reports to: [manages]
+    support rep: [looks after]
+
+supported:
+  - {subject: Restless and Wild, predicate: is by, object: Accept, text: The album Restless and Wild is by Accept.}
+  - {subject: Balls to the Wall, predicate: is by, object: Accept, text: The album Balls to the Wall is by Accept.}
+  - {subject: Jagged Little Pill, predicate: was recorded by, object: Alanis Morissette, text: Jagged Little Pill was recorded by Alanis Morissette.}
+  - {subject: Aerosmith, predicate: recorded, object: Big Ones, text: Aerosmith recorded the album Big Ones.}
+  - {subject: Fast As a Shark, predicate: has album, object: Restless and Wild, text: The track Fast As a Shark is on the album Restless and Wild.}
+  - {subject: Princess of the Dawn, predicate: genre, object: Rock, text: Princess of the Dawn has the genre Rock.}
+  - {subject: Luís Gonçalves, predicate: lives in, object: Brazil, text: Luís Gonçalves lives in Brazil.}
+  - {subject: Bjørn Hansen, predicate: lives in the city of, object: Oslo, text: Bjørn Hansen lives in the city of Oslo.}
+  - {subject: Leonie Köhler, predicate: is looked after by, object: Steve Johnson, text: Leonie Köhler is looked after by the support agent Steve Johnson.}
+  - {subject: Nancy Edwards, predicate: reports to, object: Andrew Adams, text: Nancy Edwards reports to Andrew Adams.}
+  - {subject: Andrew Adams, predicate: manages, object: Michael Mitchell, text: Andrew Adams manages Michael Mitchell.}
+  - {subject: Robert King, predicate: works as, object: IT Staff, text: Robert King works as IT Staff.}
+  - {subject: Jane Peacock, predicate: was born on, object: "1973-08-29", text: Jane Peacock was born on 1973-08-29.}
+  - {subject: Breaking The Rules, predicate: unit price, object: "0.99", text: The track Breaking The Rules has a unit price of 0.99.}
+  - {subject: Walk On Water, predicate: milliseconds, object: "295680", text: The track Walk On Water lasts 295680 milliseconds.}
+
+refuted:
+  - {subject: Restless and Wild, predicate: is by, object: AC/DC, text: The album Restless and Wild is by AC/DC.}
+  - {subject: Jagged Little Pill, predicate: was recorded by, object: Queen, text: Jagged Little Pill was recorded by Queen.}
+  - {subject: Fast As a Shark, predicate: has album, object: Big Ones, text: The track Fast As a Shark is on the album Big Ones.}
+  - {subject: Princess of the Dawn, predicate: genre, object: Jazz, text: Princess of the Dawn has the genre Jazz.}
+  - {subject: Princess of the Dawn, predicate: genre, object: Rock And Roll, text: Princess of the Dawn has the genre Rock And Roll.}
+  - {subject: Luís Gonçalves, predicate: lives in, object: Portugal, text: Luís Gonçalves lives in Portugal.}
+  - {subject: Bjørn Hansen, predicate: lives in the city of, object: Stockholm, text: Bjørn Hansen lives in the city of Stockholm.}
+  - {subject: Leonie Köhler, predicate: is looked after by, object: Jane Peacock, text: Leonie Köhler is looked after by the support agent Jane Peacock.}
+  - {subject: Nancy Edwards, predicate: reports to, object: Michael Mitchell, text: Nancy Edwards reports to Michael Mitchell.}
+  - {subject: Robert King, predicate: works as, object: General Manager, text: Robert King works as General Manager.}
+  - {subject: Jane Peacock, predicate: was born on, object: "1983-08-29", text: Jane Peacock was born on 1983-08-29.}
+  - {subject: Breaking The Rules, predicate: unit price, object: "1.99", text: The track Breaking The Rules has a unit price of 1.99.}
+  - {subject: Walk On Water, predicate: milliseconds, object: "195680", text: The track Walk On Water lasts 195680 milliseconds.}
+  - {subject: Balls to the Wall, predicate: is by, object: Accept, negated: true, text: The album Balls to the Wall is not by Accept.}
+  - {subject: Nancy Edwards, predicate: reports to, object: Andrew Adams, negated: true, text: Nancy Edwards does not report to Andrew Adams.}
+
+unknown:
+  - {subject: Accept, predicate: was founded in, object: Germany, text: The band Accept was founded in Germany.}
+  - {subject: Restless and Wild, predicate: was released in, object: "1982", text: Restless and Wild was released in 1982.}
+  - {subject: Alanis Morissette, predicate: was born in, object: Ottawa, text: Alanis Morissette was born in Ottawa.}
+  - {subject: Accept, predicate: recorded, object: Metal Heart, text: Accept recorded the album Metal Heart.}
+  - {subject: Aerosmith, predicate: recorded, object: Pump, text: Aerosmith recorded the album Pump.}
+  - {subject: Taylor Swift, predicate: recorded, object: Fearless, text: Taylor Swift recorded the album Fearless.}
+  - {subject: Jane Peacock, predicate: speaks, object: French, text: Jane Peacock speaks French.}
+  - {subject: Robert King, predicate: is married to, object: Laura Callahan, text: Robert King is married to Laura Callahan.}
+  - {subject: Luís Gonçalves, predicate: likes, object: Jazz, text: Luís Gonçalves likes Jazz.}
+  - {subject: Bjørn Hansen, predicate: was born on, object: "1970-01-01", text: Bjørn Hansen was born on 1970-01-01.}
+  - {subject: Leonie Köhler, predicate: works as, object: Engineer, text: Leonie Köhler works as an engineer.}
+  - {subject: Andrew Adams, predicate: founded, object: the shop, text: Andrew Adams founded the shop.}
+  - {subject: Walk On Water, predicate: was a hit in, object: Canada, text: Walk On Water was a hit in Canada.}
+  - {subject: Princess of the Dawn, predicate: was recorded in, object: Cologne, text: Princess of the Dawn was recorded in Cologne.}
+  - {subject: Jagged Little Pill, predicate: won, object: a Grammy, text: Jagged Little Pill won a Grammy.}

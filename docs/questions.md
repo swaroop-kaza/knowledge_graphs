@@ -8,20 +8,21 @@
 
 This page goes from a built graph to answers: how to query it by hand, how to find the part that bears on a question, how to let a language model answer, and what the answer rests on.
 
-**In one minute:**
-
-- **Every answer shows its grounds:** the query that gave it, or the ids of the facts and passages it was read from.
-- **No answer is an answer:** `unanswerable` means the graph does not hold what was asked; `failed` means no usable answer was produced, which says nothing about the graph.
-- **Nothing can change the graph:** every query goes through an engine that only reads.
-
 - [Pick a method](#-pick-a-method)
 - [The knowledge view](#-the-knowledge-view)
 - [Ask with a query](#-ask-with-a-query)
 - [Let a model write the query](#-let-a-model-write-the-query)
 - [Find what bears on a question](#-find-what-bears-on-a-question)
 - [Let a model read what was found](#-let-a-model-read-what-was-found)
+- [Check what a text says](#-check-what-a-text-says)
 - [Look things up in Wikidata, offline](#-look-things-up-in-wikidata-offline)
 - [How well it works](#-how-well-it-works)
+
+**In one minute:**
+
+- **Every answer shows its grounds:** the query that gave it, or the ids of the facts and passages it was read from.
+- **No answer is an answer:** `unanswerable` means the graph does not hold what was asked; `failed` means no usable answer was produced, which says nothing about the graph.
+- **Nothing can change the graph:** every query goes through an engine that only reads.
 
 ## 🧭 Pick a method
 
@@ -29,11 +30,13 @@ This page goes from a built graph to answers: how to query it by hand, how to fi
 |---|---|---|
 | ask something you can write as a query | a query engine, or `QueryableGraph` | nothing |
 | count, compare, sort or list in plain words | `text_to_query_answerer` | a language model |
+| get a business figure by its agreed definition | `semantic_layer_answerer` ([governance.md](governance.md)) | defined terms and a language model |
+| know whether a statement is true | `fact_lookup_verifier`, or `grounded_text_verifier` for whole sentences | nothing, or a language model |
 | get something that is written down in a fact or a text | `retrieval_answerer` | a language model and an embedding model |
 | give your own model or agent the right facts | a retriever and `write_context` | an embedding model |
 | know which real-world thing a name means | `wikidata_slice` | a slice, fetched once |
 
-[Notebook 12](../notebooks/12_graph_retrieval_and_question_answering.ipynb) runs all but the last from a small database to answers; [notebook 08](../notebooks/08_relation_extraction_and_entity_linking.ipynb) runs the last.
+[Notebook 12](../notebooks/12_graph_retrieval_and_question_answering.ipynb) goes from a small database to answers, [notebook 13](../notebooks/13_governed_answers_agents_and_memory.ipynb) has the terms and the checking of statements, and [notebook 08](../notebooks/08_relation_extraction_and_entity_linking.ipynb) looks names up in Wikidata.
 
 ## 👓 The knowledge view
 
@@ -124,6 +127,32 @@ answer.text, answer.evidence
 - **Each part of the answer is looked up** in the text the model was given. A part that is not there makes the answer `failed`.
 - **It cannot count:** it sees at most the facts retrieved. For "how many" and "which has the most", use `text_to_query_answerer`.
 
+## 🔬 Check what a text says
+
+Every claim gets one of three verdicts. *Unknown* means that the graph does not settle it, which says nothing against the claim: most of what is true is in no graph.
+
+```python
+from knowledge_graphs.capabilities.fact_verification.grounding import GroundedTextVerifier
+from knowledge_graphs.capabilities.fact_verification.lookup import FactLookupVerifier
+from knowledge_graphs.capabilities.fact_verification.port import Claim
+
+lookup = FactLookupVerifier(KnowledgeIndex(graph), single_valued=["has artist"], phrases={"has artist": ["is by"]})
+lookup.verify(Claim("Facelift", "is by", "Queen"))        # refuted: the graph states another artist
+report = GroundedTextVerifier(lookup, LLM("ollama", "qwen3:8b")).check("Facelift is by Alice In Chains. Jazz is by Queen, and so is The Wall.")
+[verdict.outcome for verdict in report.verdicts]
+```
+
+| | `fact_lookup_verifier` | `grounded_text_verifier` |
+|---|---|---|
+| Reads | a subject, a relation and an object | sentences |
+| *Supported* | the graph states the fact | the model says so, and the graph states a fact for every name and number in the sentence |
+| *Refuted* | the graph states another value for a relation of which a thing has one | the model says so, and a lookup finds such another value |
+| Otherwise | *unknown* | *unknown* |
+
+- **Say which relations have one value** (`single_valued`), or nothing can be refuted: a second genre does not contradict the first, a second birth date does. In a graph built from tables, every foreign key is such a relation.
+- **`complete`** names relations the graph knows everything about. For those, a missing fact refutes a claim.
+- **What it is for:** checking a model's own answer before anyone sees it.
+
 ## 🌐 Look things up in Wikidata, offline
 
 - **`wikidata_slice`** answers from a file: names and aliases, descriptions, types and statements of a fixed set of entities. The same question always gets the same answer, and no name leaves the machine.
@@ -147,10 +176,23 @@ One development check so far, on a graph built from the [Chinook](benchmarks.md#
 - **The model matters more than the checks:** the small one writes valid queries that answer another question.
 - **Run it yourself:** `python scripts/check_question_answering.py --model qwen3:8b --language cypher`
 
+A second check has 45 claims about the same database, a third each supported, refuted and unknown, with verdicts read off the database by the author of the verifiers:
+
+| Verifier | Right | Left open | Settled wrongly |
+|---|---|---|---|
+| `fact_lookup_verifier` | 45 of 45 | 0 | 0 |
+| `grounded_text_verifier`, `qwen3:8b` | 40 of 45 | 5 | 0 |
+| `grounded_text_verifier`, `qwen3:1.7b` | 28 of 45 | 17 | 0 |
+
+- **These claims shaped the code as well.** The first row mostly shows that the wordings were declared.
+- **Run it yourself:** `python scripts/check_fact_verification.py --model qwen3:8b`
+
+[governance.md](governance.md#-how-well-it-works) has the check of the business terms, and [agents.md](agents.md#-how-well-the-memory-works) that of the memory.
+
 <!-- pager -->
 
 ---
 
-← [🏗️ What happens in a construction run](construction.md) · ↑ [📖 Guide](README.md) · [⌨️ Commands](commands.md) →
+← [🏗️ What happens in a construction run](construction.md) · ↑ [📖 Guide](README.md) · [🏛️ Governing what a graph answers](governance.md) →
 
 <!-- /pager -->

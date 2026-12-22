@@ -1,0 +1,24 @@
+task: fact_still_true
+version: "1"
+description: >
+  Whether a statement still holds after what a text tells. Asked only when the text has a word
+  of the past, so that "Ada left Acme" ends a fact and "Ada moved to Oslo" starts one.
+inputs: [text, statement]
+output:
+  kind: boolean
+sampling:
+  temperature: 0.0
+  max_tokens: 8
+messages:
+  - role: system
+    content: |
+      You keep notes on what is true now. You are given a text and a statement.
+      Reply yes if the statement is true after what the text tells, for example because something began or was reached.
+      Reply no if it was true only before, for example because someone left, stopped, moved away or sold something.
+  - role: user
+    content: |
+      Text: {text}
+
+      Statement: {statement}
+
+      Is the statement true from then on? Reply yes or no.

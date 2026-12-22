@@ -1,0 +1,43 @@
+task: term_request
+version: "1"
+description: >
+  A question in plain words as one request in a company's own terms, such as
+  "revenue by genre top 5", or NONE when no term covers it. The caller reads the request,
+  refuses a term or value that does not exist, and sends back what was wrong.
+inputs: [measures, dimensions, stored, examples, feedback, question]
+output:
+  kind: query
+  none: NONE
+sampling:
+  temperature: 0.0
+  max_tokens: 120
+messages:
+  - role: system
+    content: |
+      You turn a question into one request, written in the terms of a company.
+      A request starts with one measure. After it may come, in this order:
+      "by" and one or more dimensions, to split the total;
+      "where" and conditions on dimensions, joined with "and", to count only a part;
+      "top" or "bottom" and a number, to keep only the highest or the lowest.
+      For "which ... the most" write "by" that dimension and "top 1".
+      Use only the terms that are listed, spelled as listed. If the measure or a dimension that the question needs is not listed, reply {none}.
+      Reply with the request alone.
+  - role: user
+    content: |
+      Measures:
+      {measures}
+
+      Dimensions:
+      {dimensions}
+
+      What requests look like:
+      {examples}
+
+      Words of the question that are stored values:
+      {stored}
+
+      {feedback}
+
+      Question: {question}
+
+      Write the request in one line.

@@ -54,6 +54,10 @@ SAMPLE_INPUTS: dict[str, dict[str, Any]] = {
         "examples": "MATCH (a:Incident) RETURN a.name", "feedback": "", "question": "Which incidents are there?",
     },
     "answer_from_context": {"context": "[1] INCIDENT-1042 affected Recommendation API.", "question": "What was affected?"},
+    "term_request": {"measures": ["revenue: what customers paid"], "dimensions": ["genre: the style of a track"], "stored": "(none)",
+                     "examples": ["revenue by genre top 3"], "feedback": "", "question": "Which genre earns most?"},
+    "claim_verdict": {"context": "Ada works at Acme.", "single_valued": "works at", "claim": "Ada works at Beta."},
+    "fact_still_true": {"text": "Ada left Acme.", "statement": "Ada works at Acme"},
 }
 KEYS = {
     "OPENAI_API_KEY": "k-openai",

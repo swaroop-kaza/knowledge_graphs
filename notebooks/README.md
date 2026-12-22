@@ -6,7 +6,7 @@
 
 # 📓 Notebooks
 
-Twelve notebooks, one per area. Together they run every registered technique on real models and data; `make notebook-check` fails when a technique is not used in any of them, and when a notebook is saved with outputs. Each technique is listed once, under the first notebook that runs it.
+Thirteen notebooks, one per area. Together they run every registered technique on real models and data; `make notebook-check` fails when a technique is not used in any of them, and when a notebook is saved with outputs. Each technique is listed once, under the first notebook that runs it.
 
 [Project overview](../README.md) · [Getting started](../docs/getting-started.md) · [Testing](../docs/testing.md#-running-the-notebooks)
 
@@ -24,6 +24,7 @@ Twelve notebooks, one per area. Together they run every registered technique on 
 | [10 Graph store ingestion and exports](10_graph_store_ingestion_and_exports.ipynb) | Neo4j, Hugging Face cache | `neo4j_ingestion_adapter`, `ladybug_ingestion_adapter`, `neo4j_exporter`, `ladybug_exporter`, `networkx_exporter`, `neo4j_vector_store_adapter`, `rdflib_sparql_engine`, `neo4j_cypher_engine`, `ladybug_cypher_engine` |
 | [11 Graph machine learning](11_graph_machine_learning.ipynb) | nothing | `transe_embedder`, `node2vec_embedder`, `graphsage_link_predictor`, `community_detection_enricher` |
 | [12 Graph retrieval and question answering](12_graph_retrieval_and_question_answering.ipynb) | Ollama, Hugging Face cache | `sentence_chunker`, `passage_retriever`, `hybrid_retriever`, `neighbourhood_retriever`, `pagerank_retriever`, `community_retriever`, `text_to_query_answerer`, `retrieval_answerer` |
+| [13 Governed answers, agents and memory](13_governed_answers_agents_and_memory.ipynb) | Ollama, Hugging Face cache | `business_semantic_layer`, `semantic_layer_answerer`, `policy_guard`, `role_graph_view`, `dcat_catalogue`, `fact_lookup_verifier`, `grounded_text_verifier`, `bitemporal_fact_store`, `graph_toolbox`, `graph_mcp_server`, `temporal_agent_memory` |
 
 `rebel_relation_extractor` in notebook 08 needs `Babelscape/rebel-large` in the Hugging Face cache (`hf download Babelscape/rebel-large --exclude pytorch_model.bin`, about 1.6 GB); without it the cell prints that command instead of a result. Its offline linking needs the Wikidata copy that [`fetch_wikidata_slice.py`](../scripts/fetch_wikidata_slice.py) makes, and prints that command when it is missing. Notebook 10's RDF import uses the n10s plugin that `compose.yaml` installs, and says how to fix it when the plugin is missing.
 

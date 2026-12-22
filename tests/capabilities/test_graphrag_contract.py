@@ -234,6 +234,9 @@ def test_unsupported_words_are_names_and_numbers_only() -> None:
     facts = "Ada Lovelace leads Search 1,200"
     assert unsupported("They work together. Ada Lovelace's team handles 1,200 things", facts) == set()
     assert unsupported("Ada Lovelace moved to Rome in 1843", facts) == {"Rome", "1843"}
+    dated = "Ada Lovelace birth date 1815-12-10T00:00:00"
+    assert unsupported("Lovelace was born on 1815-12-10, so in 1815", dated) == set()
+    assert unsupported("Lovelace was born on 1815-12-11", dated) == {"1815-12-11"}
 
 
 # --------------------------------------------------------------------------- the text a prompt gets

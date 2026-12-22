@@ -15,6 +15,8 @@ from knowledge_graphs.capabilities.graphrag.port import Context, Fact, Passage
 from knowledge_graphs.capabilities.kgqa.port import Answer, QuestionAnswerer
 from knowledge_graphs.capabilities.kgqa.retrieval import RetrievalAnswerer
 from knowledge_graphs.capabilities.kgqa.text_to_query import TextToQueryAnswerer
+from knowledge_graphs.capabilities.semantic_layer_governance.questions import SemanticLayerAnswerer
+from knowledge_graphs.capabilities.semantic_layer_governance.terms import BusinessSemanticLayer
 from knowledge_graphs.core import discover
 from knowledge_graphs.domain.graph_objects import PropertyEdge, PropertyGraph, PropertyNode
 from knowledge_graphs.llm.testing import (
@@ -195,7 +197,8 @@ def test_nothing_retrieved_and_nothing_said_are_both_unanswerable() -> None:
 
 # --------------------------------------------------------------------------- both
 def test_every_answerer_is_registered_and_never_raises_for_a_question() -> None:
-    made = {"text_to_query_answerer": answerer("NONE"), "retrieval_answerer": reading("NONE", *FACTS)}
+    made = {"text_to_query_answerer": answerer("NONE"), "retrieval_answerer": reading("NONE", *FACTS),
+            "semantic_layer_answerer": SemanticLayerAnswerer(BusinessSemanticLayer(PropertyGraph()), scripted_llm(sequence_reply(["NONE"] * 4)))}
     assert {spec.name for spec in discover().by_role("question_answerer")} == set(made)
     for name, answering in made.items():
         assert isinstance(answering, QuestionAnswerer) and answering.name == name

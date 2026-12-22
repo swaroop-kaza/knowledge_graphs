@@ -11,7 +11,7 @@ from typing import Any
 from knowledge_graphs.common.http import HTTPError, post_json
 
 from ..specs import ProviderSpec
-from ..types import LLMError, Message, ProviderUnavailable
+from ..types import LLMError, Message, OutputError, ProviderUnavailable
 
 #: ``(url, payload, headers, timeout) -> decoded JSON``; inject one to test without a network.
 Transport = Callable[[str, dict[str, Any], dict[str, str], float], Any]
@@ -101,6 +101,8 @@ class HTTPProvider(ProviderImplementation):
             return ProviderUnavailable(f"{self.spec.name}: the API key was refused (HTTP {exc.status}). Fix: check {env}")
         if exc.status == 429:
             return ProviderUnavailable(f"{self.spec.name}: rate limited (HTTP 429). Fix: wait, or lower the request rate")
+        if "token repeat limit" in exc.body:  # Ollama stops a model that repeats itself; that is a bad answer, not a bad server
+            return OutputError(f"{self.spec.name}: {model} kept repeating itself and was stopped")
         return LLMError(f"{self.spec.name}: {exc}")
 
 

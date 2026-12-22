@@ -8,7 +8,7 @@
 
 Every technique the library implements, by the layers and capabilities of the taxonomy. `make docs` generates this page from the registry ([`scripts/build_docs.py`](../scripts/build_docs.py)), and the atlas shows the same page, so do not edit it by hand. A capability's name (the heading rows) opens its folder; in the atlas it opens the capability's page, with the research behind it. [glossary.md](glossary.md) has the words and [implementation-pattern.md](implementation-pattern.md) the rules.
 
-In total: **103 implementations** in **28 of 52 capabilities**, covering **58 of the 196 techniques** in [`catalog/taxonomy.yaml`](../catalog/taxonomy.yaml). *Kind* says how a technique works, *Reads* is the input it accepts and *Needs* the models or services it loads (`hf:` is a model in the Hugging Face cache).
+In total: **114 implementations** in **32 of 52 capabilities**, covering **67 of the 196 techniques** in [`catalog/taxonomy.yaml`](../catalog/taxonomy.yaml). *Kind* says how a technique works, *Reads* is the input it accepts and *Needs* the models or services it loads (`hf:` is a model in the Hugging Face cache).
 
 ## 📐 Model & represent
 
@@ -108,6 +108,7 @@ Not implemented yet in this layer: Events, causality & temporal facts from text,
 | [`schema_registry_validator`](../src/knowledge_graphs/capabilities/validation_constraints/validation.py) | Rule-based fact and graph validation | ontology | any | nothing |
 | [`shacl_validator`](../src/knowledge_graphs/capabilities/validation_constraints/shacl.py) | SHACL shapes | ontology | any | nothing |
 | **[Provenance, evidence & versioning](../src/knowledge_graphs/capabilities/provenance_versioning/)** | | | | |
+| [`bitemporal_fact_store`](../src/knowledge_graphs/capabilities/provenance_versioning/bitemporal.py) | Bitemporal validity | deterministic | any | nothing |
 | [`evidence_graph_builder`](../src/knowledge_graphs/capabilities/provenance_versioning/evidence_graph.py) | PROV-O provenance | deterministic | any | nothing |
 
 Not implemented yet in this layer: Entity alignment across KGs, Quality assessment & refinement.
@@ -163,8 +164,16 @@ Not implemented yet in this layer: Symbolic reasoning & rules, Rule mining & lea
 | **[KG question answering & text-to-query](../src/knowledge_graphs/capabilities/kgqa/)** | | | | |
 | [`retrieval_answerer`](../src/knowledge_graphs/capabilities/kgqa/retrieval.py) | Retrieval-based KGQA | llm | any | `ollama` |
 | [`text_to_query_answerer`](../src/knowledge_graphs/capabilities/kgqa/text_to_query.py) | Text-to-SPARQL / text-to-Cypher | llm | any | `ollama` |
+| **[Hallucination detection & fact verification](../src/knowledge_graphs/capabilities/fact_verification/)** | | | | |
+| [`fact_lookup_verifier`](../src/knowledge_graphs/capabilities/fact_verification/lookup.py) | Claim verification against KG | deterministic | any | nothing |
+| [`grounded_text_verifier`](../src/knowledge_graphs/capabilities/fact_verification/grounding.py) | Hallucination detection & mitigation | llm | any | `ollama` |
+| **[Agent memory & context graphs](../src/knowledge_graphs/capabilities/agent_memory/)** | | | | |
+| [`temporal_agent_memory`](../src/knowledge_graphs/capabilities/agent_memory/memory.py) | Temporal memory graphs (Graphiti/Zep) | hybrid | any | `ollama` |
+| **[Graph tools for agents (MCP & frameworks)](../src/knowledge_graphs/capabilities/agent_tool_interface/)** | | | | |
+| [`graph_mcp_server`](../src/knowledge_graphs/capabilities/agent_tool_interface/server.py) | MCP servers for graphs | deterministic | any | nothing |
+| [`graph_toolbox`](../src/knowledge_graphs/capabilities/agent_tool_interface/toolbox.py) | MCP servers for graphs | deterministic | any | nothing |
 
-Not implemented yet in this layer: LLM reasoning on graphs, Knowledge-enhanced & knowledge-edited LLMs, Hallucination detection & fact verification, Agent memory & context graphs, Graph tools for agents (MCP & frameworks), Graph-to-text generation.
+Not implemented yet in this layer: LLM reasoning on graphs, Knowledge-enhanced & knowledge-edited LLMs, Graph-to-text generation.
 
 ## 📊 Evaluate
 
@@ -186,12 +195,16 @@ Not implemented yet in this layer: LLM reasoning on graphs, Knowledge-enhanced &
 
 | Implementation | Technique | Kind | Reads | Needs |
 |---|---|---|---|---|
+| **[Semantic layer, enterprise KG & governance](../src/knowledge_graphs/capabilities/semantic_layer_governance/)** | | | | |
+| [`dcat_catalogue`](../src/knowledge_graphs/capabilities/semantic_layer_governance/catalogue.py) | Data catalogues & metadata (DCAT) | deterministic | any | nothing |
+| [`policy_guard`](../src/knowledge_graphs/capabilities/semantic_layer_governance/policies.py) | Data governance & policies | rules | any | nothing |
+| [`business_semantic_layer`](../src/knowledge_graphs/capabilities/semantic_layer_governance/terms.py) | Ontology-backed semantic layer | ontology | any | nothing |
+| [`semantic_layer_answerer`](../src/knowledge_graphs/capabilities/semantic_layer_governance/questions.py) | Ontology-backed semantic layer | llm | any | `ollama` |
 | **[Privacy, security & federated KGs](../src/knowledge_graphs/capabilities/privacy_federation/)** | | | | |
+| [`role_graph_view`](../src/knowledge_graphs/capabilities/privacy_federation/access.py) | Access control & policies | rules | any | nothing |
 | [`pii_redaction_policy`](../src/knowledge_graphs/capabilities/privacy_federation/pii.py) | Privacy preservation & PII | rules | any | nothing |
 | **[Human-in-the-loop curation](../src/knowledge_graphs/capabilities/human_review/)** | | | | |
 | [`human_review_queue`](../src/knowledge_graphs/capabilities/human_review/review_queue.py) | Review queues and adjudication | human | any | nothing |
-
-Not implemented yet in this layer: Semantic layer, enterprise KG & governance.
 
 <!-- pager -->
 

@@ -27,8 +27,8 @@ Every folder, what is in it, and whether you edit it by hand or a command writes
 | [`atlas/`](../atlas/) | the repository's one website: `index.html`, `app.js` and `styles.css`, which show the research data (`data/atlas.json` and `data/sources.json`, written by `make research`) and this documentation with the benchmark results (`data/docs.json`, written by `make docs`) | hand, `make research` and `make docs` |
 | [`src/knowledge_graphs/`](../src/knowledge_graphs/) | the library; see [below](#-the-library-srcknowledge_graphs) | hand |
 | [`configs/`](../configs/) | example configuration files; each is loaded by `make quality`, so none can go stale | hand |
-| [`examples/`](../examples/README.md) | three small sample inputs (CSV, JSON, text) and two scripts that run them | hand |
-| [`notebooks/`](../notebooks/README.md) | twelve notebooks that together run every implemented technique | hand, stored without outputs |
+| [`examples/`](../examples/README.md) | three small sample inputs (CSV, JSON, text) with the script that runs them, sets of questions, claims and conversations with known answers, and example business terms with a policy | hand |
+| [`notebooks/`](../notebooks/README.md) | thirteen notebooks that together run every implemented technique | hand, stored without outputs |
 | [`scripts/`](../scripts/) | checks, the dataset downloader and the docs builder; [commands.md](commands.md#-scripts) lists each | hand |
 | [`benchmarks/`](../benchmarks/) | `datasets.yaml` (one card per dataset: files with SHA-256 digests, split seed and sizes, fetch command) and one `<id>/spec.yaml` per benchmark, each written before it runs | hand |
 | [`reports/`](../reports/README.md) | benchmark results, one folder per run under `benchmarks/<id>/`, each written by `make bench` | commands |
@@ -43,11 +43,11 @@ Every folder, what is in it, and whether you edit it by hand or a command writes
 |---|---|---|
 | [`capabilities/`](../src/knowledge_graphs/capabilities/) | the techniques: one folder per capability, each with `port.py` (its interface) and one module per technique; [techniques.md](techniques.md) lists them all | `construction_pipeline/` holds the workflow (`api.py`, `workflow.py`, `config.py`) |
 | [`core/`](../src/knowledge_graphs/core/) | the registry: `@variant(...)` registers a technique and refuses duplicates; `discover()` finds them all | `registry.py`, `errors.py` |
-| [`domain/`](../src/knowledge_graphs/domain/) | the data types every technique passes around: a source, an entity, a relation, a claim, its evidence, and the graph shapes | `models.py`, `evidence.py`, `claim.py`, `graph_objects.py` |
+| [`domain/`](../src/knowledge_graphs/domain/) | the data types every technique passes around: a source, an entity, a relation, a claim, its evidence, and the graph shapes | `models.py`, `evidence.py`, `claim.py`, `graph_objects.py`, `policy.py` |
 | [`llm/`](../src/knowledge_graphs/llm/) | the language-model client: one `LLM` class, a plugin per provider, and single-answer prompts; [llm-providers.md](llm-providers.md) | `client.py`, `providers/`, `__main__.py` (`kg-llm`) |
 | [`resources/`](../src/knowledge_graphs/resources/) | data shipped with the package: the provider, model-family and prompt YAML files (`llm/`), the governed ontology for text, and the held-out claim answers the publishing gate scores against | `llm/`, `governed_unstructured_ontology.yaml`, `unstructured_claims_gold_v1.json` |
 | [`runtime/`](../src/knowledge_graphs/runtime/) | what talks to the machine: logging, loading models from the local cache only, the default model choices, and the store connections and service addresses (Neo4j, Ladybug, Ollama) | `logs.py`, `model_contracts.py`, `model_factory.py`, `neo4j.py`, `ladybug.py`, `services.py` |
-| [`cli/`](../src/knowledge_graphs/cli/) | the command-line tools `kg-construct`, `kg-doctor` and `kg-replay-deadletters` | one module per tool |
+| [`cli/`](../src/knowledge_graphs/cli/) | the command-line tools `kg-construct`, `kg-mcp`, `kg-doctor` and `kg-replay-deadletters` | one module per tool |
 | [`research/`](../src/knowledge_graphs/research/) | the catalog builder behind `make research`, `make check` and `make next` | `docx_index.py`, `classify.py`, `insights.py`, `catalog.py`, and `pages.py`, `capability_pages.py`, `markdown.py` and `charts.py` for the Markdown copies of the atlas's views |
 | [`benchmarks/`](../src/knowledge_graphs/benchmarks/) | the one benchmark harness behind `make bench`: it validates a spec, checks the data and models, runs every technique on the same items and writes the results. It holds no model or scoring code | `spec.py`, `runner.py`, `tasks.py`, `analysis.py`, `record.py` |
 | [`common/`](../src/knowledge_graphs/common/) | small shared helpers: batching, files, HTTP, text, vectors | |

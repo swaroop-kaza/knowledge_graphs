@@ -62,6 +62,10 @@ ROLES: dict[str, tuple[str, str] | None] = {
     "query_engine": ("knowledge_graphs.capabilities.graph_query.port", "QueryEngine"),
     "reference_graph": ("knowledge_graphs.capabilities.open_knowledge_graphs.port", "ReferenceKG"),
     "ontology_projection": ("knowledge_graphs.capabilities.ontology_schema.port", "OntologyProjection"),
+    "semantic_layer": ("knowledge_graphs.capabilities.semantic_layer_governance.port", "SemanticLayer"),
+    "fact_verifier": ("knowledge_graphs.capabilities.fact_verification.port", "FactVerifier"),
+    "agent_tools": ("knowledge_graphs.capabilities.agent_tool_interface.port", "GraphTools"),
+    "memory": ("knowledge_graphs.capabilities.agent_memory.port", "Memory"),
     "pipeline": None,
     "operations": None,
 }

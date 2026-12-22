@@ -1,0 +1,34 @@
+# Who may read what in the graph built from the Chinook sample database.
+#
+# A target is type:<Type>, property:<Type>.<property>, relationship:<name>, term:<term> or tool:<tool>; * stands
+# for any text. A prohibition beats every permission, and what no rule covers is prohibited.
+# docs/governance.md explains each field.
+#
+#     kg-mcp graph.json --terms examples/semantic_layer/music_shop.yaml --policy examples/semantic_layer/policy.yaml
+
+policy_id: music-shop-data
+version: "1"
+title: Reading the music shop's data
+owner: Data office
+
+rules:
+  - rule_id: read-the-shop
+    effect: permit
+    actions: [read]
+    targets: ["*"]
+
+  - rule_id: customers-are-private
+    effect: prohibit
+    actions: [read]
+    targets: [property:Customer.FirstName, property:Customer.LastName, property:Customer.Company, property:Customer.Address,
+              property:Customer.PostalCode, property:Customer.Phone, property:Customer.Fax, property:Customer.Email]
+    roles: [agent, analyst]
+    why: who a customer is concerns only the support team
+
+  - rule_id: staff-records
+    effect: prohibit
+    actions: [read]
+    targets: [property:Employee.BirthDate, property:Employee.Address, property:Employee.PostalCode, property:Employee.Phone,
+              property:Employee.Fax]
+    roles: ["*"]
+    why: staff records are kept by the personnel department

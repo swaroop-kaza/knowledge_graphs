@@ -165,7 +165,7 @@ make bench BENCH=c2_entities ARGS="--split test"  # the test split, once per spe
 | Data | GraphRAG-Bench (questions labelled by type and difficulty); 2WikiMultiHopQA (multi-hop, with evidence triples); MuSiQue (multi-hop, built to resist shortcuts) |
 | Metrics | answer exact match and F1 for short answers; evidence recall (`retrieval_metrics.py`); faithfulness (share of answer claims supported by the context), using a judge only after it passes the agreement check; prompt tokens; latency; the cost of building the index (time, LLM calls) |
 | Decision rule | for each question type, graph retrieval "helps" if it beats chunk retrieval after Holm with no more prompt tokens, "hurts" if it is significantly worse, and otherwise "no difference". The two hypotheses tested are: graphs help multi-hop questions, and graphs do not help single-fact questions |
-| To build first | the GraphRAG retriever variants and personalised PageRank |
+| Still to build | nothing in the library: the five retrievers, `write_context` and `retrieval_answerer` exist ([questions.md](questions.md)) |
 
 ### Q2 The semantic layer
 
@@ -176,7 +176,7 @@ make bench BENCH=c2_entities ARGS="--split test"  # the test split, once per spe
 | Metrics | execution accuracy (the result set equals the gold result set), by number of joins; invalid-query rate; prompt tokens; latency |
 | Second analysis | "the best retrieval from the best-built graph": across construction techniques from C1 and C2, the correlation between build quality and answer accuracy in Q1 and Q2 (Spearman, with a bootstrap interval) |
 | Decision rule | the semantic layer earns its place if its execution accuracy beats raw text-to-SQL on questions with two or more joins, paired and significant |
-| To build first | graph query (SPARQL and read-only Cypher), KG question answering, the semantic-layer capability |
+| Still to build | the text-to-SQL control. The other conditions exist: `text_to_query_answerer` and `semantic_layer_answerer` ([governance.md](governance.md)). The 30 business questions used to develop the latter are not test questions |
 
 ### T1 Token optimisation: context graphs
 
@@ -198,7 +198,7 @@ make bench BENCH=c2_entities ARGS="--split test"  # the test split, once per spe
 | Control | the same 30 audit questions answered from the JSON run logs and manifests with scripted queries |
 | Metrics | share of audit questions answered correctly; precision and recall of retraction impact; catch rate per violation scenario; time to answer; storage overhead |
 | Decision rule | the governance graph earns its place if it answers more audit questions correctly than the log control and reaches at least 95% recall on retraction impact |
-| To build first | bitemporal facts, graph versions, the governance part of the semantic-layer capability |
+| Still to build | graph versions, and the run records as a graph. Facts with two times and decision records exist ([agents.md](agents.md#-facts-with-two-times), [governance.md](governance.md#-read-the-log)) |
 
 ### S1 Graph stores
 

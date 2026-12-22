@@ -1,0 +1,70 @@
+# Business questions about the Chinook sample database: totals, averages and rankings, by the words a
+# music shop would use. They compare answering through defined terms (examples/semantic_layer/music_shop.yaml)
+# with letting a model write the whole query.
+#
+# Each gold answer is SQL run on the database itself. A question without gold has no answer in this data.
+# This is a development check, not a benchmark: questions and terms have the same author.
+#
+#     python scripts/check_question_answering.py --questions business.yaml --terms
+
+business:
+  - question: How much revenue did we make in total?
+    gold: select round(sum(UnitPrice*Quantity),2) from InvoiceLine
+  - question: Which genre brought in the most money?
+    gold: select g.Name from InvoiceLine l join Track t using(TrackId) join Genre g using(GenreId) group by 1 order by sum(l.UnitPrice*l.Quantity) desc limit 1
+  - question: What were the sales in 2023?
+    gold: select round(sum(l.UnitPrice*l.Quantity),2) from InvoiceLine l join Invoice i using(InvoiceId) where strftime('%Y',i.InvoiceDate)='2023'
+  - question: How many invoices were written in 2022?
+    gold: select count(*) from Invoice where strftime('%Y',InvoiceDate)='2022'
+  - question: What is the average order value?
+    gold: select round(avg(Total),2) from Invoice
+  - question: Which two countries have the most customers?
+    gold: select Country from Customer group by 1 order by count(*) desc limit 2
+  - question: How much did customers from Germany spend?
+    gold: select round(sum(Total),2) from Invoice i join Customer c using(CustomerId) where c.Country='Germany'
+  - question: How many copies of Rock tracks were sold?
+    gold: select sum(l.Quantity) from InvoiceLine l join Track t using(TrackId) join Genre g using(GenreId) where g.Name='Rock'
+  - question: Which support agent looks after the most customers?
+    gold: select e.FirstName||' '||e.LastName from Customer c join Employee e on c.SupportRepId=e.EmployeeId group by e.EmployeeId order by count(*) desc limit 1
+  - question: What was the turnover per support agent?
+    gold: select e.FirstName||' '||e.LastName, round(sum(i.Total),2) from Invoice i join Customer c using(CustomerId) join Employee e on c.SupportRepId=e.EmployeeId group by e.EmployeeId
+  - question: Which artist earned the most?
+    gold: select a.Name from InvoiceLine l join Track t using(TrackId) join Album b using(AlbumId) join Artist a using(ArtistId) group by a.ArtistId order by sum(l.UnitPrice*l.Quantity) desc limit 1
+  - question: How many tracks do we offer in the genre Jazz?
+    gold: select count(*) from Track t join Genre g using(GenreId) where g.Name='Jazz'
+  - question: How much revenue came from Jazz tracks bought by customers in the USA?
+    gold: select round(sum(l.UnitPrice*l.Quantity),2) from InvoiceLine l join Track t using(TrackId) join Genre g using(GenreId) join Invoice i using(InvoiceId) join Customer c using(CustomerId) where g.Name='Jazz' and c.Country='USA'
+  - question: What was the revenue in each year?
+    gold: select strftime('%Y',i.InvoiceDate), round(sum(l.UnitPrice*l.Quantity),2) from InvoiceLine l join Invoice i using(InvoiceId) group by 1
+  - question: Which customer spent the most?
+    gold: select c.FirstName||' '||c.LastName from Invoice i join Customer c using(CustomerId) group by c.CustomerId order by sum(i.Total) desc limit 1
+  - question: In which file format did we sell the fewest copies?
+    gold: select m.Name from InvoiceLine l join Track t using(TrackId) join MediaType m using(MediaTypeId) group by 1 order by sum(l.Quantity) limit 1
+  - question: How many minutes of music by Iron Maiden are on offer?
+    gold: select round(sum(t.Milliseconds)/60000.0,2) from Track t join Album b using(AlbumId) join Artist a using(ArtistId) where a.Name='Iron Maiden'
+  - question: What was the average invoice in France?
+    gold: select round(avg(i.Total),2) from Invoice i join Customer c using(CustomerId) where c.Country='France'
+  - question: How many customers live in Brazil?
+    gold: select count(*) from Customer where Country='Brazil'
+  - question: Which month of 2024 had the highest revenue?
+    gold: select strftime('%Y-%m',InvoiceDate) from Invoice where strftime('%Y',InvoiceDate)='2024' group by 1 order by sum(Total) desc limit 1
+  - question: How much did Luis Rojas spend on Latin music?
+    gold: select round(sum(l.UnitPrice*l.Quantity),2) from InvoiceLine l join Track t using(TrackId) join Genre g using(GenreId) join Invoice i using(InvoiceId) join Customer c using(CustomerId) where g.Name='Latin' and c.LastName='Rojas'
+  - question: What are the top five albums by sales?
+    gold: select b.Title from InvoiceLine l join Track t using(TrackId) join Album b using(AlbumId) group by b.AlbumId order by sum(l.UnitPrice*l.Quantity) desc, b.Title limit 5
+  - question: How many orders did customers of Jane Peacock place in 2023?
+    gold: select count(*) from Invoice i join Customer c using(CustomerId) join Employee e on c.SupportRepId=e.EmployeeId where e.LastName='Peacock' and strftime('%Y',i.InvoiceDate)='2023'
+  - question: Which genre has the fewest tracks on offer?
+    gold: select g.Name from Track t join Genre g using(GenreId) group by 1 order by count(*) limit 1
+  - question: How much revenue did we make before 2023?
+    gold: select round(sum(Total),2) from Invoice where strftime('%Y',InvoiceDate)<'2023'
+  - question: What share of our revenue is profit?
+    gold: null
+  - question: How much did we spend on advertising in 2023?
+    gold: null
+  - question: What is the average age of our customers?
+    gold: null
+  - question: How many customers left us last year?
+    gold: null
+  - question: What was the revenue from vinyl records?
+    gold: null

@@ -21,7 +21,8 @@ from knowledge_graphs.llm.types import OutputError
 
 log = logging.getLogger(__name__)
 
-_NAME_OR_NUMBER = re.compile(r"\d[\d.,]*\d|\d|[A-Z][\w'’&-]*")
+NUMBER = r"\d{4}-\d{2}-\d{2}|\d[\d.,]*\d"  # a date is one
+_NAME_OR_NUMBER = re.compile(rf"{NUMBER}|\d|[A-Z][\w'’&-]*")
 
 
 @variant(
@@ -122,7 +123,8 @@ def unsupported(summary: str, facts: str) -> set[str]:
     count. This catches invented names and figures; it cannot catch two real names wrongly joined.
     """
 
-    known = {word.casefold() for word in re.findall(r"\d[\d.,]*\d|[\w'’&-]+", facts)}
+    known = {word.casefold() for word in re.findall(rf"{NUMBER}|[\w'’&-]+", facts)}
+    known |= set(re.findall(r"\d{4}(?=-\d{2}-)", facts))  # and tells the year
     found = set()
     for match in _NAME_OR_NUMBER.finditer(summary):
         starts_sentence = match.group()[0].isalpha() and re.search(r"(^|[.!?:]\s+)$", summary[: match.start()])
@@ -132,4 +134,4 @@ def unsupported(summary: str, facts: str) -> set[str]:
     return found
 
 
-__all__ = ["CommunityRetriever", "unsupported"]
+__all__ = ["NUMBER", "CommunityRetriever", "unsupported"]

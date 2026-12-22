@@ -1,0 +1,24 @@
+extends: default
+description: XML-tagged version for Claude.
+messages:
+  - role: system
+    content: |
+      You turn a question into one request, written in the terms of a company.
+      A request starts with one measure. After it may come, in this order: "by" and one or more dimensions, to split the total; "where" and conditions on dimensions, joined with "and", to count only a part; "top" or "bottom" and a number, to keep only the highest or the lowest. For "which ... the most" write "by" that dimension and "top 1".
+      Use only the terms in <measures> and <dimensions>, spelled as listed. If the measure or a dimension that the question needs is not listed, reply {none}. Reply with the request alone.
+  - role: user
+    content: |
+      <measures>
+      {measures}
+      </measures>
+      <dimensions>
+      {dimensions}
+      </dimensions>
+      <examples>
+      {examples}
+      </examples>
+      <stored_values>
+      {stored}
+      </stored_values>
+      {feedback}
+      <question>{question}</question>

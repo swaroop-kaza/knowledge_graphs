@@ -31,7 +31,7 @@ Each technique is one variant behind this capability's port, implemented once. *
 | Technique | Sources | Implemented |
 |---|---:|---|
 | PROV-O provenance | 117 | ✅ done |
-| Bitemporal validity | 13 |  |
+| Bitemporal validity | 13 | ✅ done |
 | Graph versioning & diffs | 16 |  |
 
 ## 📈 Over time and where it is applied
@@ -83,7 +83,7 @@ Each technique is one variant behind this capability's port, implemented once. *
 | **Builds on** | [Graph data models](graph_data_model.md) |
 | **Used by** | [Incremental & streaming construction](incremental_construction.md), [Agent memory & context graphs](agent_memory.md), [Semantic layer, enterprise KG & governance](semantic_layer_governance.md), [Human-in-the-loop curation](human_review.md) |
 | **Often studied with** | [Agent memory & context graphs](agent_memory.md), [GraphRAG](graphrag.md), [Ontologies & schemas](ontology_schema.md), [Temporal KG reasoning](temporal_kg_reasoning.md), [KG question answering & text-to-query](kgqa.md), [End-to-end construction pipelines](construction_pipeline.md) |
-| **Registered variants** | `prov_o` → [`knowledge_graphs.capabilities.provenance_versioning.evidence_graph.evidence_graph_builder`](../../../src/knowledge_graphs/capabilities/provenance_versioning/evidence_graph.py) (native) |
+| **Registered variants** | `bitemporal` → [`knowledge_graphs.capabilities.provenance_versioning.bitemporal.bitemporal_fact_store`](../../../src/knowledge_graphs/capabilities/provenance_versioning/bitemporal.py) (native)<br>`prov_o` → [`knowledge_graphs.capabilities.provenance_versioning.evidence_graph.evidence_graph_builder`](../../../src/knowledge_graphs/capabilities/provenance_versioning/evidence_graph.py) (native) |
 
 ## 📚 Key sources
 

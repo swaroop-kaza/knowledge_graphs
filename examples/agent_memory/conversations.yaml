@@ -1,0 +1,31 @@
+# Two people talk to an assistant over two years; what should it know, and as of when?
+#
+# "facts" lists every statement about a job or a home that the text makes true on that date, and nothing
+# else may be stated. This is a development check, not a benchmark: it was written by the author of the memory.
+#
+#     python scripts/check_agent_memory.py --model qwen3:8b
+
+episodes:
+  - {time: "2023-01-09", actor: Ada, text: "Hi! I work at Northwind and I live in Porto."}
+  - {time: "2023-01-20", actor: Ben, text: "I am new here. I joined Northwind on 1 December 2022."}
+  - {time: "2023-02-14", actor: Ada, text: "Ben lives in Braga."}
+  - {time: "2023-04-02", actor: Ada, text: "The weather was awful this weekend."}
+  - {time: "2023-06-05", actor: Ada, text: "Good news. I moved to Lisbon last month."}
+  - {time: "2023-09-11", actor: Ben, text: "I live in Braga since 2015."}
+  - {time: "2024-01-15", actor: Ada, text: "I left Northwind in December 2023. I started at Contoso today."}
+  - {time: "2024-03-03", actor: Ben, text: "Ada works at Contoso."}
+  - {time: "2024-05-20", actor: Ben, text: "I no longer work at Northwind."}
+  - {time: "2024-08-01", actor: Ada, text: "Next month I will move to Madrid."}
+  - {time: "2024-10-10", actor: Ben, text: "I used to live in Paris. I work at Fabrikam since September 2024."}
+
+facts:
+  - {as_of: "2022-12-15", who: Ada, WORKS_AT: null, LIVES_IN: null}
+  - {as_of: "2022-12-15", who: Ben, WORKS_AT: Northwind, LIVES_IN: Braga}
+  - {as_of: "2023-03-01", who: Ada, WORKS_AT: Northwind, LIVES_IN: Porto}
+  - {as_of: "2023-07-01", who: Ada, WORKS_AT: Northwind, LIVES_IN: Lisbon}
+  - {as_of: "2023-12-20", who: Ada, WORKS_AT: null, LIVES_IN: Lisbon}
+  - {as_of: "2024-02-01", who: Ada, WORKS_AT: Contoso, LIVES_IN: Lisbon}
+  - {as_of: "2024-04-01", who: Ben, WORKS_AT: Northwind, LIVES_IN: Braga}
+  - {as_of: "2024-07-01", who: Ben, WORKS_AT: null, LIVES_IN: Braga}
+  - {as_of: "2024-12-01", who: Ada, WORKS_AT: Contoso, LIVES_IN: Madrid}
+  - {as_of: "2024-12-01", who: Ben, WORKS_AT: Fabrikam, LIVES_IN: Braga}

@@ -64,6 +64,8 @@ dependencies = [
     "mlx-lm>=0.22,<1; sys_platform == 'darwin' and platform_machine == 'arm64'",
     # Entity linking and resolution
     "sentence-transformers>=3.0,<6",
+    # Tools for agents: the official Model Context Protocol SDK, which brings anyio
+    "mcp>=2.4,<3",
     # Graph machine learning
     "torch-geometric>=2.5,<3",
     "pykeen>=1.10,<2",
@@ -97,6 +99,7 @@ kg-llm = "knowledge_graphs.llm.__main__:main"
 kg-construct = "knowledge_graphs.cli.construct:main"
 kg-replay-deadletters = "knowledge_graphs.cli.replay_dead_letters:main"
 kg-doctor = "knowledge_graphs.cli.doctor:main"
+kg-mcp = "knowledge_graphs.cli.serve_mcp:main"
 
 [tool.setuptools.packages.find]
 where = ["src"]

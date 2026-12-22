@@ -13,7 +13,7 @@ There are two kinds of test run:
 | What | `make test` | the real tier, the notebooks, the examples and the benchmarks |
 | Proves | the code is correct | the techniques work with the real models and services |
 | Models and services | small stand-ins, only in `tests/` | the real ones, on your machine |
-| Time | about 30 seconds | minutes, depending on the models |
+| Time | under a minute | minutes, depending on the models |
 | A missing model or service | not needed | a failure that names its fix, never a skip |
 
 - [The tiers](#-the-tiers)
@@ -48,7 +48,8 @@ There are two kinds of test run:
 | recording transport | `tests/test_llm_providers.py` | the HTTP call | pins each provider API's exact request payload |
 | `HashVectorStandIn` (`tests/conftest.py`) | every non-`real` test, through an autouse fixture | MiniLM in the evaluation's vector backend | ranks by token overlap; the evaluation logic around it is what the fast tests check |
 | `FakeMentionBackend`, `FakeRelationBackend` (`tests/capabilities/test_model_providers.py`) | unit tests of the model-backed detectors, passed as their `backend=` | GLiNER, BERT, spaCy and RelEx inference | the detectors' span alignment, label mapping and evidence logic is what is tested |
-| `WordCounts` (`tests/capabilities/test_graphrag_contract.py`) | the retriever contract | MiniLM | equal words get equal vectors, which is enough to test what a retriever does with an encoder; `tests/real/test_graphrag_models.py` uses the real one |
+| `VerbExtractor` (`tests/capabilities/test_agent_memory_contract.py`) | the memory contract | a language model that extracts facts | a few verbs between two names give the facts whose times, merging and forgetting are tested; `tests/real/test_governed_answers_models.py` uses the real one |
+| `WordCounts` (`tests/capabilities/test_graphrag_contract.py`) | the contracts of the retrievers, the agent tools and the memory | MiniLM | equal words get equal vectors, which is enough to test what a retriever does with an encoder; `tests/real/test_graphrag_models.py` uses the real one |
 
 Adding a stand-in:
 
@@ -67,14 +68,14 @@ make test-real
 
 | | |
 |---|---|
-| Time | about 30 seconds for 31 tests on an M4 Pro |
+| Time | about 30 seconds for 34 tests on an M4 Pro |
 | Needs | the default models from [getting-started.md](getting-started.md#-4-get-the-models), the REBEL model, and the n10s plugin that `compose.yaml` installs |
 | Another model | set `KG_REAL_OLLAMA_MODEL` to run it against another Ollama model |
 
 ## 📓 Running the notebooks
 
 - **Stored without outputs:** `make notebook-check` enforces it.
-- **Every technique covered:** `scripts/check_notebook_coverage.py` fails if a registered technique is not used in some notebook; it currently reports 103 of 103.
+- **Every technique covered:** `scripts/check_notebook_coverage.py` fails if a registered technique is not used in some notebook; it currently reports 114 of 114.
 - **Services:** the same as the real tier; notebook 10 needs Neo4j.
 - **Kernel:** the notebooks use the kernel named `python3`. It has to be this project's `.venv`; with another Python, a notebook stops at the first missing package.
 

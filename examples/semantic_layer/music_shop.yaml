@@ -1,0 +1,133 @@
+# Business terms over the graph built from the Chinook sample database: what each word means, once.
+#
+# A measure is a total over the entities of one type; a dimension is what it is split or filtered by.
+# Every definition is checked against the graph when it is loaded. docs/governance.md explains each field.
+
+terms:
+  - name: revenue
+    kind: measure
+    meaning: What customers paid for tracks, added up line by line
+    of: InvoiceLine
+    value: UnitPrice * Quantity
+    total: sum
+    unit: USD
+    synonyms: [sales, turnover, money earned]
+    owner: Finance
+
+  - name: tracks sold
+    kind: measure
+    meaning: How many copies of tracks were bought
+    of: InvoiceLine
+    value: Quantity
+    total: sum
+    synonyms: [units sold, copies sold]
+    owner: Sales
+
+  - name: orders
+    kind: measure
+    meaning: How many invoices were written
+    of: Invoice
+    synonyms: [invoices, purchases]
+    owner: Sales
+
+  - name: average order value
+    kind: measure
+    meaning: The mean total of an invoice
+    of: Invoice
+    value: Total
+    total: average
+    unit: USD
+    synonyms: [average invoice, basket size]
+    owner: Finance
+
+  - name: customers
+    kind: measure
+    meaning: How many customers there are, whether or not they bought anything
+    of: Customer
+    synonyms: [number of customers, clients]
+    owner: Sales
+
+  - name: catalogue size
+    kind: measure
+    meaning: How many tracks are on offer, sold or not
+    of: Track
+    synonyms: [number of tracks, tracks on offer]
+    owner: Catalogue
+
+  - name: running time
+    kind: measure
+    meaning: The length of the tracks on offer, in minutes
+    of: Track
+    value: Milliseconds / 60000
+    total: sum
+    unit: minutes
+    owner: Catalogue
+
+  - name: genre
+    kind: dimension
+    meaning: The style a track is filed under
+    of: Genre
+    value: Name
+    synonyms: [style, kind of music]
+    owner: Catalogue
+
+  - name: artist
+    kind: dimension
+    meaning: Who made the album a track is on
+    of: Artist
+    synonyms: [band, act]
+    owner: Catalogue
+
+  - name: album
+    kind: dimension
+    meaning: The album a track is on
+    of: Album
+    synonyms: [record]
+    owner: Catalogue
+
+  - name: media type
+    kind: dimension
+    meaning: The file format a track is sold in
+    of: MediaType
+    value: Name
+    synonyms: [format, file format]
+    owner: Catalogue
+
+  - name: country
+    kind: dimension
+    meaning: Where the customer lives, which may differ from where the invoice was sent
+    of: Country
+    value: name
+    synonyms: [customer country, market]
+    owner: Sales
+
+  - name: customer
+    kind: dimension
+    meaning: Who bought
+    of: Customer
+    synonyms: [buyer, client]
+    owner: Sales
+
+  - name: support agent
+    kind: dimension
+    meaning: The employee who looks after the customer
+    of: Employee
+    via: [support_rep]
+    synonyms: [sales rep, support rep]
+    owner: Sales
+
+  - name: year
+    kind: dimension
+    meaning: The calendar year an invoice is dated
+    of: Invoice
+    value: InvoiceDate
+    part: year
+    owner: Finance
+
+  - name: month
+    kind: dimension
+    meaning: The calendar month an invoice is dated, such as 2024-05
+    of: Invoice
+    value: InvoiceDate
+    part: month
+    owner: Finance

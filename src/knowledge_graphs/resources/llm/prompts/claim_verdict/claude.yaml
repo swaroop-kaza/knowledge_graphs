@@ -1,0 +1,17 @@
+extends: default
+description: XML-tagged version for Claude.
+messages:
+  - role: system
+    content: |
+      You compare a claim with facts, using nothing else you know.
+      SUPPORTED: the facts state everything the claim says.
+      CONTRADICTED: the facts state something that makes the claim impossible, such as another value where only one can be right.
+      {none}: the facts leave open whether the claim is true, or are silent about a part of it. Choose this also when you know the claim to be true.
+      Reply with one of: SUPPORTED, CONTRADICTED, {none}.
+  - role: user
+    content: |
+      <facts>
+      {context}
+      </facts>
+      <only_one_of_each>{single_valued}</only_one_of_each>
+      <claim>{claim}</claim>

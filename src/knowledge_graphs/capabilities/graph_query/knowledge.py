@@ -13,6 +13,7 @@ import re
 from collections import Counter, defaultdict
 from collections.abc import Container, Iterable, Iterator, Mapping
 from dataclasses import dataclass, field
+from functools import cached_property
 from typing import Any, Literal
 from urllib.parse import quote, unquote
 
@@ -28,6 +29,7 @@ from knowledge_graphs.capabilities.graph_query.port import (
     QueryLimits,
 )
 from knowledge_graphs.capabilities.graph_query.sparql import RdflibSparqlEngine, triple_patterns
+from knowledge_graphs.common.text import longest_names, words
 from knowledge_graphs.domain.graph_objects import PropertyEdge, PropertyGraph, RDFGraph, RDFTriple
 from knowledge_graphs.domain.models import JsonDict
 
@@ -35,7 +37,7 @@ ValueKind = Literal["text", "whole number", "number", "true or false", "list"]
 
 SCHEMA = "urn:kg:schema:"
 _NODE = "urn:kg:node:"
-_KEY = "_node_id"  # no property is called that: a plain name never starts with "_" and a letter
+NODE_KEY = "_node_id"  # no property is called that: a plain name never starts with "_" and a letter
 _RDF_TYPE = "http://www.w3.org/1999/02/22-rdf-syntax-ns#type"
 _COLUMN: Mapping[ValueKind, str] = {
     "text": "STRING", "whole number": "INT64", "number": "DOUBLE", "true or false": "BOOL", "list": "STRING[]"}
@@ -59,13 +61,19 @@ class Field:
 
 @dataclass(frozen=True, slots=True)
 class Link:
-    """A relationship type between two entity types, how many there are, and what each one says of itself."""
+    """A relationship type between two entity types, how many there are, and what each one says of itself.
+
+    ``one_target``: no source has more than one, as a track has one album. ``one_source`` is
+    the same the other way round. Both describe this data, not a rule it must follow.
+    """
 
     name: str
     source: str
     target: str
     count: int
     fields: tuple[Field, ...] = ()
+    one_target: bool = False
+    one_source: bool = False
 
     def pattern(self, language: QueryLanguage, start: str, end: str) -> str:
         """The link as a query looks for it, with ``start`` and ``end`` as the names of its variables."""
@@ -157,7 +165,7 @@ class QuerySchema:
         return []
 
 
-@dataclass(frozen=True, slots=True)
+@dataclass(frozen=True)
 class QueryableGraph:
     """An engine over one graph's knowledge, with what is needed to ask it well.
 
@@ -185,6 +193,30 @@ class QueryableGraph:
                              {name: len(table.rows) for name, table in tables.types.items()})
         return cls(engine, schema, tables.names, {value: tuple(places) for value, places in values.items()})
 
+    def stored_in(self, text: str) -> dict[str, tuple[str, ...]]:
+        """The stored values whose words ``text`` contains, with where each is stored."""
+
+        asked = [word.casefold() for word in words(text)]
+        found = [value for _, name in longest_names(asked, self._by_words, max_words=8) for value in self._by_words[name]]
+        return {value: self.values[value] for value in dict.fromkeys(found[:12])}
+
+    def overlooked(self, question: str, query: str) -> list[str]:
+        """The stored texts ``question`` names, spelled as they are stored, of which ``query`` uses not one word."""
+
+        used = {word.casefold() for word in words(query)}
+        first = words(question)[:1]
+        return [value for value in self.stored_in(question)
+                if value in question and value[:1].isupper() and words(value) != first
+                and not used & {word.casefold() for word in words(value)}]
+
+    @cached_property
+    def _by_words(self) -> dict[tuple[str, ...], list[str]]:
+        found: dict[tuple[str, ...], list[str]] = defaultdict(list)
+        for value in self.values:
+            if 0 < len(name := tuple(word.casefold() for word in words(value))) <= 8:
+                found[name].append(value)
+        return dict(found)
+
     def unknown_values(self, query: str) -> list[str]:
         """What is wrong with the texts ``query`` compares with, and the closest the graph stores.
 
@@ -202,7 +234,7 @@ class QueryableGraph:
             if text in self.values:
                 found += self._elsewhere(text, asked)
             elif not (loose and any(text.casefold() in value.casefold() for value in self.values)):
-                close = self._closest(text)
+                close = self.closest(text)
                 found.append(f"the graph has no value '{text}'{'; the closest are ' + close if close else ''}")
         return found
 
@@ -216,18 +248,20 @@ class QueryableGraph:
                 found.append(f"no {'/'.join(sorted(places))} is '{text}'; it is stored as {', '.join(self.values[text][:4])}")
         return found
 
-    def _closest(self, text: str) -> str:
+    def closest(self, text: str, *, within: str = "") -> str:
+        """The stored values spelled most like ``text``, each with where it is stored; ``within`` one ``Type.property``."""
+
         from rapidfuzz import fuzz, process, utils
 
-        close = process.extract(text, list(self.values), scorer=fuzz.WRatio, processor=utils.default_process,
-                                limit=3, score_cutoff=75)
-        return ", ".join(f"'{value}' ({self.values[value][0]})" for value, *_ in close)
+        values = [value for value, places in self.values.items() if within in places] if within else list(self.values)
+        close = process.extract(text, values, scorer=fuzz.WRatio, processor=utils.default_process, limit=3, score_cutoff=75)
+        return ", ".join(f"'{value}' ({within or self.values[value][0]})" for value, *_ in close)
 
     def readable(self, value: Any) -> Any:
         """A returned entity as its name; every other value as it is."""
 
         if isinstance(value, Mapping) and "properties" in value:
-            return self.names.get(str(value["properties"].get(_KEY)), value)
+            return self.names.get(str(value["properties"].get(NODE_KEY)), value)
         if isinstance(value, str) and value.startswith(_NODE):
             return self.names.get(unquote(value.removeprefix(_NODE)), value)
         return [self.readable(item) for item in value] if isinstance(value, list) else value
@@ -278,7 +312,9 @@ def _tables(graph: PropertyGraph) -> _Tables:
         ends: dict[tuple[str, str], list[tuple[str, str, dict[str, Any]]]] = defaultdict(list)
         for edge, row in zip(edges, rows, strict=True):
             ends[type_of[edge.source_id], type_of[edge.target_id]].append((edge.source_id, edge.target_id, row))
-        links |= {Link(name, *key, len(found), fields): found for key, found in sorted(ends.items())}
+        links |= {Link(name, *key, len(found), fields, one_target=len({source for source, *_ in found}) == len(found),
+                       one_source=len({target for _, target, _ in found}) == len(found)): found
+                  for key, found in sorted(ends.items())}
     return _Tables(types, links, {node.node_id: readable_name(node) for node in view.nodes})
 
 
@@ -356,8 +392,8 @@ def _cypher_engine(tables: _Tables, limits: QueryLimits | None) -> LadybugCypher
         return "".join(f", `{item.name}` {_COLUMN[item.kind]}" for item in fields)
 
     for name, table in tables.types.items():
-        connection.execute(f"CREATE NODE TABLE `{name}`({_KEY} STRING PRIMARY KEY{declared(table.fields)})")
-        rows = pa.table({_KEY: pa.array(list(table.rows), pa.string()), **columns(table.fields, table.rows.values())})
+        connection.execute(f"CREATE NODE TABLE `{name}`({NODE_KEY} STRING PRIMARY KEY{declared(table.fields)})")
+        rows = pa.table({NODE_KEY: pa.array(list(table.rows), pa.string()), **columns(table.fields, table.rows.values())})
         connection.execute(f"COPY `{name}` FROM $rows", {"rows": rows})
     for name in dict.fromkeys(link.name for link in tables.links):
         links = {link: found for link, found in tables.links.items() if link.name == name}
@@ -504,4 +540,4 @@ def _unquoted(literal: str) -> str:
     return re.sub(r"\\(.)", r"\1", literal[1:-1])
 
 
-__all__ = ["SCHEMA", "Field", "Link", "QuerySchema", "QueryableGraph", "plain_name", "quoted", "text_literals"]
+__all__ = ["NODE_KEY", "SCHEMA", "Field", "Link", "QuerySchema", "QueryableGraph", "plain_name", "quoted", "text_literals"]

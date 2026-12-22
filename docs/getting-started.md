@@ -151,7 +151,7 @@ result.publication_gate      # what would block publishing, and why
 
 ```bash
 make quickstart                    # CSV and text samples end to end, with a summary
-jupyter lab notebooks/             # twelve notebooks, one per area; see notebooks/README.md
+jupyter lab notebooks/             # thirteen notebooks, one per area; see notebooks/README.md
 make atlas                         # research atlas and documentation at http://127.0.0.1:8781/atlas/
 ```
 

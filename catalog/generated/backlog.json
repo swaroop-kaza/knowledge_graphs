@@ -363,7 +363,7 @@
   "practice_index": 1.01,
   "priority_score": 44.7,
   "techniques_total": 3,
-  "techniques_done": 1,
+  "techniques_done": 2,
   "in_progress": true
  },
  {
@@ -806,7 +806,7 @@
   "capability": "agent_tool_interface",
   "name": "Graph tools for agents (MCP & frameworks)",
   "layer": "genai",
-  "status": "planned",
+  "status": "partial",
   "build_order": 38,
   "depends_on": [
    "graph_query",
@@ -822,8 +822,8 @@
   "practice_index": 48.3,
   "priority_score": 73.7,
   "techniques_total": 2,
-  "techniques_done": 0,
-  "in_progress": false
+  "techniques_done": 1,
+  "in_progress": true
  },
  {
   "capability": "llm_graph_reasoning",
@@ -875,7 +875,7 @@
   "capability": "fact_verification",
   "name": "Hallucination detection & fact verification",
   "layer": "genai",
-  "status": "planned",
+  "status": "implemented",
   "build_order": 41,
   "depends_on": [
    "relation_extraction",
@@ -893,14 +893,14 @@
   "practice_index": 0.75,
   "priority_score": 58.3,
   "techniques_total": 2,
-  "techniques_done": 0,
+  "techniques_done": 2,
   "in_progress": false
  },
  {
   "capability": "agent_memory",
   "name": "Agent memory & context graphs",
   "layer": "genai",
-  "status": "planned",
+  "status": "partial",
   "build_order": 42,
   "depends_on": [
    "llm_kg_construction",
@@ -920,8 +920,8 @@
   "practice_index": 20.77,
   "priority_score": 51.3,
   "techniques_total": 4,
-  "techniques_done": 0,
-  "in_progress": false
+  "techniques_done": 1,
+  "in_progress": true
  },
  {
   "capability": "kg_to_text",
@@ -932,10 +932,8 @@
   "depends_on": [
    "fact_verification"
   ],
-  "blocked_by": [
-   "fact_verification"
-  ],
-  "ready": false,
+  "blocked_by": [],
+  "ready": true,
   "evidence": 172,
   "trend": 0.68,
   "practice_index": 0.14,
@@ -1088,7 +1086,7 @@
   "capability": "semantic_layer_governance",
   "name": "Semantic layer, enterprise KG & governance",
   "layer": "govern",
-  "status": "planned",
+  "status": "partial",
   "build_order": 50,
   "depends_on": [
    "ontology_schema",
@@ -1106,8 +1104,8 @@
   "practice_index": 5.27,
   "priority_score": 27.4,
   "techniques_total": 4,
-  "techniques_done": 0,
-  "in_progress": false
+  "techniques_done": 3,
+  "in_progress": true
  },
  {
   "capability": "privacy_federation",
@@ -1129,7 +1127,7 @@
   "practice_index": 0.49,
   "priority_score": 27.3,
   "techniques_total": 3,
-  "techniques_done": 1,
+  "techniques_done": 2,
   "in_progress": true
  },
  {

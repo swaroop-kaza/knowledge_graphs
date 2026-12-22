@@ -1,0 +1,31 @@
+task: claim_verdict
+version: "1"
+description: >
+  Whether numbered facts and passages support a sentence, contradict it, or do not settle it.
+  The caller believes neither "supported" nor "contradicted" unless a lookup in the graph confirms it.
+inputs: [context, single_valued, claim]
+output:
+  kind: label
+  choices: [SUPPORTED, CONTRADICTED]
+  none: NOT SAID
+sampling:
+  temperature: 0.0
+  max_tokens: 12
+messages:
+  - role: system
+    content: |
+      You compare a claim with facts, using nothing else you know.
+      SUPPORTED: the facts state everything the claim says.
+      CONTRADICTED: the facts state something that makes the claim impossible, such as another value where only one can be right.
+      {none}: the facts leave open whether the claim is true, or are silent about a part of it. Choose this also when you know the claim to be true.
+      Reply with one of: SUPPORTED, CONTRADICTED, {none}.
+  - role: user
+    content: |
+      Facts:
+      {context}
+
+      A thing has only one of each of these: {single_valued}
+
+      Claim: {claim}
+
+      How do the facts bear on the claim? Reply SUPPORTED, CONTRADICTED or {none}.

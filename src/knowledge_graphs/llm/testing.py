@@ -98,6 +98,9 @@ _MARKERS = {
     "What are these facts about, and what connects the things in them?": "community_summary",
     "Words of the question that the graph stores as values:": "text_to_query",
     "Answer in as few words as possible": "answer_from_context",
+    "Write the request in one line": "term_request",
+    "How do the facts bear on the claim?": "claim_verdict",
+    "Is the statement true from then on?": "fact_still_true",
 }
 
 __all__ = ["Reply", "ScriptedProvider", "by_task", "field_value", "question", "scripted_llm", "sequence_reply", "task_of"]

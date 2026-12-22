@@ -25,7 +25,7 @@ The research describes thousands of methods, but most are variations of the same
 
 - **Dependencies first:** a capability is **ready** once everything it builds on is implemented.
 - **Then priority:** √evidence × momentum, where momentum is the capability's share of papers in 2025–27 against 2019–22.
-- **Ready now:** 4 capabilities; `make next` prints the same list, with the techniques each still lacks.
+- **Ready now:** 5 capabilities; `make next` prints the same list, with the techniques each still lacks.
 
 | # | Capability | Layer | Status | Builds on | Evidence | Momentum | Priority |
 |---:|---|---|---|---|---:|---:|---:|
@@ -66,19 +66,19 @@ The research describes thousands of methods, but most are variations of the same
 | 35 | [KG & graph foundation models](capabilities/kg_foundation_models.md) | 🧠 Reason & learn | ⏳ planned | Link prediction & KG completion | 231 | ↑ ×14 | 39.5 |
 | 36 | [GraphRAG](capabilities/graphrag.md) | ✨ Retrieve & generate | 🚧 partial | LLM-based KG construction, Entity resolution & deduplication, Graph algorithms & analytics, Evaluation metrics & methodology | 3,389 | ↑ ×203 | 151.4 |
 | 37 | [KG question answering & text-to-query](capabilities/kgqa.md) | ✨ Retrieve & generate | 🚧 partial | Graph query languages, Ontologies & schemas | 2,475 | ↑ ×1.1 | 52.7 |
-| 38 | [Graph tools for agents (MCP & frameworks)](capabilities/agent_tool_interface.md) | ✨ Retrieve & generate | ⏳ planned | Graph query languages, Graph databases & triple stores | 804 | ↑ ×16 | 73.7 |
+| 38 | [Graph tools for agents (MCP & frameworks)](capabilities/agent_tool_interface.md) | ✨ Retrieve & generate | 🚧 partial | Graph query languages, Graph databases & triple stores | 804 | ↑ ×16 | 73.7 |
 | 39 | [LLM reasoning on graphs](capabilities/llm_graph_reasoning.md) | ✨ Retrieve & generate | ⏳ planned | Graph tools for agents (MCP & frameworks), KG question answering & text-to-query | 345 | ↑ ×5.0 | 48.3 |
 | 40 | [Knowledge-enhanced & knowledge-edited LLMs](capabilities/kg_enhanced_llm.md) | ✨ Retrieve & generate | ⏳ planned | Graph data models, Evaluation metrics & methodology | 195 | ↑ ×4.9 | 35.8 |
-| 41 | [Hallucination detection & fact verification](capabilities/fact_verification.md) | ✨ Retrieve & generate | ⏳ planned | Relation & triple extraction, Entity linking, Graph query languages | 543 | ↑ ×4.8 | 58.3 |
-| 42 | [Agent memory & context graphs](capabilities/agent_memory.md) | ✨ Retrieve & generate | ⏳ planned | LLM-based KG construction, Entity resolution & deduplication, Provenance, evidence & versioning, GraphRAG | 1,508 | ↑ ×1.8 | 51.3 |
-| 43 | [Graph-to-text generation](capabilities/kg_to_text.md) | ✨ Retrieve & generate | ⏳ planned | Hallucination detection & fact verification | 172 | ↓ ×0.68 | 11.4 |
+| 41 | [Hallucination detection & fact verification](capabilities/fact_verification.md) | ✨ Retrieve & generate | ✅ implemented | Relation & triple extraction, Entity linking, Graph query languages | 543 | ↑ ×4.8 | 58.3 |
+| 42 | [Agent memory & context graphs](capabilities/agent_memory.md) | ✨ Retrieve & generate | 🚧 partial | LLM-based KG construction, Entity resolution & deduplication, Provenance, evidence & versioning, GraphRAG | 1,508 | ↑ ×1.8 | 51.3 |
+| 43 | [Graph-to-text generation](capabilities/kg_to_text.md) **🟢 ready** | ✨ Retrieve & generate | ⏳ planned | Hallucination detection & fact verification | 172 | ↓ ×0.68 | 11.4 |
 | 44 | [KG-based recommendation](capabilities/kg_recommendation.md) | 🧰 Apply | ⏳ planned | Graph neural networks on KGs, Evaluation metrics & methodology | 2,146 | ×0.88 | 44.1 |
 | 45 | [Explainable AI with KGs](capabilities/explainability.md) | 🧰 Apply | ⏳ planned | Rule mining & learning, Graph algorithms & analytics, Graph-to-text generation | 973 | ↑ ×1.3 | 35.2 |
 | 46 | [Anomaly, fraud & risk detection](capabilities/anomaly_detection.md) | 🧰 Apply | ⏳ planned | Graph algorithms & analytics, Graph neural networks on KGs | 770 | ↑ ×2.5 | 44.4 |
 | 47 | [Semantic & entity-centric search](capabilities/semantic_search.md) | 🧰 Apply | ⏳ planned | Entity linking, Graph algorithms & analytics | 434 | ↓ ×0.71 | 18.4 |
 | 48 | [KG-enhanced prediction & NLP](capabilities/kg_enhanced_prediction.md) | 🧰 Apply | ⏳ planned | Knowledge graph embeddings, Graph algorithms & analytics, Entity linking | 602 | ↓ ×0.80 | 22.6 |
 | 49 | [Benchmarks & datasets](capabilities/benchmark_datasets.md) | 📊 Evaluate | 🚧 partial | Evaluation metrics & methodology | 1,334 | ×1.1 | 38.4 |
-| 50 | [Semantic layer, enterprise KG & governance](capabilities/semantic_layer_governance.md) | 🏛️ Operate & govern | ⏳ planned | Ontologies & schemas, Structured & semi-structured mapping, Provenance, evidence & versioning | 856 | ↓ ×0.84 | 27.4 |
+| 50 | [Semantic layer, enterprise KG & governance](capabilities/semantic_layer_governance.md) | 🏛️ Operate & govern | 🚧 partial | Ontologies & schemas, Structured & semi-structured mapping, Provenance, evidence & versioning | 856 | ↓ ×0.84 | 27.4 |
 | 51 | [Privacy, security & federated KGs](capabilities/privacy_federation.md) | 🏛️ Operate & govern | 🚧 partial | Graph query languages, Knowledge graph embeddings | 509 | ↑ ×1.5 | 27.3 |
 | 52 | [Human-in-the-loop curation](capabilities/human_review.md) | 🏛️ Operate & govern | 🚧 partial | Provenance, evidence & versioning | 125 | ↓ ×0.48 | 8.9 |
 

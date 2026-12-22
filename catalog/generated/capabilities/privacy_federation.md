@@ -31,7 +31,7 @@ Each technique is one variant behind this capability's port, implemented once. *
 | Technique | Sources | Implemented |
 |---|---:|---|
 | Federated KG learning | 219 |  |
-| Access control & policies | 30 |  |
+| Access control & policies | 30 | ✅ done |
 | Privacy preservation & PII | 175 | ✅ done |
 
 ## 📈 Over time and where it is applied
@@ -81,7 +81,7 @@ Each technique is one variant behind this capability's port, implemented once. *
 | **Builds on** | [Graph query languages](graph_query.md), [Knowledge graph embeddings](kg_embedding.md) |
 | **Used by** | no other capability depends on it yet |
 | **Often studied with** | [Knowledge graph embeddings](kg_embedding.md), [KG-based recommendation](kg_recommendation.md), [End-to-end construction pipelines](construction_pipeline.md), [Graph query languages](graph_query.md), [Link prediction & KG completion](link_prediction.md), [Graph databases & triple stores](graph_storage.md) |
-| **Registered variants** | `privacy_preservation` → [`knowledge_graphs.capabilities.privacy_federation.pii.pii_redaction_policy`](../../../src/knowledge_graphs/capabilities/privacy_federation/pii.py) (native) |
+| **Registered variants** | `access_control` → [`knowledge_graphs.capabilities.privacy_federation.access.role_graph_view`](../../../src/knowledge_graphs/capabilities/privacy_federation/access.py) (native)<br>`privacy_preservation` → [`knowledge_graphs.capabilities.privacy_federation.pii.pii_redaction_policy`](../../../src/knowledge_graphs/capabilities/privacy_federation/pii.py) (native) |
 
 ## 📚 Key sources
 

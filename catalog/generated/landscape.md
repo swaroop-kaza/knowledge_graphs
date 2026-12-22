@@ -121,9 +121,9 @@ More on the words and the techniques:
 | [KG question answering & text-to-query](capabilities/kgqa.md) | 2,475 | ↑ ×1.1 | 🚧 partial |
 | [LLM reasoning on graphs](capabilities/llm_graph_reasoning.md) | 345 | ↑ ×5.0 | ⏳ planned |
 | [Knowledge-enhanced & knowledge-edited LLMs](capabilities/kg_enhanced_llm.md) | 195 | ↑ ×4.9 | ⏳ planned |
-| [Hallucination detection & fact verification](capabilities/fact_verification.md) | 543 | ↑ ×4.8 | ⏳ planned |
-| [Agent memory & context graphs](capabilities/agent_memory.md) | 1,508 | ↑ ×1.8 | ⏳ planned |
-| [Graph tools for agents (MCP & frameworks)](capabilities/agent_tool_interface.md) | 804 | ↑ ×16 | ⏳ planned |
+| [Hallucination detection & fact verification](capabilities/fact_verification.md) | 543 | ↑ ×4.8 | ✅ implemented |
+| [Agent memory & context graphs](capabilities/agent_memory.md) | 1,508 | ↑ ×1.8 | 🚧 partial |
+| [Graph tools for agents (MCP & frameworks)](capabilities/agent_tool_interface.md) | 804 | ↑ ×16 | 🚧 partial |
 | [Graph-to-text generation](capabilities/kg_to_text.md) | 172 | ↓ ×0.68 | ⏳ planned |
 
 ### 🧰 7. Apply
@@ -154,6 +154,6 @@ More on the words and the techniques:
 
 | Capability | Sources | Momentum | Status |
 |---|---:|---:|---|
-| [Semantic layer, enterprise KG & governance](capabilities/semantic_layer_governance.md) | 856 | ↓ ×0.84 | ⏳ planned |
+| [Semantic layer, enterprise KG & governance](capabilities/semantic_layer_governance.md) | 856 | ↓ ×0.84 | 🚧 partial |
 | [Privacy, security & federated KGs](capabilities/privacy_federation.md) | 509 | ↑ ×1.5 | 🚧 partial |
 | [Human-in-the-loop curation](capabilities/human_review.md) | 125 | ↓ ×0.48 | 🚧 partial |

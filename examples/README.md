@@ -6,7 +6,7 @@
 
 # 🧾 Examples
 
-One script, three sample inputs and a set of questions. Everything here runs the real models on your machine; [getting-started.md](../docs/getting-started.md) lists what to install and pull first.
+One script, three sample inputs, example terms and rules, and sets of questions, claims and conversations with known answers. Everything here runs the real models on your machine; [getting-started.md](../docs/getting-started.md) lists what to install and pull first.
 
 [Project overview](../README.md) · [Getting started](../docs/getting-started.md) · [Construction](../docs/construction.md) · [Generated output](../data/processed/README.md)
 
@@ -17,6 +17,11 @@ One script, three sample inputs and a set of questions. Everything here runs the
 | [`data_to_kg/sample.json`](data_to_kg/sample.json) | nested service and owner records |
 | [`data_to_kg/sample.txt`](data_to_kg/sample.txt) | four sentences about an incident, with a date, a team, an email address, a URL and a version |
 | [`question_answering/chinook.yaml`](question_answering/chinook.yaml) | 62 questions about the Chinook sample database, each with the SQL that answers it; [questions.md](../docs/questions.md#-how-well-it-works) says how they are used |
+| [`question_answering/business.yaml`](question_answering/business.yaml) | 30 business questions about the same database, each with its SQL; [governance.md](../docs/governance.md#-how-well-it-works) has the result |
+| [`semantic_layer/music_shop.yaml`](semantic_layer/music_shop.yaml) | 16 business terms over the graph of that database, such as revenue and country |
+| [`semantic_layer/policy.yaml`](semantic_layer/policy.yaml) | who may read what in it; [governance.md](../docs/governance.md#-decide-who-may-read-what) explains both files |
+| [`fact_verification/chinook.yaml`](fact_verification/chinook.yaml) | 45 claims about the same database: supported, refuted and unknown |
+| [`agent_memory/conversations.yaml`](agent_memory/conversations.yaml) | eleven things two people say over two years, and what was true on ten dates |
 
 ## 🚀 Quickstart
 

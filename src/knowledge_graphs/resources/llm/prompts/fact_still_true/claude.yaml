@@ -1,0 +1,13 @@
+extends: default
+description: XML-tagged version for Claude.
+messages:
+  - role: system
+    content: |
+      You keep notes on what is true now. You are given a text and a statement.
+      Reply yes if the statement is true after what the text tells, for example because something began or was reached.
+      Reply no if it was true only before, for example because someone left, stopped, moved away or sold something.
+  - role: user
+    content: |
+      <text>{text}</text>
+      <statement>{statement}</statement>
+      Is the statement true from then on? Reply yes or no.

@@ -3,7 +3,6 @@
 from __future__ import annotations
 
 import re
-from collections import defaultdict
 from dataclasses import dataclass
 from functools import cached_property
 from typing import Any
@@ -17,7 +16,7 @@ from knowledge_graphs.capabilities.graph_query.knowledge import (
 )
 from knowledge_graphs.capabilities.graph_query.port import QueryError, ResultSet
 from knowledge_graphs.capabilities.kgqa.port import Answer, Attempt, Status
-from knowledge_graphs.common.text import longest_names, words
+from knowledge_graphs.common.text import words
 from knowledge_graphs.core.registry import variant
 from knowledge_graphs.llm import LLM
 from knowledge_graphs.llm.types import OutputError
@@ -72,7 +71,7 @@ class TextToQueryAnswerer:
         self.max_types = max_types
 
     def answer(self, question: str) -> Answer:
-        stored = self._stored_in(question)
+        stored = self.graph.stored_in(question)
         prompt: dict[str, Any] = {
             "language": "SPARQL" if self.graph.engine.language == "sparql" else "Cypher",
             "graph": self.describe(question),
@@ -125,35 +124,10 @@ class TextToQueryAnswerer:
             late = _LATE_FILTER.search(query) if engine.language == "cypher" else None
             return _Tried(f"{refused}{_FILTER_FIRST if late else ''}")
         doubts = [f"the question does not mention '{text}'" for text in _unasked(query, question)]
-        doubts += [f"the question names '{text}', which the query does not look for" for text in self._unused(query, question)]
+        doubts += [f"the question names '{text}', which the query does not look for" for text in self.graph.overlooked(question, query)]
         if all(value in (0, None) for row in result.rows for value in row):  # a count or sum of nothing is one row
             doubts.append("the query finds nothing")
         return _Tried("; ".join(doubts), result)
-
-    def _unused(self, query: str, question: str) -> list[str]:
-        """The stored texts a question names, spelled as they are stored, of which a query uses not one word."""
-
-        used = {word.casefold() for word in words(query)}
-        first = words(question)[:1]
-        return [value for value in self._stored_in(question)
-                if value in question and value[:1].isupper() and words(value) != first
-                and not used & {word.casefold() for word in words(value)}]
-
-    # ----------------------------------------------------------------- stored values
-    def _stored_in(self, question: str) -> dict[str, tuple[str, ...]]:
-        """The stored texts whose words the question contains, with where each is stored."""
-
-        asked = [word.casefold() for word in words(question)]
-        found = [value for _, name in longest_names(asked, self._by_words, max_words=8) for value in self._by_words[name]]
-        return {value: self.graph.values[value] for value in dict.fromkeys(found[:12])}
-
-    @cached_property
-    def _by_words(self) -> dict[tuple[str, ...], list[str]]:
-        found: dict[tuple[str, ...], list[str]] = defaultdict(list)
-        for value in self.graph.values:
-            if 0 < len(name := tuple(word.casefold() for word in words(value))) <= 8:
-                found[name].append(value)
-        return dict(found)
 
     # ----------------------------------------------------------------- what the model is shown
     def describe(self, question: str) -> str:
@@ -183,7 +157,7 @@ class TextToQueryAnswerer:
         for name, fields in schema.fields.items():
             named = {part.casefold().rstrip("s") for text in (name, *(item.name for item in fields)) for part in _parts(text)}
             score[name] += len(asked & named)
-        for places in self._stored_in(question).values():
+        for places in self.graph.stored_in(question).values():
             for place in places:
                 score[place.partition(".")[0]] += 1
         for link in schema.links:

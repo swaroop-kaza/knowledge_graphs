@@ -10,6 +10,7 @@ Every command in the repository: what it does, what it needs running, and where 
 
 - [🖥️ Set up and check the machine](#️-set-up-and-check-the-machine)
 - [🕸️ Build graphs](#️-build-graphs)
+- [🧠 Serve a graph to an agent](#-serve-a-graph-to-an-agent)
 - [🤖 Call a language model](#-call-a-language-model)
 - [📚 Research, catalog and atlas](#-research-catalog-and-atlas)
 - [📏 Benchmarks](#-benchmarks)
@@ -46,6 +47,12 @@ If a `kg-*` command is not found, run `make install` again: the install is what 
 
 `--source-type` is one of: `csv`, `excel`, `sql`, `json`, `api`, `api_response`, `structured_api`, `xml`, `jsonld`, `event_payload`, `logs`, `html`, `webpage`, `text`, `markdown`, `pdf`, `email`, `chat_transcript`, `report`, `scientific_paper`. [construction.md](construction.md#️-formats-and-techniques) says which technique each one uses.
 
+## 🧠 Serve a graph to an agent
+
+| Command | What it does | Needs | Writes |
+|---|---|---|---|
+| `kg-mcp graph.json [--terms FILE] [--policy FILE] [--role ROLE] [--memory FILE [--remember]] [--log FILE]` | offers a graph to an agent as read-only tools, over the Model Context Protocol. The agent's program starts it; [agents.md](agents.md#-connect-an-agent) has the settings and every option | the embedding model; Ollama with `--memory` | the log and the memory, if named |
+
 ## 🤖 Call a language model
 
 | Command | What it does |
@@ -80,7 +87,7 @@ Each benchmark is a spec in `benchmarks/<id>/spec.yaml`; [benchmarks.md](benchma
 
 | Command | What it does | Time | Needs |
 |---|---|---|---|
-| `make test` | the fast tier, with small stand-ins for models | about 30 s | nothing |
+| `make test` | the fast tier, with small stand-ins for models | about 45 s | nothing |
 | `make test-real` | the real tier: real models, Ollama and Neo4j, no stand-ins | about 30 s | models (and REBEL), Ollama, Neo4j |
 | `make quality` | ruff (with the bandit security rules), mypy, vulture (dead code), duplicated code (`scripts/check_duplication.py`), config examples, docs (Markdown and HTML), notebook hygiene and coverage | about 1 min | nothing |
 | `make verify` | `make check`, `make test` and `make product-smoke` | about 1 min | models, Ollama |
@@ -126,7 +133,9 @@ Read the documentation on GitHub or in the atlas (`make atlas`): both show the s
 | [`check_notebook_coverage.py`](../scripts/check_notebook_coverage.py) | every registered technique is used in some notebook (`--report` prints the map) |
 | [`download_experiment_datasets.py`](../scripts/download_experiment_datasets.py) | downloads the public datasets into `data/external/experiment_datasets/` and records names, sizes and digests in a manifest |
 | [`fetch_wikidata_slice.py`](../scripts/fetch_wikidata_slice.py) | copies a few hundred Wikidata entities into `data/external/`, slowly and resumably, for `wikidata_slice`; sends only public names and entity ids |
-| [`check_question_answering.py`](../scripts/check_question_answering.py) | asks 62 questions about the Chinook database and compares the answers with SQL ([questions.md](questions.md#-how-well-it-works)); needs Ollama |
+| [`check_question_answering.py`](../scripts/check_question_answering.py) | asks 62 questions about the Chinook database and compares the answers with SQL ([questions.md](questions.md#-how-well-it-works)); with `--questions business.yaml --terms` it asks 30 business questions through defined terms ([governance.md](governance.md#-how-well-it-works)); needs Ollama |
+| [`check_fact_verification.py`](../scripts/check_fact_verification.py) | checks 45 claims about the same database, by lookup and, with `--model`, as sentences read by a language model ([questions.md](questions.md#-how-well-it-works)) |
+| [`check_agent_memory.py`](../scripts/check_agent_memory.py) | tells the memory eleven statements and asks what was true on ten dates ([agents.md](agents.md#-how-well-the-memory-works)); needs Ollama |
 
 ## 🎛️ Options every tool shares
 
@@ -141,6 +150,6 @@ Read the documentation on GitHub or in the atlas (`make atlas`): both show the s
 
 ---
 
-← [💬 Asking a graph questions](questions.md) · ↑ [📖 Guide](README.md) · [🗂️ Repository map](repo-map.md) →
+← [🧠 Giving an agent a graph and a memory](agents.md) · ↑ [📖 Guide](README.md) · [🗂️ Repository map](repo-map.md) →
 
 <!-- /pager -->

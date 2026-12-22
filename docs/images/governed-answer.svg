@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 270" width="100%" role="img" aria-labelledby="title desc">
+  <title id="title">How a business question is answered under a policy</title>
+  <desc id="desc">Five steps: a language model or a person writes a request in defined terms; the terms are read and checked; the policies in force rule on every term and everything it reads, and the decision is written to the log; the layer writes one query that counts nothing twice; the answer comes with its definition, query and sources. A request that does not fit the terms goes back to be rewritten.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#57606a"/>
+    </marker>
+  </defs>
+  <g font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif">
+    <rect x="0" y="0" width="960" height="270" rx="12" fill="#ffffff"/>
+    <text x="15" y="30" font-size="15" font-weight="700" fill="#1f2328">How a business question is answered under a policy</text>
+    <rect x="15.0" y="46" width="170.6" height="162" rx="8" fill="#ffffff" stroke="#8c959f" stroke-width="1.2"/>
+    <text x="25.0" y="66" font-size="12" font-weight="700" fill="#0b5cad">1</text>
+    <text x="25.0" y="86" font-size="13" font-weight="700" fill="#1f2328">Ask in defined</text>
+    <text x="25.0" y="103" font-size="13" font-weight="700" fill="#1f2328">terms</text>
+    <text x="25.0" y="124" font-size="11" fill="#0b5cad" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">revenue by city</text>
+    <text x="25.0" y="146" font-size="12" fill="#57606a">a person writes the</text>
+    <text x="25.0" y="162" font-size="12" fill="#57606a">request, or a model</text>
+    <text x="25.0" y="178" font-size="12" fill="#57606a">picks the terms from</text>
+    <text x="25.0" y="194" font-size="12" fill="#57606a">the question</text>
+    <line x1="186.6" y1="82" x2="202.8" y2="82" stroke="#57606a" stroke-width="1.5" marker-end="url(#arrow)"/>
+    <rect x="204.8" y="46" width="170.6" height="162" rx="8" fill="#ffffff" stroke="#8c959f" stroke-width="1.2"/>
+    <text x="214.8" y="66" font-size="12" font-weight="700" fill="#0b5cad">2</text>
+    <text x="214.8" y="86" font-size="13" font-weight="700" fill="#1f2328">Read the</text>
+    <text x="214.8" y="103" font-size="13" font-weight="700" fill="#1f2328">request</text>
+    <text x="214.8" y="124" font-size="11" fill="#0b5cad" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">Request.parse</text>
+    <text x="214.8" y="146" font-size="12" fill="#57606a">every term exists,</text>
+    <text x="214.8" y="162" font-size="12" fill="#57606a">and the split does</text>
+    <text x="214.8" y="178" font-size="12" fill="#57606a">not count anything</text>
+    <text x="214.8" y="194" font-size="12" fill="#57606a">twice</text>
+    <line x1="376.4" y1="82" x2="392.6" y2="82" stroke="#57606a" stroke-width="1.5" marker-end="url(#arrow)"/>
+    <rect x="394.6" y="46" width="170.6" height="162" rx="8" fill="#ffffff" stroke="#8c959f" stroke-width="1.2"/>
+    <text x="404.6" y="66" font-size="12" font-weight="700" fill="#0b5cad">3</text>
+    <text x="404.6" y="86" font-size="13" font-weight="700" fill="#1f2328">Ask the</text>
+    <text x="404.6" y="103" font-size="13" font-weight="700" fill="#1f2328">policies</text>
+    <text x="404.6" y="124" font-size="11" fill="#0b5cad" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">PolicyGuard</text>
+    <text x="404.6" y="146" font-size="12" fill="#57606a">for the terms and all</text>
+    <text x="404.6" y="162" font-size="12" fill="#57606a">they read; the</text>
+    <text x="404.6" y="178" font-size="12" fill="#57606a">decision is on record</text>
+    <text x="404.6" y="194" font-size="12" fill="#57606a">before anything runs</text>
+    <line x1="566.2" y1="82" x2="582.4" y2="82" stroke="#57606a" stroke-width="1.5" marker-end="url(#arrow)"/>
+    <rect x="584.4" y="46" width="170.6" height="162" rx="8" fill="#ffffff" stroke="#8c959f" stroke-width="1.2"/>
+    <text x="594.4" y="66" font-size="12" font-weight="700" fill="#0b5cad">4</text>
+    <text x="594.4" y="86" font-size="13" font-weight="700" fill="#1f2328">Write and run</text>
+    <text x="594.4" y="103" font-size="13" font-weight="700" fill="#1f2328">one query</text>
+    <text x="594.4" y="124" font-size="11" fill="#0b5cad" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">layer.ask</text>
+    <text x="594.4" y="146" font-size="12" fill="#57606a">joins and sums come</text>
+    <text x="594.4" y="162" font-size="12" fill="#57606a">from the definitions,</text>
+    <text x="594.4" y="178" font-size="12" fill="#57606a">never from the model</text>
+    <line x1="756.0" y1="82" x2="772.2" y2="82" stroke="#57606a" stroke-width="1.5" marker-end="url(#arrow)"/>
+    <rect x="774.2" y="46" width="170.6" height="162" rx="8" fill="#ffffff" stroke="#8c959f" stroke-width="1.2"/>
+    <text x="784.2" y="66" font-size="12" font-weight="700" fill="#0b5cad">5</text>
+    <text x="784.2" y="86" font-size="13" font-weight="700" fill="#1f2328">Answer with</text>
+    <text x="784.2" y="103" font-size="13" font-weight="700" fill="#1f2328">its grounds</text>
+    <text x="784.2" y="124" font-size="11" fill="#0b5cad" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">TermAnswer</text>
+    <text x="784.2" y="146" font-size="12" fill="#57606a">rows and unit, the</text>
+    <text x="784.2" y="162" font-size="12" fill="#57606a">query, the sources,</text>
+    <text x="784.2" y="178" font-size="12" fill="#57606a">and the id of the</text>
+    <text x="784.2" y="194" font-size="12" fill="#57606a">decision</text>
+    <path d="M290.1,209 V234 H100.3 V211" fill="none" stroke="#57606a" stroke-width="1.5" stroke-dasharray="5 4" marker-end="url(#arrow)"/>
+    <text x="195.2" y="254" font-size="12" fill="#57606a" text-anchor="middle">what does not fit goes back, with what would</text>
+  </g>
+</svg>

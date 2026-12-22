@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 224" width="100%" role="img" aria-labelledby="title desc">
+  <title id="title">What happens when an agent calls a tool</title>
+  <desc id="desc">Five steps: the agent's program calls a tool over the Model Context Protocol; the policies rule on the call and it is written to the log; the tool works on a copy of the graph without what this role may not read; the tool runs read-only within limits of rows, size and time; the agent gets an answer with ids to cite, or an error that says how to do better.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#57606a"/>
+    </marker>
+  </defs>
+  <g font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif">
+    <rect x="0" y="0" width="960" height="224" rx="12" fill="#ffffff"/>
+    <text x="15" y="30" font-size="15" font-weight="700" fill="#1f2328">What happens when an agent calls a tool</text>
+    <rect x="15.0" y="46" width="170.6" height="162" rx="8" fill="#ffffff" stroke="#8c959f" stroke-width="1.2"/>
+    <text x="25.0" y="66" font-size="12" font-weight="700" fill="#0b5cad">1</text>
+    <text x="25.0" y="86" font-size="13" font-weight="700" fill="#1f2328">The agent calls</text>
+    <text x="25.0" y="103" font-size="13" font-weight="700" fill="#1f2328">a tool</text>
+    <text x="25.0" y="124" font-size="11" fill="#0b5cad" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">kg-mcp</text>
+    <text x="25.0" y="146" font-size="12" fill="#57606a">over standard input</text>
+    <text x="25.0" y="162" font-size="12" fill="#57606a">and output; no port</text>
+    <text x="25.0" y="178" font-size="12" fill="#57606a">is opened</text>
+    <line x1="186.6" y1="82" x2="202.8" y2="82" stroke="#57606a" stroke-width="1.5" marker-end="url(#arrow)"/>
+    <rect x="204.8" y="46" width="170.6" height="162" rx="8" fill="#ffffff" stroke="#8c959f" stroke-width="1.2"/>
+    <text x="214.8" y="66" font-size="12" font-weight="700" fill="#0b5cad">2</text>
+    <text x="214.8" y="86" font-size="13" font-weight="700" fill="#1f2328">Rule on it and</text>
+    <text x="214.8" y="103" font-size="13" font-weight="700" fill="#1f2328">write it down</text>
+    <text x="214.8" y="124" font-size="11" fill="#0b5cad" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">PolicyGuard</text>
+    <text x="214.8" y="146" font-size="12" fill="#57606a">a tool that is not</text>
+    <text x="214.8" y="162" font-size="12" fill="#57606a">permitted is not even</text>
+    <text x="214.8" y="178" font-size="12" fill="#57606a">listed</text>
+    <line x1="376.4" y1="82" x2="392.6" y2="82" stroke="#57606a" stroke-width="1.5" marker-end="url(#arrow)"/>
+    <rect x="394.6" y="46" width="170.6" height="162" rx="8" fill="#ffffff" stroke="#8c959f" stroke-width="1.2"/>
+    <text x="404.6" y="66" font-size="12" font-weight="700" fill="#0b5cad">3</text>
+    <text x="404.6" y="86" font-size="13" font-weight="700" fill="#1f2328">Look only at</text>
+    <text x="404.6" y="103" font-size="13" font-weight="700" fill="#1f2328">what it may see</text>
+    <text x="404.6" y="124" font-size="11" fill="#0b5cad" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">RoleGraphView</text>
+    <text x="404.6" y="146" font-size="12" fill="#57606a">the graph was cut to</text>
+    <text x="404.6" y="162" font-size="12" fill="#57606a">this role before any</text>
+    <text x="404.6" y="178" font-size="12" fill="#57606a">tool saw it</text>
+    <line x1="566.2" y1="82" x2="582.4" y2="82" stroke="#57606a" stroke-width="1.5" marker-end="url(#arrow)"/>
+    <rect x="584.4" y="46" width="170.6" height="162" rx="8" fill="#ffffff" stroke="#8c959f" stroke-width="1.2"/>
+    <text x="594.4" y="66" font-size="12" font-weight="700" fill="#0b5cad">4</text>
+    <text x="594.4" y="86" font-size="13" font-weight="700" fill="#1f2328">Run it within</text>
+    <text x="594.4" y="103" font-size="13" font-weight="700" fill="#1f2328">limits</text>
+    <text x="594.4" y="124" font-size="11" fill="#0b5cad" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">ToolLimits</text>
+    <text x="594.4" y="146" font-size="12" fill="#57606a">read-only; at most so</text>
+    <text x="594.4" y="162" font-size="12" fill="#57606a">many rows, characters</text>
+    <text x="594.4" y="178" font-size="12" fill="#57606a">and seconds</text>
+    <line x1="756.0" y1="82" x2="772.2" y2="82" stroke="#57606a" stroke-width="1.5" marker-end="url(#arrow)"/>
+    <rect x="774.2" y="46" width="170.6" height="162" rx="8" fill="#ffffff" stroke="#8c959f" stroke-width="1.2"/>
+    <text x="784.2" y="66" font-size="12" font-weight="700" fill="#0b5cad">5</text>
+    <text x="784.2" y="86" font-size="13" font-weight="700" fill="#1f2328">Answer, or say</text>
+    <text x="784.2" y="103" font-size="13" font-weight="700" fill="#1f2328">how to do better</text>
+    <text x="784.2" y="124" font-size="11" fill="#0b5cad" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">ToolResult</text>
+    <text x="784.2" y="146" font-size="12" fill="#57606a">ids to cite; an error</text>
+    <text x="784.2" y="162" font-size="12" fill="#57606a">names the closest</text>
+    <text x="784.2" y="178" font-size="12" fill="#57606a">match or what is</text>
+    <text x="784.2" y="194" font-size="12" fill="#57606a">missing</text>
+  </g>
+</svg>

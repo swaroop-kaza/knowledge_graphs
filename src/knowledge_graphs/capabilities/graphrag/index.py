@@ -51,6 +51,7 @@ class KnowledgeIndex:
         self.graph = knowledge_view(graph)
         self.passages = {passage.passage_id: passage for passage in passages}
         self.names = {node.node_id: readable_name(node) for node in self.graph.nodes}
+        self.types = {node.node_id: frozenset(node.labels) for node in self.graph.nodes}
         self._encoder = encoder
         self._vectors: dict[str, np.ndarray] = {}
         evidence = {item.node_id: item.properties for item in graph.nodes} | {
@@ -89,6 +90,11 @@ class KnowledgeIndex:
                     weight = (1.0 if same_case else 0.5) / len(owners)
                     found[entity_id] = max(found.get(entity_id, 0.0), weight)
         return found
+
+    def called(self, name: str) -> dict[str, str]:
+        """The entities whose name or alias is ``name``, whatever its letter case and punctuation."""
+
+        return self._by_name.get(tuple(_words(name)), {})
 
     def seeds(self, question: str, *, limit: int = 5) -> Ranking:
         """Where a search starts: the entities the question names, or those closest in meaning when it names none.
