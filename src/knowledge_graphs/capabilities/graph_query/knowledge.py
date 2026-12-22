@@ -357,17 +357,16 @@ def _cypher_engine(tables: _Tables, limits: QueryLimits | None) -> LadybugCypher
 
     for name, table in tables.types.items():
         connection.execute(f"CREATE NODE TABLE `{name}`({_KEY} STRING PRIMARY KEY{declared(table.fields)})")
-        rows = pa.table({_KEY: pa.array(list(table.rows), pa.string()),  # noqa: F841 (COPY reads it by its name)
-                         **columns(table.fields, table.rows.values())})
-        connection.execute(f"COPY `{name}` FROM rows")
+        rows = pa.table({_KEY: pa.array(list(table.rows), pa.string()), **columns(table.fields, table.rows.values())})
+        connection.execute(f"COPY `{name}` FROM $rows", {"rows": rows})
     for name in dict.fromkeys(link.name for link in tables.links):
         links = {link: found for link, found in tables.links.items() if link.name == name}
         ends = ", ".join(f"FROM `{link.source}` TO `{link.target}`" for link in links)
         connection.execute(f"CREATE REL TABLE `{name}`({ends}{declared(next(iter(links)).fields)})")
         for link, found in links.items():
-            joined = pa.table({"_from": [source for source, *_ in found], "_to": [target for _, target, _ in found],  # noqa: F841
-                               **columns(link.fields, (row for *_, row in found))})
-            connection.execute(f"COPY `{name}` FROM joined (from='{link.source}', to='{link.target}')")
+            rows = pa.table({"_from": [source for source, *_ in found], "_to": [target for _, target, _ in found],
+                             **columns(link.fields, (row for *_, row in found))})
+            connection.execute(f"COPY `{name}` FROM $rows (from='{link.source}', to='{link.target}')", {"rows": rows})
     return LadybugCypherEngine(database, limits=limits)
 
 

@@ -16,6 +16,7 @@ from typing import Any
 import pytest
 import yaml
 
+from knowledge_graphs.capabilities.benchmark_datasets.cards import PinnedFiles, load_pinned
 from knowledge_graphs.capabilities.entity_linking.linking import (
     WikidataLinker,
     WikidataLinkerConfig,
@@ -281,10 +282,10 @@ def test_the_wikidata_linker_answers_from_the_copy_without_a_connection(graph: W
 # --------------------------------------------------------------------------- the copy of the real graph
 @pytest.fixture(scope="module")
 def wikidata() -> WikidataSlice:
-    try:
-        return WikidataSlice.pinned(root=ROOT)
-    except FileNotFoundError as problem:
-        pytest.skip(str(problem))
+    card = load_pinned(ROOT / REFERENCE_GRAPHS, "reference_graphs", PinnedFiles)["wikidata_slice", "1"]
+    if not (ROOT / card.files["slice"].path).exists():
+        pytest.skip(f"{card.id} is not on disk; fetch it with `{card.fetch}`")
+    return WikidataSlice.pinned(root=ROOT)
 
 
 def test_the_properties_left_out_of_the_facts_describe_wikipedia_pages(wikidata: WikidataSlice) -> None:
