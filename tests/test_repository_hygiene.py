@@ -8,6 +8,7 @@ import pytest
 import yaml
 from packaging.requirements import Requirement
 from packaging.utils import canonicalize_name
+from packaging.version import Version
 
 from knowledge_graphs.common.http import request
 
@@ -111,6 +112,13 @@ def test_the_lock_holds_every_requirement_at_a_version_its_range_allows():
                 f"requirements/ci.txt locks {requirement.name}=={version}, outside {requirement.specifier}: run `make lock`"
 
 
+def test_make_lock_moves_the_lock_to_the_newest_allowed_versions():
+    """Without ``--upgrade`` uv keeps the versions already in the file, and the weekly issue could never close."""
+
+    commands = [line for line in (ROOT / "Makefile").read_text(encoding="utf-8").splitlines() if "pip compile" in line]
+    assert len(commands) == len(LOCKS) and all("--upgrade" in line and "--generate-hashes" in line for line in commands)
+
+
 def test_the_tools_lock_uses_the_versions_of_the_main_lock():
     ci, tools = _locked("ci"), _locked("tools")
     wanted = {canonicalize_name(line.strip()) for line in (ROOT / "requirements" / "tools.in").read_text(encoding="utf-8").splitlines()
@@ -118,6 +126,31 @@ def test_the_tools_lock_uses_the_versions_of_the_main_lock():
     assert wanted <= set(tools)
     for name, pins in tools.items():
         assert {version for version, _ in pins} <= {version for version, _ in ci.get(name, [])}, f"{name}: run `make lock`"
+
+
+_EXCEPTION_ROW = re.compile(r"^\| \[(?P<id>(?:CVE|GHSA|PYSEC)-[\w-]+)\]\([^)]+\) \| `(?P<package>[^`]+)` \| (?P<fixed>[\w.]+) \|", re.M)
+
+
+def test_every_audit_exception_is_explained_and_ends_when_the_fix_is_locked():
+    """An ignored vulnerability is easy to forget: it has to go as soon as ``make lock`` brings in the fixed version."""
+
+    ignored = re.search(r"^AUDIT_EXCEPTIONS\s*=(.*)$", (ROOT / "Makefile").read_text(encoding="utf-8"), re.M)
+    explained = {row["id"]: row for row in _EXCEPTION_ROW.finditer((ROOT / "SECURITY.md").read_text(encoding="utf-8"))}
+    assert ignored and set(ignored[1].split()) == set(explained), "Makefile and SECURITY.md list different exceptions"
+
+    locked = _locked("ci")
+    for name, row in explained.items():
+        versions = [Version(version) for version, _marker in locked.get(canonicalize_name(row["package"]), [])]
+        assert any(version < Version(row["fixed"]) for version in versions), (
+            f"{name} no longer applies to requirements/ci.txt: remove it from the Makefile and SECURITY.md"
+        )
+
+
+def test_no_workflow_skips_a_vulnerability_by_itself():
+    """The Makefile's list is the only one, so an exception cannot be added without its reason."""
+
+    for path in WORKFLOWS:
+        assert not re.search(r"--ignore-vuln|AUDIT_EXCEPTIONS", path.read_text(encoding="utf-8")), path.name
 
 
 def test_no_bot_opens_pull_requests():

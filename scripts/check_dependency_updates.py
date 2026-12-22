@@ -44,6 +44,7 @@ from packaging.version import InvalidVersion, Version
 ROOT = Path(__file__).resolve().parents[1]
 PYPROJECT = ROOT / "pyproject.toml"
 LOCK = ROOT / "requirements" / "ci.txt"
+LOCKED_GROUP = "dev"  # what `make lock` locks beside the package's own dependencies
 WORKFLOWS = ROOT / ".github" / "workflows"
 TIMEOUT = 20
 _USES = re.compile(
@@ -83,6 +84,19 @@ def requirements(pyproject: dict[str, Any]) -> list[tuple[Requirement, str]]:
     for group, entries in pyproject.get("dependency-groups", {}).items():
         found += [(Requirement(entry), group) for entry in entries if isinstance(entry, str)]
     return found
+
+
+def locked_groups(pyproject: dict[str, Any]) -> set[str]:
+    """The groups ``make lock`` covers: the package's own dependencies, and ``dev`` with every group it includes."""
+
+    groups = pyproject.get("dependency-groups", {})
+    covered, waiting = {"dependencies"}, [LOCKED_GROUP]
+    while waiting:
+        group = waiting.pop()
+        if group not in covered:
+            covered.add(group)
+            waiting += [entry["include-group"] for entry in groups.get(group, []) if isinstance(entry, dict)]
+    return covered
 
 
 def locked_versions(lock: str) -> dict[str, list[str]]:
@@ -126,12 +140,16 @@ def _behind(locked: list[str], newest: str) -> bool:
 
 def package_updates(pyproject: dict[str, Any], locked: dict[str, list[str]], newest_release: Callable[[str], str | None],
                     unchecked: list[str]) -> tuple[list[Update], list[Update]]:
-    """The packages whose newest release on PyPI is outside their range, and those the lock is behind on."""
+    """The packages whose newest release on PyPI is outside their range, and those the lock is behind on.
 
+    Only a group the lock covers can be behind it; CI never installs the others (such as ``notebook``).
+    """
+
+    covered = locked_groups(pyproject)
     outside: list[Update] = []
     behind: list[Update] = []
     seen: set[str] = set()
-    for requirement, group in requirements(pyproject):
+    for requirement, group in sorted(requirements(pyproject), key=lambda entry: entry[1] not in covered):
         name = canonicalize_name(requirement.name)
         if name in seen:
             continue
@@ -141,7 +159,7 @@ def package_updates(pyproject: dict[str, Any], locked: dict[str, list[str]], new
             unchecked.append(requirement.name)
         elif requirement.specifier and not requirement.specifier.contains(newest, prereleases=True):
             outside.append(Update(requirement.name, str(requirement.specifier), newest, group))
-        elif _behind(locked.get(name, []), newest):
+        elif group in covered and _behind(locked.get(name, []), newest):
             behind.append(Update(requirement.name, ", ".join(locked.get(name, [])) or "not locked", newest, group))
     return outside, behind
 

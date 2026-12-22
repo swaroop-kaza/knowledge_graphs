@@ -70,6 +70,15 @@ def test_a_requirement_missing_from_the_lock_is_reported_as_not_locked(tmp_path)
     assert ("ruff", "not locked") in {(u.name, u.current) for u in report.locked}
 
 
+def test_a_group_ci_never_installs_is_not_behind_the_lock(tmp_path):
+    """``notebook`` is not locked, so only its ranges are checked; a package it shares with ``dev`` still is."""
+
+    text = PYPROJECT.replace("[dependency-groups]\n", '[dependency-groups]\nnotebook = ["jupyter>=1.1", "ruff>=0.5"]\n')
+    assert updates.locked_groups(updates.tomllib.loads(text)) == {"dependencies", "dev", "docs"}
+    behind = updates.package_updates(updates.tomllib.loads(text), {}, {**NEWEST, "jupyter": "1.1.1"}.get, [])[1]
+    assert {(u.name, u.where) for u in behind} == {("rdflib", "dependencies"), ("unpinned", "dependencies"), ("ruff", "dev")}
+
+
 def test_a_package_locked_per_python_version_is_behind_only_when_every_pin_is():
     assert updates.locked_versions(LOCK)["torch"] == ["2.15.0", "2.15.1"]
     assert updates._behind(["2.15.0", "2.15.1"], "2.15.1") is False

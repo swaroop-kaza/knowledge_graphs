@@ -55,6 +55,14 @@ This is a project maintained by one person, so these are aims, not guarantees; y
 
 `make security` runs the local ones together. [CONTRIBUTING.md](CONTRIBUTING.md) says what a pull request needs to pass.
 
+### ⏳ Accepted exceptions
+
+pip-audit skips only the vulnerabilities in this table (`AUDIT_EXCEPTIONS` in the [`Makefile`](Makefile)) and fails on every other one. An entry needs a flaw this project's code cannot reach and no fixed version it can install yet. A test fails once the lock holds the fixed version, so the entry has to go.
+
+| Vulnerability | Package | Fixed in | Why it is accepted | Waiting for |
+|---|---|---|---|---|
+| [CVE-2026-145808](https://github.com/advisories/GHSA-p9cj-vqc4-6qf6) | `transformers` | 5.25.0 | the flaw is in the `transformers serve` web server, which nothing here starts, and the web framework it needs is not in the lock | a GLiNER release that allows it: 0.2.30 needs `transformers<5.23` |
+
 <!-- pager -->
 
 ---

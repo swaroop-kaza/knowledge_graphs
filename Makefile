@@ -150,14 +150,19 @@ security: audit workflow-check
 	@# The bandit rules (S) are in the lint config; --select on the command line would drop its ignores.
 	$(PYTHON) -m ruff check src tests scripts
 
+# Vulnerabilities the audit skips: this code cannot reach them and no compatible fix exists yet. Each needs a row under
+# "Accepted exceptions" in SECURITY.md; tests/test_repository_hygiene.py fails once the lock holds the fixed version.
+AUDIT_EXCEPTIONS = CVE-2026-145808
+
 # What CI installs, so the answer does not depend on this machine's environment.
 audit:
-	$(PYTHON) -m pip_audit -r requirements/ci.txt --require-hashes --disable-pip --progress-spinner off
+	$(PYTHON) -m pip_audit -r requirements/ci.txt --require-hashes --disable-pip --progress-spinner off $(addprefix --ignore-vuln ,$(AUDIT_EXCEPTIONS))
 
 # CI installs only these hash-pinned versions; run after changing a dependency in pyproject.toml (needs uv).
+# --upgrade: without it uv keeps every version already in the file, so the lock would never move.
 lock:
-	$(UV) pip compile pyproject.toml --group dev --universal --python-version 3.11 --generate-hashes -q -o requirements/ci.txt
-	$(UV) pip compile requirements/tools.in -c requirements/ci.txt --universal --python-version 3.11 --generate-hashes -q -o requirements/tools.txt
+	$(UV) pip compile pyproject.toml --group dev --universal --python-version 3.11 --generate-hashes --upgrade -q -o requirements/ci.txt
+	$(UV) pip compile requirements/tools.in -c requirements/ci.txt --universal --python-version 3.11 --generate-hashes --upgrade -q -o requirements/tools.txt
 
 workflow-check:
 	$(ZIZMOR) --no-progress --format $(ZIZMOR_FORMAT) .github/workflows
