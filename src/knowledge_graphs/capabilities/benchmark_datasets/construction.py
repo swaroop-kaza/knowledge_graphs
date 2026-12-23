@@ -47,7 +47,7 @@ class ConstructionBenchmarkLoader:
 
     def protocol(self, dataset: str, version: str) -> EvaluationProtocol:
         card = self._card(dataset, version)
-        return EvaluationProtocol(task=card.task, unit=card.unit, dev=card.split.dev, test=card.split.test)
+        return EvaluationProtocol(task=card.task, unit=card.unit, dev=card.split.development, test=card.split.test)
 
     def _card(self, dataset: str, version: str) -> DatasetCard:
         try:

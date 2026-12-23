@@ -1,8 +1,9 @@
 """What every pair-scoring resolver shares: which pairs to look at, and which never to join.
 
-A similarity score alone joins things that merely look alike. Two rules guard against
-it, whatever computed the score: records that contradict each other stay apart, and two
-groups become one only when enough of their members match, so likeness is not passed on.
+A similarity score alone joins things that merely look alike. Three rules guard against
+it, whatever computed the score: records that contradict each other stay apart; so do two
+records of a source that lists each thing once (``sources.py``); and two groups become one
+only when enough of their members match, so likeness is not passed on.
 """
 
 from __future__ import annotations
@@ -21,9 +22,14 @@ from knowledge_graphs.capabilities.entity_resolution.common import (
     current_canonical_name,
     resolution_key,
 )
+from knowledge_graphs.capabilities.entity_resolution.sources import (
+    Listed,
+    Pair,
+    known_different,
+    listed_once,
+    unrivalled,
+)
 from knowledge_graphs.domain.models import EntityCandidate
-
-Pair = tuple[str, str]
 
 _DIGITS = re.compile(r"\d+")
 
@@ -42,6 +48,16 @@ class JoiningRules(BaseModel):
     grouping: Literal["complete", "half", "connected"] = Field(
         default="half",
         description="How many of the pairs between two groups must match before they become one: all, half, or a single one.",
+    )
+    one_per_source: bool | None = Field(
+        default=None,
+        description="Whether a source lists each thing once, so that two of its records are never joined unless they say exactly "
+        "the same. Unset: read from the records, when two tables or more hold the same type.",
+    )
+    margin: float = Field(
+        default=0.02, ge=0.0, le=1.0,
+        description="How much better than the next best a match with a source that lists each thing once must be, on a scale of 0 to 1. "
+        "Two that are about equally good are both left alone.",
     )
 
 
@@ -75,11 +91,12 @@ def contradict(left: EntityCandidate, right: EntityCandidate, rules: JoiningRule
     return False
 
 
-def group_by_pairs(ids: Iterable[str], accepted: Mapping[Pair, float], *, share: float) -> list[list[str]]:
+def group_by_pairs(ids: Iterable[str], accepted: Mapping[Pair, float], *, share: float, listed: Listed | None = None) -> list[list[str]]:
     """Turn accepted pairs into groups, best pair first; every id is in exactly one group.
 
     Two groups become one when at least ``share`` of the pairs between their members were
-    accepted. With 1, A≈B and B≈C do not make A the same as C; with 0, they do.
+    accepted. With 1, A≈B and B≈C do not make A the same as C; with 0, they do. No group
+    gets two different records of a source in ``listed``, which lists each thing once.
     """
 
     matches: dict[str, set[str]] = defaultdict(set)
@@ -87,10 +104,14 @@ def group_by_pairs(ids: Iterable[str], accepted: Mapping[Pair, float], *, share:
         matches[left].add(right)
         matches[right].add(left)
     group_of = {item: [item] for item in ids}
+    said = {item: dict(says) for item, says in (listed or {}).items()}  # a group is known by its first member, which stays
     for (left, right), _score in sorted(accepted.items(), key=lambda item: (-item[1], item[0])):
         ours, theirs = group_of[left], group_of[right]
         if ours is theirs or sum(len(matches[one].intersection(theirs)) for one in ours) < share * len(ours) * len(theirs):
             continue
+        if known_different(ours[0], theirs[0], said):
+            continue
+        said[ours[0]] = {**said.get(theirs[0], {}), **said.get(ours[0], {})}
         ours.extend(theirs)
         for member in theirs:
             group_of[member] = ours
@@ -105,9 +126,14 @@ def decisions_from_pair_scores(
     review_threshold: float,
     reason: str,
     rules: JoiningRules,
+    listed_threshold: float | None = None,
     include_singletons: bool = False,
 ) -> dict[str, MergeDecision]:
     """Join the entities whose pair scores, in [0, 1], reach ``threshold``, as far as ``rules`` allow.
+
+    ``listed_threshold`` is enough for a pair with a record of a source that lists each thing
+    once, as that record's rivals were ruled out. ``pair_scores`` should reach down to
+    ``rules.margin`` below the threshold: a rival that just misses it is still a rival.
 
     A group's canonical member has the longest current name (ties broken alphabetically),
     and each member's confidence is its weakest accepted pair within the group (1.0 with
@@ -115,9 +141,16 @@ def decisions_from_pair_scores(
     """
 
     by_id = {entity.candidate_id: entity for entity in entities}
-    accepted = {(left, right): score for (left, right), score in pair_scores.items()
-                if score >= threshold and not contradict(by_id[left], by_id[right], rules)}
-    groups = group_by_pairs(by_id, accepted, share={"complete": 1.0, "half": 0.5, "connected": 0.0}[rules.grouping])
+    listed = listed_once(entities, rules.one_per_source)
+
+    def enough(pair: Pair) -> float:
+        return threshold if listed_threshold is None or not any(item in listed for item in pair) else min(threshold, listed_threshold)
+
+    possible = {pair: score for pair, score in pair_scores.items()
+                if score >= enough(pair) - (rules.margin if listed else 0.0) and not known_different(*pair, listed)
+                and not contradict(by_id[pair[0]], by_id[pair[1]], rules)}
+    accepted = {pair: score for pair, score in unrivalled(possible, listed, rules.margin).items() if score >= enough(pair)}
+    groups = group_by_pairs(by_id, accepted, share={"complete": 1.0, "half": 0.5, "connected": 0.0}[rules.grouping], listed=listed)
     group_of = {member: number for number, group in enumerate(groups) for member in group}
     weakest: dict[str, float] = {}
     for (left, right), score in accepted.items():

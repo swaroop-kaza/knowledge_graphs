@@ -158,6 +158,22 @@ Ids are content-addressed, so the same input always gives the same graph.
 - **Undeclared tables:** scoped by the source name (`identity_scope: source`), the conservative default.
 - **Text entities:** resolved by the identity resolvers (exact key, alias, embedding, cross-encoder); unresolved mentions keep their own ids.
 
+### The same thing in two tables
+
+Two shops may list the same product. The resolvers that compare records (`rapidfuzz_resolver`, `embedding_resolver`, `cross_encoder_resolver` and `probabilistic_resolver`) find such pairs, and ask first what each table says about its own records:
+
+![What a pair of records goes through before it is joined: score it, check that the records do not contradict each other, check that they are not two records of a source that lists each thing once, check that no other match is about as good, then join the groups](images/joining-records.svg)
+
+| What a table shows | What a resolver does |
+|---|---|
+| Its names rarely repeat, so it lists each thing once | it never joins two of the table's records, unless they say exactly the same |
+| Two of its records are about equally like a record of the other table | it joins neither, because choosing one would be a guess |
+| Its names often repeat, as in a collection of web pages | it treats the table's records like any others |
+
+- **When it applies by itself:** at least two tables hold the same type, and the table has at least 50 records of which fewer than 8% share their name. One table alone is searched for its own duplicates, and text never gets the rule, because a text names the same thing many times.
+- **Say it yourself:** `one_per_source=True` or `False` in the resolver's config. Use `False` when you link two tables and also look for duplicates inside each.
+- **`margin`:** how much better than the next best a match must be. The default is 0.02, and 0 for `probabilistic_resolver`, which then only leaves exact ties alone.
+
 ## ⚙️ Configuration reference
 
 - **Every section, with comments:** [`configs/data_to_kg_complete.example.yaml`](../configs/data_to_kg_complete.example.yaml).

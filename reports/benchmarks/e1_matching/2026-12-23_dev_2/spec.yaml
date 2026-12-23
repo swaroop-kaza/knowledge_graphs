@@ -1,0 +1,86 @@
+id: e1_matching
+version: '3'
+question: Which resolver finds the records of two sources that are the same product
+  or paper, without joining different ones, with its default settings?
+hypotheses:
+- id: H1
+  statement: On Abt-Buy and on DBLP-ACM, probabilistic_resolver keeps its over-merge
+    rate surely below 1% and beats leaving the records alone.
+- id: H2
+  statement: On Abt-Buy, Amazon-Google and DBLP-ACM, whose sources list each thing
+    once, rapidfuzz_resolver, embedding_resolver and cross_encoder_resolver each join
+    fewer than half as many things to another one as in version 2, and none loses
+    more than 2 points of B3 F1.
+- id: H3
+  statement: On Amazon-Google, probabilistic_resolver joins fewer than 3% of the things
+    to another one (7.1% in version 2), but not surely below 1%, because the labels
+    miss pairs that are plainly the same product.
+- id: H4
+  statement: On DBLP-Scholar, probabilistic_resolver gains at least 3 points of B3
+    F1 over version 2 and the other three change by less than 1 point, but no resolver
+    that beats leaving the records alone stays surely below 1%.
+task: entity_matching
+datasets:
+- id: abt_buy
+  version: '1'
+- id: amazon_google
+  version: '2'
+- id: dblp_acm
+  version: '2'
+- id: dblp_scholar
+  version: '2'
+unit: entity
+techniques:
+- name: records_left_alone
+  config: {}
+  labels: {}
+- name: exact_key_entity_resolver
+  config:
+    allow_cross_source_name_fallback: true
+  labels: {}
+- name: normalized_string_resolver
+  config: {}
+  labels: {}
+- name: rapidfuzz_resolver
+  config: {}
+  labels: {}
+- name: embedding_resolver
+  config: {}
+  labels: {}
+- name: cross_encoder_resolver
+  config: {}
+  labels: {}
+- name: probabilistic_resolver
+  config: {}
+  labels: {}
+control: records_left_alone
+metric: b3_f1
+margin: 0.02
+limit:
+  statistic: over_merge_rate
+  below: 0.01
+alpha: 0.05
+comparisons: all_pairs
+decision_rule: "For each dataset, only resolvers whose over-merge rate (the share\
+  \ of true entities with a record that was joined to another entity's) has an upper\
+  \ 95% bound below 1% can be named. Of those, the one with the highest B\xB3 F1 is\
+  \ named if its paired difference to every other is significant after Holm correction.\
+  \ If every one it does not beat is equivalent to it (the whole 95% interval of the\
+  \ difference inside \xB12 points), the simplest of those, first in the list, is\
+  \ named. Otherwise the result is \"no difference detected at this sample size\"."
+limits:
+- A sample of each dataset is resolved, not the whole. With fewer records there are
+  fewer look-alikes, so every over-merge rate here is lower than it would be on all
+  of them.
+- The true matches are the labelled candidate pairs of the DeepMatcher copies. Two
+  records of one thing that nobody paired count as different.
+- Joined entities are not independent, because one wrong merge involves at least two
+  of them. The intervals treat each entity as independent, so they are somewhat too
+  narrow.
+- The thresholds, the rule about numbers and the grouping were chosen on the development
+  split of these same four datasets. On another kind of record a resolver may do worse.
+- alias_table_resolver is left out, because these datasets come with no aliases. The
+  linkers to Wikidata and DBpedia are another question.
+- With the 250 entities of the development split no resolver can meet the 1% limit,
+  even one that never joins two entities (its upper bound is 1.5%). The test split
+  is large enough.

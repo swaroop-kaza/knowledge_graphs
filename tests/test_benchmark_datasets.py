@@ -82,6 +82,16 @@ def test_splits_are_frozen_disjoint_and_sized_by_the_card(tmp_path: Path):
     assert isinstance(dev[0], SpanItem) and dev[0].gold == ((0, 3, "PER"),)
 
 
+def test_more_development_items_come_from_those_no_split_had_and_leave_the_test_split_as_it_was(tmp_path: Path):
+    card = _card_for(tmp_path, rows=20)
+    grown = card.model_copy(update={"split": card.split.model_copy(update={"more_dev": 5})})
+    (dev, test), (more, same) = ([load_split(one, split, tmp_path) for split in ("dev", "test")] for one in (card, grown))
+    assert same == test and more[:4] == dev and len(more) == grown.split.development == 9
+    assert len({item.item_id for item in (*more, *same)}) == 15
+    with pytest.raises(ValueError, match="split needs 99 items"):
+        load_split(card.model_copy(update={"split": card.split.model_copy(update={"more_dev": 89})}), "dev", tmp_path)
+
+
 def test_a_changed_or_missing_file_is_refused_with_the_command_that_fixes_it(tmp_path: Path):
     card = _card_for(tmp_path)
     data = tmp_path / "data" / "rows.parquet"
@@ -246,11 +256,11 @@ def test_every_dataset_on_disk_matches_its_card_and_its_splits_do_not_leak(key):
     if key in loader.datasets():
         protocol = loader.protocol(*key)
         assert (protocol.task, protocol.unit, protocol.dev, protocol.test) == (
-            card.task, card.unit, card.split.dev, card.split.test)
+            card.task, card.unit, card.split.development, card.split.test)
         assert loader.load(*key, "test") == load_split(card, "test", ROOT)
     test = load_split(card, "test", ROOT)
     dev = load_split(card, "dev", ROOT) if card.split.dev else []
-    assert (len(dev), len(test)) == (card.split.dev, card.split.test)
+    assert (len(dev), len(test)) == (card.split.development, card.split.test)
     ids = [item.item_id for item in (*dev, *test)]
     assert len(ids) == len(set(ids))
     assert len(split_leaks(card, ROOT)) == KNOWN_LEAKS.get(key, 0)

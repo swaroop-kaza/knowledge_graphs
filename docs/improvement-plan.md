@@ -13,7 +13,7 @@ The plan for the next stage of the library, written on 2026-12-16 after the earl
 | [0](#-phase-0-remove-duplicated-code) | remove the duplicated code, so every later change has one place to go | done: all 14 items, and `make quality` now fails on a new copy |
 | [1](#-phase-1-improve-what-is-implemented) | improve each implemented capability, each change judged by a benchmark | under way: the harness and the dataset cards are done. Entity resolution is improved, and so are the faults that [Phase 3](#what-the-fixes-changed-2026-12-23) found; the other rows wait for their benchmark |
 | [2](#️-phase-2-build-next) | build new capabilities, in the catalog's order | done: [all ten](#phase-2-progress-2026-12-22) are built, and none is measured against an alternative yet |
-| [3](#-phase-3-measure-what-is-built) | measure what is built, then make the improvements of Phase 1 and keep only those that score better | first round done: four baselines found [eleven faults](#what-the-baselines-found), all are fixed, and [the test runs of version 2](#the-test-runs-of-version-2-2026-12-23) say which fixes hold on new data. [What comes next](#what-comes-next) starts from there |
+| [3](#-phase-3-measure-what-is-built) | measure what is built, then make the improvements of Phase 1 and keep only those that score better | first round done: four baselines found [eleven faults](#what-the-baselines-found), all are fixed, and [the test runs of version 2](#the-test-runs-of-version-2-2026-12-23) say which fixes hold on new data. Resolvers have since learned to ask [what the source of a record says](#what-the-source-of-a-record-says-2026-12-23), which waits for its test run. [What comes next](#what-comes-next) starts from there |
 
 - **Measuring:** [benchmarks.md](benchmarks.md) is the matching plan for measuring the results.
 - **Not a result:** nothing on this page is a measured conclusion about this repository.
@@ -338,14 +338,54 @@ How the fourteen hypotheses came out:
 | S1 | all four | |
 | M1 | all four: `qwen3:8b` beats every Llama model when none fits, the smallest Llama model is as good as the best 8B model when one does, the provider changes the answers, and the best small model differs by question | |
 
-**The main lesson is about size.** Those resolvers that find many matches joined 9% to 25% of the products to another one, against 1% to 7% on development data. The test split has 800 or 1,000 entities per dataset, the development split 250, and more records mean more look-alikes. Smaller samples of the development data point the same way: with 60, 125 and 250 entities of Amazon-Google, `rapidfuzz_resolver` joined 0.8%, 1.6% and 4.0% of them wrongly, and its share rose on the other three datasets too. `probabilistic_resolver` showed no steady rise. A threshold that is safe on a small sample may not be safe on a larger one.
+**The main lesson is about size.** Those resolvers that find many matches joined 9% to 25% of the products to another one, against 1% to 7% on development data. The test split has 800 or 1,000 entities per dataset, the development split 250, and more records mean more look-alikes. Smaller samples of the development data point the same way: with 60, 125 and 250 entities of Amazon-Google, `rapidfuzz_resolver` joined 0.8%, 1.6% and 4.0% of them wrongly, and its share rose on the other three datasets too. `probabilistic_resolver` showed no steady rise. A threshold that is safe on a small sample may not be safe on a larger one. [What the source of a record says](#what-the-source-of-a-record-says-2026-12-23) is the answer to this.
+
+### What the source of a record says (2026-12-23)
+
+The question was how thresholds should follow the number of records. The answer is that they are the wrong tool: what keeps look-alikes apart is knowing whether a source lists each thing once. Everything here was measured on development data, which has 1,000 things per dataset now (Abt-Buy has 250, as almost nothing else is left beside its test split).
+
+What was tried:
+
+| Tried | What it showed | Used |
+|---|---|---|
+| Stricter thresholds alone | on Amazon-Google, each one that kept wrong joins below 1% left a resolver within a point of joining nothing at all (B³ F1 79.1) | no |
+| Choosing the threshold from the look-alikes inside one source | on products it saw far more wrong joins than there were, such as 14% instead of 3% for `embedding_resolver`, and in Google Scholar it saw almost none of them | no |
+| Never joining two records of a source that lists each thing once | with 1,000 things of Amazon-Google or DBLP-ACM it cut the wrong joins of the three similarity resolvers by half or more, and B³ F1 rose | yes |
+| Joining neither of two that are about equally like a third | most of the wrong joins left on DBLP-ACM went away | yes |
+| Telling `probabilistic_resolver` which pairs are known to differ | on Amazon-Google it had taken 22% of the compared pairs for matches, where 12% are; now 14%. A probability of 0.95 is enough, where 0.999 was needed | yes |
+
+- **A source shows whether it repeats things.** In seven of the eight sources 0% to 4% of the records share their name with another one of the same source, and in Google Scholar 14% to 17%, whether there are 250 records or 4,000. The line is drawn at 8%.
+- **How to use it:** [the same thing in two tables](construction.md#the-same-thing-in-two-tables).
+
+Things joined to another one, before → after:
+
+| Resolver | Abt-Buy | Amazon-Google | DBLP-ACM | DBLP-Scholar |
+|---|---|---|---|---|
+| `rapidfuzz_resolver` | 3.2% → 0.8% | 20.5% → 6.4% | 6.3% → 0.2% | 8.8% → 8.4% |
+| `embedding_resolver` | 6.8% → 0% | 21.6% → 2.8% | 6.8% → 0% | 4.8% → 4.4% |
+| `cross_encoder_resolver` | 0.8% → 0% | 15.5% → 5.0% | 7.0% → 0% | 7.8% → 7.4% |
+| `probabilistic_resolver` | 0% → 0% | 14.3% → 2.2% | 0.6% → 0.2% | 2.7% → 2.5% |
+
+B³ F1, before → after:
+
+| Resolver | Abt-Buy | Amazon-Google | DBLP-ACM | DBLP-Scholar |
+|---|---|---|---|---|
+| `rapidfuzz_resolver` | 73.9 → 73.8 | 86.4 → 87.7 | 98.1 → 99.3 | 95.6 → 95.5 |
+| `embedding_resolver` | 69.6 → 69.9 | 85.1 → 87.2 | 95.8 → 97.1 | 93.9 → 93.6 |
+| `cross_encoder_resolver` | 78.5 → 78.4 | 81.7 → 83.2 | 97.5 → 98.8 | 91.0 → 90.9 |
+| `probabilistic_resolver` | 68.6 → 80.3 | 85.3 → 82.7 | 98.2 → 99.7 | 91.4 → 96.9 |
+
+- **Before** is the same code with `one_per_source: false`; **after** is [the development run of version 3](../reports/benchmarks/e1_matching/README.md).
+- **One loss:** `probabilistic_resolver` gave up about 2.5 points on Amazon-Google, the price of joining 2.2% wrongly instead of 14.3%.
+- **More records still mean more wrong joins,** only far fewer: with 125, 250, 500 and 1,000 things of Amazon-Google, `embedding_resolver` joined 6.4%, 6.4%, 14.3% and 21.4% of them wrongly before, and 0.5%, 0.5%, 1.4% and 3.4% now (averages of two or three samples).
+- **The labels have gaps, so 1% is close to what can be measured.** All 11 groups that `probabilistic_resolver` still joins wrongly on Amazon-Google read as the same product, such as "season ticket football 2003" in both shops, and so do about half of the 12 on DBLP-Scholar. The limit stays at 1% all the same: a rule that is relaxed after seeing the results is no rule.
 
 ### What comes next
 
 | Order | Next | Why | Judged by |
 |---|---|---|---|
-| 1 | Choose the thresholds of the resolvers for the number of records, not once for all | the wrong merges grew with the number of records, and the thresholds were chosen on small samples | E1, version 3 |
-| 2 | Send the uncertain pairs, and only those, to a language model or a person | on development data no threshold of any score kept look-alike products apart without losing most of the matches | E1, version 3 |
+| 1 | Run version 3 of E1 on the test split | [the source rule](#what-the-source-of-a-record-says-2026-12-23) is measured on development data only, and that is where it was made | E1, version 3 |
+| 2 | Send the uncertain pairs, and only those, to a language model or a person | on Amazon-Google the best resolver finds 38% of the true pairs, and joins 6% of the products wrongly | E1, version 4 |
 | 3 | Read an answer that is not on the list as "none of them fits" | when no type fitted, `qwen3_4b_mlx` gave no valid answer 170 times in 400, and in 142 of those it named the very type that had been taken off the list | M1, version 3, on sentences not used yet |
 | 4 | Measure whether a graph helps to answer questions, and what it costs in tokens | the retrievers that this needs were built in Phase 2, and no measurement says yet whether they help | [Q1 and T1](benchmarks.md#-build-and-run-order) |
 

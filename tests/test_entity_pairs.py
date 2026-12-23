@@ -191,7 +191,7 @@ def test_the_fuzzy_resolver_scores_as_if_it_compared_each_pair() -> None:
     wanted = {(str(i), str(j)): fuzz.WRatio(*(names[n].lower().replace("&", " ").replace("  ", " ").replace("  ", " ") for n in (i, j))) / 100
               for i, j in combinations(range(len(names)), 2)}
     for at_once in (2, 100):
-        assert resolver._pair_scores(entities, at_once=at_once) == pytest.approx({pair: s for pair, s in wanted.items() if s >= 0.8})
+        assert resolver._pair_scores(entities, lowest=80, at_once=at_once) == pytest.approx({pair: s for pair, s in wanted.items() if s >= 0.8})
 
 
 class _Counting:

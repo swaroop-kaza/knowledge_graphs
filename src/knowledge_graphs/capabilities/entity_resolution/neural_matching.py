@@ -26,6 +26,7 @@ from knowledge_graphs.capabilities.entity_resolution.pairs import (
     likely_pairs,
     similar_vectors,
 )
+from knowledge_graphs.capabilities.entity_resolution.sources import known_different, listed_once
 from knowledge_graphs.common.vectors import cosine
 from knowledge_graphs.core.registry import variant
 from knowledge_graphs.domain.models import ConstructionBatch, EntityCandidate
@@ -127,7 +128,7 @@ class EmbeddingResolver:
                            self.encode([_resolution_text(entity, self.config.compare) for entity in batch.entities]), strict=True))
         pair_scores: dict[Pair, float] = {}
         for entities in by_type(batch.entities, block_by_type=self.config.block_by_type):
-            alike = similar_vectors([vectors[entity.candidate_id] for entity in entities], self.config.threshold)
+            alike = similar_vectors([vectors[entity.candidate_id] for entity in entities], self.config.threshold - self.config.margin)
             pair_scores |= {(entities[left].candidate_id, entities[right].candidate_id): score
                             for (left, right), score in alike.items()}
         decisions = decisions_from_pair_scores(
@@ -201,11 +202,13 @@ class CrossEncoderResolver:
 
     def resolve(self, batch: ConstructionBatch) -> ConstructionBatch:
         texts = {entity.candidate_id: _resolution_text(entity, self.config.compare) for entity in batch.entities}
+        listed = listed_once(batch.entities, self.config.one_per_source)
         likely: dict[Pair, float] = {}
         for entities in by_type(batch.entities, block_by_type=self.config.block_by_type):
             ids = [entity.candidate_id for entity in entities]
             likely |= {(ids[left], ids[right]): shared
-                       for (left, right), shared in likely_pairs([texts[item] for item in ids], self.config.neighbours).items()}
+                       for (left, right), shared in likely_pairs([texts[item] for item in ids], self.config.neighbours).items()
+                       if not known_different(ids[left], ids[right], listed)}
         pairs = sorted(likely, key=lambda pair: (-likely[pair], pair))
         if len(pairs) > self.config.max_pairs:
             log.warning("%s: %d of %d likely pairs were not scored. Fix: raise max_pairs (now %d) or lower neighbours",

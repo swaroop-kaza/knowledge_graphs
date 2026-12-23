@@ -188,7 +188,7 @@ class RapidFuzzResolver:
             decisions.update(
                 decisions_from_pair_scores(
                     entities,
-                    self._pair_scores(entities),
+                    self._pair_scores(entities, lowest=self.config.threshold - 100 * self.config.margin),
                     threshold=self.config.threshold / 100.0,
                     review_threshold=self.config.review_threshold / 100.0,
                     reason="rapidfuzz_similarity",
@@ -204,16 +204,16 @@ class RapidFuzzResolver:
             resolver_technique=self.technique,
         )
 
-    def _pair_scores(self, entities: list[EntityCandidate], *, at_once: int = 1024) -> dict[Pair, float]:
-        """Every pair at or above the threshold, scored in RapidFuzz's own code on all processors."""
+    def _pair_scores(self, entities: list[EntityCandidate], *, lowest: float, at_once: int = 1024) -> dict[Pair, float]:
+        """Every pair at or above ``lowest``, in percent, scored in RapidFuzz's own code on all processors."""
 
         process, scorer = self._rapidfuzz()
         names = [resolution_key(current_canonical_name(entity)) for entity in entities]
         found: dict[Pair, float] = {}
         for start in range(0, len(names), at_once):
             scores = process.cdist(names[start:start + at_once], names[start:], scorer=scorer, workers=-1,
-                                   score_cutoff=self.config.threshold)
-            rows, columns = (scores >= max(self.config.threshold, 1e-6)).nonzero()
+                                   score_cutoff=max(lowest, 0.0))
+            rows, columns = (scores >= max(lowest, 1e-6)).nonzero()
             for row, column in zip(rows.tolist(), columns.tolist(), strict=True):
                 if column > row:  # RapidFuzz scores run 0-100; the shared grouping works in [0, 1].
                     pair = entities[start + row].candidate_id, entities[start + column].candidate_id

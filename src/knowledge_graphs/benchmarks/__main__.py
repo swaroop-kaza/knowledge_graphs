@@ -63,7 +63,7 @@ def main(argv: list[str] | None = None) -> int:
         for wanted in spec.data:
             card = load_cards(root).get((wanted.id, wanted.version))
             if card is not None:
-                print(f"data {card.id} v{card.version}: dev {card.split.dev}, test {card.split.test}")
+                print(f"data {card.id} v{card.version}: dev {card.split.development}, test {card.split.test}")
         for problem in check.all_problems():
             print(f"problem: {problem}", file=sys.stderr)
         print(f"dry-run-{'ok' if check.ok else 'failed'}: {spec.id} v{spec.version}")

@@ -3,7 +3,9 @@
 Fellegi and Sunter (1969): a field on which two records agree is evidence for a match
 to the extent that matching records agree on it more often than others do. An equal
 year says a lot where the sources copy it faithfully and little where they do not.
-Expectation-maximisation finds those rates in the records themselves.
+Expectation-maximisation finds those rates in the records themselves. Two records of a
+source that lists each thing once are known to differ, which keeps it from taking every
+look-alike for a match and lets the share of matches fall as the number of records grows.
 """
 
 from __future__ import annotations
@@ -29,6 +31,7 @@ from knowledge_graphs.capabilities.entity_resolution.pairs import (
     likely_pairs,
     numbers_in,
 )
+from knowledge_graphs.capabilities.entity_resolution.sources import known_different, listed_once
 from knowledge_graphs.capabilities.graph_data_model.knowledge_view import RECORD_PROPERTIES
 from knowledge_graphs.core.registry import variant
 from knowledge_graphs.domain.models import ConstructionBatch, EntityCandidate
@@ -48,10 +51,14 @@ class ProbabilisticResolverConfig(JoiningRules):
 
     threshold: float = Field(default=0.999, ge=0.0, le=1.0, description="High, because fields that go together, such as "
                              "a title and its authors, count as separate evidence and make the probability too sure of itself.")
+    listed_threshold: float = Field(default=0.95, ge=0.0, le=1.0, description="Enough for a pair with a record of a source that lists "
+                                    "each thing once: the records of that source show what a pair that only looks alike is like.")
     review_threshold: float = Field(default=0.9999, ge=0.0, le=1.0)
     fields: list[str] | None = Field(default=None, description="The properties to compare; unset means every one that both records can have.")
     grouping: Literal["complete", "half", "connected"] = Field(default="connected", description="Every pair this resolver "
                                "accepts is close to certain, so one is enough; many true pairs of a large group are never compared.")
+    margin: float = Field(default=0.0, ge=0.0, le=1.0, description="Two rivals with the same probability are both left alone; "
+                          "a gap between two probabilities close to 1 says little.")
     neighbours: int = Field(default=10, ge=1, description="How many records with the most rare words in common each one is compared with.")
     block_by_type: bool = True
     schema_version: str = "v1"
@@ -83,13 +90,15 @@ class ProbabilisticResolver:
     def resolve(self, batch: ConstructionBatch) -> ConstructionBatch:
         pair_scores: dict[Pair, float] = {}
         weights: dict[str, dict[str, list[float]]] = {}
+        listed = listed_once(batch.entities, self.config.one_per_source)
         for entities in by_type(batch.entities, block_by_type=self.config.block_by_type):
             pairs = list(likely_pairs([current_canonical_name(entity) for entity in entities], self.config.neighbours))
             if not pairs:
                 continue
             fields = self.config.fields if self.config.fields is not None else comparable_fields(entities)
             levels = np.array([agreement(entities[left], entities[right], fields) for left, right in pairs])
-            matched, learned = match_probabilities(levels, [len(NAME_STEPS) + 1, 3, *[len(FIELD_STEPS) + 1] * len(fields)])
+            different = np.array([known_different(entities[left].candidate_id, entities[right].candidate_id, listed) for left, right in pairs])
+            matched, learned = match_probabilities(levels, [len(NAME_STEPS) + 1, 3, *[len(FIELD_STEPS) + 1] * len(fields)], different)
             weights[entities[0].entity_type] = dict(zip(["name", "numbers in the name", *fields], learned, strict=True))
             pair_scores |= {(entities[left].candidate_id, entities[right].candidate_id): float(chance)
                             for (left, right), chance in zip(pairs, matched, strict=True)}
@@ -100,6 +109,7 @@ class ProbabilisticResolver:
             review_threshold=self.config.review_threshold,
             reason="probability_of_a_match_over_all_fields",
             rules=self.config,
+            listed_threshold=self.config.listed_threshold,
         )
         resolved = apply_merge_decisions(batch, decisions, resolver_name=self.name, resolver_technique=self.technique)
         return resolved.model_copy(update={"metadata": {**resolved.metadata, "match_weights": weights}})
@@ -121,17 +131,19 @@ def agreement(left: EntityCandidate, right: EntityCandidate, fields: Sequence[st
             *(_field(left.properties.get(name), right.properties.get(name)) for name in fields)]
 
 
-def match_probabilities(levels: np.ndarray, sizes: Sequence[int], *, rounds: int = 100) -> tuple[np.ndarray, list[list[float]]]:
+def match_probabilities(levels: np.ndarray, sizes: Sequence[int], different: np.ndarray, *, rounds: int = 100) -> tuple[np.ndarray, list[list[float]]]:
     """For each compared pair the probability that it is a match, and for each column the weight of each level.
 
     A weight is the logarithm of how much likelier that level is among matches than among
     the other pairs. The first column, the likeness of the names, is where learning starts.
+    Pairs marked in ``different`` are known not to match: they get 0, and show what such pairs are like.
     """
 
-    matched = np.array([0.01, 0.02, 0.05, 0.3, 0.7, 0.9])[levels[:, 0]]
+    unknown = ~different
+    matched = np.array([0.01, 0.02, 0.05, 0.3, 0.7, 0.9])[levels[:, 0]] * unknown
     weights: list[np.ndarray] = []
     for _ in range(rounds):
-        share_matched = (matched.sum() + ASSUMED_PAIRS * ASSUMED_MATCHES) / (len(matched) + ASSUMED_PAIRS)
+        share_matched = (matched.sum() + ASSUMED_PAIRS * ASSUMED_MATCHES) / (unknown.sum() + ASSUMED_PAIRS)
         evidence = np.full(len(levels), np.log(share_matched / (1 - share_matched)))
         weights = []
         for column, size in enumerate(sizes):
@@ -142,7 +154,7 @@ def match_probabilities(levels: np.ndarray, sizes: Sequence[int], *, rounds: int
             weight = np.log(among[0] / among[0].sum()) - np.log(among[1] / among[1].sum())
             evidence[seen] += weight[levels[seen, column]]
             weights.append(weight)
-        before, matched = matched, np.clip(1 / (1 + np.exp(-evidence)), 1e-9, 1 - 1e-9)
+        before, matched = matched, np.clip(1 / (1 + np.exp(-evidence)), 1e-9, 1 - 1e-9) * unknown
         if np.abs(matched - before).max() < 1e-6:
             break
     return matched, [[round(float(value), 2) for value in weight] for weight in weights]

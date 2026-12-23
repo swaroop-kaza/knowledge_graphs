@@ -258,6 +258,44 @@ datasets:
       that were never paired count as different, and records that are in no pair are left out. The files'
       own train, valid and test parts are read together, because they split pairs and not things.
 
+  - id: amazon_google
+    version: "2"
+    name: Amazon-Google, software products of two shops, by title, maker and price
+    source_url: https://huggingface.co/datasets/matchbench/Amazon-Google
+    licence: not stated by the source; check the dataset page before redistributing. The files are only read locally
+    reader: matched_tables
+    files:
+      left:
+        path: data/external/experiment_datasets/entity_matching/amazon-google/tableA.csv
+        sha256: 04a797511d83af9e27469778081c50397857b199d49e2f83c119390f14301947
+        bytes: 82596
+      right:
+        path: data/external/experiment_datasets/entity_matching/amazon-google/tableB.csv
+        sha256: 00c0d19c0dcd014b00d6d341e15e2b3b3caa616b4f6d710d0c9cd2dfc3f4717f
+        bytes: 228139
+      train:
+        path: data/external/experiment_datasets/entity_matching/amazon-google/train.csv
+        sha256: cdc5e88d714e77febc26a81a61c3295a0000baa51d6debf93043f0cbd5193b9f
+        bytes: 74481
+      valid:
+        path: data/external/experiment_datasets/entity_matching/amazon-google/valid.csv
+        sha256: 4999067ea47fa2ae03e0c4a68fee60cf68728943208fcde46415cb895844dd22
+        bytes: 24734
+      test:
+        path: data/external/experiment_datasets/entity_matching/amazon-google/test.csv
+        sha256: 09e376c0c5391bd4a6c6d8efde148c994441b6043ef6b7f9eab2a8772a6fb362
+        bytes: 24807
+    split:
+      seed: 20261222
+      dev: 250
+      test: 1000
+      distinct: true
+      more_dev: 750
+    fetch: python scripts/download_experiment_datasets.py --only entity_matching
+    notes: >-
+      Version 1 with the same test split and 1,000 things for development instead of 250: the 750 more come from
+      those that no split had. How often a resolver joins look-alikes grows with the number of records, which 250 do not show.
+
   - id: dblp_acm
     version: "1"
     name: DBLP-ACM, papers in two bibliographies, by title, authors, venue and year
@@ -296,6 +334,44 @@ datasets:
       that were never paired count as different, and records that are in no pair are left out. The files'
       own train, valid and test parts are read together, because they split pairs and not things.
 
+  - id: dblp_acm
+    version: "2"
+    name: DBLP-ACM, papers in two bibliographies, by title, authors, venue and year
+    source_url: https://huggingface.co/datasets/matchbench/DBLP-ACM
+    licence: not stated by the source; check the dataset page before redistributing. The files are only read locally
+    reader: matched_tables
+    files:
+      left:
+        path: data/external/experiment_datasets/entity_matching/dblp-acm/tableA.csv
+        sha256: a83dfac196a4e263f3adac7aaf095c7198254a98fcaed0ec68d59130c74c43a7
+        bytes: 344698
+      right:
+        path: data/external/experiment_datasets/entity_matching/dblp-acm/tableB.csv
+        sha256: bd103ffdccdff4d8b9d04c18d90d04110b70b6fc87dec83c4e52e9616c58431a
+        bytes: 355649
+      train:
+        path: data/external/experiment_datasets/entity_matching/dblp-acm/train.csv
+        sha256: ad94b36b178bbf76023d3cee689565fbda1fe01b19d9a3926a51db382f45f0a5
+        bytes: 82310
+      valid:
+        path: data/external/experiment_datasets/entity_matching/dblp-acm/valid.csv
+        sha256: 862f848ed3f3f005ae6c8997ecf571984bd575f6bbd319fc1a2170830a91132b
+        bytes: 27441
+      test:
+        path: data/external/experiment_datasets/entity_matching/dblp-acm/test.csv
+        sha256: e49adc4590d24c18b1a9bbd96011d9c745e10432e10e93e050d856a206fac394
+        bytes: 27429
+    split:
+      seed: 20261222
+      dev: 250
+      test: 1000
+      distinct: true
+      more_dev: 750
+    fetch: python scripts/download_experiment_datasets.py --only entity_matching
+    notes: >-
+      Version 1 with the same test split and 1,000 things for development instead of 250: the 750 more come from
+      those that no split had. How often a resolver joins look-alikes grows with the number of records, which 250 do not show.
+
   - id: dblp_scholar
     version: "1"
     name: DBLP-Scholar, papers in DBLP and Google Scholar, by title, authors, venue and year
@@ -333,3 +409,41 @@ datasets:
       7,995 things in 13,270 records. Google Scholar holds many copies of one paper, up to 36, with spelling mistakes and missing fields. The pairs are the candidate pairs the DeepMatcher authors labelled, so two records of one thing
       that were never paired count as different, and records that are in no pair are left out. The files'
       own train, valid and test parts are read together, because they split pairs and not things.
+
+  - id: dblp_scholar
+    version: "2"
+    name: DBLP-Scholar, papers in DBLP and Google Scholar, by title, authors, venue and year
+    source_url: https://huggingface.co/datasets/matchbench/DBLP-Scholar
+    licence: not stated by the source; check the dataset page before redistributing. The files are only read locally
+    reader: matched_tables
+    files:
+      left:
+        path: data/external/experiment_datasets/entity_matching/dblp-scholar/tableA.csv
+        sha256: 69ec4171886b68297f568fb78f63341cb2dd1e4e4aaa866a5c3f808edda26913
+        bytes: 291834
+      right:
+        path: data/external/experiment_datasets/entity_matching/dblp-scholar/tableB.csv
+        sha256: 82f1eb5f6ca85e64ccb28913ee22b7e6eda8f174692821b8aacff0b1c7d65713
+        bytes: 8057808
+      train:
+        path: data/external/experiment_datasets/entity_matching/dblp-scholar/train.csv
+        sha256: 80e38df7cc3bc58b6e5a662466c47a5b4b66445063fd0246554d9c68ca413d20
+        bytes: 214010
+      valid:
+        path: data/external/experiment_datasets/entity_matching/dblp-scholar/valid.csv
+        sha256: ace1d272ee578259fd0750bd3dcfc5b838df7d1ce38b8e9f46b5889b781c90f7
+        bytes: 71364
+      test:
+        path: data/external/experiment_datasets/entity_matching/dblp-scholar/test.csv
+        sha256: a6c735ec8f12f4ab492262337fac28c917d359e59088f14a69341d787c843615
+        bytes: 71391
+    split:
+      seed: 20261222
+      dev: 250
+      test: 1000
+      distinct: true
+      more_dev: 750
+    fetch: python scripts/download_experiment_datasets.py --only entity_matching
+    notes: >-
+      Version 1 with the same test split and 1,000 things for development instead of 250: the 750 more come from
+      those that no split had. How often a resolver joins look-alikes grows with the number of records, which 250 do not show.

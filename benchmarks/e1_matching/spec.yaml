@@ -1,27 +1,31 @@
 # E1, resolvers (docs/benchmarks.md, "E1 The same entity across sources"). Written before any run; a change
 # after a run is a new version. Run: make bench BENCH=e1_matching [ARGS=--dry-run | ARGS='--split test']
 id: e1_matching
-# Version 2: names with contradicting numbers stay apart; two groups join only when half of their pairs match; the
-# cross-encoder reads names and only likely pairs; a resolver with learned field weights is new. Joining nothing is now
-# the control, because in version 1 the cross-encoder was named for joining almost nothing: with no wrong merges it was
-# the only one within the limit. The thresholds were chosen on the development split.
-version: "2"
+# Version 3: in version 2 wrong joins grew with the number of records, and stricter thresholds only traded them for missed
+# ones. Now a resolver asks what the source says. Where a source lists each thing once, two of its records are never
+# joined, and of two that are about equally like a third neither is. Google Scholar repeats papers, which the resolvers
+# read from its records, so the rule is off there. probabilistic_resolver also learns from the pairs known to differ,
+# which makes 0.95 enough where it was 0.999; the other thresholds are as before. All of it was chosen on development
+# data, which now has 1,000 things (Abt-Buy 250). The test split is the one of version 2.
+version: "3"
 question: >-
   Which resolver finds the records of two sources that are the same product or paper, without joining
   different ones, with its default settings?
 hypotheses:
   - id: H1
-    statement: On both sets of papers, probabilistic_resolver keeps its over-merge rate surely below 1% and beats leaving the records alone.
+    statement: On Abt-Buy and on DBLP-ACM, probabilistic_resolver keeps its over-merge rate surely below 1% and beats leaving the records alone.
   - id: H2
-    statement: On both sets of products, whose records share a price and a maker at most, no resolver both stays below 1% and beats leaving the records alone.
+    statement: On Abt-Buy, Amazon-Google and DBLP-ACM, whose sources list each thing once, rapidfuzz_resolver, embedding_resolver and cross_encoder_resolver each join fewer than half as many things to another one as in version 2, and none loses more than 2 points of B3 F1.
   - id: H3
-    statement: rapidfuzz_resolver and embedding_resolver join fewer than half as many products of Abt-Buy to another one as in version 1 (38% and 58%).
+    statement: On Amazon-Google, probabilistic_resolver joins fewer than 3% of the things to another one (7.1% in version 2), but not surely below 1%, because the labels miss pairs that are plainly the same product.
+  - id: H4
+    statement: On DBLP-Scholar, probabilistic_resolver gains at least 3 points of B3 F1 over version 2 and the other three change by less than 1 point, but no resolver that beats leaving the records alone stays surely below 1%.
 task: entity_matching
 datasets:
   - {id: abt_buy, version: "1"}
-  - {id: amazon_google, version: "1"}
-  - {id: dblp_acm, version: "1"}
-  - {id: dblp_scholar, version: "1"}
+  - {id: amazon_google, version: "2"}
+  - {id: dblp_acm, version: "2"}
+  - {id: dblp_scholar, version: "2"}
 unit: entity
 # Simplest first: on a tie the first is named.
 techniques:

@@ -20,7 +20,7 @@ Last brought up to date on 2026-12-23, on an Apple M4 Pro with 48 GB of memory.
 | Area | State |
 |---|---|
 | Techniques | 115 implementations in 32 of the 52 capabilities; [techniques.md](techniques.md) has the live list |
-| Fast tests (`make test`) | 1,758 pass, in under a minute; two of them need the Wikidata copy and are skipped without it |
+| Fast tests (`make test`) | 1,776 pass, in under a minute; two of them need the Wikidata copy and are skipped without it |
 | Real tests (`make test-real`) | 34 pass, in about 30 seconds, with Ollama, the Hugging Face cache and Neo4j |
 | Notebooks | 13, stored without outputs; together they use all 115 implementations (`make notebook-check`) |
 | Benchmarks | five have a conclusion: `c2_entities`, `c1_records`, `e1_matching`, `m1_entity_type` and `s1_stores`. The last four ran twice on test data, before and after eleven faults were fixed |
@@ -55,7 +55,7 @@ Last brought up to date on 2026-12-23, on an Apple M4 Pro with 48 GB of memory.
 | The checks of business terms, claims and memory were written by the author of the code | their numbers in [governance.md](governance.md#-how-well-it-works), [questions.md](questions.md#-how-well-it-works) and [agents.md](agents.md#-how-well-the-memory-works) show that the parts work together, not how well they do on other data | Q2, T1 and G1 of the benchmark plan |
 | Most questions are still open | five of the ten benchmarks have a first conclusion, each about one part of its question | the rest of [benchmarks.md](benchmarks.md#-build-and-run-order) |
 | Local models are often wrong about types | on the test data the default model, `qwen3:1.7b` in Ollama, is right 68.2% of the time when a type fits and 81.2% when none does | a larger model helps little (`qwen3:8b`: 72.5% and 83.5%); [the M1 results](../reports/benchmarks/m1_entity_type/README.md) compare eight |
-| Resolvers join look-alikes | on the test data, those that find many matches still joined 9% to 25% of the products to another one, and 5% to 11% of the papers. `probabilistic_resolver` joined 0.3% and 1.2% of the papers. The more records, the more wrong merges | [what comes next](improvement-plan.md#what-comes-next): thresholds that follow the number of records, and a second look at the uncertain pairs |
+| Resolvers join look-alikes | on the test data, those that find many matches still joined 9% to 25% of the products to another one, and 5% to 11% of the papers. `probabilistic_resolver` joined 0.3% and 1.2% of the papers. The more records, the more wrong merges | resolvers now ask [what the source says](improvement-plan.md#what-the-source-of-a-record-says-2026-12-23). On development data, where each source lists a thing once, that cut wrong joins to a third of what they were or less; the test run is still to come |
 | spaCy's detector maps NORP to Organization | nationalities and political groups ("American", "Democrats") become organisation mentions | map NORP to its own type, then measure the change with a new version of `c2_entities` |
 
 <!-- pager -->

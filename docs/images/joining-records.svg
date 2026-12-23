@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 224" width="100%" role="img" aria-labelledby="title desc">
+  <title id="title">What a pair of records goes through before it is joined</title>
+  <desc id="desc">Five steps: score a pair; keep it apart when the two records state opposite things; keep it apart when both come from one source that lists each thing once; leave it alone when another match is about as good; join the rest into groups, best pair first.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#57606a"/>
+    </marker>
+  </defs>
+  <g font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif">
+    <rect x="0" y="0" width="960" height="224" rx="12" fill="#ffffff"/>
+    <text x="15" y="30" font-size="15" font-weight="700" fill="#1f2328">What a pair of records goes through before it is joined</text>
+    <rect x="15.0" y="46" width="170.6" height="162" rx="8" fill="#ffffff" stroke="#8c959f" stroke-width="1.2"/>
+    <text x="25.0" y="66" font-size="12" font-weight="700" fill="#0b5cad">1</text>
+    <text x="25.0" y="86" font-size="13" font-weight="700" fill="#1f2328">Score the pair</text>
+    <text x="25.0" y="124" font-size="11" fill="#0b5cad" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">likely_pairs</text>
+    <text x="25.0" y="146" font-size="12" fill="#57606a">names, vectors or</text>
+    <text x="25.0" y="162" font-size="12" fill="#57606a">every field, as the</text>
+    <text x="25.0" y="178" font-size="12" fill="#57606a">resolver does it</text>
+    <line x1="186.6" y1="82" x2="202.8" y2="82" stroke="#57606a" stroke-width="1.5" marker-end="url(#arrow)"/>
+    <rect x="204.8" y="46" width="170.6" height="162" rx="8" fill="#ffffff" stroke="#8c959f" stroke-width="1.2"/>
+    <text x="214.8" y="66" font-size="12" font-weight="700" fill="#0b5cad">2</text>
+    <text x="214.8" y="86" font-size="13" font-weight="700" fill="#1f2328">Do they say</text>
+    <text x="214.8" y="103" font-size="13" font-weight="700" fill="#1f2328">opposite things?</text>
+    <text x="214.8" y="124" font-size="11" fill="#0b5cad" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">contradict</text>
+    <text x="214.8" y="146" font-size="12" fill="#57606a">Office 2003 and</text>
+    <text x="214.8" y="162" font-size="12" fill="#57606a">Office 2007 stay</text>
+    <text x="214.8" y="178" font-size="12" fill="#57606a">apart</text>
+    <line x1="376.4" y1="82" x2="392.6" y2="82" stroke="#57606a" stroke-width="1.5" marker-end="url(#arrow)"/>
+    <rect x="394.6" y="46" width="170.6" height="162" rx="8" fill="#ffffff" stroke="#8c959f" stroke-width="1.2"/>
+    <text x="404.6" y="66" font-size="12" font-weight="700" fill="#0b5cad">3</text>
+    <text x="404.6" y="86" font-size="13" font-weight="700" fill="#1f2328">Are both from one</text>
+    <text x="404.6" y="103" font-size="13" font-weight="700" fill="#1f2328">tidy source?</text>
+    <text x="404.6" y="124" font-size="11" fill="#0b5cad" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">known_different</text>
+    <text x="404.6" y="146" font-size="12" fill="#57606a">if it lists each thing</text>
+    <text x="404.6" y="162" font-size="12" fill="#57606a">once, they are two</text>
+    <text x="404.6" y="178" font-size="12" fill="#57606a">things</text>
+    <line x1="566.2" y1="82" x2="582.4" y2="82" stroke="#57606a" stroke-width="1.5" marker-end="url(#arrow)"/>
+    <rect x="584.4" y="46" width="170.6" height="162" rx="8" fill="#ffffff" stroke="#8c959f" stroke-width="1.2"/>
+    <text x="594.4" y="66" font-size="12" font-weight="700" fill="#0b5cad">4</text>
+    <text x="594.4" y="86" font-size="13" font-weight="700" fill="#1f2328">Is one match</text>
+    <text x="594.4" y="103" font-size="13" font-weight="700" fill="#1f2328">clearly best?</text>
+    <text x="594.4" y="124" font-size="11" fill="#0b5cad" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">unrivalled</text>
+    <text x="594.4" y="146" font-size="12" fill="#57606a">two that are equally</text>
+    <text x="594.4" y="162" font-size="12" fill="#57606a">good are both left</text>
+    <text x="594.4" y="178" font-size="12" fill="#57606a">alone</text>
+    <line x1="756.0" y1="82" x2="772.2" y2="82" stroke="#57606a" stroke-width="1.5" marker-end="url(#arrow)"/>
+    <rect x="774.2" y="46" width="170.6" height="162" rx="8" fill="#ffffff" stroke="#8c959f" stroke-width="1.2"/>
+    <text x="784.2" y="66" font-size="12" font-weight="700" fill="#0b5cad">5</text>
+    <text x="784.2" y="86" font-size="13" font-weight="700" fill="#1f2328">Join as groups</text>
+    <text x="784.2" y="124" font-size="11" fill="#0b5cad" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">group_by_pairs</text>
+    <text x="784.2" y="146" font-size="12" fill="#57606a">best pair first; half</text>
+    <text x="784.2" y="162" font-size="12" fill="#57606a">of the pairs between</text>
+    <text x="784.2" y="178" font-size="12" fill="#57606a">two groups must match</text>
+  </g>
+</svg>

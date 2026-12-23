@@ -34,6 +34,8 @@ class SplitRule(BaseModel):
     once per version of a benchmark's spec. ``distinct`` skips an item whose
     content an earlier one already had, so the splits cannot share a text.
     ``dev: 0`` is for a conformance suite, where there is nothing to tune.
+    ``more_dev`` adds that many of the items after the test ones to the development
+    split, so that a new card version can grow it and leave the test split as it was.
     """
 
     model_config = ConfigDict(extra="forbid", frozen=True)
@@ -42,6 +44,13 @@ class SplitRule(BaseModel):
     dev: int = Field(ge=0)
     test: int = Field(gt=0)
     distinct: bool = False
+    more_dev: int = Field(default=0, ge=0)
+
+    @property
+    def development(self) -> int:
+        """How many items there are to tune on."""
+
+        return self.dev + self.more_dev
 
 
 class PinnedFiles(BaseModel):
@@ -176,9 +185,10 @@ def _splits(card: DatasetCard, root: Path) -> tuple[list[BenchmarkItem], list[Be
         for item in items:
             first.setdefault(item.content, item)
         items = list(first.values())
-    if rule.dev + rule.test > len(items):
-        raise ValueError(f"{card.id}: split needs {rule.dev + rule.test} items, the files hold {len(items)}")
-    return items[: rule.dev], items[rule.dev : rule.dev + rule.test]
+    used = rule.dev + rule.test
+    if used + rule.more_dev > len(items):
+        raise ValueError(f"{card.id}: split needs {used + rule.more_dev} items, the files hold {len(items)}")
+    return items[: rule.dev] + items[used : used + rule.more_dev], items[rule.dev : used]
 
 
 __all__ = [

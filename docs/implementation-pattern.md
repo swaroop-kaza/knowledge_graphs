@@ -56,6 +56,7 @@ The one owner of each shared concern:
 | Ids and digests | `domain/models.py` | `stable_id` and `canonical_sha256` |
 | Confidence intervals and significance tests | `evaluation_metrics/statistics.py` | no other module computes them |
 | Which records to compare, and turning matches into groups | `entity_resolution/pairs.py` | resolvers only score pairs. The choice of likely pairs, the rules that keep look-alikes apart (`JoiningRules`) and the grouping are the same for all of them |
+| What a record's source says about it | `entity_resolution/sources.py` | the only place that decides whether a source lists each thing once |
 | Shapes (SHACL) | `domain/shapes.py` | every builder describes its shapes with `NodeShape` and `PropertyShape`; only `shapes_turtle` writes Turtle |
 | Graph rates | `evaluation_metrics/schema_quality.py` | `orphan_rate` and `duplicate_rate` are the only implementations |
 
