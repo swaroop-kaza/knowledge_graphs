@@ -489,24 +489,22 @@ Which resolver finds the records of two sources that are the same product or pap
 
 Higher is better. [Report](../../reports/benchmarks/e1_matching/2026-12-23_test_4/report.md) · [Conclusion and limits](../../reports/benchmarks/e1_matching/2026-12-23_test_4/conclusion.md) · [Every run](../../reports/benchmarks/e1_matching/README.md)
 
-### 🏁 m1_entity_type v2, measured 2026-12-23
+### 🏁 m1_entity_type v3, measured 2026-12-23
 
 Which local model and provider should say what type an entity has, both when the right type is among the choices and when none of the choices is right?
 
-> ⚠️ **Read with care:** The times are rough. Unlike what the spec's limits say, other work ran on the machine during this run (tests, page builds), so read the seconds only as an order of magnitude. The accuracy is not affected: the three Llama entries, which did not change since version 1, gave exactly the same scores.
-
 | Accuracy | `type_listed` | `type_not_listed` |
 |---|---:|---:|
-| `qwen3_1.7b` (control) | 68.2 | 81.2 |
-| `qwen3_1.7b_mlx` | 50.2 | **93.2** |
-| `qwen3_1.7b_transformers` | 61.3 | 86.0 |
-| `llama3.2_3b` | 78.8 | 36.8 |
-| `llama3.2_3b_mlx` | 76.5 | 45.0 |
-| `qwen3_4b_mlx` | 77.5 | 29.0 |
-| `qwen3_8b` | 72.5 | 83.5 |
-| `llama3.1_8b` | 78.8 | 33.5 |
+| `qwen3_1.7b` (control) | 61.3 | 80.8 |
+| `qwen3_1.7b_mlx` | 50.7 | **94.0** |
+| `qwen3_1.7b_transformers` | 56.8 | 85.0 |
+| `llama3.2_3b` | 73.0 | 43.5 |
+| `llama3.2_3b_mlx` | 69.5 | 49.5 |
+| `qwen3_4b_mlx` | 72.8 | 68.5 |
+| `qwen3_8b` | 68.0 | 81.5 |
+| `llama3.1_8b` | 74.2 | 51.0 |
 
-Higher is better. [Report](../../reports/benchmarks/m1_entity_type/2026-12-23_test_2/report.md) · [Conclusion and limits](../../reports/benchmarks/m1_entity_type/2026-12-23_test_2/conclusion.md) · [Every run](../../reports/benchmarks/m1_entity_type/README.md)
+Higher is better. [Report](../../reports/benchmarks/m1_entity_type/2026-12-23_test_3/report.md) · [Conclusion and limits](../../reports/benchmarks/m1_entity_type/2026-12-23_test_3/conclusion.md) · [Every run](../../reports/benchmarks/m1_entity_type/README.md)
 
 ### 🏁 s1_stores v2, measured 2026-12-23
 

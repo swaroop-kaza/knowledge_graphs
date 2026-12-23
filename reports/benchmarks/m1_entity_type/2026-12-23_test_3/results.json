@@ -1,0 +1,1262 @@
+{
+  "groups": [
+    {
+      "group": "type_listed",
+      "metric": "accuracy",
+      "unit": "points",
+      "lower_is_better": false,
+      "iterations": 10000,
+      "seed": 13,
+      "techniques": [
+        {
+          "name": "qwen3_1.7b",
+          "estimate": 0.6125,
+          "ci95": [
+            0.5639018250228361,
+            0.6589578308422358
+          ],
+          "scores": {
+            "accuracy": 0.6125,
+            "unusable_answers": 0.0,
+            "median_ms": 63.1569370161742,
+            "p95_ms": 84.75211604381892
+          },
+          "n": 400,
+          "limit_ci95": null,
+          "within_limit": true
+        },
+        {
+          "name": "qwen3_1.7b_mlx",
+          "estimate": 0.5075,
+          "ci95": [
+            0.458667706127959,
+            0.5561896042630459
+          ],
+          "scores": {
+            "accuracy": 0.5075,
+            "unusable_answers": 0.0,
+            "median_ms": 162.7600000356324,
+            "p95_ms": 646.6620506718754
+          },
+          "n": 400,
+          "limit_ci95": null,
+          "within_limit": true
+        },
+        {
+          "name": "qwen3_1.7b_transformers",
+          "estimate": 0.5675,
+          "ci95": [
+            0.5185336742850802,
+            0.6151821192339629
+          ],
+          "scores": {
+            "accuracy": 0.5675,
+            "unusable_answers": 0.005,
+            "median_ms": 118.97956253960729,
+            "p95_ms": 290.3877743694458
+          },
+          "n": 400,
+          "limit_ci95": null,
+          "within_limit": true
+        },
+        {
+          "name": "llama3.2_3b",
+          "estimate": 0.73,
+          "ci95": [
+            0.6844562579830316,
+            0.7711679273411154
+          ],
+          "scores": {
+            "accuracy": 0.73,
+            "unusable_answers": 0.0,
+            "median_ms": 92.10049954708666,
+            "p95_ms": 360.70404130150564
+          },
+          "n": 400,
+          "limit_ci95": null,
+          "within_limit": true
+        },
+        {
+          "name": "llama3.2_3b_mlx",
+          "estimate": 0.695,
+          "ci95": [
+            0.6482019278700493,
+            0.7380881422960752
+          ],
+          "scores": {
+            "accuracy": 0.695,
+            "unusable_answers": 0.0,
+            "median_ms": 224.49999948730692,
+            "p95_ms": 321.350308065302
+          },
+          "n": 400,
+          "limit_ci95": null,
+          "within_limit": true
+        },
+        {
+          "name": "qwen3_4b_mlx",
+          "estimate": 0.7275,
+          "ci95": [
+            0.6818559365326374,
+            0.768815811994508
+          ],
+          "scores": {
+            "accuracy": 0.7275,
+            "unusable_answers": 0.0,
+            "median_ms": 257.2738330345601,
+            "p95_ms": 321.2040499143754
+          },
+          "n": 400,
+          "limit_ci95": null,
+          "within_limit": true
+        },
+        {
+          "name": "qwen3_8b",
+          "estimate": 0.68,
+          "ci95": [
+            0.6327588055173099,
+            0.7238166438668052
+          ],
+          "scores": {
+            "accuracy": 0.68,
+            "unusable_answers": 0.0,
+            "median_ms": 276.0974169941619,
+            "p95_ms": 331.14503125543695
+          },
+          "n": 400,
+          "limit_ci95": null,
+          "within_limit": true
+        },
+        {
+          "name": "llama3.1_8b",
+          "estimate": 0.7425,
+          "ci95": [
+            0.6974839488186009,
+            0.7829024204905541
+          ],
+          "scores": {
+            "accuracy": 0.7425,
+            "unusable_answers": 0.0,
+            "median_ms": 202.26656249724329,
+            "p95_ms": 280.23616216378286
+          },
+          "n": 400,
+          "limit_ci95": null,
+          "within_limit": true
+        }
+      ],
+      "comparisons": [
+        {
+          "a": "qwen3_1.7b",
+          "b": "qwen3_1.7b_mlx",
+          "estimate_a": 0.6125,
+          "estimate_b": 0.5075,
+          "difference": 0.1050000000000001,
+          "ci95": [
+            0.07000000000000006,
+            0.13999999999999996
+          ],
+          "p_value": 9.999000099990002e-05,
+          "n": 400,
+          "iterations": 10000,
+          "p_holm": 0.0027997200279972004,
+          "significant": true,
+          "equivalent": false
+        },
+        {
+          "a": "qwen3_1.7b",
+          "b": "qwen3_1.7b_transformers",
+          "estimate_a": 0.6125,
+          "estimate_b": 0.5675,
+          "difference": 0.04500000000000004,
+          "ci95": [
+            0.025000000000000022,
+            0.0675
+          ],
+          "p_value": 9.999000099990002e-05,
+          "n": 400,
+          "iterations": 10000,
+          "p_holm": 0.0027997200279972004,
+          "significant": true,
+          "equivalent": false
+        },
+        {
+          "a": "qwen3_1.7b",
+          "b": "llama3.2_3b",
+          "estimate_a": 0.6125,
+          "estimate_b": 0.73,
+          "difference": -0.11749999999999994,
+          "ci95": [
+            -0.15249999999999997,
+            -0.08499999999999996
+          ],
+          "p_value": 9.999000099990002e-05,
+          "n": 400,
+          "iterations": 10000,
+          "p_holm": 0.0027997200279972004,
+          "significant": true,
+          "equivalent": false
+        },
+        {
+          "a": "qwen3_1.7b",
+          "b": "llama3.2_3b_mlx",
+          "estimate_a": 0.6125,
+          "estimate_b": 0.695,
+          "difference": -0.0824999999999999,
+          "ci95": [
+            -0.11250000000000004,
+            -0.0525000000000001
+          ],
+          "p_value": 9.999000099990002e-05,
+          "n": 400,
+          "iterations": 10000,
+          "p_holm": 0.0027997200279972004,
+          "significant": true,
+          "equivalent": false
+        },
+        {
+          "a": "qwen3_1.7b",
+          "b": "qwen3_4b_mlx",
+          "estimate_a": 0.6125,
+          "estimate_b": 0.7275,
+          "difference": -0.11499999999999999,
+          "ci95": [
+            -0.14750000000000008,
+            -0.08499999999999996
+          ],
+          "p_value": 9.999000099990002e-05,
+          "n": 400,
+          "iterations": 10000,
+          "p_holm": 0.0027997200279972004,
+          "significant": true,
+          "equivalent": false
+        },
+        {
+          "a": "qwen3_1.7b",
+          "b": "qwen3_8b",
+          "estimate_a": 0.6125,
+          "estimate_b": 0.68,
+          "difference": -0.0675,
+          "ci95": [
+            -0.09499999999999997,
+            -0.04249999999999998
+          ],
+          "p_value": 9.999000099990002e-05,
+          "n": 400,
+          "iterations": 10000,
+          "p_holm": 0.0027997200279972004,
+          "significant": true,
+          "equivalent": false
+        },
+        {
+          "a": "qwen3_1.7b",
+          "b": "llama3.1_8b",
+          "estimate_a": 0.6125,
+          "estimate_b": 0.7425,
+          "difference": -0.13,
+          "ci95": [
+            -0.16499999999999992,
+            -0.09750000000000003
+          ],
+          "p_value": 9.999000099990002e-05,
+          "n": 400,
+          "iterations": 10000,
+          "p_holm": 0.0027997200279972004,
+          "significant": true,
+          "equivalent": false
+        },
+        {
+          "a": "qwen3_1.7b_mlx",
+          "b": "qwen3_1.7b_transformers",
+          "estimate_a": 0.5075,
+          "estimate_b": 0.5675,
+          "difference": -0.06000000000000005,
+          "ci95": [
+            -0.09249999999999997,
+            -0.030000000000000027
+          ],
+          "p_value": 0.00019998000199980003,
+          "n": 400,
+          "iterations": 10000,
+          "p_holm": 0.0027997200279972004,
+          "significant": true,
+          "equivalent": false
+        },
+        {
+          "a": "qwen3_1.7b_mlx",
+          "b": "llama3.2_3b",
+          "estimate_a": 0.5075,
+          "estimate_b": 0.73,
+          "difference": -0.22250000000000003,
+          "ci95": [
+            -0.265,
+            -0.17999999999999994
+          ],
+          "p_value": 9.999000099990002e-05,
+          "n": 400,
+          "iterations": 10000,
+          "p_holm": 0.0027997200279972004,
+          "significant": true,
+          "equivalent": false
+        },
+        {
+          "a": "qwen3_1.7b_mlx",
+          "b": "llama3.2_3b_mlx",
+          "estimate_a": 0.5075,
+          "estimate_b": 0.695,
+          "difference": -0.1875,
+          "ci95": [
+            -0.22750000000000004,
+            -0.14750000000000008
+          ],
+          "p_value": 9.999000099990002e-05,
+          "n": 400,
+          "iterations": 10000,
+          "p_holm": 0.0027997200279972004,
+          "significant": true,
+          "equivalent": false
+        },
+        {
+          "a": "qwen3_1.7b_mlx",
+          "b": "qwen3_4b_mlx",
+          "estimate_a": 0.5075,
+          "estimate_b": 0.7275,
+          "difference": -0.22000000000000008,
+          "ci95": [
+            -0.2625,
+            -0.1775
+          ],
+          "p_value": 9.999000099990002e-05,
+          "n": 400,
+          "iterations": 10000,
+          "p_holm": 0.0027997200279972004,
+          "significant": true,
+          "equivalent": false
+        },
+        {
+          "a": "qwen3_1.7b_mlx",
+          "b": "qwen3_8b",
+          "estimate_a": 0.5075,
+          "estimate_b": 0.68,
+          "difference": -0.1725000000000001,
+          "ci95": [
+            -0.21000000000000002,
+            -0.135
+          ],
+          "p_value": 9.999000099990002e-05,
+          "n": 400,
+          "iterations": 10000,
+          "p_holm": 0.0027997200279972004,
+          "significant": true,
+          "equivalent": false
+        },
+        {
+          "a": "qwen3_1.7b_mlx",
+          "b": "llama3.1_8b",
+          "estimate_a": 0.5075,
+          "estimate_b": 0.7425,
+          "difference": -0.2350000000000001,
+          "ci95": [
+            -0.2775,
+            -0.1925
+          ],
+          "p_value": 9.999000099990002e-05,
+          "n": 400,
+          "iterations": 10000,
+          "p_holm": 0.0027997200279972004,
+          "significant": true,
+          "equivalent": false
+        },
+        {
+          "a": "qwen3_1.7b_transformers",
+          "b": "llama3.2_3b",
+          "estimate_a": 0.5675,
+          "estimate_b": 0.73,
+          "difference": -0.16249999999999998,
+          "ci95": [
+            -0.20000000000000007,
+            -0.125
+          ],
+          "p_value": 9.999000099990002e-05,
+          "n": 400,
+          "iterations": 10000,
+          "p_holm": 0.0027997200279972004,
+          "significant": true,
+          "equivalent": false
+        },
+        {
+          "a": "qwen3_1.7b_transformers",
+          "b": "llama3.2_3b_mlx",
+          "estimate_a": 0.5675,
+          "estimate_b": 0.695,
+          "difference": -0.12749999999999995,
+          "ci95": [
+            -0.16249999999999998,
+            -0.09499999999999997
+          ],
+          "p_value": 9.999000099990002e-05,
+          "n": 400,
+          "iterations": 10000,
+          "p_holm": 0.0027997200279972004,
+          "significant": true,
+          "equivalent": false
+        },
+        {
+          "a": "qwen3_1.7b_transformers",
+          "b": "qwen3_4b_mlx",
+          "estimate_a": 0.5675,
+          "estimate_b": 0.7275,
+          "difference": -0.16000000000000003,
+          "ci95": [
+            -0.1975,
+            -0.125
+          ],
+          "p_value": 9.999000099990002e-05,
+          "n": 400,
+          "iterations": 10000,
+          "p_holm": 0.0027997200279972004,
+          "significant": true,
+          "equivalent": false
+        },
+        {
+          "a": "qwen3_1.7b_transformers",
+          "b": "qwen3_8b",
+          "estimate_a": 0.5675,
+          "estimate_b": 0.68,
+          "difference": -0.11250000000000004,
+          "ci95": [
+            -0.14500000000000002,
+            -0.08250000000000002
+          ],
+          "p_value": 9.999000099990002e-05,
+          "n": 400,
+          "iterations": 10000,
+          "p_holm": 0.0027997200279972004,
+          "significant": true,
+          "equivalent": false
+        },
+        {
+          "a": "qwen3_1.7b_transformers",
+          "b": "llama3.1_8b",
+          "estimate_a": 0.5675,
+          "estimate_b": 0.7425,
+          "difference": -0.17500000000000004,
+          "ci95": [
+            -0.21250000000000002,
+            -0.13750000000000007
+          ],
+          "p_value": 9.999000099990002e-05,
+          "n": 400,
+          "iterations": 10000,
+          "p_holm": 0.0027997200279972004,
+          "significant": true,
+          "equivalent": false
+        },
+        {
+          "a": "llama3.2_3b",
+          "b": "llama3.2_3b_mlx",
+          "estimate_a": 0.73,
+          "estimate_b": 0.695,
+          "difference": 0.03500000000000003,
+          "ci95": [
+            0.010000000000000009,
+            0.06000000000000005
+          ],
+          "p_value": 0.0124987501249875,
+          "n": 400,
+          "iterations": 10000,
+          "p_holm": 0.074992500749925,
+          "significant": false,
+          "equivalent": false
+        },
+        {
+          "a": "llama3.2_3b",
+          "b": "qwen3_4b_mlx",
+          "estimate_a": 0.73,
+          "estimate_b": 0.7275,
+          "difference": 0.0024999999999999467,
+          "ci95": [
+            -0.02749999999999997,
+            0.03249999999999997
+          ],
+          "p_value": 1.0,
+          "n": 400,
+          "iterations": 10000,
+          "p_holm": 1.0,
+          "significant": false,
+          "equivalent": false
+        },
+        {
+          "a": "llama3.2_3b",
+          "b": "qwen3_8b",
+          "estimate_a": 0.73,
+          "estimate_b": 0.68,
+          "difference": 0.04999999999999993,
+          "ci95": [
+            0.020000000000000018,
+            0.07999999999999996
+          ],
+          "p_value": 0.0011998800119988001,
+          "n": 400,
+          "iterations": 10000,
+          "p_holm": 0.009599040095990401,
+          "significant": true,
+          "equivalent": false
+        },
+        {
+          "a": "llama3.2_3b",
+          "b": "llama3.1_8b",
+          "estimate_a": 0.73,
+          "estimate_b": 0.7425,
+          "difference": -0.012500000000000067,
+          "ci95": [
+            -0.04249999999999998,
+            0.01749999999999996
+          ],
+          "p_value": 0.48795120487951205,
+          "n": 400,
+          "iterations": 10000,
+          "p_holm": 1.0,
+          "significant": false,
+          "equivalent": false
+        },
+        {
+          "a": "llama3.2_3b_mlx",
+          "b": "qwen3_4b_mlx",
+          "estimate_a": 0.695,
+          "estimate_b": 0.7275,
+          "difference": -0.032500000000000084,
+          "ci95": [
+            -0.057499999999999996,
+            -0.007500000000000062
+          ],
+          "p_value": 0.015598440155984402,
+          "n": 400,
+          "iterations": 10000,
+          "p_holm": 0.07799220077992201,
+          "significant": false,
+          "equivalent": false
+        },
+        {
+          "a": "llama3.2_3b_mlx",
+          "b": "qwen3_8b",
+          "estimate_a": 0.695,
+          "estimate_b": 0.68,
+          "difference": 0.014999999999999902,
+          "ci95": [
+            -0.010000000000000009,
+            0.040000000000000036
+          ],
+          "p_value": 0.33156684331566844,
+          "n": 400,
+          "iterations": 10000,
+          "p_holm": 1.0,
+          "significant": false,
+          "equivalent": false
+        },
+        {
+          "a": "llama3.2_3b_mlx",
+          "b": "llama3.1_8b",
+          "estimate_a": 0.695,
+          "estimate_b": 0.7425,
+          "difference": -0.0475000000000001,
+          "ci95": [
+            -0.07250000000000001,
+            -0.022499999999999964
+          ],
+          "p_value": 0.0004999500049995,
+          "n": 400,
+          "iterations": 10000,
+          "p_holm": 0.0044995500449955,
+          "significant": true,
+          "equivalent": false
+        },
+        {
+          "a": "qwen3_4b_mlx",
+          "b": "qwen3_8b",
+          "estimate_a": 0.7275,
+          "estimate_b": 0.68,
+          "difference": 0.04749999999999999,
+          "ci95": [
+            0.020000000000000018,
+            0.07750000000000001
+          ],
+          "p_value": 0.0022997700229977,
+          "n": 400,
+          "iterations": 10000,
+          "p_holm": 0.0160983901609839,
+          "significant": true,
+          "equivalent": false
+        },
+        {
+          "a": "qwen3_4b_mlx",
+          "b": "llama3.1_8b",
+          "estimate_a": 0.7275,
+          "estimate_b": 0.7425,
+          "difference": -0.015000000000000013,
+          "ci95": [
+            -0.040000000000000036,
+            0.010000000000000009
+          ],
+          "p_value": 0.3454654534546545,
+          "n": 400,
+          "iterations": 10000,
+          "p_holm": 1.0,
+          "significant": false,
+          "equivalent": false
+        },
+        {
+          "a": "qwen3_8b",
+          "b": "llama3.1_8b",
+          "estimate_a": 0.68,
+          "estimate_b": 0.7425,
+          "difference": -0.0625,
+          "ci95": [
+            -0.09000000000000008,
+            -0.03500000000000003
+          ],
+          "p_value": 9.999000099990002e-05,
+          "n": 400,
+          "iterations": 10000,
+          "p_holm": 0.0027997200279972004,
+          "significant": true,
+          "equivalent": false
+        }
+      ],
+      "decision": {
+        "outcome": "no_difference_detected",
+        "named": null,
+        "statement": "llama3.1_8b leads, but its difference to llama3.2_3b, qwen3_4b_mlx is neither significant nor inside \u00b10.03: no difference detected at this sample size"
+      }
+    },
+    {
+      "group": "type_not_listed",
+      "metric": "accuracy",
+      "unit": "points",
+      "lower_is_better": false,
+      "iterations": 10000,
+      "seed": 13,
+      "techniques": [
+        {
+          "name": "qwen3_1.7b",
+          "estimate": 0.8075,
+          "ci95": [
+            0.766010151768214,
+            0.8431395742629825
+          ],
+          "scores": {
+            "accuracy": 0.8075,
+            "unusable_answers": 0.0,
+            "median_ms": 53.43160405755043,
+            "p95_ms": 71.60135630401778
+          },
+          "n": 400,
+          "limit_ci95": null,
+          "within_limit": true
+        },
+        {
+          "name": "qwen3_1.7b_mlx",
+          "estimate": 0.94,
+          "ci95": [
+            0.9122765567969421,
+            0.9593523194753389
+          ],
+          "scores": {
+            "accuracy": 0.94,
+            "unusable_answers": 0.0,
+            "median_ms": 173.244750010781,
+            "p95_ms": 640.6407562782988
+          },
+          "n": 400,
+          "limit_ci95": null,
+          "within_limit": true
+        },
+        {
+          "name": "qwen3_1.7b_transformers",
+          "estimate": 0.85,
+          "ci95": [
+            0.8116856255682138,
+            0.8816555260120097
+          ],
+          "scores": {
+            "accuracy": 0.85,
+            "unusable_answers": 0.0075,
+            "median_ms": 118.02443751366809,
+            "p95_ms": 274.80909347068507
+          },
+          "n": 400,
+          "limit_ci95": null,
+          "within_limit": true
+        },
+        {
+          "name": "llama3.2_3b",
+          "estimate": 0.435,
+          "ci95": [
+            0.3872618167504356,
+            0.4839748265275229
+          ],
+          "scores": {
+            "accuracy": 0.435,
+            "unusable_answers": 0.0,
+            "median_ms": 86.3039999967441,
+            "p95_ms": 286.5183663263451
+          },
+          "n": 400,
+          "limit_ci95": null,
+          "within_limit": true
+        },
+        {
+          "name": "llama3.2_3b_mlx",
+          "estimate": 0.495,
+          "ci95": [
+            0.44628359498707637,
+            0.5438115314189205
+          ],
+          "scores": {
+            "accuracy": 0.495,
+            "unusable_answers": 0.0,
+            "median_ms": 210.26400005212054,
+            "p95_ms": 252.92514555039813
+          },
+          "n": 400,
+          "limit_ci95": null,
+          "within_limit": true
+        },
+        {
+          "name": "qwen3_4b_mlx",
+          "estimate": 0.685,
+          "ci95": [
+            0.6379004762565756,
+            0.7285798467215427
+          ],
+          "scores": {
+            "accuracy": 0.685,
+            "unusable_answers": 0.0,
+            "median_ms": 359.23672950593755,
+            "p95_ms": 749.1120892635081
+          },
+          "n": 400,
+          "limit_ci95": null,
+          "within_limit": true
+        },
+        {
+          "name": "qwen3_8b",
+          "estimate": 0.815,
+          "ci95": [
+            0.7740134235872639,
+            0.8499936128349371
+          ],
+          "scores": {
+            "accuracy": 0.815,
+            "unusable_answers": 0.0,
+            "median_ms": 197.85208348184824,
+            "p95_ms": 272.00238507357426
+          },
+          "n": 400,
+          "limit_ci95": null,
+          "within_limit": true
+        },
+        {
+          "name": "llama3.1_8b",
+          "estimate": 0.51,
+          "ci95": [
+            0.4611481516482723,
+            0.558661595539734
+          ],
+          "scores": {
+            "accuracy": 0.51,
+            "unusable_answers": 0.0,
+            "median_ms": 196.29216653993353,
+            "p95_ms": 323.34858130197966
+          },
+          "n": 400,
+          "limit_ci95": null,
+          "within_limit": true
+        }
+      ],
+      "comparisons": [
+        {
+          "a": "qwen3_1.7b",
+          "b": "qwen3_1.7b_mlx",
+          "estimate_a": 0.8075,
+          "estimate_b": 0.94,
+          "difference": -0.13249999999999995,
+          "ci95": [
+            -0.16749999999999998,
+            -0.09999999999999998
+          ],
+          "p_value": 9.999000099990002e-05,
+          "n": 400,
+          "iterations": 10000,
+          "p_holm": 0.0027997200279972004,
+          "significant": true,
+          "equivalent": false
+        },
+        {
+          "a": "qwen3_1.7b",
+          "b": "qwen3_1.7b_transformers",
+          "estimate_a": 0.8075,
+          "estimate_b": 0.85,
+          "difference": -0.04249999999999998,
+          "ci95": [
+            -0.0675,
+            -0.020000000000000018
+          ],
+          "p_value": 0.0005999400059994001,
+          "n": 400,
+          "iterations": 10000,
+          "p_holm": 0.0035996400359964006,
+          "significant": true,
+          "equivalent": false
+        },
+        {
+          "a": "qwen3_1.7b",
+          "b": "llama3.2_3b",
+          "estimate_a": 0.8075,
+          "estimate_b": 0.435,
+          "difference": 0.3725,
+          "ci95": [
+            0.32,
+            0.42749999999999994
+          ],
+          "p_value": 9.999000099990002e-05,
+          "n": 400,
+          "iterations": 10000,
+          "p_holm": 0.0027997200279972004,
+          "significant": true,
+          "equivalent": false
+        },
+        {
+          "a": "qwen3_1.7b",
+          "b": "llama3.2_3b_mlx",
+          "estimate_a": 0.8075,
+          "estimate_b": 0.495,
+          "difference": 0.3125,
+          "ci95": [
+            0.26,
+            0.365
+          ],
+          "p_value": 9.999000099990002e-05,
+          "n": 400,
+          "iterations": 10000,
+          "p_holm": 0.0027997200279972004,
+          "significant": true,
+          "equivalent": false
+        },
+        {
+          "a": "qwen3_1.7b",
+          "b": "qwen3_4b_mlx",
+          "estimate_a": 0.8075,
+          "estimate_b": 0.685,
+          "difference": 0.12249999999999994,
+          "ci95": [
+            0.08000000000000007,
+            0.16500000000000004
+          ],
+          "p_value": 9.999000099990002e-05,
+          "n": 400,
+          "iterations": 10000,
+          "p_holm": 0.0027997200279972004,
+          "significant": true,
+          "equivalent": false
+        },
+        {
+          "a": "qwen3_1.7b",
+          "b": "qwen3_8b",
+          "estimate_a": 0.8075,
+          "estimate_b": 0.815,
+          "difference": -0.007499999999999951,
+          "ci95": [
+            -0.04249999999999998,
+            0.02749999999999997
+          ],
+          "p_value": 0.7852214778522147,
+          "n": 400,
+          "iterations": 10000,
+          "p_holm": 1.0,
+          "significant": false,
+          "equivalent": false
+        },
+        {
+          "a": "qwen3_1.7b",
+          "b": "llama3.1_8b",
+          "estimate_a": 0.8075,
+          "estimate_b": 0.51,
+          "difference": 0.2975,
+          "ci95": [
+            0.25,
+            0.34500000000000003
+          ],
+          "p_value": 9.999000099990002e-05,
+          "n": 400,
+          "iterations": 10000,
+          "p_holm": 0.0027997200279972004,
+          "significant": true,
+          "equivalent": false
+        },
+        {
+          "a": "qwen3_1.7b_mlx",
+          "b": "qwen3_1.7b_transformers",
+          "estimate_a": 0.94,
+          "estimate_b": 0.85,
+          "difference": 0.08999999999999997,
+          "ci95": [
+            0.0625,
+            0.12
+          ],
+          "p_value": 9.999000099990002e-05,
+          "n": 400,
+          "iterations": 10000,
+          "p_holm": 0.0027997200279972004,
+          "significant": true,
+          "equivalent": false
+        },
+        {
+          "a": "qwen3_1.7b_mlx",
+          "b": "llama3.2_3b",
+          "estimate_a": 0.94,
+          "estimate_b": 0.435,
+          "difference": 0.5049999999999999,
+          "ci95": [
+            0.45749999999999996,
+            0.5549999999999999
+          ],
+          "p_value": 9.999000099990002e-05,
+          "n": 400,
+          "iterations": 10000,
+          "p_holm": 0.0027997200279972004,
+          "significant": true,
+          "equivalent": false
+        },
+        {
+          "a": "qwen3_1.7b_mlx",
+          "b": "llama3.2_3b_mlx",
+          "estimate_a": 0.94,
+          "estimate_b": 0.495,
+          "difference": 0.44499999999999995,
+          "ci95": [
+            0.395,
+            0.49499999999999994
+          ],
+          "p_value": 9.999000099990002e-05,
+          "n": 400,
+          "iterations": 10000,
+          "p_holm": 0.0027997200279972004,
+          "significant": true,
+          "equivalent": false
+        },
+        {
+          "a": "qwen3_1.7b_mlx",
+          "b": "qwen3_4b_mlx",
+          "estimate_a": 0.94,
+          "estimate_b": 0.685,
+          "difference": 0.2549999999999999,
+          "ci95": [
+            0.21250000000000002,
+            0.2975000000000001
+          ],
+          "p_value": 9.999000099990002e-05,
+          "n": 400,
+          "iterations": 10000,
+          "p_holm": 0.0027997200279972004,
+          "significant": true,
+          "equivalent": false
+        },
+        {
+          "a": "qwen3_1.7b_mlx",
+          "b": "qwen3_8b",
+          "estimate_a": 0.94,
+          "estimate_b": 0.815,
+          "difference": 0.125,
+          "ci95": [
+            0.09250000000000003,
+            0.15999999999999992
+          ],
+          "p_value": 9.999000099990002e-05,
+          "n": 400,
+          "iterations": 10000,
+          "p_holm": 0.0027997200279972004,
+          "significant": true,
+          "equivalent": false
+        },
+        {
+          "a": "qwen3_1.7b_mlx",
+          "b": "llama3.1_8b",
+          "estimate_a": 0.94,
+          "estimate_b": 0.51,
+          "difference": 0.42999999999999994,
+          "ci95": [
+            0.38249999999999995,
+            0.4775
+          ],
+          "p_value": 9.999000099990002e-05,
+          "n": 400,
+          "iterations": 10000,
+          "p_holm": 0.0027997200279972004,
+          "significant": true,
+          "equivalent": false
+        },
+        {
+          "a": "qwen3_1.7b_transformers",
+          "b": "llama3.2_3b",
+          "estimate_a": 0.85,
+          "estimate_b": 0.435,
+          "difference": 0.415,
+          "ci95": [
+            0.36250000000000004,
+            0.4675
+          ],
+          "p_value": 9.999000099990002e-05,
+          "n": 400,
+          "iterations": 10000,
+          "p_holm": 0.0027997200279972004,
+          "significant": true,
+          "equivalent": false
+        },
+        {
+          "a": "qwen3_1.7b_transformers",
+          "b": "llama3.2_3b_mlx",
+          "estimate_a": 0.85,
+          "estimate_b": 0.495,
+          "difference": 0.355,
+          "ci95": [
+            0.30499999999999994,
+            0.4075
+          ],
+          "p_value": 9.999000099990002e-05,
+          "n": 400,
+          "iterations": 10000,
+          "p_holm": 0.0027997200279972004,
+          "significant": true,
+          "equivalent": false
+        },
+        {
+          "a": "qwen3_1.7b_transformers",
+          "b": "qwen3_4b_mlx",
+          "estimate_a": 0.85,
+          "estimate_b": 0.685,
+          "difference": 0.16499999999999992,
+          "ci95": [
+            0.12250000000000005,
+            0.20750000000000002
+          ],
+          "p_value": 9.999000099990002e-05,
+          "n": 400,
+          "iterations": 10000,
+          "p_holm": 0.0027997200279972004,
+          "significant": true,
+          "equivalent": false
+        },
+        {
+          "a": "qwen3_1.7b_transformers",
+          "b": "qwen3_8b",
+          "estimate_a": 0.85,
+          "estimate_b": 0.815,
+          "difference": 0.03500000000000003,
+          "ci95": [
+            0.0,
+            0.07000000000000006
+          ],
+          "p_value": 0.071992800719928,
+          "n": 400,
+          "iterations": 10000,
+          "p_holm": 0.215978402159784,
+          "significant": false,
+          "equivalent": false
+        },
+        {
+          "a": "qwen3_1.7b_transformers",
+          "b": "llama3.1_8b",
+          "estimate_a": 0.85,
+          "estimate_b": 0.51,
+          "difference": 0.33999999999999997,
+          "ci95": [
+            0.2925,
+            0.38750000000000007
+          ],
+          "p_value": 9.999000099990002e-05,
+          "n": 400,
+          "iterations": 10000,
+          "p_holm": 0.0027997200279972004,
+          "significant": true,
+          "equivalent": false
+        },
+        {
+          "a": "llama3.2_3b",
+          "b": "llama3.2_3b_mlx",
+          "estimate_a": 0.435,
+          "estimate_b": 0.495,
+          "difference": -0.06,
+          "ci95": [
+            -0.10249999999999998,
+            -0.01749999999999996
+          ],
+          "p_value": 0.0100989901009899,
+          "n": 400,
+          "iterations": 10000,
+          "p_holm": 0.0504949505049495,
+          "significant": false,
+          "equivalent": false
+        },
+        {
+          "a": "llama3.2_3b",
+          "b": "qwen3_4b_mlx",
+          "estimate_a": 0.435,
+          "estimate_b": 0.685,
+          "difference": -0.25000000000000006,
+          "ci95": [
+            -0.30250000000000005,
+            -0.19749999999999995
+          ],
+          "p_value": 9.999000099990002e-05,
+          "n": 400,
+          "iterations": 10000,
+          "p_holm": 0.0027997200279972004,
+          "significant": true,
+          "equivalent": false
+        },
+        {
+          "a": "llama3.2_3b",
+          "b": "qwen3_8b",
+          "estimate_a": 0.435,
+          "estimate_b": 0.815,
+          "difference": -0.37999999999999995,
+          "ci95": [
+            -0.43,
+            -0.33249999999999996
+          ],
+          "p_value": 9.999000099990002e-05,
+          "n": 400,
+          "iterations": 10000,
+          "p_holm": 0.0027997200279972004,
+          "significant": true,
+          "equivalent": false
+        },
+        {
+          "a": "llama3.2_3b",
+          "b": "llama3.1_8b",
+          "estimate_a": 0.435,
+          "estimate_b": 0.51,
+          "difference": -0.07500000000000001,
+          "ci95": [
+            -0.13249999999999995,
+            -0.017500000000000016
+          ],
+          "p_value": 0.014598540145985401,
+          "n": 400,
+          "iterations": 10000,
+          "p_holm": 0.058394160583941604,
+          "significant": false,
+          "equivalent": false
+        },
+        {
+          "a": "llama3.2_3b_mlx",
+          "b": "qwen3_4b_mlx",
+          "estimate_a": 0.495,
+          "estimate_b": 0.685,
+          "difference": -0.19000000000000006,
+          "ci95": [
+            -0.24249999999999994,
+            -0.14
+          ],
+          "p_value": 9.999000099990002e-05,
+          "n": 400,
+          "iterations": 10000,
+          "p_holm": 0.0027997200279972004,
+          "significant": true,
+          "equivalent": false
+        },
+        {
+          "a": "llama3.2_3b_mlx",
+          "b": "qwen3_8b",
+          "estimate_a": 0.495,
+          "estimate_b": 0.815,
+          "difference": -0.31999999999999995,
+          "ci95": [
+            -0.36999999999999994,
+            -0.27249999999999996
+          ],
+          "p_value": 9.999000099990002e-05,
+          "n": 400,
+          "iterations": 10000,
+          "p_holm": 0.0027997200279972004,
+          "significant": true,
+          "equivalent": false
+        },
+        {
+          "a": "llama3.2_3b_mlx",
+          "b": "llama3.1_8b",
+          "estimate_a": 0.495,
+          "estimate_b": 0.51,
+          "difference": -0.015000000000000013,
+          "ci95": [
+            -0.06250000000000006,
+            0.032500000000000084
+          ],
+          "p_value": 0.6175382461753824,
+          "n": 400,
+          "iterations": 10000,
+          "p_holm": 1.0,
+          "significant": false,
+          "equivalent": false
+        },
+        {
+          "a": "qwen3_4b_mlx",
+          "b": "qwen3_8b",
+          "estimate_a": 0.685,
+          "estimate_b": 0.815,
+          "difference": -0.1299999999999999,
+          "ci95": [
+            -0.16999999999999993,
+            -0.09000000000000008
+          ],
+          "p_value": 9.999000099990002e-05,
+          "n": 400,
+          "iterations": 10000,
+          "p_holm": 0.0027997200279972004,
+          "significant": true,
+          "equivalent": false
+        },
+        {
+          "a": "qwen3_4b_mlx",
+          "b": "llama3.1_8b",
+          "estimate_a": 0.685,
+          "estimate_b": 0.51,
+          "difference": 0.17500000000000004,
+          "ci95": [
+            0.13,
+            0.22249999999999992
+          ],
+          "p_value": 9.999000099990002e-05,
+          "n": 400,
+          "iterations": 10000,
+          "p_holm": 0.0027997200279972004,
+          "significant": true,
+          "equivalent": false
+        },
+        {
+          "a": "qwen3_8b",
+          "b": "llama3.1_8b",
+          "estimate_a": 0.815,
+          "estimate_b": 0.51,
+          "difference": 0.30499999999999994,
+          "ci95": [
+            0.25750000000000006,
+            0.35250000000000004
+          ],
+          "p_value": 9.999000099990002e-05,
+          "n": 400,
+          "iterations": 10000,
+          "p_holm": 0.0027997200279972004,
+          "significant": true,
+          "equivalent": false
+        }
+      ],
+      "decision": {
+        "outcome": "best",
+        "named": "qwen3_1.7b_mlx",
+        "statement": "qwen3_1.7b_mlx is ahead of every other technique after Holm correction"
+      }
+    }
+  ]
+}

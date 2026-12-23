@@ -513,14 +513,42 @@ The benchmark's own development run, on the 100 sentences that version 2 was run
 - **Two replies are still no answer.** Both repeat the mention itself ("City", "Compilation"), which does not say whether a type was meant.
 - **`qwen3_4b_mlx` now does well at both kinds of question:** on the 200 sentences it is right 80.0% of the time when a type fits and 75.0% when none does. `qwen3_8b` has 73.5% and 85.0%, and every Llama model stays at 50.0% or less when no type fits.
 
-[Version 3 of `m1_entity_type`](../benchmarks/m1_entity_type/spec.yaml) judges this on 400 test sentences that no version has used. Its four hypotheses were written before any run of it.
+### The test run of M1 version 3 (2026-12-23)
+
+- **All four hypotheses hold,** on 400 test sentences that no version had used. The spec was committed before the run.
+- **The change is worth 33.8 points to `qwen3_4b_mlx`** when no type fits, and 14.0 to `llama3.1_8b`. Both columns below read the same replies, once the old way and once the new.
+- **It does not make any model the best at both.** `qwen3_4b_mlx` is among the best when a type fits, but 13 points behind `qwen3_8b` when none does.
+
+Right answers on the test data:
+
+| Model | A type fits | None fits, read the old way | None fits, version 3 |
+|---|---:|---:|---:|
+| `llama3.1_8b` | 74.2% | 37.0% | 51.0% |
+| `llama3.2_3b` | 73.0% | 41.2% | 43.5% |
+| `qwen3_4b_mlx` | 72.8% | 34.8% | 68.5% |
+| `llama3.2_3b_mlx` | 69.5% | 48.0% | 49.5% |
+| `qwen3_8b` | 68.0% | 81.5% | 81.5% |
+| `qwen3_1.7b` | 61.3% | 80.5% | 80.8% |
+| `qwen3_1.7b_transformers` | 56.8% | 85.0% | 85.0% |
+| `qwen3_1.7b_mlx` | 50.7% | 94.0% | 94.0% |
+
+| Hypothesis | Holds | Why |
+|---|---|---|
+| H1: when none fits, Qwen3-4B is more accurate than every Llama model | yes | by 17.5, 19.0 and 25.0 points, each significant |
+| H2: when a type fits, no model is more accurate than Qwen3-4B after Holm correction | yes | the best is 1.5 points ahead, which is too close to call |
+| H3: Qwen3-1.7B in MLX stays the most accurate when none fits and the least accurate when one does | yes | 94.0% and 50.7%, significantly ahead of all others and behind all others |
+| H4: fewer than 1% of the replies of every model are no answer | yes | at most 3 of 400, all from `qwen3_1.7b_transformers` |
+
+- **The names are again the right ones.** 182 of 207 off-list answers name exactly the type that had been taken off the list. When a type did fit, it happened 14 times in 3,200, and never as another word for the right type.
+- **What still goes wrong is picking a type that does not fit.** When none does, the Llama models still pick one about half of the time, and `qwen3_4b_mlx` in 126 of 400.
+- **Which model to use depends on your texts.** If your list of types covers nearly everything, `llama3.2_3b`, `qwen3_4b_mlx` and `llama3.1_8b` lead, with no difference detected between them. If many things have no type on it, `qwen3_8b` is the safer choice: 68.0% and 81.5%.
+- **Version 2 is not the "before" here.** It ran on other sentences, and those were easier when a type fits: the same `qwen3_1.7b` got 68.2% there and 61.3% here.
 
 ### What comes next
 
 | Order | Next | Why | Judged by |
 |---|---|---|---|
-| 1 | The test run of M1 version 3 | the numbers above come from development data, which the change was chosen on | M1, version 3, on sentences not used yet |
-| 2 | Measure whether a graph helps to answer questions, and what it costs in tokens | the retrievers that this needs were built in Phase 2, and no measurement says yet whether they help | [Q1 and T1](benchmarks.md#-build-and-run-order) |
+| 1 | Measure whether a graph helps to answer questions, and what it costs in tokens | the retrievers that this needs were built in Phase 2, and no measurement says yet whether they help. It needs [a dataset of questions](benchmarks.md#️-the-datasets) first, and none is on this machine | [Q1 and T1](benchmarks.md#-build-and-run-order) |
 
 [The progress page](progress.md) follows every piece of work, this one included.
 

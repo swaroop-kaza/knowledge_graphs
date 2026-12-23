@@ -30,15 +30,14 @@ The research describes thousands of methods, but most are variations of the same
 
 | State | Piece of work | Phase | What is left |
 |---|---|---:|---|
-| 🚧&nbsp;under&nbsp;way | [A type that is not on the list is read as none of these](../../docs/improvement-plan.md#a-type-that-is-not-on-the-list-2026-12-23) | 3 | built; the test run of M1 version 3 is still to come |
-| 🔜&nbsp;next | [Measure whether a graph helps to answer questions, and what it costs in tokens (Q1 and T1)](../../docs/benchmarks.md#q1-does-a-knowledge-graph-help-an-llm-answer) | 3 |  |
+| 🔜&nbsp;next | [Measure whether a graph helps to answer questions, and what it costs in tokens (Q1 and T1)](../../docs/benchmarks.md#q1-does-a-knowledge-graph-help-an-llm-answer) | 3 | needs a dataset of questions to download |
 
 | Phase | Progress | Done | Under way or next | Waiting for something | Not started |
 |---|---|---:|---:|---:|---:|
 | [0. Remove duplicated code](../../docs/progress.md#phase-0-remove-duplicated-code) | 🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩 | 14 of 14 | 0 | 0 | 0 |
 | [1. Improve what is implemented](../../docs/progress.md#phase-1-improve-what-is-implemented) | 🟩🟩⬜⬜⬜⬜⬜⬜⬜⬜ | 8 of 38 | 0 | 7 | 23 |
 | [2. Build what is missing](../../docs/progress.md#phase-2-build-what-is-missing) | 🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩 | 10 of 10 | 0 | 0 | 0 |
-| [3. Measure what is built](../../docs/progress.md#phase-3-measure-what-is-built) | 🟩🟩🟩🟩🟩🟩🟩🟩🟩⬜ | 15 of 17 | 2 | 0 | 0 |
+| [3. Measure what is built](../../docs/progress.md#phase-3-measure-what-is-built) | 🟩🟩🟩🟩🟩🟩🟩🟩🟩⬜ | 16 of 17 | 1 | 0 | 0 |
 
 🟩 measured, or done · 🟦 built, not measured yet · ⬜ not there yet
 

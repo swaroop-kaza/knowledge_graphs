@@ -1,0 +1,119 @@
+id: m1_entity_type
+version: '3'
+question: Which local model and provider should say what type an entity has, both
+  when the right type is among the choices and when none of the choices is right?
+hypotheses:
+- id: H1
+  statement: When none of the choices is right, Qwen3-4B is more accurate than every
+    Llama model. In version 2 it was the least accurate of all.
+- id: H2
+  statement: When the right type is among the choices, no model is more accurate than
+    Qwen3-4B after Holm correction.
+- id: H3
+  statement: Qwen3-1.7B in MLX stays the most accurate when none of the choices is
+    right and the least accurate when one is.
+- id: H4
+  statement: Fewer than 1% of the replies of every model are no answer at all, at
+    both kinds of question. What still goes wrong when no type fits is that a model
+    picks one that does not.
+task: entity_type
+dataset:
+  id: wikiann_en
+  version: '2'
+items:
+  dev: 100
+  test: 400
+skip:
+  test: 400
+unit: question
+techniques:
+- name: qwen3_1.7b
+  config:
+    provider: ollama
+    model: qwen3:1.7b-q4_K_M
+    sampling:
+      temperature: 0
+      seed: 13
+  labels: {}
+- name: qwen3_1.7b_mlx
+  config:
+    provider: mlx
+    model: mlx-community/Qwen3-1.7B-4bit
+    sampling:
+      temperature: 0
+      seed: 13
+  labels: {}
+- name: qwen3_1.7b_transformers
+  config:
+    provider: transformers
+    model: Qwen/Qwen3-1.7B
+    sampling:
+      temperature: 0
+      seed: 13
+  labels: {}
+- name: llama3.2_3b
+  config:
+    provider: ollama
+    model: llama3.2:3b
+    sampling:
+      temperature: 0
+      seed: 13
+  labels: {}
+- name: llama3.2_3b_mlx
+  config:
+    provider: mlx
+    model: mlx-community/Llama-3.2-3B-Instruct-4bit
+    sampling:
+      temperature: 0
+      seed: 13
+  labels: {}
+- name: qwen3_4b_mlx
+  config:
+    provider: mlx
+    model: mlx-community/Qwen3-4B-Instruct-2507-4bit
+    sampling:
+      temperature: 0
+      seed: 13
+  labels: {}
+- name: qwen3_8b
+  config:
+    provider: ollama
+    model: qwen3:8b
+    sampling:
+      temperature: 0
+      seed: 13
+  labels: {}
+- name: llama3.1_8b
+  config:
+    provider: ollama
+    model: llama3.1:8b
+    sampling:
+      temperature: 0
+      seed: 13
+  labels: {}
+control: qwen3_1.7b
+metric: accuracy
+margin: 0.03
+alpha: 0.05
+comparisons: all_pairs
+decision_rule: "For each kind of question, the model with the highest accuracy is\
+  \ named if its paired difference to every other is significant after Holm correction.\
+  \ If every model it does not beat is equivalent to it (the whole 95% interval of\
+  \ the difference inside \xB13 points), the smallest of those, first in the list,\
+  \ is named. Otherwise the result is \"no difference detected at this sample size\"\
+  . The time per question is reported beside it and decides nothing."
+limits:
+- One prompt task of five. entity_label, next_entity, relation_statement and relation_type
+  need gold answers that are not on disk (Text2KGBench, WebNLG).
+- Three types only, and one mention per sentence, from WikiANN's English Wikipedia
+  sentences. A model may have seen them in training.
+- WikiANN's types were derived automatically from Wikipedia links, so some right answers
+  are counted as wrong, for every model alike.
+- '"None fits" is made by taking the right type out of the list. A real text also
+  has things of kinds the list never had, which may be harder or easier.'
+- deepseek-r1:8b is left out. It reasons before each answer and took about 5 seconds
+  per question in a trial, 25 to 100 times as long as the others.
+- Temperature 0, although the makers of Qwen3 and Llama recommend sampling, so that
+  a run can be repeated.
+- One run on one machine, one question at a time, with nothing else running. The precision
+  of the weights differs between providers (4-bit in Ollama and MLX, full in Transformers).
