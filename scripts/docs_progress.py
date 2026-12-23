@@ -283,8 +283,8 @@ class Progress:
         sums = self.sums()
         return "\n".join([
             f"[The progress page]({_href(page, PAGE)}) has every piece of work and every capability. In short: "
-            f"**{sums['built']} of {sums['techniques']} techniques are built, {sums['measured']} of them measured** on test data, and "
-            f"**{sum(bool(q['runs']) for q in self.questions)} of {len(self.questions)} questions** have a first answer.",
+            + f"**{sums['built']} of {sums['techniques']} techniques are built, {sums['measured']} of them measured** on test data, and "
+            + f"**{sum(bool(q['runs']) for q in self.questions)} of {len(self.questions)} questions** have a first answer.",
             "", *self._current_rows(page), "", *self._phase_rows(page), "", LEGEND, "", *self._layer_rows()])
 
     def markdown(self) -> str:
@@ -300,9 +300,9 @@ class Progress:
             "Where every implementation and every piece of the plan stands. The atlas shows this same page, and its Plan page the short form.",
             "",
             "- **Computed:** what is built comes from the registry, and what is measured from the "
-            "[test runs](../reports/benchmarks/README.md). Nobody has to keep it up to date.",
+            + "[test runs](../reports/benchmarks/README.md). Nobody has to keep it up to date.",
             f"- **Written by hand:** the pieces of work, in [`{SOURCE}`](../{SOURCE}). One counts as done only with a date and a link to "
-            "what shows it.",
+            + "what shows it.",
             "- **Generated:** `make docs` writes this page, and CI fails when it is out of date. Do not edit it.",
             "",
             "- [At a glance](#-at-a-glance)",
@@ -334,7 +334,7 @@ class Progress:
             "",
             "- **Built:** the library has at least one implementation of the technique.",
             "- **Measured:** one of them took part in a test run. That says there is a number, not that it is a good one: the "
-            "[findings](../catalog/generated/findings.md) have the numbers.",
+            + "[findings](../catalog/generated/findings.md) have the numbers.",
             "- **Not every technique will be built:** the taxonomy lists what the research describes, and `make next` what is worth building first.",
             "",
             "### By layer",
