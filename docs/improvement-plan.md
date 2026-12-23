@@ -13,7 +13,7 @@ The plan for the next stage of the library, written on 2026-12-16 after the earl
 | [0](#-phase-0-remove-duplicated-code) | remove the duplicated code, so every later change has one place to go | done: all 14 items, and `make quality` now fails on a new copy |
 | [1](#-phase-1-improve-what-is-implemented) | improve each implemented capability, each change judged by a benchmark | under way: the harness and the dataset cards are done. Entity resolution is improved, and so are the faults that [Phase 3](#what-the-fixes-changed-2026-12-23) found; the other rows wait for their benchmark |
 | [2](#️-phase-2-build-next) | build new capabilities, in the catalog's order | done: [all ten](#phase-2-progress-2026-12-22) are built, and none is measured against an alternative yet |
-| [3](#-phase-3-measure-what-is-built) | measure what is built, then make the improvements of Phase 1 and keep only those that score better | first round done: four baselines found [eleven faults](#what-the-baselines-found), all are fixed, and [the test runs of version 2](#the-test-runs-of-version-2-2026-12-23) say which fixes hold on new data. Resolvers have since learned to ask [what the source of a record says](#what-the-source-of-a-record-says-2026-12-23), which waits for its test run. [What comes next](#what-comes-next) starts from there |
+| [3](#-phase-3-measure-what-is-built) | measure what is built, then make the improvements of Phase 1 and keep only those that score better | first round done: four baselines found [eleven faults](#what-the-baselines-found), all are fixed, and [the test runs of version 2](#the-test-runs-of-version-2-2026-12-23) say which fixes hold on new data. Resolvers have since learned to ask [what the source of a record says](#what-the-source-of-a-record-says-2026-12-23), and [the test run of E1 version 3](#the-test-run-of-e1-version-3-2026-12-23) confirms it. [What comes next](#what-comes-next) starts from there |
 
 - **Measuring:** [benchmarks.md](benchmarks.md) is the matching plan for measuring the results.
 - **Not a result:** nothing on this page is a measured conclusion about this repository.
@@ -305,7 +305,7 @@ Three things came up on the way:
 
 ### The test runs of version 2 (2026-12-23)
 
-- **These are the conclusions about today's code.** The specs, with their hypotheses, were committed before the runs, and each used its test split once.
+- **These are the conclusions about today's code,** except for the resolvers, which have [a newer run](#the-test-run-of-e1-version-3-2026-12-23). The specs, with their hypotheses, were committed before the runs, and each used its test split once.
 - **Before and after:** the `changes.md` of each run sets every technique against itself in version 1, on the same test items.
 
 | Benchmark | Conclusion |
@@ -342,7 +342,7 @@ How the fourteen hypotheses came out:
 
 ### What the source of a record says (2026-12-23)
 
-The question was how thresholds should follow the number of records. The answer is that they are the wrong tool: what keeps look-alikes apart is knowing whether a source lists each thing once. Everything here was measured on development data, which has 1,000 things per dataset now (Abt-Buy has 250, as almost nothing else is left beside its test split).
+The question was how thresholds should follow the number of records. The answer is that they are the wrong tool: what keeps look-alikes apart is knowing whether a source lists each thing once. Everything in this section was measured on development data, which has 1,000 things per dataset now (Abt-Buy has 250, as almost nothing else is left beside its test split).
 
 What was tried:
 
@@ -380,14 +380,49 @@ B³ F1, before → after:
 - **More records still mean more wrong joins,** only far fewer: with 125, 250, 500 and 1,000 things of Amazon-Google, `embedding_resolver` joined 6.4%, 6.4%, 14.3% and 21.4% of them wrongly before, and 0.5%, 0.5%, 1.4% and 3.4% now (averages of two or three samples).
 - **The labels have gaps, so 1% is close to what can be measured.** All 11 groups that `probabilistic_resolver` still joins wrongly on Amazon-Google read as the same product, such as "season ticket football 2003" in both shops, and so do about half of the 12 on DBLP-Scholar. The limit stays at 1% all the same: a rule that is relaxed after seeing the results is no rule.
 
+### The test run of E1 version 3 (2026-12-23)
+
+- **This is the conclusion about today's resolvers.** The spec, with its hypotheses, was committed before the run, and the test items are those of version 2.
+- **The result:** the source rule holds on new data. `probabilistic_resolver` is best on DBLP-ACM, with B³ F1 99.8 and no paper wrongly joined. On the other three datasets no resolver stays surely below 1%, so [the rule](../reports/benchmarks/e1_matching/README.md) still names leaving the records alone.
+
+Things joined to another one on the test data, version 2 → version 3:
+
+| Resolver | Abt-Buy | Amazon-Google | DBLP-ACM | DBLP-Scholar |
+|---|---|---|---|---|
+| `rapidfuzz_resolver` | 12.0% → 1.1% | 23.1% → 9.4% | 5.0% → 0% | 10.5% → 9.2% |
+| `embedding_resolver` | 19.8% → 1.4% | 24.8% → 5.6% | 5.3% → 0% | 6.4% → 5.5% |
+| `cross_encoder_resolver` | 9.4% → 1.8% | 19.0% → 8.0% | 5.1% → 0% | 9.2% → 8.3% |
+| `probabilistic_resolver` | 0% → 1.1% | 7.1% → 1.8% | 0.3% → 0% | 1.2% → 2.4% |
+
+B³ F1, version 2 → version 3:
+
+| Resolver | Abt-Buy | Amazon-Google | DBLP-ACM | DBLP-Scholar |
+|---|---|---|---|---|
+| `rapidfuzz_resolver` | 71.6 → 72.6 | 85.0 → 86.6 | 98.5 → 99.5 | 95.5 → 95.5 |
+| `embedding_resolver` | 68.3 → 70.3 | 83.6 → 86.2 | 96.6 → 97.6 | 93.4 → 93.1 |
+| `cross_encoder_resolver` | 77.6 → 78.1 | 81.3 → 82.7 | 98.2 → 99.2 | 91.5 → 91.3 |
+| `probabilistic_resolver` | 67.9 → 71.4 | 82.4 → 81.8 | 98.9 → 99.8 | 90.7 → 97.0 |
+
+How the four hypotheses came out:
+
+| Hypothesis | Holds | Why |
+|---|---|---|
+| H1: `probabilistic_resolver` is surely below 1% on Abt-Buy and on DBLP-ACM, and beats leaving the records alone | no | it holds on DBLP-ACM. On Abt-Buy it beats leaving them alone, but joins 1.1% wrongly, with an interval from 0.6% to 2.1% |
+| H2: where each source lists a thing once, the other three join fewer than half as many things wrongly as before, and none loses more than 2 points | yes | in all nine cases, and each of them gained 0.5 to 2.6 points |
+| H3: on Amazon-Google `probabilistic_resolver` is below 3%, but not surely below 1% | yes | 1.8%, with an interval from 1.1% to 2.8%. That gaps in the labels explain it was only seen on development data |
+| H4: on DBLP-Scholar `probabilistic_resolver` gains at least 3 points, the other three change by less than 1, and none stays surely below 1% | yes | it gained 6.2 points, and the others changed by 0.3 at most |
+
+- **Smaller than on development data:** on Abt-Buy `probabilistic_resolver` gained 3.5 points, not 11.7. The development split has 250 things there and the test split 800, so size matters still.
+- **A price on Scholar:** the 6.2 points came with twice as many papers joined to another one, 2.4% instead of 1.2%.
+- **The wrong joins of the test data were not read,** so that the same items can judge the next version.
+
 ### What comes next
 
 | Order | Next | Why | Judged by |
 |---|---|---|---|
-| 1 | Run version 3 of E1 on the test split | [the source rule](#what-the-source-of-a-record-says-2026-12-23) is measured on development data only, and that is where it was made | E1, version 3 |
-| 2 | Send the uncertain pairs, and only those, to a language model or a person | on Amazon-Google the best resolver finds 38% of the true pairs, and joins 6% of the products wrongly | E1, version 4 |
-| 3 | Read an answer that is not on the list as "none of them fits" | when no type fitted, `qwen3_4b_mlx` gave no valid answer 170 times in 400, and in 142 of those it named the very type that had been taken off the list | M1, version 3, on sentences not used yet |
-| 4 | Measure whether a graph helps to answer questions, and what it costs in tokens | the retrievers that this needs were built in Phase 2, and no measurement says yet whether they help | [Q1 and T1](benchmarks.md#-build-and-run-order) |
+| 1 | Send the uncertain pairs, and only those, to a language model or a person | on Amazon-Google the resolver that finds most finds 35% of the true pairs, and joins 9% of the products wrongly | E1, version 4 |
+| 2 | Read an answer that is not on the list as "none of them fits" | when no type fitted, `qwen3_4b_mlx` gave no valid answer 170 times in 400, and in 142 of those it named the very type that had been taken off the list | M1, version 3, on sentences not used yet |
+| 3 | Measure whether a graph helps to answer questions, and what it costs in tokens | the retrievers that this needs were built in Phase 2, and no measurement says yet whether they help | [Q1 and T1](benchmarks.md#-build-and-run-order) |
 
 ### What is left out, and why
 

@@ -467,23 +467,25 @@ Which entity technique finds people, organisations and places in English Wikiped
 
 Higher is better. [Report](../../reports/benchmarks/c2_entities/2026-12-17_test/report.md) · [Conclusion and limits](../../reports/benchmarks/c2_entities/2026-12-17_test/conclusion.md) · [Every run](../../reports/benchmarks/c2_entities/README.md)
 
-### 🏁 e1_matching v2, measured 2026-12-23
+### 🏁 e1_matching v3, measured 2026-12-23
 
 Which resolver finds the records of two sources that are the same product or paper, without joining different ones, with its default settings?
+
+> ⚠️ **Read with care:** On three datasets the rule names leaving the records alone. That is about the limit and not about usefulness: every resolver that compares records scores higher there, but none stays surely below 1%. The limit is strict for these labels: on Abt-Buy even exact_key_entity_resolver, which joins only identical names, is at 1.4%. Compared with version 2, all twelve rates of the three similarity resolvers fell, and that of probabilistic_resolver rose on Abt-Buy (0% to 1.1%) and on DBLP-Scholar (1.2% to 2.4%).
 
 | B³ F1 / over merge rate | `abt_buy` | `amazon_google` | `dblp_acm` | `dblp_scholar` |
 |---|---:|---:|---:|---:|
 | `records_left_alone` (control) | **67.9** / 0.0 | **79.3** / 0.0 | 68.8 / 0.0 | **76.1** / 0.0 |
 | `exact_key_entity_resolver` | 68.2 / 1.4 ✗ | 79.8 / 6.8 ✗ | 96.7 / 2.9 ✗ | 86.7 / 3.4 ✗ |
 | `normalized_string_resolver` | 68.2 / 1.4 ✗ | 79.8 / 7.0 ✗ | 97.1 / 3.1 ✗ | 88.0 / 3.8 ✗ |
-| `rapidfuzz_resolver` | 71.6 / 12.0 ✗ | 85.0 / 23.1 ✗ | 98.5 / 5.0 ✗ | 95.5 / 10.5 ✗ |
-| `embedding_resolver` | 68.3 / 19.8 ✗ | 83.6 / 24.8 ✗ | 96.6 / 5.3 ✗ | 93.4 / 6.4 ✗ |
-| `cross_encoder_resolver` | 77.6 / 9.4 ✗ | 81.3 / 19.0 ✗ | 98.2 / 5.1 ✗ | 91.5 / 9.2 ✗ |
-| `probabilistic_resolver` | 67.9 / 0.0 | 82.4 / 7.1 ✗ | **98.9** / 0.3 | 90.7 / 1.2 ✗ |
+| `rapidfuzz_resolver` | 72.6 / 1.1 ✗ | 86.6 / 9.4 ✗ | 99.5 / 0.0 | 95.5 / 9.2 ✗ |
+| `embedding_resolver` | 70.3 / 1.4 ✗ | 86.2 / 5.6 ✗ | 97.6 / 0.0 | 93.1 / 5.5 ✗ |
+| `cross_encoder_resolver` | 78.1 / 1.8 ✗ | 82.7 / 8.0 ✗ | 99.2 / 0.0 | 91.3 / 8.3 ✗ |
+| `probabilistic_resolver` | 71.4 / 1.1 ✗ | 81.8 / 1.8 ✗ | **99.8** / 0.0 | 97.0 / 2.4 ✗ |
 
 ✗: the over merge rate is not surely below 1.0, so the technique cannot be named, however high it scores.
 
-Higher is better. [Report](../../reports/benchmarks/e1_matching/2026-12-23_test_2/report.md) · [Conclusion and limits](../../reports/benchmarks/e1_matching/2026-12-23_test_2/conclusion.md) · [Every run](../../reports/benchmarks/e1_matching/README.md)
+Higher is better. [Report](../../reports/benchmarks/e1_matching/2026-12-23_test_3/report.md) · [Conclusion and limits](../../reports/benchmarks/e1_matching/2026-12-23_test_3/conclusion.md) · [Every run](../../reports/benchmarks/e1_matching/README.md)
 
 ### 🏁 m1_entity_type v2, measured 2026-12-23
 

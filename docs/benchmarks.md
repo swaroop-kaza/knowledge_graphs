@@ -159,7 +159,7 @@ A spec names its **kind of task**, and the task says what one item is, how a tec
 | Data | the Leipzig entity-resolution benchmarks (Abt-Buy, Amazon-Google, DBLP-ACM, DBLP-Scholar), which give the true matching pairs; an entity-linking test set that includes mentions with no knowledge-base entry |
 | Metrics | pairwise precision, recall and F1; B³ F1 over clusters; the over-merge rate (share of true entities with a record that was joined to another entity's); for blocking, the reduction ratio and the share of true pairs kept; linking accuracy split into in-knowledge-base and not-in-knowledge-base mentions; time (`entity_resolution_metrics.py`) |
 | Decision rule | the resolver with the highest B³ F1 among those whose over-merge rate has an upper interval bound below 1%; for linking, the highest accuracy among linkers whose not-in-knowledge-base accuracy is at least 90% |
-| So far | `e1_matching`: six resolvers with default settings, and leaving the records alone, on samples of all four datasets. Version 3 is written and has run on development data; its test run is next. Not yet: `alias_table_resolver` (these datasets have no aliases), blocking measured on its own, and linking |
+| So far | `e1_matching`: six resolvers with default settings, and leaving the records alone, on samples of all four datasets. Version 3 is the latest test run: `probabilistic_resolver` is best on DBLP-ACM, and no resolver is within the limit on the other three. Not yet: `alias_table_resolver` (these datasets have no aliases), blocking measured on its own, and linking |
 
 ### M1 Best local model and provider
 
