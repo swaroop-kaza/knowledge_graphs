@@ -53,6 +53,7 @@ SAMPLE_INPUTS: dict[str, dict[str, Any]] = {
         "language": "Cypher", "graph": "Incident: name (text)", "stored": ["'INCIDENT-1042' is Incident.name"],
         "examples": "MATCH (a:Incident) RETURN a.name", "feedback": "", "question": "Which incidents are there?",
     },
+    "answer_from_memory": {"question": "What was affected?"},
     "answer_from_context": {"context": "[1] INCIDENT-1042 affected Recommendation API.", "question": "What was affected?"},
     "term_request": {"measures": ["revenue: what customers paid"], "dimensions": ["genre: the style of a track"], "stored": "(none)",
                      "examples": ["revenue by genre top 3"], "feedback": "", "question": "Which genre earns most?"},

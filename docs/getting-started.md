@@ -108,7 +108,7 @@ hf download cross-encoder/stsb-roberta-base
 |---|---|
 | `qwen3:1.7b-q4_K_M` (Ollama) | the default language model, set under `llm:` (provider and model); see [llm-providers.md](llm-providers.md) |
 | `gliner-community/gliner_small-v2.5`, with `microsoft/deberta-v3-small` | GLiNER entity extraction |
-| `knowledgator/gliner-relex-large-v1.0` | GLiNER RelEx relation extraction |
+| `knowledgator/gliner-relex-large-v1.0` | GLiNER RelEx relation extraction (`gliner_relation_extractor` and `gliner_relex_claim_extractor`) |
 | `dslim/bert-base-NER` | the BERT entity extractor |
 | `spacy/en_core_web_sm` | the spaCy entity extractor |
 | `sentence-transformers/all-MiniLM-L6-v2` | embeddings: the embedding resolver and vector search |

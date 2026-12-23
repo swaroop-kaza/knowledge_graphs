@@ -1,0 +1,369 @@
+{
+  "benchmark": "q1_graph_answers",
+  "spec_version": "1",
+  "spec_sha256": "9e48495645f2acbf6ba240322e8a3fc85fa59230da1b6ab1bcd045e331b94c44",
+  "spec_path": "benchmarks/q1_graph_answers/spec.yaml",
+  "split": "dev",
+  "datasets": [
+    {
+      "id": "two_wiki_multihop",
+      "version": "1",
+      "files": {
+        "questions": {
+          "path": "data/external/experiment_datasets/two_wiki_multihop/dev.parquet",
+          "sha256": "c0d8b60b9026b728fb07ad74c5252a0f188f6942e8ba5c02df4dfa369502ea8d",
+          "bytes": 30056098
+        }
+      },
+      "split": {
+        "seed": 20261223,
+        "dev": 1000,
+        "test": 4000,
+        "distinct": false,
+        "more_dev": 0
+      }
+    }
+  ],
+  "groups": [
+    {
+      "name": "several_steps",
+      "items": 40,
+      "source": "two_wiki_multihop v1"
+    }
+  ],
+  "models": {
+    "passages": {
+      "ollama/llama3.1:8b": "46e0c10c039e019119339687c3c1757cc81b9da49709a3b3924863ba87ca666e",
+      "BAAI/bge-m3": "5617a9f61b028005a4858fdac845db406aefb181"
+    },
+    "model_alone": {
+      "ollama/llama3.1:8b": "46e0c10c039e019119339687c3c1757cc81b9da49709a3b3924863ba87ca666e"
+    },
+    "passages_and_words": {
+      "ollama/llama3.1:8b": "46e0c10c039e019119339687c3c1757cc81b9da49709a3b3924863ba87ca666e",
+      "BAAI/bge-m3": "5617a9f61b028005a4858fdac845db406aefb181"
+    },
+    "text_graph_neighbourhood": {
+      "ollama/llama3.1:8b": "46e0c10c039e019119339687c3c1757cc81b9da49709a3b3924863ba87ca666e",
+      "BAAI/bge-m3": "5617a9f61b028005a4858fdac845db406aefb181",
+      "knowledgator/gliner-relex-large-v1.0": "4aedc9226a5ac9e2f6b5ea3e91c1ee577c88a290"
+    },
+    "text_graph_pagerank": {
+      "ollama/llama3.1:8b": "46e0c10c039e019119339687c3c1757cc81b9da49709a3b3924863ba87ca666e",
+      "BAAI/bge-m3": "5617a9f61b028005a4858fdac845db406aefb181",
+      "knowledgator/gliner-relex-large-v1.0": "4aedc9226a5ac9e2f6b5ea3e91c1ee577c88a290"
+    },
+    "text_graph_hybrid": {
+      "ollama/llama3.1:8b": "46e0c10c039e019119339687c3c1757cc81b9da49709a3b3924863ba87ca666e",
+      "BAAI/bge-m3": "5617a9f61b028005a4858fdac845db406aefb181",
+      "knowledgator/gliner-relex-large-v1.0": "4aedc9226a5ac9e2f6b5ea3e91c1ee577c88a290"
+    },
+    "gold_graph_neighbourhood": {
+      "ollama/llama3.1:8b": "46e0c10c039e019119339687c3c1757cc81b9da49709a3b3924863ba87ca666e",
+      "BAAI/bge-m3": "5617a9f61b028005a4858fdac845db406aefb181"
+    }
+  },
+  "techniques": {
+    "passages": {
+      "variant": "passage_retriever",
+      "config": {
+        "reader": {
+          "provider": "ollama",
+          "model": "llama3.1:8b",
+          "sampling": {
+            "temperature": 0,
+            "seed": 13
+          }
+        },
+        "encoder": "BAAI/bge-m3",
+        "max_tokens": 500,
+        "max_passages": 10
+      },
+      "labels": {},
+      "load_seconds": 11.63,
+      "groups": {
+        "several_steps": {
+          "seconds": 38.16,
+          "cost": 0.954,
+          "failures": 0
+        }
+      }
+    },
+    "model_alone": {
+      "variant": "model_alone",
+      "config": {
+        "reader": {
+          "provider": "ollama",
+          "model": "llama3.1:8b",
+          "sampling": {
+            "temperature": 0,
+            "seed": 13
+          }
+        }
+      },
+      "labels": {},
+      "load_seconds": 0.07,
+      "groups": {
+        "several_steps": {
+          "seconds": 10.037,
+          "cost": 0.2509,
+          "failures": 0
+        }
+      }
+    },
+    "passages_and_words": {
+      "variant": "hybrid_retriever",
+      "config": {
+        "reader": {
+          "provider": "ollama",
+          "model": "llama3.1:8b",
+          "sampling": {
+            "temperature": 0,
+            "seed": 13
+          }
+        },
+        "encoder": "BAAI/bge-m3",
+        "max_tokens": 500,
+        "max_passages": 10
+      },
+      "labels": {},
+      "load_seconds": 0.14,
+      "groups": {
+        "several_steps": {
+          "seconds": 27.58,
+          "cost": 0.6895,
+          "failures": 0
+        }
+      }
+    },
+    "text_graph_neighbourhood": {
+      "variant": "neighbourhood_retriever",
+      "config": {
+        "reader": {
+          "provider": "ollama",
+          "model": "llama3.1:8b",
+          "sampling": {
+            "temperature": 0,
+            "seed": 13
+          }
+        },
+        "encoder": "BAAI/bge-m3",
+        "max_tokens": 500,
+        "max_passages": 10,
+        "max_facts": 40,
+        "graph": {
+          "extractor": "gliner_relation_extractor",
+          "config": {
+            "entity_labels": [
+              "person",
+              "film",
+              "place",
+              "organization",
+              "country",
+              "date",
+              "nationality",
+              "award",
+              "song",
+              "profession"
+            ],
+            "relation_labels": [
+              "director",
+              "date of birth",
+              "date of death",
+              "place of birth",
+              "place of death",
+              "country of citizenship",
+              "country of origin",
+              "spouse",
+              "father",
+              "mother",
+              "publication date",
+              "performer",
+              "composer"
+            ]
+          }
+        }
+      },
+      "labels": {},
+      "load_seconds": 62.802,
+      "groups": {
+        "several_steps": {
+          "seconds": 35.333,
+          "cost": 0.8833,
+          "failures": 0
+        }
+      }
+    },
+    "text_graph_pagerank": {
+      "variant": "pagerank_retriever",
+      "config": {
+        "reader": {
+          "provider": "ollama",
+          "model": "llama3.1:8b",
+          "sampling": {
+            "temperature": 0,
+            "seed": 13
+          }
+        },
+        "encoder": "BAAI/bge-m3",
+        "max_tokens": 500,
+        "max_passages": 10,
+        "max_facts": 40,
+        "graph": {
+          "extractor": "gliner_relation_extractor",
+          "config": {
+            "entity_labels": [
+              "person",
+              "film",
+              "place",
+              "organization",
+              "country",
+              "date",
+              "nationality",
+              "award",
+              "song",
+              "profession"
+            ],
+            "relation_labels": [
+              "director",
+              "date of birth",
+              "date of death",
+              "place of birth",
+              "place of death",
+              "country of citizenship",
+              "country of origin",
+              "spouse",
+              "father",
+              "mother",
+              "publication date",
+              "performer",
+              "composer"
+            ]
+          }
+        }
+      },
+      "labels": {},
+      "load_seconds": 0.076,
+      "groups": {
+        "several_steps": {
+          "seconds": 30.296,
+          "cost": 0.7574,
+          "failures": 0
+        }
+      }
+    },
+    "text_graph_hybrid": {
+      "variant": "hybrid_retriever",
+      "config": {
+        "reader": {
+          "provider": "ollama",
+          "model": "llama3.1:8b",
+          "sampling": {
+            "temperature": 0,
+            "seed": 13
+          }
+        },
+        "encoder": "BAAI/bge-m3",
+        "max_tokens": 500,
+        "max_passages": 10,
+        "max_facts": 40,
+        "graph": {
+          "extractor": "gliner_relation_extractor",
+          "config": {
+            "entity_labels": [
+              "person",
+              "film",
+              "place",
+              "organization",
+              "country",
+              "date",
+              "nationality",
+              "award",
+              "song",
+              "profession"
+            ],
+            "relation_labels": [
+              "director",
+              "date of birth",
+              "date of death",
+              "place of birth",
+              "place of death",
+              "country of citizenship",
+              "country of origin",
+              "spouse",
+              "father",
+              "mother",
+              "publication date",
+              "performer",
+              "composer"
+            ]
+          }
+        }
+      },
+      "labels": {},
+      "load_seconds": 0.091,
+      "groups": {
+        "several_steps": {
+          "seconds": 37.274,
+          "cost": 0.9319,
+          "failures": 0
+        }
+      }
+    },
+    "gold_graph_neighbourhood": {
+      "variant": "neighbourhood_retriever",
+      "config": {
+        "reader": {
+          "provider": "ollama",
+          "model": "llama3.1:8b",
+          "sampling": {
+            "temperature": 0,
+            "seed": 13
+          }
+        },
+        "encoder": "BAAI/bge-m3",
+        "max_tokens": 500,
+        "max_passages": 10,
+        "max_facts": 40,
+        "graph": "gold"
+      },
+      "labels": {},
+      "load_seconds": 1.103,
+      "groups": {
+        "several_steps": {
+          "seconds": 29.637,
+          "cost": 0.7409,
+          "failures": 0
+        }
+      }
+    }
+  },
+  "cost_label": "s per question",
+  "seeds": {
+    "bootstrap": 13
+  },
+  "bootstrap_iterations": 10000,
+  "git": {
+    "commit": "c916c5ce6290229361891a9752eb60d59e885f50",
+    "dirty": true
+  },
+  "machine": {
+    "chip": "Apple M4 Pro",
+    "memory_gb": 48.0,
+    "os": "macOS-26.7.3-arm64-arm-64bit",
+    "python": "3.12.9"
+  },
+  "packages": {
+    "knowledge-graphs": "0.2.0",
+    "numpy": "2.5.1",
+    "pandas": "3.0.5",
+    "torch": "2.13.0",
+    "transformers": "5.22.2",
+    "spacy": "3.8.14",
+    "gliner": "0.2.30",
+    "huggingface-hub": "1.33.0"
+  },
+  "wall_seconds": 285.303,
+  "peak_memory_mb": 4228.9,
+  "run_date": "2026-12-23"
+}

@@ -109,6 +109,7 @@ A spec names its **kind of task**, and the task says what one item is, how a tec
 | `entity_matching` | E1 | a real thing with all its records | B³ F1, under a limit on wrong merges |
 | `entity_type` | M1 | a question to a model | accuracy, with the time per answer beside it |
 | `store_requests` | S1 | a request to a store | the typical time of a right answer |
+| `question_answering` | Q1 | a question with a short answer | the words shared with the right answer (F1), with the share of the evidence that was found and the tokens read beside it |
 
 | Part | Where it lives | What it reuses |
 |---|---|---|
@@ -118,6 +119,7 @@ A spec names its **kind of task**, and the task says what one item is, how a tec
 | Results | `reports/benchmarks/<id>/<date>_<split>/`: `run.json` (the run record), `items.jsonl` (every item's numbers and output, so any statistic can be recomputed), `results.json` (estimates, intervals, comparisons and the decision of each group), `report.md` and, for a test run, `conclusion.md`. Item text is not stored, so results never redistribute a dataset | the run logs from `runtime/logs.py` |
 
 - **No metric or model code in the runner:** a test fails if any module of the harness imports a model library or defines a scoring function.
+- **Every pair, or only the control:** a spec says which comparisons it plans (`comparisons`). `all_pairs` asks which technique is best. `with_control` asks which ones beat the control, as Q1 does; fewer comparisons need less correction, but those that beat it are then not ranked against each other.
 - **One decision per group:** a spec may name several datasets, or a task may divide its items (S1 by kind of request). Each group is analysed and decided on its own.
 - **A limit comes before the ranking:** a spec may say that a technique can only be named if another number stays below a bound, as E1 does with wrong merges. Doing nothing meets such a limit, so it must be one of the techniques; version 1 of E1 lacked it and named a resolver that joined almost nothing.
 - **Before and after:** `make bench-compare` compares each technique with itself in an earlier run on the same items, with the same paired tests, and writes `changes.md` beside the later results. It refuses two runs whose items differ.
@@ -144,7 +146,7 @@ A spec names its **kind of task**, and the task says what one item is, how a tec
 
 | | |
 |---|---|
-| Techniques | entities: `regex_entity_extractor`, `gazetteer_entity_extractor`, `spacy_ner_extractor`, `transformer_ner_extractor`, `gliner_entity_extractor`; relations: `dependency_pattern_relation_extractor`, `openie_relation_extractor`, `rebel_relation_extractor`, `gliner_relex_claim_extractor`, `gliner_llm_relation_typing_extractor`; end to end: `llm_graph_extractor`, `evidence_first_unstructured_pipeline`. To build: GLiNER2, GLiREL, the canonicalisation step, model-backed coreference |
+| Techniques | entities: `regex_entity_extractor`, `gazetteer_entity_extractor`, `spacy_ner_extractor`, `transformer_ner_extractor`, `gliner_entity_extractor`; relations: `dependency_pattern_relation_extractor`, `openie_relation_extractor`, `rebel_relation_extractor`, `gliner_relation_extractor`, `gliner_relex_claim_extractor`, `gliner_llm_relation_typing_extractor`; end to end: `llm_graph_extractor`, `evidence_first_unstructured_pipeline`. To build: GLiNER2, GLiREL, the canonicalisation step, model-backed coreference |
 | Control | `spacy_ner_extractor` for entities and `dependency_pattern_relation_extractor` for relations |
 | Data | WikiANN (on disk) and CrossNER for entities across domains; Re-DocRED for document-level relations; Text2KGBench and WebNLG for sentence-to-triples with an ontology; hand-labelled samples of the Enron emails and PubMed abstracts (on disk) for email and scientific text |
 | Metrics | span F1, strict and partial (`accuracy_metrics.py`); relation-triple precision, recall and F1; ontology conformance and the subject, relation and object hallucination rates of Text2KGBench; share of facts with a supporting span; time per 1,000 tokens; LLM calls per document |
@@ -182,7 +184,7 @@ A spec names its **kind of task**, and the task says what one item is, how a tec
 | Data | GraphRAG-Bench (questions labelled by type and difficulty); 2WikiMultiHopQA (multi-hop, with evidence triples); MuSiQue (multi-hop, built to resist shortcuts) |
 | Metrics | answer exact match and F1 for short answers; evidence recall (`retrieval_metrics.py`); faithfulness (share of answer claims supported by the context), using a judge only after it passes the agreement check; prompt tokens; latency; the cost of building the index (time, LLM calls) |
 | Decision rule | for each question type, graph retrieval "helps" if it beats chunk retrieval after Holm with no more prompt tokens, "hurts" if it is significantly worse, and otherwise "no difference". The two hypotheses tested are: graphs help multi-hop questions, and graphs do not help single-fact questions |
-| Still to build | nothing in the library: the five retrievers, `write_context` and `retrieval_answerer` exist ([questions.md](questions.md)) |
+| So far | `q1_graph_answers`: 600 questions of 2WikiMultiHopQA that need more than one text, answered by one model from memory, from the closest passages (the control), through a graph built from the texts, and through a graph of the dataset's own facts. All fill the same 500 tokens, and each is compared with the control only. The spec is written and [its development run](improvement-plan.md#does-a-graph-help-to-answer-2026-12-23) is done; the test run comes next. Not yet: questions that one text answers, community summaries, MuSiQue and GraphRAG-Bench, whose long answers need a judge |
 
 ### Q2 The semantic layer
 
@@ -261,9 +263,9 @@ A spec names its **kind of task**, and the task says what one item is, how a tec
 | WebNLG 2020 | C2, M1 | triples per text | no |
 | Leipzig entity-resolution benchmarks (Abt-Buy, Amazon-Google, DBLP-ACM, DBLP-Scholar) | E1 | true matching pairs, in the DeepMatcher copies: only the pairs its authors labelled | `abt_buy`, `amazon_google`, `dblp_acm`, `dblp_scholar` |
 | An entity-linking set with not-in-knowledge-base mentions | E1 | links, including "no entry"; chosen with you before download | no |
-| GraphRAG-Bench | Q1, T1 | questions with answers, labelled by type and difficulty | no |
-| 2WikiMultiHopQA | Q1, T1 | answers and evidence triples | no |
-| MuSiQue | Q1 | answers and supporting paragraphs | no |
+| GraphRAG-Bench (the one of [arXiv 2506.05690](https://arxiv.org/abs/2506.05690); another set has the same name and states no licence) | Q1, T1 | questions with answers, labelled by type and difficulty. Its long answers need a judge | no |
+| 2WikiMultiHopQA | Q1, T1 | short answers, ten paragraphs per question and the facts behind each answer; every question needs more than one paragraph | `two_wiki_multihop` |
+| MuSiQue | Q1 | answers and supporting paragraphs, and each question also split into single steps, which could test questions about one fact | no |
 | Enterprise question benchmark (Sequeda and others, 2023) | Q2 | questions with gold queries over an insurance schema | no |
 | FB15k-237, WN18RR, CoDEx | L1 | standard splits (PyKEEN downloads them on first use, so that also needs permission) | no |
 | Synthetic property graphs | S1 | none needed; made by `synthetic_property_graph` | generated |

@@ -28,6 +28,7 @@ from knowledge_graphs.capabilities.llm_kg_construction.claims import (
     LLMClaimExtractor,
 )
 from knowledge_graphs.capabilities.relation_extraction.model_relations import (
+    GlinerRelationExtractor,
     GlinerRelExClaimExtractor,
 )
 from knowledge_graphs.domain.claim import Claim, ClaimKind, DocumentRef, Provenance
@@ -318,6 +319,38 @@ class GlinerRelExProviderTests(unittest.TestCase):
             )
             with self.assertRaisesRegex(ProviderOutputError, "inexact subject"):
                 extractor.extract(document, text, segments, ())
+
+
+class GlinerRelationExtractorTests(unittest.TestCase):
+    def _found(self, text: str, subject: str, predicate: str, object_: str, confidence: float) -> RelationInference:
+        spans = [ExactSpanOutput(start=text.index(name), end=text.index(name) + len(name), text=name) for name in (subject, object_)]
+        return RelationInference(subject_span=spans[0], predicate=predicate, object_span=spans[1], confidence=confidence)
+
+    def test_every_relation_becomes_a_candidate_with_the_text_it_was_read_from(self) -> None:
+        text = "Confidentially Connie is a 1953 film. It was directed by Edward Buzzell, the husband of Ona Munson."
+        backend = FakeRelationBackend((
+            self._found(text, "Confidentially Connie", "director", "Edward Buzzell", 0.8),
+            self._found(text, "Confidentially Connie", "director", "Edward Buzzell", 0.9),
+            self._found(text, "Edward Buzzell", "spouse", "Ona Munson", 0.75),
+        ))
+        source = SourceRecord.from_text(text, source_name="memory://film")
+
+        batch = GlinerRelationExtractor(backend=backend).extract(source)
+
+        self.assertEqual(
+            [(r.properties["source_name"], r.relation_type, r.properties["target_name"], r.confidence) for r in batch.relations],
+            [("Confidentially Connie", "DIRECTOR", "Edward Buzzell", 0.9), ("Edward Buzzell", "SPOUSE", "Ona Munson", 0.75)],
+        )
+        self.assertEqual(batch.relations[1].evidence[0].text, "Edward Buzzell, the husband of Ona Munson")
+        self.assertEqual({entity.name for entity in batch.entities}, {"Confidentially Connie", "Edward Buzzell", "Ona Munson"})
+
+    def test_a_name_that_is_not_in_the_text_is_a_hard_failure(self) -> None:
+        text = "Ada founded Acme."
+        wrong = RelationInference(
+            subject_span=ExactSpanOutput(start=0, end=3, text="Eve"), predicate="founded",
+            object_span=ExactSpanOutput(start=12, end=16, text="Acme"), confidence=0.9)
+        with self.assertRaisesRegex(ProviderOutputError, "inexact subject"):
+            GlinerRelationExtractor(backend=FakeRelationBackend((wrong,))).extract(SourceRecord.from_text(text, source_name="m"))
 
 
 class EnsembleTests(unittest.TestCase):

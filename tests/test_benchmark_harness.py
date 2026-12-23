@@ -16,6 +16,7 @@ from knowledge_graphs.benchmarks.report import head_to_head, read_note, read_res
 from knowledge_graphs.benchmarks.runner import RunRefused, dry_run, run
 from knowledge_graphs.benchmarks.spec import BenchmarkSpec, TechniqueEntry, load_spec
 from knowledge_graphs.benchmarks.tasks import TASKS, TechniqueCheck
+from knowledge_graphs.benchmarks.tasks.answers import MODEL_ALONE
 from knowledge_graphs.benchmarks.tasks.matching import LEFT_ALONE
 from knowledge_graphs.benchmarks.tasks.spans import EntitySpans
 from knowledge_graphs.benchmarks.tasks.stores import STORES
@@ -92,7 +93,7 @@ def test_a_committed_spec_names_known_statistics_datasets_and_techniques(name: s
     for entry in spec.techniques:
         if spec.task == "entity_type":
             LLM(**entry.config).prompt("entity_type")  # a known provider, model family and prompt; nothing is loaded
-        elif entry.registered != LEFT_ALONE:
+        elif entry.registered not in (LEFT_ALONE, MODEL_ALONE):
             discover().get(entry.registered)
         assert spec.task != "store_requests" or entry.registered in STORES
 
@@ -160,6 +161,23 @@ def test_a_technique_outside_the_limit_is_not_named_however_well_it_does():
     assert "careless could not be named" in analysis.decision.statement
     neither = analyse(spec, MATCH_MEASURE, {name: rows["careless"] for name in rows}, iterations=500).decision
     assert (neither.outcome, neither.named) == ("none_within_limit", None)
+
+
+def test_with_a_control_only_the_control_is_compared_and_the_best_that_beats_it_is_named():
+    n = 200
+    spec = _spec(["good", "plain", "better", "bad", "same"], control="plain", comparisons="with_control")
+    rows = {"good": _rows([1, 1, 1, 0] * (n // 4)), "plain": _rows([1, 0] * (n // 2)), "better": _rows([1] * n),
+            "bad": _rows([0] * n), "same": _rows([1, 0] * (n // 2))}
+    analysis = analyse(spec, SPAN_MEASURE, rows, iterations=2000)
+    assert [(test.paired.a, test.paired.b) for test in analysis.comparisons] == [
+        (name, "plain") for name in ("good", "better", "bad", "same")]
+    assert (analysis.decision.outcome, analysis.decision.named) == ("better_than_control", "better")
+    assert analysis.decision.statement == (
+        "better than plain: good, better; worse than plain: bad; no real difference to plain (inside ±0.02): same")
+    grid = "\n".join(head_to_head(analysis.as_dict(), "±2.0 points"))
+    assert "| 1 | `better` | 100.0 | 🟢\u00a0+50.0 |" in grid and "| 5 | `bad` | 0.0 | 🔴\u00a0−50.0 |" in grid
+    lost = analyse(spec, SPAN_MEASURE, {name: rows[name] for name in ("plain", "bad")}, iterations=2000).decision
+    assert (lost.outcome, lost.named) == ("none_better_than_control", None)
 
 
 @pytest.fixture

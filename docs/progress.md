@@ -22,10 +22,10 @@ Where every implementation and every piece of the plan stands. The atlas shows t
 
 | What | Progress | So far |
 |---|---|---|
-| Pieces of the plan | 🟩🟩🟩🟩🟩🟩⬜⬜⬜⬜ | 48 of 79 done |
+| Pieces of the plan | 🟩🟩🟩🟩🟩🟩⬜⬜⬜⬜ | 51 of 83 done |
 | Capabilities | 🟦🟦🟦🟦🟦🟦⬜⬜⬜⬜ | 32 of 52 have at least one implementation |
 | Techniques | 🟩🟦🟦⬜⬜⬜⬜⬜⬜⬜ | 68 of 196 built, 14 of them measured |
-| Implementations | 🟩🟩🟦🟦🟦🟦🟦🟦🟦🟦 | 115 built ([the list](techniques.md)), 21 of them measured |
+| Implementations | 🟩🟩🟦🟦🟦🟦🟦🟦🟦🟦 | 116 built ([the list](techniques.md)), 21 of them measured |
 | Questions | 🟩🟩🟩🟩🟩⬜⬜⬜⬜⬜ | 5 of 10 have a first answer |
 
 🟩 measured, or done · 🟦 built, not measured yet · ⬜ not there yet
@@ -34,7 +34,8 @@ Where every implementation and every piece of the plan stands. The atlas shows t
 
 | State | Piece of work | Phase | What is left |
 |---|---|---:|---|
-| 🔜&nbsp;next | [Measure whether a graph helps to answer questions, and what it costs in tokens (Q1 and T1)](benchmarks.md#q1-does-a-knowledge-graph-help-an-llm-answer) | 3 | needs a dataset of questions to download |
+| 🚧&nbsp;under&nbsp;way | [Measure whether a graph helps to answer questions (Q1)](improvement-plan.md#does-a-graph-help-to-answer-2026-12-23) | 3 | ready for its test run |
+| 🔜&nbsp;next | [Measure how few tokens of context are enough (T1)](benchmarks.md#t1-token-optimisation-context-graphs) | 3 | uses the questions of Q1 |
 
 ## 🛠️ The implementations
 
@@ -71,7 +72,7 @@ One square is one technique. A capability's name opens its folder; in the atlas,
 | [Structured & semi-structured mapping](../src/knowledge_graphs/capabilities/structured_mapping/) | 🟩🟩🟩🟩🟩⬜ | 5 of 6 | 5 | 12 | [c1_records](../reports/benchmarks/c1_records/2026-12-23_test_2/report.md) |
 | [Virtual knowledge graphs (OBDA)](../src/knowledge_graphs/capabilities/virtual_kg/) | 🟦⬜ | 1 of 2 | 0 | 1 | not yet |
 | [Entity extraction & typing](../src/knowledge_graphs/capabilities/entity_extraction/) | 🟩🟩🟦⬜⬜ | 3 of 5 | 2 | 5 | [c2_entities](../reports/benchmarks/c2_entities/2026-12-17_test/report.md) |
-| [Relation & triple extraction](../src/knowledge_graphs/capabilities/relation_extraction/) | 🟦🟦🟦🟦🟦⬜⬜ | 5 of 7 | 0 | 5 | not yet |
+| [Relation & triple extraction](../src/knowledge_graphs/capabilities/relation_extraction/) | 🟦🟦🟦🟦🟦⬜⬜ | 5 of 7 | 0 | 6 | not yet |
 | [LLM-based KG construction](../src/knowledge_graphs/capabilities/llm_kg_construction/) | 🟦⬜⬜⬜⬜ | 1 of 5 | 0 | 1 | not yet |
 | [Ontology learning & LLM-assisted ontology engineering](../src/knowledge_graphs/capabilities/ontology_learning/) | 🟦🟦⬜ | 2 of 3 | 0 | 2 | not yet |
 | [Document & multimodal ingestion](../src/knowledge_graphs/capabilities/document_ingestion/) | 🟦🟦🟦⬜ | 3 of 4 | 0 | 19 | not yet |
@@ -125,9 +126,9 @@ The ten questions of the [benchmark plan](benchmarks.md). A first answer covers 
 | [C2](benchmarks.md#c2-text-to-graph) | Text to graph | ✅&nbsp;first&nbsp;answer | [c2_entities v1, 2026-12-17](../reports/benchmarks/c2_entities/2026-12-17_test/conclusion.md) | 1 |  |
 | [E1](benchmarks.md#e1-the-same-entity-across-sources) | The same entity across sources | ✅&nbsp;first&nbsp;answer | [e1_matching v4, 2026-12-23](../reports/benchmarks/e1_matching/2026-12-23_test_4/conclusion.md) | 4 |  |
 | [M1](benchmarks.md#m1-best-local-model-and-provider) | Best local model and provider | ✅&nbsp;first&nbsp;answer | [m1_entity_type v3, 2026-12-23](../reports/benchmarks/m1_entity_type/2026-12-23_test_3/conclusion.md) | 3 |  |
-| [Q1](benchmarks.md#q1-does-a-knowledge-graph-help-an-llm-answer) | Does a knowledge graph help an LLM answer? | 🔜&nbsp;next | – | – | a dataset of questions to download |
+| [Q1](benchmarks.md#q1-does-a-knowledge-graph-help-an-llm-answer) | Does a knowledge graph help an LLM answer? | 🚧&nbsp;under&nbsp;way | – | – |  |
 | [Q2](benchmarks.md#q2-the-semantic-layer) | The semantic layer | ⏳&nbsp;not&nbsp;started | – | – |  |
-| [T1](benchmarks.md#t1-token-optimisation-context-graphs) | Token optimisation: context graphs | 🔜&nbsp;next | – | – | the questions of Q1 |
+| [T1](benchmarks.md#t1-token-optimisation-context-graphs) | Token optimisation: context graphs | 🔜&nbsp;next | – | – | the test run of Q1 |
 | [G1](benchmarks.md#g1-the-harness-layer-a-governance-graph) | The harness layer: a governance graph | ⏳&nbsp;not&nbsp;started | – | – |  |
 | [S1](benchmarks.md#s1-graph-stores) | Graph stores | ✅&nbsp;first&nbsp;answer | [s1_stores v2, 2026-12-23](../reports/benchmarks/s1_stores/2026-12-23_test_2/conclusion.md) | 2 |  |
 | [L1](benchmarks.md#l1-learning-on-the-graph) | Learning on the graph | 🔒&nbsp;waiting | – | – | datasets to download |
@@ -139,7 +140,7 @@ The ten questions of the [benchmark plan](benchmarks.md). A first answer covers 
 | [0. Remove duplicated code](#phase-0-remove-duplicated-code) | 🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩 | 14 of 14 | 0 | 0 | 0 |
 | [1. Improve what is implemented](#phase-1-improve-what-is-implemented) | 🟩🟩⬜⬜⬜⬜⬜⬜⬜⬜ | 8 of 38 | 0 | 7 | 23 |
 | [2. Build what is missing](#phase-2-build-what-is-missing) | 🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩 | 10 of 10 | 0 | 0 | 0 |
-| [3. Measure what is built](#phase-3-measure-what-is-built) | 🟩🟩🟩🟩🟩🟩🟩🟩🟩⬜ | 16 of 17 | 1 | 0 | 0 |
+| [3. Measure what is built](#phase-3-measure-what-is-built) | 🟩🟩🟩🟩🟩🟩🟩🟩🟩⬜ | 19 of 21 | 2 | 0 | 0 |
 
 ### Phase 0: remove duplicated code
 
@@ -217,13 +218,15 @@ The ten questions of the [benchmark plan](benchmarks.md). A first answer covers 
 
 | State | Piece of work | Capability | Since, or what it needs |
 |---|---|---|---|
-| 🔜&nbsp;next | [Measure whether a graph helps to answer questions, and what it costs in tokens (Q1 and T1)](benchmarks.md#q1-does-a-knowledge-graph-help-an-llm-answer) | [GraphRAG](../src/knowledge_graphs/capabilities/graphrag/) | needs a dataset of questions to download |
+| 🚧&nbsp;under&nbsp;way | [Measure whether a graph helps to answer questions (Q1)](improvement-plan.md#does-a-graph-help-to-answer-2026-12-23) | [GraphRAG](../src/knowledge_graphs/capabilities/graphrag/) | ready for its test run |
+| 🔜&nbsp;next | [Measure how few tokens of context are enough (T1)](benchmarks.md#t1-token-optimisation-context-graphs) | [GraphRAG](../src/knowledge_graphs/capabilities/graphrag/) | uses the questions of Q1 |
 | ✅&nbsp;done | [First measurements of files, matching, local models and stores](improvement-plan.md#the-test-runs-of-version-1-2026-12-23) |  | 2026-12-23 |
 | ✅&nbsp;done | [The eleven faults they found are fixed](improvement-plan.md#what-the-fixes-changed-2026-12-23) (11 pieces) |  | 2026-12-23 |
 | ✅&nbsp;done | [The fixes are measured again on test data](improvement-plan.md#the-test-runs-of-version-2-2026-12-23) |  | 2026-12-23 |
 | ✅&nbsp;done | [A resolver asks whether a source lists each thing once](improvement-plan.md#the-test-run-of-e1-version-3-2026-12-23) | [Entity resolution & deduplication](../src/knowledge_graphs/capabilities/entity_resolution/) | 2026-12-23 |
 | ✅&nbsp;done | [A resolver lists the pairs it left open and follows the answers](improvement-plan.md#the-test-run-of-e1-version-4-2026-12-23) | [Entity resolution & deduplication](../src/knowledge_graphs/capabilities/entity_resolution/) | 2026-12-23 |
 | ✅&nbsp;done | [A type that is not on the list is read as none of these](improvement-plan.md#the-test-run-of-m1-version-3-2026-12-23) | [LLM-based KG construction](../src/knowledge_graphs/capabilities/llm_kg_construction/) | 2026-12-23 |
+| ✅&nbsp;done | [The three faults that preparing Q1 found are fixed](improvement-plan.md#does-a-graph-help-to-answer-2026-12-23) (3 pieces) | [GraphRAG](../src/knowledge_graphs/capabilities/graphrag/) | 2026-12-23 |
 
 <!-- pager -->
 

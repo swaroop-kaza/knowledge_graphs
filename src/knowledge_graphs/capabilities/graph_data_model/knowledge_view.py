@@ -29,14 +29,14 @@ RECORD_PROPERTIES = frozenset({
     "coreference_cluster_id", "created_at", "csvw_primary_key", "csvw_table_url", "document_id", "document_version", "domain_claim_id", "domain_document_id",
     "domain_evidence_ids", "domain_mention_id", "event_roles", "evidence_ids", "evidence_locations", "evidence_support",
     "evidence_texts", "external_identity_decision_reason", "external_identity_nil", "external_identity_review_required",
-    "external_identity_status", "extractor_name", "identity_key", "identity_key_status", "identity_layer", "identity_scope", "identity_status",
+    "external_identity_status", "extractor_name", "gazetteer_term", "gliner_label", "gliner_model", "identity_key", "identity_key_status", "identity_layer", "identity_scope", "identity_status",
     "mention_ids", "merge_group_size", "merge_reason", "merged_from", "modality", "negated", "object_entity_id",
     "object_mention_id", "object_surface", "original_source", "original_target", "promotion_status", "property_conflicts",
     "property_sources", "provenance_metadata", "raw_value", "raw_values", "rdf_subject_iri", "relation_provenance",
     "resolution_confidence", "resolution_method", "resolution_status", "resolver", "resource_role", "review_required",
     "review_state", "schema_version", "semantic_entity_type", "semantic_relation_key", "source_column",
     "source_columns", "source_ids", "source_names", "source_occurrences", "source_paths", "source_row_id",
-    "source_table", "source_value", "source_values", "subject_entity_id", "subject_mention_id", "subject_surface",
+    "source_table", "source_value", "source_values", "subject_entity_id", "subject_mention_id", "subject_surface", "surface_form",
     "survivor_candidate_id", "survivorship_policy", "target_columns", "technique",
 })
 """Properties the construction pipeline writes; every other property is the user's data."""
@@ -48,7 +48,8 @@ def knowledge_view(graph: PropertyGraph) -> PropertyGraph:
     """The entities, their own properties and the relations between them.
 
     A literal that a graph keeps as a node becomes a property of the node that points to
-    it. A node gains a ``name`` when none of its properties already spells one.
+    it. A node gains a ``name`` when none of its properties spells one, or when what is left
+    of it would be called something else.
     """
 
     literals = {node.node_id: node.properties.get("value") for node in graph.nodes if "Literal" in node.labels}
@@ -69,10 +70,11 @@ def knowledge_view(graph: PropertyGraph) -> PropertyGraph:
             continue
         found = {key: items[0] if len(items) == 1 else items for key, items in values[node.node_id].items()}
         properties = {**found, **_own_properties(node.properties)}
+        seen = PropertyNode(node_id=node.node_id, labels=entity_types(node), properties=properties)
         name = readable_name(node)
-        if name not in properties.values():
-            properties["name"] = name
-        nodes.append(PropertyNode(node_id=node.node_id, labels=entity_types(node), properties=properties))
+        if name not in properties.values() or readable_name(seen) != name:
+            seen.properties["name"] = name
+        nodes.append(seen)
     return PropertyGraph(nodes=nodes, edges=edges)
 
 
@@ -114,9 +116,16 @@ def local_name(term: str) -> str:
 
 
 def _own_properties(properties: JsonDict) -> JsonDict:
-    """The user's properties: not the pipeline's, nor the ``name`` and ``code`` it derives itself."""
+    """The user's properties: not the pipeline's, nor the ``name`` and ``code`` it derives itself.
+
+    A ``start`` and an ``end`` are where a name stands in its text only if the evidence points
+    there too; a contract has a start and an end of its own.
+    """
 
     derived = set()
+    places = [(place.get("start"), place.get("end")) for place in properties.get("evidence_locations") or () if place.get("kind") == "span"]
+    if (properties.get("start"), properties.get("end")) in places:
+        derived |= {"start", "end"}
     if "name" not in properties.get("property_sources", {"name": ""}):
         derived.add("name")
     if "concept_scheme" in properties:

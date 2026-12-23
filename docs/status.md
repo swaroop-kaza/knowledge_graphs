@@ -32,7 +32,7 @@ Last brought up to date on 2026-12-23, on an Apple M4 Pro with 48 GB of memory.
 | A fresh start | the earlier benchmarks, their code and every result they produced were removed on 2026-12-16; each conclusion is drawn again from scratch through one shared harness (`make bench`) |
 | Where measured conclusions live | one place, [`reports/benchmarks/`](../reports/benchmarks/README.md): one folder per run with its report, conclusion and limits; the atlas shows them on its Findings page |
 | Anywhere else | nothing else in the documentation claims that one technique, model or graph shape is better than another |
-| What they led to | version 1 of C1, E1, M1 and S1 found [eleven faults](improvement-plan.md#what-the-baselines-found). All are fixed, and [version 2](improvement-plan.md#the-test-runs-of-version-2-2026-12-23) says which fixes hold on new data |
+| What they led to | version 1 of C1, E1, M1 and S1 found [eleven faults](improvement-plan.md#what-the-baselines-found), and preparing Q1 found [three more](improvement-plan.md#does-a-graph-help-to-answer-2026-12-23). All are fixed, and [version 2](improvement-plan.md#the-test-runs-of-version-2-2026-12-23) says which fixes hold on new data |
 | The plan | [benchmarks.md](benchmarks.md) for the measurements, [improvement-plan.md](improvement-plan.md) for what will be improved and built |
 
 ## 📤 Publishing the sample graphs

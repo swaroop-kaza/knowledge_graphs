@@ -13,7 +13,7 @@ The plan for the next stage of the library, written on 2026-12-16 after the earl
 | [0](#-phase-0-remove-duplicated-code) | remove the duplicated code, so every later change has one place to go | [where the one copy of each thing now lives](#phase-0-result-2026-12-17) |
 | [1](#-phase-1-improve-what-is-implemented) | improve each implemented capability, each change judged by a benchmark | [what the fixes changed](#what-the-fixes-changed-2026-12-23), measured in Phase 3 |
 | [2](#️-phase-2-build-next) | build new capabilities, in the catalog's order | [the ten that were built](#phase-2-progress-2026-12-22) |
-| [3](#-phase-3-measure-what-is-built) | measure what is built, then make the improvements of Phase 1 and keep only those that score better | [eleven faults, all fixed](#what-the-baselines-found), [what the source of a record says](#what-the-source-of-a-record-says-2026-12-23), [the pairs left open](#the-pairs-left-open-2026-12-23) and [a type that is not on the list](#a-type-that-is-not-on-the-list-2026-12-23) |
+| [3](#-phase-3-measure-what-is-built) | measure what is built, then make the improvements of Phase 1 and keep only those that score better | [eleven faults](#what-the-baselines-found) and [three more](#does-a-graph-help-to-answer-2026-12-23), all fixed, [what the source of a record says](#what-the-source-of-a-record-says-2026-12-23), [the pairs left open](#the-pairs-left-open-2026-12-23) and [a type that is not on the list](#a-type-that-is-not-on-the-list-2026-12-23) |
 
 - **Where each piece stands:** [progress.md](progress.md) shows what is done, what comes next and what waits for something.
 - **Measuring:** [benchmarks.md](benchmarks.md) is the matching plan for measuring the results.
@@ -544,11 +544,53 @@ Right answers on the test data:
 - **Which model to use depends on your texts.** If your list of types covers nearly everything, `llama3.2_3b`, `qwen3_4b_mlx` and `llama3.1_8b` lead, with no difference detected between them. If many things have no type on it, `qwen3_8b` is the safer choice: 68.0% and 81.5%.
 - **Version 2 is not the "before" here.** It ran on other sentences, and those were easier when a type fits: the same `qwen3_1.7b` got 68.2% there and 61.3% here.
 
+### Does a graph help to answer? (2026-12-23)
+
+This prepares benchmark [Q1](benchmarks.md#q1-does-a-knowledge-graph-help-an-llm-answer) on development questions. The conclusion comes from its test run, which has not happened yet.
+
+- **The questions:** 2WikiMultiHopQA has 12,576 questions about Wikipedia texts. Every one needs more than one text, such as "Who is the spouse of the director of film Confidentially Connie?".
+- **The comparison:** one model answers every question. What changes is what it reads: nothing, the passages closest in meaning (the control), or what was found through a graph. All may fill the same 500 tokens.
+- **Two graphs:** one is built from the texts by `gliner_relation_extractor`. The other is made of the dataset's own facts, which no extractor would get all right, so it shows what a graph can do at best.
+
+Preparing it found three faults in the library. Each is fixed, with a test that failed before:
+
+| # | Fault | What it did | Before → after |
+|---|---|---|---|
+| 12 | `knowledge_view` lost the names of entities that a relation extractor found: the search index called them "canonical_entity_bca1…" | a question never matched the name of anything in such a graph, with any of the six relation extractors | evidence found through the graph built from texts, for 40 questions: 1% → 77% |
+| 13 | the same view showed where a name stands in its text (`start`, `end`, `surface_form`) as if it were knowledge | 5,883 of the 8,935 facts in that graph were such numbers. It is counted together with fault 12 | 8,935 → 3,052 facts |
+| 14 | `rebel_relation_extractor` ran several facts about one subject together into one | REBEL writes a subject once and then all its facts, so most of them were lost | gold facts found in 24 paragraphs: 2 → 13 |
+
+What was chosen on development questions, and why:
+
+| Choice | Tried | Chosen, because |
+|---|---|---|
+| The model that answers | five models on 24 questions. F1 from plain passages: `llama3.1:8b` 0.37, `llama3.2:3b` 0.35, `qwen3_4b_mlx` 0.26, `qwen3:8b` 0.18, `qwen3:1.7b` 0.05 | `llama3.1:8b`, the best at reading plain passages. Choosing by how much a graph helps a model would have favoured the graph |
+| The encoder | three on 100 questions. Evidence found by the passage search: `bge-m3` 65%, `bge-small-en-v1.5` 62%, the library's default 58% | `bge-m3`, for the same reason: the control should be strong |
+| The extractor | on 24 paragraphs that hold a gold fact: `gliner_relation_extractor` found 18, `rebel_relation_extractor` 13 | `gliner_relation_extractor`, which is new. It has to be told which relations to look for |
+| One decision or four | answers differ so much from question to question that 100 questions of a kind would only show a difference of about 14 points | one decision over all four kinds, with 600 questions, which can show about 6 points |
+
+[The development run](../reports/benchmarks/q1_graph_answers/2026-12-23_dev/report.md), on 40 questions. It shows that the benchmark works, and it is far too small for a conclusion:
+
+| What the model reads | Technique | Answer F1 | Evidence found | Tokens |
+|---|---|---:|---:|---:|
+| the dataset's own facts | `gold_graph_neighbourhood` | 74.8 | 86% | 358 |
+| the graph built from the texts | `text_graph_pagerank` | 42.6 | 76% | 496 |
+| the graph built from the texts | `text_graph_neighbourhood` | 37.9 | 77% | 472 |
+| the closest passages, the control | `passages` | 35.4 | 70% | 472 |
+| the graph built from the texts, and passages by meaning and by words | `text_graph_hybrid` | 34.7 | 74% | 492 |
+| passages by meaning and by words | `passages_and_words` | 28.5 | 62% | 470 |
+| nothing | `model_alone` | 15.6 | – | 0 |
+
+- **A graph can help:** with the right facts in it, the model answers twice as well from fewer tokens. This is the only difference that 40 questions can show (+39 points, with a 95% interval of +25 to +55).
+- **Whether the graph we can build helps is open.** Its searches are 1 point behind to 7 points ahead of the plain passages, with intervals about 30 points wide.
+- **The model often gives up.** From plain passages it says for 16 of the 40 questions that the text does not hold the answer.
+
 ### What comes next
 
 | Order | Next | Why | Judged by |
 |---|---|---|---|
-| 1 | Measure whether a graph helps to answer questions, and what it costs in tokens | the retrievers that this needs were built in Phase 2, and no measurement says yet whether they help. It needs [a dataset of questions](benchmarks.md#️-the-datasets) first, and none is on this machine | [Q1 and T1](benchmarks.md#-build-and-run-order) |
+| 1 | The test run of Q1: does a graph help to answer questions? | the retrievers were built in Phase 2, and no measurement says yet whether they help. The spec and the data are ready | [Q1](benchmarks.md#q1-does-a-knowledge-graph-help-an-llm-answer) |
+| 2 | How few tokens are enough (T1) | it uses the same questions and the same task with other budgets and formats, so Q1 comes first | [T1](benchmarks.md#t1-token-optimisation-context-graphs) |
 
 [The progress page](progress.md) follows every piece of work, this one included.
 
@@ -589,7 +631,7 @@ The survey (2024–2026):
 - LLM repair of SHACL violations: <https://arxiv.org/html/2507.22419v1>; SHACL in the loop: <https://ceur-ws.org/Vol-4335/paper3.pdf>
 - RDF 1.2 Concepts: <https://www.w3.org/TR/rdf12-concepts/>
 - Graphiti / Zep temporal knowledge graph: <https://arxiv.org/pdf/2501.13956.pdf>
-- When to use graphs in RAG (ICLR 2026): <https://arxiv.org/abs/2506.05690>; GraphRAG-Bench: <https://arxiv.org/pdf/2506.02404>; LazyGraphRAG (Microsoft, vendor figures): <https://www.microsoft.com/en-us/research/blog/lazygraphrag/>; HippoRAG: <https://github.com/osu-nlp-group/hipporag>
+- When to use graphs in RAG (ICLR 2026): <https://arxiv.org/abs/2506.05690>, whose questions are the GraphRAG-Bench that [the benchmark plan](benchmarks.md#️-the-datasets) means; another benchmark also called GraphRAG-Bench: <https://arxiv.org/pdf/2506.02404>; LazyGraphRAG (Microsoft, vendor figures): <https://www.microsoft.com/en-us/research/blog/lazygraphrag/>; HippoRAG: <https://github.com/osu-nlp-group/hipporag>
 - ULTRA: <https://arxiv.org/abs/2310.04562>; zero-shot leakage diagnostics: <https://arxiv.org/html/2606.18001>
 - PDF parsers compared: <https://harningle.github.io/2025/06/11/pdf-parsers-a-benchmark.html>; olmOCR-bench write-up (third party): <https://www.marktechpost.com/2026/07/24/datalab-marker-v2-vs-mineru-docling-and-liteparse-benchmark-breakdown/>
 

@@ -15,6 +15,7 @@ from knowledge_graphs.capabilities.benchmark_datasets.cards import (
     SplitRule,
     dataset_problems,
     load_cards,
+    load_items,
     load_split,
     split_leaks,
 )
@@ -28,6 +29,8 @@ from knowledge_graphs.capabilities.benchmark_datasets.port import (
 from knowledge_graphs.capabilities.benchmark_datasets.readers import (
     MappingCase,
     MatchedEntity,
+    Paragraph,
+    QuestionItem,
     RecordItem,
     SpanItem,
     iob_spans,
@@ -42,12 +45,15 @@ __all__ = [
     "EvaluationProtocol",
     "MappingCase",
     "MatchedEntity",
+    "Paragraph",
+    "QuestionItem",
     "RecordItem",
     "SpanItem",
     "SplitRule",
     "dataset_problems",
     "iob_spans",
     "load_cards",
+    "load_items",
     "load_split",
     "split_leaks",
 ]

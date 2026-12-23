@@ -132,6 +132,28 @@ class RelationExtractionTests(unittest.TestCase):
         self.assertIn("AFFECTED", config.allowed_relationship_types)
         self.assertEqual(config.schema_version, "v1")
 
+    def test_rebel_states_several_facts_about_one_subject_in_a_row(self) -> None:
+        source = SourceRecord.from_text(
+            "Antoine Taschereau (October 26, 1797 – June 11, 1862) was the son of Gabriel Taschereau. Gabriel died in 1809.",
+            source_name="memory://rebel-several",
+        )
+        said = (
+            "<s><triplet> Antoine Taschereau <subj> October 26, 1797 <obj> date of birth <subj> June 11, 1862 <obj> date of death "
+            "<subj> Gabriel Taschereau <obj> father <triplet> Gabriel Taschereau <subj> 1809 <obj> date of death</s>"
+        )
+
+        batch = RebelRelationExtractor(pipeline=lambda text, **_: [said]).extract(source)
+
+        self.assertEqual(
+            {(r.properties["source_name"], r.properties["generated_relation"], r.properties["target_name"]) for r in batch.relations},
+            {
+                ("Antoine Taschereau", "date of birth", "October 26, 1797"),
+                ("Antoine Taschereau", "date of death", "June 11, 1862"),
+                ("Antoine Taschereau", "father", "Gabriel Taschereau"),
+                ("Gabriel Taschereau", "date of death", "1809"),
+            },
+        )
+
     def test_rebel_adapter_parses_generated_triples(self) -> None:
         source = SourceRecord.from_text(
             "Ada Lovelace created Analytical Engine.",

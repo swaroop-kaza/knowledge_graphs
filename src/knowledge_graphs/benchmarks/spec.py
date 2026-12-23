@@ -17,7 +17,7 @@ from knowledge_graphs.domain.models import canonical_sha256
 
 BENCHMARKS = Path("benchmarks")
 T = TypeVar("T")
-Task = Literal["entity_spans", "record_to_graph", "entity_matching", "entity_type", "store_requests"]
+Task = Literal["entity_spans", "record_to_graph", "entity_matching", "entity_type", "store_requests", "question_answering"]
 
 
 class Hypothesis(BaseModel):
@@ -96,7 +96,8 @@ class BenchmarkSpec(BaseModel):
     margin: float = Field(gt=0, description="differences inside this margin are treated as no real difference")
     limit: Limit | None = None
     alpha: float = Field(default=0.05, gt=0, lt=1)
-    comparisons: Literal["all_pairs"] = "all_pairs"
+    comparisons: Literal["all_pairs", "with_control"] = Field(
+        default="all_pairs", description="with_control asks which techniques beat the control, not which one is best")
     decision_rule: str = Field(min_length=1)
     limits: list[str] = Field(default_factory=list)
 

@@ -101,6 +101,35 @@ class MatchedEntity:
         return "\n".join(f"{record.name} {' '.join(record.fields.values())}" for record in self.records)
 
 
+@dataclass(frozen=True)
+class Paragraph:
+    """The text under one title. Two paragraphs may share a title, never both title and text."""
+
+    title: str
+    text: str
+
+
+@dataclass(frozen=True)
+class QuestionItem:
+    """A question with its answer, the paragraphs that come with it, and what the answer rests on.
+
+    ``facts`` are the gold statements (subject, relation, object) that lead to the answer, and
+    ``supporting`` the titles of the paragraphs that hold them.
+    """
+
+    item_id: str
+    kind: str
+    question: str
+    answer: str
+    paragraphs: tuple[Paragraph, ...]
+    facts: tuple[tuple[str, str, str], ...]
+    supporting: tuple[str, ...]
+
+    @property
+    def content(self) -> str:
+        return self.question
+
+
 def iob_spans(
     tokens: Sequence[str], tags: Sequence[int], *, labels: Mapping[int, str], begin: Collection[int]
 ) -> list[TypedSpan]:
@@ -294,6 +323,26 @@ def read_matched_tables(files: Mapping[str, Path]) -> list[MatchedEntity]:
     return [MatchedEntity(group[0].record_id, tuple(group)) for group in together.values()]
 
 
+def read_two_wiki_multihop(files: Mapping[str, Path]) -> list[QuestionItem]:
+    """2WikiMultiHopQA: questions over two or more Wikipedia paragraphs, with the Wikidata facts behind each answer."""
+
+    import pandas as pd
+
+    frame = pd.read_parquet(files["questions"])
+    return [
+        QuestionItem(
+            item_id=str(row["_id"]),
+            kind=str(row["type"]),
+            question=str(row["question"]),
+            answer=str(row["answer"]),
+            paragraphs=tuple(Paragraph(title, " ".join(sentences)) for title, sentences in json.loads(row["context"])),
+            facts=tuple((subject, relation, object_) for subject, relation, object_ in json.loads(row["evidences"])),
+            supporting=tuple(dict.fromkeys(title for title, _ in json.loads(row["supporting_facts"]))),
+        )
+        for row in frame.to_dict("records")
+    ]
+
+
 def read_rdb2rdf_cases(files: Mapping[str, Path]) -> list[MappingCase]:
     """W3C RDB2RDF direct mapping: ``<case>.sql`` creates a database, ``<case>.graph`` is its expected graph."""
 
@@ -319,6 +368,7 @@ READERS: dict[str, Reader] = {
     "csv_rows": Reader(read_csv_rows, "record_to_graph", "row"),
     "sec_companyfacts": Reader(read_sec_companyfacts, "record_to_graph", "reported fact"),
     "pubmed_articles": Reader(read_pubmed_articles, "record_to_graph", "article"),
+    "two_wiki_multihop": Reader(read_two_wiki_multihop, "question_answering", "question"),
     "rdb2rdf_cases": Reader(read_rdb2rdf_cases, "direct_mapping", "test case"),
 }
 """Every reader, by the name a dataset card gives in ``reader``."""
@@ -331,6 +381,8 @@ __all__ = [
     "BenchmarkItem",
     "MappingCase",
     "MatchedEntity",
+    "Paragraph",
+    "QuestionItem",
     "Reader",
     "RecordItem",
     "SourceRow",

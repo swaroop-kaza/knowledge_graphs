@@ -11,6 +11,7 @@ import yaml
 
 from knowledge_graphs.capabilities.benchmark_datasets import (
     ConstructionBenchmarkLoader,
+    Paragraph,
     SpanItem,
     dataset_problems,
     iob_spans,
@@ -279,3 +280,20 @@ def test_no_new_spec_uses_a_dataset_version_known_to_leak():
              for dataset in ([spec["dataset"]] if "dataset" in spec else spec.get("datasets", ()))
              if (dataset["id"], dataset["version"]) in KNOWN_LEAKS}
     assert using <= {("c2_entities", "1")}
+
+
+def test_two_wiki_questions_keep_their_paragraphs_and_the_facts_behind_the_answer(tmp_path: Path):
+    import pandas as pd
+
+    pd.DataFrame([{
+        "_id": "q1", "type": "compositional", "question": "Who is the spouse of the director of Low Tide?", "answer": "Tomas Reyes",
+        "context": json.dumps([["Low Tide", ["A film.", "Mira Voss directed it."]], ["Mira Voss", ["She married Tomas Reyes."]]]),
+        "supporting_facts": json.dumps([["Low Tide", 1], ["Mira Voss", 0], ["Low Tide", 0]]),
+        "evidences": json.dumps([["Low Tide", "director", "Mira Voss"], ["Mira Voss", "spouse", "Tomas Reyes"]]),
+    }]).to_parquet(tmp_path / "dev.parquet")
+    (item,) = READERS["two_wiki_multihop"].read({"questions": tmp_path / "dev.parquet"})
+    assert (item.item_id, item.kind, item.answer, item.content) == (
+        "q1", "compositional", "Tomas Reyes", "Who is the spouse of the director of Low Tide?")
+    assert item.paragraphs == (Paragraph("Low Tide", "A film. Mira Voss directed it."), Paragraph("Mira Voss", "She married Tomas Reyes."))
+    assert item.facts == (("Low Tide", "director", "Mira Voss"), ("Mira Voss", "spouse", "Tomas Reyes"))
+    assert item.supporting == ("Low Tide", "Mira Voss")

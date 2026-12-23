@@ -8,7 +8,7 @@
 
 Every technique the library implements, by the layers and capabilities of the taxonomy. `make docs` generates this page from the registry ([`scripts/build_docs.py`](../scripts/build_docs.py)), and the atlas shows the same page, so do not edit it by hand. A capability's name (the heading rows) opens its folder; in the atlas it opens the capability's page, with the research behind it. [glossary.md](glossary.md) has the words and [implementation-pattern.md](implementation-pattern.md) the rules.
 
-In total: **115 implementations** in **32 of 52 capabilities**, covering **68 of the 196 techniques** in [`catalog/taxonomy.yaml`](../catalog/taxonomy.yaml). *Kind* says how a technique works, *Reads* is the input it accepts, *Needs* the models or services it loads (`hf:` is a model in the Hugging Face cache) and *Measured in* the latest test run of each benchmark it took part in. [progress.md](progress.md) adds these up.
+In total: **116 implementations** in **32 of 52 capabilities**, covering **68 of the 196 techniques** in [`catalog/taxonomy.yaml`](../catalog/taxonomy.yaml). *Kind* says how a technique works, *Reads* is the input it accepts, *Needs* the models or services it loads (`hf:` is a model in the Hugging Face cache) and *Measured in* the latest test run of each benchmark it took part in. [progress.md](progress.md) adds these up.
 
 ## 📐 Model & represent
 
@@ -50,6 +50,7 @@ In total: **115 implementations** in **32 of 52 capabilities**, covering **68 of
 | [`regex_entity_extractor`](../src/knowledge_graphs/capabilities/entity_extraction/regex.py) | Rule, pattern and gazetteer extraction | rules | text | nothing | not yet |
 | [`gliner_entity_extractor`](../src/knowledge_graphs/capabilities/entity_extraction/gliner.py) | Zero-shot / open-label NER (GLiNER) | ml | text | `hf:gliner-community/gliner_small-v2.5` | [c2_entities](../reports/benchmarks/c2_entities/2026-12-17_test/report.md) |
 | **[Relation & triple extraction](../src/knowledge_graphs/capabilities/relation_extraction/)** | | | | | |
+| [`gliner_relation_extractor`](../src/knowledge_graphs/capabilities/relation_extraction/model_relations.py) | Joint entity–relation (triple) extraction | ml | text | `hf:knowledgator/gliner-relex-large-v1.0` | not yet |
 | [`gliner_relex_claim_extractor`](../src/knowledge_graphs/capabilities/relation_extraction/model_relations.py) | Joint entity–relation (triple) extraction | ml | text | `hf:knowledgator/gliner-relex-large-v1.0` | not yet |
 | [`openie_relation_extractor`](../src/knowledge_graphs/capabilities/relation_extraction/relations.py) | Open information extraction | nlp | text | nothing | not yet |
 | [`dependency_pattern_relation_extractor`](../src/knowledge_graphs/capabilities/relation_extraction/relations.py) | Pattern-based relation extraction (lexico-syntactic, dependency paths) | rules | text | nothing | not yet |

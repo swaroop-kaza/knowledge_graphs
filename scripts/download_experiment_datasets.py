@@ -762,6 +762,21 @@ def download_entity_matching(records: list[dict[str, Any]], *, force: bool) -> N
             )
 
 
+def download_two_wiki_multihop(records: list[dict[str, Any]], *, force: bool) -> None:
+    """The development file only: the test file has no answers, and the training file is not needed."""
+
+    revision = "612bc5039a457880d9e7d84c3b0a4cf154b70e4f"
+    download_file(
+        dataset_id="two_wiki_multihop",
+        source_name="2WikiMultiHopQA development questions",
+        source_url=f"https://huggingface.co/datasets/xanhho/2WikiMultihopQA/resolve/{revision}/dev.parquet",
+        destination=DATA_DIR / "two_wiki_multihop" / "dev.parquet",
+        records=records,
+        force=force,
+        timeout_seconds=300,
+    )
+
+
 def write_manifest(records: list[dict[str, Any]]) -> None:
     REPORT_DIR.mkdir(parents=True, exist_ok=True)
     if MANIFEST_PATH.exists():  # a run with --only keeps what earlier runs recorded about the other datasets
@@ -808,6 +823,7 @@ def main() -> int:
         "wikiann": lambda: download_wikiann(records, force=args.force, max_rows=args.wikiann_rows),
         "enron": lambda: download_enron_sample(records, force=args.force, per_category=args.enron_per_category),
         "entity_matching": lambda: download_entity_matching(records, force=args.force),
+        "two_wiki_multihop": lambda: download_two_wiki_multihop(records, force=args.force),
     }
     if unknown := set(args.only) - set(sources):
         raise SystemExit(f"unknown dataset {', '.join(sorted(unknown))}; there are: {', '.join(sources)}")

@@ -1,0 +1,256 @@
+{
+  "groups": [
+    {
+      "group": "several_steps",
+      "metric": "answer_f1",
+      "unit": "points",
+      "lower_is_better": false,
+      "iterations": 10000,
+      "seed": 13,
+      "techniques": [
+        {
+          "name": "passages",
+          "estimate": 0.35416666666666663,
+          "ci95": [
+            0.21666666666666665,
+            0.5
+          ],
+          "scores": {
+            "answer_f1": 0.35416666666666663,
+            "exact_match": 0.3,
+            "evidence_found": 0.7,
+            "answered": 0.575,
+            "prompt_tokens": 472.125,
+            "median_ms": 905.6756459758617
+          },
+          "n": 40,
+          "limit_ci95": null,
+          "within_limit": true
+        },
+        {
+          "name": "model_alone",
+          "estimate": 0.155501443001443,
+          "ci95": [
+            0.07698412698412697,
+            0.24404761904761907
+          ],
+          "scores": {
+            "answer_f1": 0.155501443001443,
+            "exact_match": 0.05,
+            "evidence_found": 0.0,
+            "answered": 0.55,
+            "prompt_tokens": 0.0,
+            "median_ms": 210.51716699730605
+          },
+          "n": 40,
+          "limit_ci95": null,
+          "within_limit": true
+        },
+        {
+          "name": "passages_and_words",
+          "estimate": 0.28510101010101013,
+          "ci95": [
+            0.1601010101010101,
+            0.42159090909090907
+          ],
+          "scores": {
+            "answer_f1": 0.28510101010101013,
+            "exact_match": 0.225,
+            "evidence_found": 0.625,
+            "answered": 0.55,
+            "prompt_tokens": 469.6,
+            "median_ms": 636.5598540287465
+          },
+          "n": 40,
+          "limit_ci95": null,
+          "within_limit": true
+        },
+        {
+          "name": "text_graph_neighbourhood",
+          "estimate": 0.37916666666666665,
+          "ci95": [
+            0.2375,
+            0.5208333333333333
+          ],
+          "scores": {
+            "answer_f1": 0.37916666666666665,
+            "exact_match": 0.325,
+            "evidence_found": 0.76875,
+            "answered": 0.7,
+            "prompt_tokens": 471.5,
+            "median_ms": 993.1327500380576
+          },
+          "n": 40,
+          "limit_ci95": null,
+          "within_limit": true
+        },
+        {
+          "name": "text_graph_pagerank",
+          "estimate": 0.42638888888888893,
+          "ci95": [
+            0.2860763888888892,
+            0.5708333333333333
+          ],
+          "scores": {
+            "answer_f1": 0.42638888888888893,
+            "exact_match": 0.35,
+            "evidence_found": 0.7625,
+            "answered": 0.625,
+            "prompt_tokens": 496.275,
+            "median_ms": 753.1872079707682
+          },
+          "n": 40,
+          "limit_ci95": null,
+          "within_limit": true
+        },
+        {
+          "name": "text_graph_hybrid",
+          "estimate": 0.3472222222222222,
+          "ci95": [
+            0.21388888888888888,
+            0.4875
+          ],
+          "scores": {
+            "answer_f1": 0.3472222222222222,
+            "exact_match": 0.275,
+            "evidence_found": 0.74375,
+            "answered": 0.675,
+            "prompt_tokens": 492.4,
+            "median_ms": 1015.5961039708927
+          },
+          "n": 40,
+          "limit_ci95": null,
+          "within_limit": true
+        },
+        {
+          "name": "gold_graph_neighbourhood",
+          "estimate": 0.7483333333333333,
+          "ci95": [
+            0.6083333333333334,
+            0.8733333333333334
+          ],
+          "scores": {
+            "answer_f1": 0.7483333333333333,
+            "exact_match": 0.725,
+            "evidence_found": 0.8625,
+            "answered": 0.875,
+            "prompt_tokens": 358.325,
+            "median_ms": 657.3353329440579
+          },
+          "n": 40,
+          "limit_ci95": null,
+          "within_limit": true
+        }
+      ],
+      "comparisons": [
+        {
+          "a": "model_alone",
+          "b": "passages",
+          "estimate_a": 0.155501443001443,
+          "estimate_b": 0.35416666666666663,
+          "difference": -0.19866522366522363,
+          "ci95": [
+            -0.3536268939393939,
+            -0.048268398268398294
+          ],
+          "p_value": 0.015998400159984,
+          "n": 40,
+          "iterations": 10000,
+          "p_holm": 0.07999200079992,
+          "significant": false,
+          "equivalent": false
+        },
+        {
+          "a": "passages_and_words",
+          "b": "passages",
+          "estimate_a": 0.28510101010101013,
+          "estimate_b": 0.35416666666666663,
+          "difference": -0.0690656565656565,
+          "ci95": [
+            -0.18712121212121208,
+            0.03964646464646465
+          ],
+          "p_value": 0.28057194280571945,
+          "n": 40,
+          "iterations": 10000,
+          "p_holm": 1.0,
+          "significant": false,
+          "equivalent": false
+        },
+        {
+          "a": "text_graph_neighbourhood",
+          "b": "passages",
+          "estimate_a": 0.37916666666666665,
+          "estimate_b": 0.35416666666666663,
+          "difference": 0.025000000000000022,
+          "ci95": [
+            -0.13749999999999998,
+            0.1875
+          ],
+          "p_value": 0.8851114888511149,
+          "n": 40,
+          "iterations": 10000,
+          "p_holm": 1.0,
+          "significant": false,
+          "equivalent": false
+        },
+        {
+          "a": "text_graph_pagerank",
+          "b": "passages",
+          "estimate_a": 0.42638888888888893,
+          "estimate_b": 0.35416666666666663,
+          "difference": 0.0722222222222223,
+          "ci95": [
+            -0.1069444444444444,
+            0.24583333333333335
+          ],
+          "p_value": 0.46435356464353567,
+          "n": 40,
+          "iterations": 10000,
+          "p_holm": 1.0,
+          "significant": false,
+          "equivalent": false
+        },
+        {
+          "a": "text_graph_hybrid",
+          "b": "passages",
+          "estimate_a": 0.3472222222222222,
+          "estimate_b": 0.35416666666666663,
+          "difference": -0.00694444444444442,
+          "ci95": [
+            -0.14999999999999997,
+            0.13749999999999996
+          ],
+          "p_value": 1.0,
+          "n": 40,
+          "iterations": 10000,
+          "p_holm": 1.0,
+          "significant": false,
+          "equivalent": false
+        },
+        {
+          "a": "gold_graph_neighbourhood",
+          "b": "passages",
+          "estimate_a": 0.7483333333333333,
+          "estimate_b": 0.35416666666666663,
+          "difference": 0.39416666666666667,
+          "ci95": [
+            0.2483333333333333,
+            0.5466666666666666
+          ],
+          "p_value": 9.999000099990002e-05,
+          "n": 40,
+          "iterations": 10000,
+          "p_holm": 0.0005999400059994001,
+          "significant": true,
+          "equivalent": false
+        }
+      ],
+      "decision": {
+        "outcome": "better_than_control",
+        "named": "gold_graph_neighbourhood",
+        "statement": "better than passages: gold_graph_neighbourhood; too close to call: model_alone, passages_and_words, text_graph_neighbourhood, text_graph_pagerank, text_graph_hybrid"
+      }
+    }
+  ]
+}

@@ -6,7 +6,14 @@ import re
 from collections.abc import Mapping, Sequence
 from typing import Any
 
+from pydantic import BaseModel, ConfigDict, Field
+
 from knowledge_graphs.capabilities.entity_extraction.gliner import load_gliner
+from knowledge_graphs.capabilities.relation_extraction.relations import (
+    DEFAULT_ENTITY_LABELS,
+    DEFAULT_RELATION_TYPES,
+    RelationAssembly,
+)
 from knowledge_graphs.core.registry import variant
 from knowledge_graphs.domain.claim import (
     Claim,
@@ -16,7 +23,7 @@ from knowledge_graphs.domain.claim import (
     Mention,
     Provenance,
 )
-from knowledge_graphs.domain.models import stable_id
+from knowledge_graphs.domain.models import ConstructionBatch, SourceRecord, stable_id
 from knowledge_graphs.runtime.model_contracts import (
     ExactSpanOutput,
     LocalModel,
@@ -307,6 +314,78 @@ class GlinerRelExClaimExtractor:
         return claim
 
 
+class GlinerRelationConfig(BaseModel):
+    """The names GLiNER RelEx looks for, and how sure it must be. It finds only what is named here."""
+
+    model_config = ConfigDict(extra="forbid")
+
+    model_name: str = GLINER_RELEX_REPO_ID
+    entity_labels: list[str] = Field(default_factory=lambda: list(DEFAULT_ENTITY_LABELS))
+    relation_labels: list[str] = Field(default_factory=lambda: list(DEFAULT_RELATION_TYPES))
+    entity_threshold: float = Field(default=0.4, ge=0.0, le=1.0)
+    adjacency_threshold: float = Field(default=0.55, ge=0.0, le=1.0)
+    relation_threshold: float = Field(default=0.7, ge=0.0, le=1.0)
+    schema_version: str = "v1"
+
+
+@variant(
+    "relation_extraction",
+    "joint_extraction",
+    name="gliner_relation_extractor",
+    role="extractor",
+    kind="ml",
+    inputs=("text",),
+    requires=("hf:knowledgator/gliner-relex-large-v1.0",),
+    sources=[
+        "s60c453908f4",  # EARL: Joint Entity and Relation Linking for Question Answering over Knowledge Graphs (2018)
+        "s82bf26c9f22",  # Injecting Knowledge Base Information into End-to-End Joint Entity and Relation Extraction and C (2021)
+    ],
+)
+class GlinerRelationExtractor:
+    """Every relation GLiNER RelEx finds in a text, as graph candidates: the short way from passages to a graph.
+
+    ``gliner_relex_claim_extractor`` is for the evidence-first pipeline, which keeps a claim only
+    where another model found both of its names too. This one has the relations as the model gives them.
+    """
+
+    name = "gliner_relation_extractor"
+    technique = "joint_entity_relation_extraction"
+
+    def __init__(self, config: GlinerRelationConfig | None = None, *, backend: RelationInferenceBackend | None = None) -> None:
+        self.config = config or GlinerRelationConfig()
+        self.backend = backend or LocalGlinerRelExBackend(
+            LocalModel.resolve(self.config.model_name, backend="gliner"),
+            entity_labels=self.config.entity_labels,
+            relation_labels=self.config.relation_labels,
+            entity_threshold=self.config.entity_threshold,
+            adjacency_threshold=self.config.adjacency_threshold,
+            relation_threshold=self.config.relation_threshold,
+        )
+
+    def extract(self, source: SourceRecord) -> ConstructionBatch:
+        assembly = RelationAssembly(
+            source, extractor_name=self.name, technique=self.technique, schema_version=self.config.schema_version)
+        best: dict[tuple[str, str, str], RelationInference] = {}
+        for found in self.backend.infer(assembly.text) if assembly.text.strip() else ():
+            _require_exact_relation(found, text=assembly.text, provider=self.name)
+            key = (found.subject_span.text, found.predicate, found.object_span.text)
+            if key not in best or found.confidence > best[key].confidence:
+                best[key] = found
+        for found in best.values():
+            start = min(found.subject_span.start, found.object_span.start)
+            end = max(found.subject_span.end, found.object_span.end)
+            assembly.add_relation(
+                source_name=found.subject_span.text,
+                relation_type=found.predicate,
+                target_name=found.object_span.text,
+                evidence_text=assembly.text[start:end],
+                confidence=found.confidence,
+                properties={"model_name": self.config.model_name},
+            )
+        return assembly.batch(metadata={
+            "extractor": self.name, "model_name": self.config.model_name, "relation_count": len(assembly.relations)})
+
+
 def _mapping_to_relation_inference(
     raw: object,
     *,
@@ -428,5 +507,7 @@ def _threshold(value: float, *, name: str) -> float:
 __all__ = [
     "GLINER_RELEX_REPO_ID",
     "GlinerRelExClaimExtractor",
+    "GlinerRelationConfig",
+    "GlinerRelationExtractor",
     "LocalGlinerRelExBackend",
 ]

@@ -1,0 +1,83 @@
+# Q1, does a knowledge graph help an LLM answer? (docs/benchmarks.md). Written before any test run;
+# a change after a run is a new version. Run: make bench BENCH=q1_graph_answers [ARGS=--dry-run | ARGS='--split test']
+id: q1_graph_answers
+version: "1"
+question: >-
+  Does a language model answer questions that need more than one text better when it reads what was found
+  through a knowledge graph than when it reads the passages closest in meaning, if both may fill the same number of tokens?
+hypotheses:
+  - id: H1
+    statement: Reading what was found through a graph of the dataset's own facts gives a higher answer F1 than reading the closest passages, significant after Holm correction. A graph can help.
+  - id: H2
+    statement: At least one of the three searches through the graph built from the texts gives a higher answer F1 than the closest passages, significant after Holm correction. A graph helps as this library builds it.
+  - id: H3
+    statement: The gain with the dataset's own facts is at least twice the gain of the best search through the graph built from the texts. What holds a graph back is how well it was built.
+  - id: H4
+    statement: The model alone gives a lower answer F1 than with the closest passages, significant after Holm correction.
+task: question_answering
+dataset: {id: two_wiki_multihop, version: "1"}
+items: {dev: 10, test: 150}  # of each of the four kinds of question, decided on together
+unit: question
+# One model answers everywhere. It was picked on 24 development questions from five on this machine, by how well it
+# answers from plain passages, the control, and not by how much a graph helps it. The encoder too: of three, it found
+# the most evidence for the control.
+techniques:
+  - name: passages
+    variant: passage_retriever
+    config: &control
+      reader: &reader {provider: ollama, model: "llama3.1:8b", sampling: {temperature: 0, seed: 13}}
+      encoder: BAAI/bge-m3
+      max_tokens: 500
+      max_passages: 10
+  - name: model_alone
+    config: {reader: *reader}
+  - name: passages_and_words
+    variant: hybrid_retriever  # without a graph: what searching by words adds, which the hybrid search below also does
+    config: *control
+  - name: text_graph_neighbourhood
+    variant: neighbourhood_retriever
+    config: &text_graph
+      reader: *reader
+      encoder: BAAI/bge-m3
+      max_tokens: 500
+      max_passages: 10
+      max_facts: 40
+      graph:
+        extractor: gliner_relation_extractor
+        config:
+          entity_labels: [person, film, place, organization, country, date, nationality, award, song, profession]
+          relation_labels: [director, date of birth, date of death, place of birth, place of death, country of citizenship,
+                            country of origin, spouse, father, mother, publication date, performer, composer]
+  - name: text_graph_pagerank
+    variant: pagerank_retriever
+    config: *text_graph
+  - name: text_graph_hybrid
+    variant: hybrid_retriever
+    config: *text_graph
+  - name: gold_graph_neighbourhood
+    variant: neighbourhood_retriever
+    config: {reader: *reader, encoder: BAAI/bge-m3, max_tokens: 500, max_passages: 10, max_facts: 40, graph: gold}
+control: passages
+metric: answer_f1
+margin: 0.05
+alpha: 0.05
+comparisons: with_control
+decision_rule: >-
+  Each technique is compared with the closest passages, question by question. It "helps" if its answer F1 is higher
+  and the difference is significant after Holm correction over the six comparisons, and "hurts" if it is lower and
+  significant. If neither, there is "no real difference" when the whole 95% interval of the difference is inside
+  ±5 points, and otherwise it is too close to call. Of those that help, the one with the highest F1 is named, which
+  does not say that it beats the others that help. The share of the evidence found, the tokens read and the time are
+  reported beside it and decide nothing.
+limits:
+  - Every question of this set needs more than one text. Whether a graph helps with questions that one text answers, as the literature doubts, is not tested here.
+  - Each kind of question counts the same, although the set has three times as many of one kind as of another. With 150 of a kind, a result for one kind alone is a description and not a conclusion.
+  - Questions answered with yes or no (10% of the set) are left out, because the library's answerer only gives answers that are written in the texts.
+  - The extractor was given 13 relation names, taken from the 15 most common ones of the dataset. Someone who does not know which relations matter would get a poorer graph.
+  - gold_graph_neighbourhood is no technique anyone can use. It holds the very facts that the questions were made from, and shows what a graph can do at best.
+  - The texts searched are those that come with the 600 questions, about 3,900 paragraphs. In a larger collection every search finds less.
+  - One model of 8 billion parameters answers. A larger one may get more out of plain passages, or out of a graph.
+  - An answer is compared word by word with one spelling of the right answer, so some right answers count as partly wrong ("American" for "United States"), for every technique alike.
+  - The model may have read Wikipedia in training. model_alone shows how much it knows without reading.
+  - community_retriever is left out, because it is made for questions about a whole collection.
+  - The time to build the graph is in the run record, as the loading time of text_graph_neighbourhood, and not in the time per question.

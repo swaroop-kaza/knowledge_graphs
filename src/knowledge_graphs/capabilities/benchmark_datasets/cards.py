@@ -172,13 +172,17 @@ def split_leaks(card: DatasetCard, root: Path) -> list[str]:
     return leaks
 
 
-def _splits(card: DatasetCard, root: Path) -> tuple[list[BenchmarkItem], list[BenchmarkItem]]:
+def load_items(card: DatasetCard, root: Path) -> list[BenchmarkItem]:
+    """Every item in the files' order, whatever its split, after checking every file against the card."""
 
     problems = dataset_problems(card, root)
     if problems:
         raise FileNotFoundError("; ".join(str(problem) for problem in problems))
-    items = list(READERS[card.reader].read({name: root / file.path for name, file in card.files.items()}))
-    rule = card.split
+    return list(READERS[card.reader].read({name: root / file.path for name, file in card.files.items()}))
+
+
+def _splits(card: DatasetCard, root: Path) -> tuple[list[BenchmarkItem], list[BenchmarkItem]]:
+    items, rule = load_items(card, root), card.split
     random.Random(rule.seed).shuffle(items)  # noqa: S311 (seeded, for a reproducible sample; never a secret)
     if rule.distinct:
         first: dict[str, BenchmarkItem] = {}
@@ -201,6 +205,7 @@ __all__ = [
     "SplitRule",
     "dataset_problems",
     "load_cards",
+    "load_items",
     "load_pinned",
     "load_split",
     "split_leaks",

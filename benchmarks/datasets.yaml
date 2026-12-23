@@ -447,3 +447,29 @@ datasets:
     notes: >-
       Version 1 with the same test split and 1,000 things for development instead of 250: the 750 more come from
       those that no split had. How often a resolver joins look-alikes grows with the number of records, which 250 do not show.
+
+  - id: two_wiki_multihop
+    version: "1"
+    name: 2WikiMultiHopQA, the 12,576 questions of its development file
+    source_url: https://huggingface.co/datasets/xanhho/2WikiMultihopQA/resolve/612bc5039a457880d9e7d84c3b0a4cf154b70e4f/dev.parquet
+    licence: Apache-2.0, as its repository (Alab-NII/2wikimultihop) and this mirror by the same authors state. Only read locally
+    reader: two_wiki_multihop
+    files:
+      questions:
+        path: data/external/experiment_datasets/two_wiki_multihop/dev.parquet
+        sha256: c0d8b60b9026b728fb07ad74c5252a0f188f6942e8ba5c02df4dfa369502ea8d
+        bytes: 30056098
+    split:
+      seed: 20261223
+      dev: 1000
+      test: 4000
+    fetch: python scripts/download_experiment_datasets.py --only two_wiki_multihop
+    notes: >-
+      The authors' own test file has no answers, so both splits are drawn from their development file; a model
+      trained on it would be scored on data it has seen. Every question comes with ten Wikipedia paragraphs, two to
+      four of them needed, and with the Wikidata facts that lead to the answer. All questions need more than one
+      paragraph: 5,236 follow a link (compositional), 3,040 compare two things, 2,751 follow a link for each of two
+      things and compare (bridge_comparison) and 1,549 follow a family link that the question names in one word
+      (inference). So the set says nothing about questions that a single fact answers. 1,295 answers are yes or no.
+      Answers have one spelling each ("French" as a country), so some right answers score below 100%. The splits
+      share no question, but they do share paragraphs. 7,576 questions are in neither split.

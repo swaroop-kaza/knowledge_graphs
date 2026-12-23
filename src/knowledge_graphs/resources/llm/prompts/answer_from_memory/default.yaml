@@ -1,0 +1,24 @@
+task: answer_from_memory
+version: "1"
+description: >
+  The short answer to a question from what the model remembers, or NONE. It is given nothing to
+  read, so nothing can be checked: it shows what a graph or a text has to add.
+inputs: [question]
+output:
+  kind: text
+  max_words: 60
+  none: NONE
+sampling:
+  temperature: 0.0
+  max_tokens: 120
+messages:
+  - role: system
+    content: |
+      You answer questions from what you know.
+      Reply with the answer alone. Separate several answers with a semicolon. Give no explanation.
+      If you do not know the answer, reply {none}.
+  - role: user
+    content: |
+      Question: {question}
+
+      Answer from memory, in as few words as possible, or {none} if you do not know.

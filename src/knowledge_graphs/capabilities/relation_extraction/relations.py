@@ -33,7 +33,7 @@ from knowledge_graphs.domain.models import (
     normalize_text,
 )
 from knowledge_graphs.llm import LLM
-from knowledge_graphs.runtime.model_contracts import local_model_path
+from knowledge_graphs.runtime.model_contracts import default_device, local_model_path
 
 _TOKEN = r"[A-Za-z0-9][A-Za-z0-9_.:/#@+-]*"  # noqa: S105 (a word pattern, not a secret)
 _ARGUMENT = rf"{_TOKEN}(?:\s+{_TOKEN}){{0,7}}?"
@@ -669,14 +669,14 @@ class _Seq2SeqGenerator:
                 "REBEL relation extraction requires transformers/torch or an injected pipeline. Fix: `pip install -e .`"
             ) from exc
         self.tokenizer: Any = AutoTokenizer.from_pretrained(path)
-        self.model: Any = AutoModelForSeq2SeqLM.from_pretrained(path)
+        self.model: Any = AutoModelForSeq2SeqLM.from_pretrained(path).to(default_device())
         self.model.eval()
 
     def __call__(self, text: str, **kwargs: Any) -> list[str]:
         import torch
 
         sequences = int(kwargs.get("num_return_sequences", 1))
-        inputs = self.tokenizer(text, return_tensors="pt", truncation=True)
+        inputs = self.tokenizer(text, return_tensors="pt", truncation=True).to(self.model.device)
         with torch.no_grad():
             generated = self.model.generate(
                 **inputs,
@@ -781,42 +781,18 @@ def _generated_texts(output: object) -> list[str]:
 
 
 def _parse_rebel_triples(generated_text: str) -> list[JsonDict]:
-    text = (
-        generated_text.replace("<s>", "")
-        .replace("</s>", "")
-        .replace("<pad>", "")
-        .replace("[EOS]", "")
-        .strip()
-    )
-    triplets: list[JsonDict] = []
-    subject = ""
-    obj = ""
-    relation = ""
-    current: str | None = None
-    for token in text.split():
-        if token == "<triplet>":  # noqa: S105 (a REBEL output marker)
-            if subject and obj and relation:
-                triplets.append({"subject": subject.strip(), "object": obj.strip(), "relation": relation.strip()})
-            subject = ""
-            obj = ""
-            relation = ""
-            current = "subject"
-            continue
-        if token == "<subj>":  # noqa: S105 (a REBEL output marker)
-            current = "object"
-            continue
-        if token == "<obj>":  # noqa: S105 (a REBEL output marker)
-            current = "relation"
-            continue
-        if current == "subject":
-            subject = f"{subject} {token}".strip()
-        elif current == "object":
-            obj = f"{obj} {token}".strip()
-        elif current == "relation":
-            relation = f"{relation} {token}".strip()
-    if subject and obj and relation:
-        triplets.append({"subject": subject.strip(), "object": obj.strip(), "relation": relation.strip()})
-    return triplets
+    """REBEL writes ``<triplet> subject <subj> object <obj> relation``, and ``<subj>`` again for the next fact about that subject."""
+
+    text = re.sub(r"<s>|</s>|<pad>|\[EOS\]", " ", generated_text)
+    triples: list[JsonDict] = []
+    for block in text.split("<triplet>")[1:]:
+        subject, *facts = block.split("<subj>")
+        for fact in facts:
+            obj, _, relation = fact.partition("<obj>")
+            triple = {"subject": " ".join(subject.split()), "object": " ".join(obj.split()), "relation": " ".join(relation.split())}
+            if all(triple.values()):
+                triples.append(triple)
+    return triples
 
 
 __all__ = [

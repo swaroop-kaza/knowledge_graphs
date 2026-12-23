@@ -20,6 +20,10 @@ from knowledge_graphs.capabilities.llm_kg_construction.claims import LLMClaimExt
 from knowledge_graphs.capabilities.ontology_schema.unstructured_governance import (
     GovernedUnstructuredSchema,
 )
+from knowledge_graphs.capabilities.relation_extraction.model_relations import (
+    GlinerRelationConfig,
+    GlinerRelationExtractor,
+)
 from knowledge_graphs.capabilities.relation_extraction.relations import RebelRelationExtractor
 from knowledge_graphs.domain.models import SourceRecord
 from knowledge_graphs.runtime.model_factory import ModelSettings
@@ -70,6 +74,15 @@ def test_every_configured_provider_runs_and_the_graph_holds_the_stated_relations
         for row in runtime.providers.claim_extractor.last_provider_diagnostics
     }
     assert diagnostics["llm_ollama"]["emitted_claim_count"] > 0
+
+
+def test_gliner_relation_extractor_finds_the_relations_it_is_asked_for() -> None:
+    config = GlinerRelationConfig(entity_labels=["person", "film"], relation_labels=["director", "spouse"])
+    source = SourceRecord.from_text(
+        "Confidentially Connie is a 1953 film directed by Edward Buzzell. Buzzell was married to Ona Munson.", source_name="memory://gliner-relex")
+    batch = GlinerRelationExtractor(config).extract(source)
+    found = {(item.properties["source_name"], item.relation_type, item.properties["target_name"]) for item in batch.relations}
+    assert ("Confidentially Connie", "DIRECTOR", "Edward Buzzell") in found
 
 
 def test_rebel_generates_triples_with_its_marker_tokens_intact() -> None:

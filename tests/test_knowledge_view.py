@@ -11,16 +11,20 @@ from typing import Any
 import pytest
 
 from knowledge_graphs.capabilities.construction_pipeline.api import construct_kg
+from knowledge_graphs.capabilities.entity_resolution.exact import ExactKeyEntityResolver
 from knowledge_graphs.capabilities.graph_data_model.knowledge_view import (
     knowledge_view,
     readable_name,
 )
+from knowledge_graphs.capabilities.graph_data_model.property_graph import PropertyGraphBuilder
 from knowledge_graphs.capabilities.graph_query.knowledge import (
     QueryableGraph,
     plain_name,
     text_literals,
 )
+from knowledge_graphs.capabilities.relation_extraction.relations import RelationAssembly
 from knowledge_graphs.domain.graph_objects import PropertyEdge, PropertyGraph, PropertyNode
+from knowledge_graphs.domain.models import SourceRecord
 
 KG = "PREFIX kg: <urn:kg:schema:> "
 
@@ -73,6 +77,30 @@ def test_a_value_kept_as_a_node_becomes_a_property() -> None:
     view = knowledge_view(PropertyGraph(nodes=[node("a", "Album", name="Jazz"), literal, fact],
                                         edges=[edge("a", "http://x.org/year", "v"), edge("f", "about", "a")]))
     assert [item.properties for item in view.nodes] == [{"year": "1978", "name": "Jazz"}] and not view.edges
+
+
+def test_an_entity_read_from_text_keeps_its_name_and_loses_its_offsets() -> None:
+    source = SourceRecord.from_text("Mira Voss, who directed Low Tide, married Tomas Reyes.", source_name="memory://film")
+    assembly = RelationAssembly(source, extractor_name="test", technique="t", schema_version="v1")
+    assembly.add_relation(source_name="Mira Voss", relation_type="spouse", target_name="Tomas Reyes",
+                          evidence_text="Mira Voss, who directed Low Tide, married Tomas Reyes", confidence=0.9)
+    graph = PropertyGraphBuilder().build(ExactKeyEntityResolver().resolve(assembly.batch(metadata={})), include_fact_nodes=False)
+    view = knowledge_view(graph)
+    assert sorted(readable_name(item) for item in view.nodes) == ["Mira Voss", "Tomas Reyes"]
+    assert all(set(item.properties) == {"name"} for item in view.nodes)
+
+
+def test_a_view_calls_a_node_what_the_graph_does_even_when_another_property_spells_the_name() -> None:
+    company = node("urn:kg:7", "Company", canonical_name="Acme", trading_as="Acme")
+    (seen,) = knowledge_view(PropertyGraph(nodes=[company], edges=[])).nodes
+    assert readable_name(seen) == readable_name(company) == "Acme"
+
+
+def test_a_start_and_an_end_that_are_no_offsets_are_the_users_data() -> None:
+    contract = node("c", "Contract", name="C-1", start=2020, end=2024,
+                    evidence_locations=[{"kind": "span", "start": 0, "end": 30}])
+    (seen,) = knowledge_view(PropertyGraph(nodes=[contract], edges=[])).nodes
+    assert (seen.properties["start"], seen.properties["end"]) == (2020, 2024)
 
 
 # --------------------------------------------------------------------------- one graph, two languages

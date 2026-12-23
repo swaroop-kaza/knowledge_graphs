@@ -24,20 +24,13 @@ from knowledge_graphs.benchmarks.tasks.base import (
     TechniqueCheck,
     card_groups,
     card_problems,
+    check_llm,
+    llm_settings,
     ready,
 )
 from knowledge_graphs.capabilities.benchmark_datasets import SpanItem
 from knowledge_graphs.capabilities.evaluation_metrics.accuracy_metrics import ANSWER_MEASURE
 from knowledge_graphs.llm import LLM
-from knowledge_graphs.runtime.model_contracts import (
-    ModelNotAvailable,
-    local_snapshot,
-)
-from knowledge_graphs.runtime.ollama import ollama_tags
-from knowledge_graphs.runtime.services import ServiceSettings
-
-IN_PROCESS = ("mlx", "transformers")
-"""Providers that load a cached Hugging Face model in this process."""
 
 TYPES = {"PER": "Person", "ORG": "Organization", "LOC": "Location"}
 
@@ -64,18 +57,7 @@ class EntityType:
         return card_problems(spec, root)
 
     def check(self, entry: TechniqueEntry) -> TechniqueCheck:
-        provider, model = str(entry.config.get("provider")), str(entry.config.get("model"))
-        try:
-            if provider == "ollama":
-                installed = ollama_tags(ServiceSettings.from_environment().ollama_base_url, timeout=5)
-                if model not in installed:
-                    return TechniqueCheck(entry.name, problems=[f"{model} is not pulled. Fix: `ollama pull {model}`"])
-                revision = str(installed[model]["digest"]).removeprefix("sha256:")
-            else:
-                revision = local_snapshot(model).name
-        except (ModelNotAvailable, OSError, ValueError) as exc:
-            return TechniqueCheck(entry.name, problems=[str(exc)])
-        return TechniqueCheck(entry.name, {f"{provider}/{model}": revision})
+        return check_llm(entry.name, entry.config)
 
     def groups(self, spec: BenchmarkSpec, split: Split, root: Path) -> list[Group]:
         (texts,) = card_groups(spec.model_copy(update={"items": None, "skip": None}), split, root)
@@ -86,10 +68,7 @@ class EntityType:
                 for name, listed in (("type_listed", True), ("type_not_listed", False))]
 
     def open(self, entry: TechniqueEntry, spec: BenchmarkSpec) -> AbstractContextManager[Answer]:
-        config = dict(entry.config)
-        if config["provider"] in IN_PROCESS:
-            config["connection"] = {"model_path": str(local_snapshot(config["model"]))}
-        llm = self._model(**config)
+        llm = self._model(**llm_settings(entry.config))
 
         def ask(question: TypeQuestion) -> Any:
             return llm.ask("entity_type", text=question.text, mention=question.mention, entity_types=list(question.choices))

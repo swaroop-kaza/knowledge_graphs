@@ -11,6 +11,12 @@ import pytest
 from knowledge_graphs.benchmarks.spec import BenchmarkSpec, TechniqueEntry
 from knowledge_graphs.benchmarks.tasks import Group
 from knowledge_graphs.benchmarks.tasks import stores as stores_module
+from knowledge_graphs.benchmarks.tasks.answers import (
+    MODEL_ALONE,
+    Pool,
+    QuestionAnswering,
+    gold_graph,
+)
 from knowledge_graphs.benchmarks.tasks.matching import LEFT_ALONE, EntityMatching, as_batch
 from knowledge_graphs.benchmarks.tasks.prompts import EntityType, TypeQuestion
 from knowledge_graphs.benchmarks.tasks.records import RecordToGraph, one_file
@@ -21,9 +27,16 @@ from knowledge_graphs.benchmarks.tasks.stores import (
     StoreRequests,
     requests_for,
 )
-from knowledge_graphs.capabilities.benchmark_datasets import MatchedEntity, RecordItem, SpanItem
+from knowledge_graphs.capabilities.benchmark_datasets import (
+    MatchedEntity,
+    Paragraph,
+    QuestionItem,
+    RecordItem,
+    SpanItem,
+)
 from knowledge_graphs.capabilities.benchmark_datasets.readers import SourceRow
 from knowledge_graphs.capabilities.graph_storage.synthetic_graph import synthetic_property_graph
+from knowledge_graphs.capabilities.graphrag.port import Context, Passage
 from knowledge_graphs.core import discover
 from knowledge_graphs.llm import OutputError
 
@@ -229,3 +242,120 @@ def test_a_seeded_graph_repeats_itself_has_hubs_and_links_no_two_nodes_twice():
     assert linked.most_common(1)[0][1] > 10  # the average is 3
     with pytest.raises(ValueError, match="cannot each link"):
         synthetic_property_graph(node_count=3, edge_factor=3, seed=4)
+
+
+# ---------------------------------------------------------------- questions
+
+
+FILM = Paragraph("Low Tide (film)", "Low Tide is a drama film directed by Mira Voss.")
+DIRECTOR = Paragraph("Mira Voss", "Mira Voss is a director. She is married to Tomas Reyes.")
+OTHER = Paragraph("Salt", "Salt is a mineral found in the sea.")
+SPOUSE = QuestionItem("q1", "compositional", "Who is the spouse of the director of film Low Tide?", "Tomas Reyes", (FILM, DIRECTOR, OTHER),
+                      (("Low Tide", "director", "Mira Voss"), ("Mira Voss", "spouse", "Tomas Reyes")), ("Low Tide (film)", "Mira Voss"))
+YES = QuestionItem("q2", "comparison", "Are Low Tide and Salt from the same country?", "yes", (FILM, OTHER), (), ())
+ELSEWHERE = QuestionItem("q3", "inference", "Whose mother is Ada?", "Bo", (), (("Salt", "found in", "Sea"), ("Bo", "mother", "Ada")), ())
+
+
+class _Reader:
+    """Copies the spouse out of what it is given, and remembers another one."""
+
+    read: list[str] = []
+
+    def __init__(self, **config: object) -> None:
+        self.config = config
+
+    def ask(self, task: str, *, question: str, context: str = "") -> SimpleNamespace:
+        self.read.append(context)
+        return SimpleNamespace(value="Ann Lee" if task == "answer_from_memory" else "Tomas Reyes" if "Tomas Reyes" in context else None)
+
+    def prompt(self, task: str) -> SimpleNamespace:
+        return SimpleNamespace(output=SimpleNamespace(none="NONE"))
+
+
+class _Words:
+    """A text as counts of a few words: close in meaning is sharing them."""
+
+    def encode(self, texts: list[str]) -> list[list[float]]:
+        return [[float(text.casefold().count(word)) + 0.01 for word in ("low", "tide", "mira", "salt", "spouse")] for text in texts]
+
+
+def _questions(monkeypatch: pytest.MonkeyPatch, tmp_path: Path) -> tuple[QuestionAnswering, BenchmarkSpec, list[Group]]:
+    monkeypatch.setattr("knowledge_graphs.benchmarks.tasks.answers.card_groups", lambda *_: [Group("w", [SPOUSE, YES], "w v1")])
+    monkeypatch.setattr("knowledge_graphs.benchmarks.tasks.answers.load_cards", lambda _: {("w", "1"): None})
+    monkeypatch.setattr("knowledge_graphs.benchmarks.tasks.answers.load_items", lambda *_: [SPOUSE, YES, ELSEWHERE])
+    task = QuestionAnswering(_Reader, lambda _: _Words())
+    spec = _spec(task.name, dataset={"id": "w", "version": "1"})
+    return task, spec, task.groups(spec, "dev", tmp_path)
+
+
+def test_questions_share_one_pool_and_a_yes_or_no_is_left_out(monkeypatch: pytest.MonkeyPatch, tmp_path: Path):
+    task, _, groups = _questions(monkeypatch, tmp_path)
+    assert [(group.name, [task.item_record(item) for item in group.items]) for group in groups] == [
+        ("several_steps", [{"item_id": "q1", "kind": "compositional"}])]
+    pool = task._pool
+    assert [source.content for source in pool.sources][0] == "Low Tide (film)\nLow Tide is a drama film directed by Mira Voss."
+    assert len(pool.sources) == 3
+    # Facts about anything in the pool count, whichever question they were given for; facts about other things do not.
+    assert ("Salt", "found in", "Sea") in pool.facts and ("Bo", "mother", "Ada") not in pool.facts
+
+
+def test_each_technique_reads_what_it_found_and_the_model_alone_reads_nothing(monkeypatch: pytest.MonkeyPatch, tmp_path: Path):
+    task, spec, groups = _questions(monkeypatch, tmp_path)
+    reader = {"provider": "ollama", "model": "m"}
+    rows = {}
+    for name, variant, config in (
+        ("alone", MODEL_ALONE, {}),
+        ("one passage", "passage_retriever", {"max_tokens": 100, "max_passages": 1}),
+        ("facts", "neighbourhood_retriever", {"max_tokens": 100, "max_passages": 0, "graph": "gold"}),
+    ):
+        entry = TechniqueEntry(name=name, variant=variant, config={"reader": reader, "encoder": "e", **config})
+        with task.open(entry, spec) as answer:
+            _Reader.read.clear()
+            (scored,) = answer(groups[0])
+        assert scored.error is None
+        rows[name] = (scored.row[:4], scored.record["said"], scored.record["status"], scored.row[4] > 0)
+    assert rows == {
+        "alone": ((0.0, 0.0, 0.0, 1.0), "Ann Lee", "answered", False),
+        # The passage about the film is closest; the one that names the spouse is a step further.
+        "one passage": ((0.0, 0.0, 0.5, 0.0), "", "unanswerable", True),
+        "facts": ((1.0, 1.0, 1.0, 1.0), "Tomas Reyes", "answered", True),
+    }
+    assert "Passages:" not in _Reader.read[0] and "Mira Voss spouse Tomas Reyes" in _Reader.read[0]
+
+
+def test_a_graph_is_built_from_the_texts_once_for_every_technique_that_uses_it(monkeypatch: pytest.MonkeyPatch, tmp_path: Path):
+    task, spec, groups = _questions(monkeypatch, tmp_path)
+    graph = {"extractor": "dependency_pattern_relation_extractor"}
+    built = []
+    monkeypatch.setattr("knowledge_graphs.benchmarks.tasks.answers.graph_from_texts",
+                        lambda sources, _: built.append(len(sources)) or gold_graph(Pool.of([SPOUSE], [SPOUSE]).facts))
+    for variant in ("neighbourhood_retriever", "pagerank_retriever"):
+        entry = TechniqueEntry(name=variant, config={
+            "reader": {"provider": "ollama", "model": "m"}, "encoder": "e", "max_tokens": 200, "graph": graph})
+        with task.open(entry, spec) as answer:
+            assert answer(groups[0])[0].record["said"] == "Tomas Reyes"
+    assert built == [3]
+
+
+def test_the_paragraph_about_another_thing_of_the_same_name_is_no_evidence(monkeypatch: pytest.MonkeyPatch, tmp_path: Path):
+    film, mineral = Paragraph("Salt (2010 film)", "Salt is a film by Phillip Noyce."), OTHER
+    asked = QuestionItem("q4", "compositional", "Who directed Salt?", "Phillip Noyce", (film, mineral),
+                         (("Salt", "director", "Phillip Noyce"),), ("Salt (2010 film)",))
+    monkeypatch.setattr("knowledge_graphs.benchmarks.tasks.answers.card_groups", lambda *_: [Group("w", [asked], "w v1")])
+    monkeypatch.setattr("knowledge_graphs.benchmarks.tasks.answers.load_cards", lambda _: {("w", "1"): None})
+    monkeypatch.setattr("knowledge_graphs.benchmarks.tasks.answers.load_items", lambda *_: [asked])
+    task = QuestionAnswering(_Reader, lambda _: _Words())
+    task.groups(_spec(task.name, dataset={"id": "w", "version": "1"}), "dev", tmp_path)
+    assert task._pool.facts == asked.facts  # the title's "(2010 film)" does not keep its facts out of the graph
+    read = {source.source_id: Passage.from_source(source) for source in task._pool.sources}
+    found = {title: next(key for key, name in task._pool.titles.items() if name == title) for title in (film.title, mineral.title)}
+    for title, share in ((film.title, 1.0), (mineral.title, 0.0)):
+        context = Context(asked.question, "test", passages=(read[found[title]],))
+        assert task._evidence(asked, context, {found[title]}) == share
+
+
+def test_the_gold_graph_joins_names_whatever_their_letter_case_and_keeps_dates_as_values():
+    graph = gold_graph([("The Little Shop of Horrors", "publication date", "1960"), ("the little shop of Horrors", "director", "Roger Corman")])
+    assert {node.properties["name"]: node.properties.get("publication date") for node in graph.nodes} == {
+        "The Little Shop of Horrors": "1960", "Roger Corman": None}
+    assert [edge.type for edge in graph.edges] == ["director"]

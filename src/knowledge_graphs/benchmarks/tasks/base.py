@@ -31,6 +31,8 @@ from knowledge_graphs.runtime.model_contracts import (
     local_snapshot,
     requirement_repo,
 )
+from knowledge_graphs.runtime.ollama import ollama_tags
+from knowledge_graphs.runtime.services import ServiceSettings
 
 Split = Literal["dev", "test"]
 
@@ -162,6 +164,36 @@ def check_variant(entry: TechniqueEntry, capability: str, roles: Sequence[str]) 
     return TechniqueCheck(entry.name, models, problems)
 
 
+IN_PROCESS = ("mlx", "transformers")
+"""Providers that load a cached Hugging Face model in this process."""
+
+
+def check_llm(name: str, config: Mapping[str, Any]) -> TechniqueCheck:
+    """Whether the language model a config names is on this machine, and its exact revision."""
+
+    provider, model = str(config.get("provider")), str(config.get("model"))
+    try:
+        if provider == "ollama":
+            installed = ollama_tags(ServiceSettings.from_environment().ollama_base_url, timeout=5)
+            if model not in installed:
+                return TechniqueCheck(name, problems=[f"{model} is not pulled. Fix: `ollama pull {model}`"])
+            revision = str(installed[model]["digest"]).removeprefix("sha256:")
+        else:
+            revision = local_snapshot(model).name
+    except (ModelNotAvailable, OSError, ValueError) as exc:
+        return TechniqueCheck(name, problems=[str(exc)])
+    return TechniqueCheck(name, {f"{provider}/{model}": revision})
+
+
+def llm_settings(config: Mapping[str, Any]) -> dict[str, Any]:
+    """The arguments of ``LLM`` for a config, with the cached files of a model that runs in this process."""
+
+    settings = dict(config)
+    if settings["provider"] in IN_PROCESS:
+        settings["connection"] = {"model_path": str(local_snapshot(settings["model"]))}
+    return settings
+
+
 class CardTask:
     """The part shared by tasks that compare registered variants on the datasets of a spec."""
 
@@ -218,5 +250,5 @@ def ready(answer: Answer) -> Iterator[Answer]:
 
 __all__ = [
     "Answer", "BenchmarkTask", "CardTask", "Group", "Scored", "Split", "TechniqueCheck", "card_groups", "card_problems",
-    "check_variant", "construct", "one_by_one", "ready", "variant_for",
+    "check_llm", "check_variant", "construct", "llm_settings", "one_by_one", "ready", "variant_for",
 ]
