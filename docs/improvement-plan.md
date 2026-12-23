@@ -13,7 +13,7 @@ The plan for the next stage of the library, written on 2026-12-16 after the earl
 | [0](#-phase-0-remove-duplicated-code) | remove the duplicated code, so every later change has one place to go | done: all 14 items, and `make quality` now fails on a new copy |
 | [1](#-phase-1-improve-what-is-implemented) | improve each implemented capability, each change judged by a benchmark | under way: the harness and the dataset cards are done. Entity resolution is improved, and so are the faults that [Phase 3](#what-the-fixes-changed-2026-12-23) found; the other rows wait for their benchmark |
 | [2](#️-phase-2-build-next) | build new capabilities, in the catalog's order | done: [all ten](#phase-2-progress-2026-12-22) are built, and none is measured against an alternative yet |
-| [3](#-phase-3-measure-what-is-built) | measure what is built, then make the improvements of Phase 1 and keep only those that score better | first round done: four baselines found [eleven faults](#what-the-baselines-found), all are fixed, and [the test runs of version 2](#the-test-runs-of-version-2-2026-12-23) say which fixes hold on new data. Resolvers have since learned to ask [what the source of a record says](#what-the-source-of-a-record-says-2026-12-23), and [the test run of E1 version 3](#the-test-run-of-e1-version-3-2026-12-23) confirms it. They also list [the pairs they left open](#the-pairs-left-open-2026-12-23) and follow the answers, which waits for its test run. [What comes next](#what-comes-next) starts from there |
+| [3](#-phase-3-measure-what-is-built) | measure what is built, then make the improvements of Phase 1 and keep only those that score better | first round done: four baselines found [eleven faults](#what-the-baselines-found), all are fixed, and [the test runs of version 2](#the-test-runs-of-version-2-2026-12-23) say which fixes hold on new data. Resolvers have since learned to ask [what the source of a record says](#what-the-source-of-a-record-says-2026-12-23), and [the test run of E1 version 3](#the-test-run-of-e1-version-3-2026-12-23) confirms it. They also list [the pairs they left open](#the-pairs-left-open-2026-12-23) and follow the answers, and [the test run of E1 version 4](#the-test-run-of-e1-version-4-2026-12-23) says what that is worth. [What comes next](#what-comes-next) starts from there |
 
 - **Measuring:** [benchmarks.md](benchmarks.md) is the matching plan for measuring the results.
 - **Not a result:** nothing on this page is a measured conclusion about this repository.
@@ -420,7 +420,7 @@ How the four hypotheses came out:
 
 - **What is left open:** `probabilistic_resolver` joins a pair only when it is close to certain. On the 250 products of Abt-Buy, 124 more pairs could be the same thing, and 112 of them are.
 - **What was tried:** three ways to settle such pairs: ask a local language model, join them from a lower probability on, or let somebody who knows the records answer.
-- **What was kept:** the questions. A resolver now lists its open pairs, the likeliest first, and [follows the answers](construction.md#pairs-that-stay-open). Everything in this section was measured on development data.
+- **What was kept:** the questions. A resolver now lists its open pairs, the likeliest first, and [follows the answers](construction.md#pairs-that-stay-open). Everything in this section was measured on development data; [the test run](#the-test-run-of-e1-version-4-2026-12-23) comes next.
 
 B³ F1, with the share of things joined to another one in brackets:
 
@@ -451,13 +451,37 @@ The models on the same 60 open pairs of each dataset, with the wording that did 
 - **The labels of Amazon-Google are part of the problem.** Of the 55 yeses of `qwen3_4b_mlx` that count as wrong, 40 were read. By that reading, well over half name the same product on both sides, such as "jeopardy! deluxe" by Encore.
 - **The threshold stays at 0.95.** Joining from 0.5 on finds far more products, but it joins about three times as many things wrongly on Amazon-Google, and almost twice as many on DBLP-Scholar. Whoever prefers that sets `listed_threshold`.
 
+### The test run of E1 version 4 (2026-12-23)
+
+- **All four hypotheses hold.** The spec was committed before the run. The seven entries of version 3 scored exactly the same again, so only the open pairs make the difference.
+- **100 answers help wherever pairs are open,** and add no wrong join. The answers come from the labels, so a person who makes mistakes will gain less.
+- **Joining from 0.5 on finds the most** on Abt-Buy and Amazon-Google, but on Amazon-Google it joins six times as many products wrongly. So 0.95 stays the default.
+
+B³ F1 on the test data, with the share of things joined to another one in brackets:
+
+| Dataset | `probabilistic_resolver` | Joining from 0.5 on | 100 answers from the labels |
+|---|---|---|---|
+| Abt-Buy | 71.4 (1.1%) | 87.9 (2.4%) | 76.2 (0.9%) |
+| Amazon-Google | 81.8 (1.8%) | 88.7 (11.0%) | 84.7 (1.8%) |
+| DBLP-ACM | 99.8 (0%) | 99.9 (0%) | 100.0 (0%) |
+| DBLP-Scholar | 97.0 (2.4%) | 97.8 (3.8%) | 97.6 (2.4%) |
+
+| Hypothesis | Holds | Why |
+|---|---|---|
+| H1: on the two product datasets, 100 answers add at least 2 points, and wrong joins do not rise | yes | 4.8 and 2.9 points. Wrong joins fell from 9 to 7 of 800 on Abt-Buy and stayed at 18 of 1,000 on Amazon-Google |
+| H2: there, joining from 0.5 on adds more than the answers do, but at least doubles the wrong joins on Amazon-Google | yes | 16.5 and 6.8 points, and 110 products joined wrongly instead of 18 |
+| H3: on DBLP-ACM, both stay within 1 point of `probabilistic_resolver` | yes | 0.1 and 0.2 points |
+| H4: on DBLP-Scholar, joining from 0.5 on raises wrong joins by at least 1 point for less than 1 point of B³ F1, and answers do not raise them | yes | 1.4 points more wrong joins for 0.8 points. With answers they stayed at 24 of 1,000 |
+
+- **100 answers go less far with more records:** they added 11.8 points on the 250 products of the development split of Abt-Buy, and 4.8 on the 800 of the test split.
+- **The limit of 1% still names one resolver only on DBLP-ACM.** It names `probabilistic_resolver` there, because the two new entries are no more than equal to it.
+
 ### What comes next
 
 | Order | Next | Why | Judged by |
 |---|---|---|---|
-| 1 | Run version 4 of E1 on the test split | what [the open pairs](#the-pairs-left-open-2026-12-23) are worth is measured on development data only | E1, version 4 |
-| 2 | Read an answer that is not on the list as "none of them fits" | when no type fitted, `qwen3_4b_mlx` gave no valid answer 170 times in 400, and in 142 of those it named the very type that had been taken off the list | M1, version 3, on sentences not used yet |
-| 3 | Measure whether a graph helps to answer questions, and what it costs in tokens | the retrievers that this needs were built in Phase 2, and no measurement says yet whether they help | [Q1 and T1](benchmarks.md#-build-and-run-order) |
+| 1 | Read an answer that is not on the list as "none of them fits" | when no type fitted, `qwen3_4b_mlx` gave no valid answer 170 times in 400, and in 142 of those it named the very type that had been taken off the list | M1, version 3, on sentences not used yet |
+| 2 | Measure whether a graph helps to answer questions, and what it costs in tokens | the retrievers that this needs were built in Phase 2, and no measurement says yet whether they help | [Q1 and T1](benchmarks.md#-build-and-run-order) |
 
 ### What is left out, and why
 

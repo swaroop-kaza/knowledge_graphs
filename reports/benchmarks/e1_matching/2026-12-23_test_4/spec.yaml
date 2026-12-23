@@ -1,0 +1,96 @@
+id: e1_matching
+version: '4'
+question: Which resolver finds the records of two sources that are the same product
+  or paper, without joining different ones, with its default settings, and what is
+  it worth to join its open pairs or to answer 100 of them?
+hypotheses:
+- id: H1
+  statement: On Abt-Buy and on Amazon-Google, 100 answers add at least 2 points of
+    B3 F1 to probabilistic_resolver, and its over-merge rate does not rise.
+- id: H2
+  statement: On Abt-Buy and on Amazon-Google, joining from 0.5 on adds more B3 F1
+    than the 100 answers do, but on Amazon-Google it at least doubles the over-merge
+    rate.
+- id: H3
+  statement: On DBLP-ACM, both new entries stay within 1 point of B3 F1 of probabilistic_resolver,
+    because few pairs are open there.
+- id: H4
+  statement: On DBLP-Scholar, joining from 0.5 on raises the over-merge rate by at
+    least 1 point for less than 1 point of B3 F1, and 100 answers do not raise it.
+task: entity_matching
+datasets:
+- id: abt_buy
+  version: '1'
+- id: amazon_google
+  version: '2'
+- id: dblp_acm
+  version: '2'
+- id: dblp_scholar
+  version: '2'
+unit: entity
+techniques:
+- name: records_left_alone
+  config: {}
+  labels: {}
+- name: exact_key_entity_resolver
+  config:
+    allow_cross_source_name_fallback: true
+  labels: {}
+- name: normalized_string_resolver
+  config: {}
+  labels: {}
+- name: rapidfuzz_resolver
+  config: {}
+  labels: {}
+- name: embedding_resolver
+  config: {}
+  labels: {}
+- name: cross_encoder_resolver
+  config: {}
+  labels: {}
+- name: probabilistic_resolver
+  config: {}
+  labels: {}
+- name: probabilistic_from_half
+  variant: probabilistic_resolver
+  config:
+    listed_threshold: 0.5
+  labels: {}
+- name: probabilistic_100_answers
+  variant: probabilistic_resolver
+  config:
+    answered_questions: 100
+  labels: {}
+control: records_left_alone
+metric: b3_f1
+margin: 0.02
+limit:
+  statistic: over_merge_rate
+  below: 0.01
+alpha: 0.05
+comparisons: all_pairs
+decision_rule: "For each dataset, only resolvers whose over-merge rate (the share\
+  \ of true entities with a record that was joined to another entity's) has an upper\
+  \ 95% bound below 1% can be named. Of those, the one with the highest B\xB3 F1 is\
+  \ named if its paired difference to every other is significant after Holm correction.\
+  \ If every one it does not beat is equivalent to it (the whole 95% interval of the\
+  \ difference inside \xB12 points), the simplest of those, first in the list, is\
+  \ named. Otherwise the result is \"no difference detected at this sample size\"."
+limits:
+- A sample of each dataset is resolved, not the whole. With fewer records there are
+  fewer look-alikes, so every over-merge rate here is lower than it would be on all
+  of them.
+- The true matches are the labelled candidate pairs of the DeepMatcher copies. Two
+  records of one thing that nobody paired count as different.
+- Joined entities are not independent, because one wrong merge involves at least two
+  of them. The intervals treat each entity as independent, so they are somewhat too
+  narrow.
+- The thresholds, the rule about numbers and the grouping were chosen on the development
+  split of these same four datasets. On another kind of record a resolver may do worse.
+- The 100 answers come from the labels, so they are never wrong. A person makes mistakes,
+  and where the labels miss a pair the answer here is a wrong no.
+- alias_table_resolver is left out, because these datasets come with no aliases. The
+  linkers to Wikidata and DBpedia are another question.
+- With the 250 entities of the development split no resolver can meet the 1% limit,
+  even one that never joins two entities (its upper bound is 1.5%). The test split
+  is large enough.

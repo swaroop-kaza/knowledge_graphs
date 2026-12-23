@@ -467,11 +467,11 @@ Which entity technique finds people, organisations and places in English Wikiped
 
 Higher is better. [Report](../../reports/benchmarks/c2_entities/2026-12-17_test/report.md) · [Conclusion and limits](../../reports/benchmarks/c2_entities/2026-12-17_test/conclusion.md) · [Every run](../../reports/benchmarks/c2_entities/README.md)
 
-### 🏁 e1_matching v3, measured 2026-12-23
+### 🏁 e1_matching v4, measured 2026-12-23
 
-Which resolver finds the records of two sources that are the same product or paper, without joining different ones, with its default settings?
+Which resolver finds the records of two sources that are the same product or paper, without joining different ones, with its default settings, and what is it worth to join its open pairs or to answer 100 of them?
 
-> ⚠️ **Read with care:** On three datasets the rule names leaving the records alone. That is about the limit and not about usefulness: every resolver that compares records scores higher there, but none stays surely below 1%. The limit is strict for these labels: on Abt-Buy even exact_key_entity_resolver, which joins only identical names, is at 1.4%. Compared with version 2, all twelve rates of the three similarity resolvers fell, and that of probabilistic_resolver rose on Abt-Buy (0% to 1.1%) and on DBLP-Scholar (1.2% to 2.4%).
+> ⚠️ **Read with care:** The seven entries of version 3 scored exactly the same here. The two new ones say what the pairs left open are worth. probabilistic_100_answers got its answers from the labels, so it shows the best that 100 answers can do, and it is no resolver that works by itself. probabilistic_from_half has the highest or second-highest score everywhere, and pays with wrong joins: 110 of 1,000 products on Amazon-Google instead of 18. On three datasets the rule still names leaving the records alone, because nothing else stays surely below the limit of 1%.
 
 | B³ F1 / over merge rate | `abt_buy` | `amazon_google` | `dblp_acm` | `dblp_scholar` |
 |---|---:|---:|---:|---:|
@@ -482,10 +482,12 @@ Which resolver finds the records of two sources that are the same product or pap
 | `embedding_resolver` | 70.3 / 1.4 ✗ | 86.2 / 5.6 ✗ | 97.6 / 0.0 | 93.1 / 5.5 ✗ |
 | `cross_encoder_resolver` | 78.1 / 1.8 ✗ | 82.7 / 8.0 ✗ | 99.2 / 0.0 | 91.3 / 8.3 ✗ |
 | `probabilistic_resolver` | 71.4 / 1.1 ✗ | 81.8 / 1.8 ✗ | **99.8** / 0.0 | 97.0 / 2.4 ✗ |
+| `probabilistic_from_half` | 87.9 / 2.4 ✗ | 88.7 / 11.0 ✗ | 99.9 / 0.0 | 97.8 / 3.8 ✗ |
+| `probabilistic_100_answers` | 76.2 / 0.9 ✗ | 84.7 / 1.8 ✗ | 100.0 / 0.0 | 97.6 / 2.4 ✗ |
 
 ✗: the over merge rate is not surely below 1.0, so the technique cannot be named, however high it scores.
 
-Higher is better. [Report](../../reports/benchmarks/e1_matching/2026-12-23_test_3/report.md) · [Conclusion and limits](../../reports/benchmarks/e1_matching/2026-12-23_test_3/conclusion.md) · [Every run](../../reports/benchmarks/e1_matching/README.md)
+Higher is better. [Report](../../reports/benchmarks/e1_matching/2026-12-23_test_4/report.md) · [Conclusion and limits](../../reports/benchmarks/e1_matching/2026-12-23_test_4/conclusion.md) · [Every run](../../reports/benchmarks/e1_matching/README.md)
 
 ### 🏁 m1_entity_type v2, measured 2026-12-23
 

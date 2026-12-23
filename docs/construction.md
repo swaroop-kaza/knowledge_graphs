@@ -198,7 +198,8 @@ resolved = ProbabilisticResolver(ProbabilisticResolverConfig(answers=answers)).r
 | yes | joins the two records, and the groups they are in, whatever their score |
 | no | keeps them apart, also when a third record is like both, and lets the next best match win |
 
-- **Start at the top:** on [development data](improvement-plan.md#the-pairs-left-open-2026-12-23), 100 answers raised B³ F1 on the 250 products of Abt-Buy from 80.3 to 92.1, with no wrong join.
+- **Start at the top:** on [test data](improvement-plan.md#the-test-run-of-e1-version-4-2026-12-23), 100 right answers raised B³ F1 from 71.4 to 76.2 on the 800 products of Abt-Buy, and from 81.8 to 84.7 on the 1,000 of Amazon-Google, with no new wrong join.
+- **To join more without answers,** lower `listed_threshold`, which is 0.95. At 0.5 the scores were 87.9 and 88.7, but 11% of the products of Amazon-Google were joined to another one.
 - **Other resolvers:** `rapidfuzz_resolver`, `embedding_resolver` and `cross_encoder_resolver` follow `answers` too, but list no questions.
 - **An answer that cannot be followed** is reported in the log, for example a yes for two records of a table that lists each thing once. Set `one_per_source=False` if the table does repeat things.
 

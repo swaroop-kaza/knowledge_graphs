@@ -1,0 +1,486 @@
+{
+  "benchmark": "e1_matching",
+  "spec_version": "4",
+  "spec_sha256": "e0ed53465f7e1bb259105ee8151863cfb56d0cee3a9fd35e8e528100addace27",
+  "spec_path": "benchmarks/e1_matching/spec.yaml",
+  "split": "test",
+  "datasets": [
+    {
+      "id": "abt_buy",
+      "version": "1",
+      "files": {
+        "left": {
+          "path": "data/external/experiment_datasets/entity_matching/abt-buy/tableA.csv",
+          "sha256": "20b79995258c4ef80bb96b731762a6fe869650cc42dcb2c58994bda91b0d81aa",
+          "bytes": 329768
+        },
+        "right": {
+          "path": "data/external/experiment_datasets/entity_matching/abt-buy/tableB.csv",
+          "sha256": "e6ebe54c98fd69c5ad4b8364dde53c323ae872c49cf3c2ad5f7b9acd246e1eb6",
+          "bytes": 105197
+        },
+        "train": {
+          "path": "data/external/experiment_datasets/entity_matching/abt-buy/train.csv",
+          "sha256": "efa7ee36e35915aa2e5c8218bb90a94ff11a6cc7a9c4a45cefff1bfc16d64061",
+          "bytes": 57214
+        },
+        "valid": {
+          "path": "data/external/experiment_datasets/entity_matching/abt-buy/valid.csv",
+          "sha256": "25ac7b6035327c82a9e45c93e02e24dd2fffe7afff779ae9381e5c32f727c3c0",
+          "bytes": 19125
+        },
+        "test": {
+          "path": "data/external/experiment_datasets/entity_matching/abt-buy/test.csv",
+          "sha256": "fd815442d37368cecc4cd3b5a0af33930ce5b7b353b222b810d8079211e81d9a",
+          "bytes": 19154
+        }
+      },
+      "split": {
+        "seed": 20261222,
+        "dev": 250,
+        "test": 800,
+        "distinct": true,
+        "more_dev": 0
+      }
+    },
+    {
+      "id": "amazon_google",
+      "version": "2",
+      "files": {
+        "left": {
+          "path": "data/external/experiment_datasets/entity_matching/amazon-google/tableA.csv",
+          "sha256": "04a797511d83af9e27469778081c50397857b199d49e2f83c119390f14301947",
+          "bytes": 82596
+        },
+        "right": {
+          "path": "data/external/experiment_datasets/entity_matching/amazon-google/tableB.csv",
+          "sha256": "00c0d19c0dcd014b00d6d341e15e2b3b3caa616b4f6d710d0c9cd2dfc3f4717f",
+          "bytes": 228139
+        },
+        "train": {
+          "path": "data/external/experiment_datasets/entity_matching/amazon-google/train.csv",
+          "sha256": "cdc5e88d714e77febc26a81a61c3295a0000baa51d6debf93043f0cbd5193b9f",
+          "bytes": 74481
+        },
+        "valid": {
+          "path": "data/external/experiment_datasets/entity_matching/amazon-google/valid.csv",
+          "sha256": "4999067ea47fa2ae03e0c4a68fee60cf68728943208fcde46415cb895844dd22",
+          "bytes": 24734
+        },
+        "test": {
+          "path": "data/external/experiment_datasets/entity_matching/amazon-google/test.csv",
+          "sha256": "09e376c0c5391bd4a6c6d8efde148c994441b6043ef6b7f9eab2a8772a6fb362",
+          "bytes": 24807
+        }
+      },
+      "split": {
+        "seed": 20261222,
+        "dev": 250,
+        "test": 1000,
+        "distinct": true,
+        "more_dev": 750
+      }
+    },
+    {
+      "id": "dblp_acm",
+      "version": "2",
+      "files": {
+        "left": {
+          "path": "data/external/experiment_datasets/entity_matching/dblp-acm/tableA.csv",
+          "sha256": "a83dfac196a4e263f3adac7aaf095c7198254a98fcaed0ec68d59130c74c43a7",
+          "bytes": 344698
+        },
+        "right": {
+          "path": "data/external/experiment_datasets/entity_matching/dblp-acm/tableB.csv",
+          "sha256": "bd103ffdccdff4d8b9d04c18d90d04110b70b6fc87dec83c4e52e9616c58431a",
+          "bytes": 355649
+        },
+        "train": {
+          "path": "data/external/experiment_datasets/entity_matching/dblp-acm/train.csv",
+          "sha256": "ad94b36b178bbf76023d3cee689565fbda1fe01b19d9a3926a51db382f45f0a5",
+          "bytes": 82310
+        },
+        "valid": {
+          "path": "data/external/experiment_datasets/entity_matching/dblp-acm/valid.csv",
+          "sha256": "862f848ed3f3f005ae6c8997ecf571984bd575f6bbd319fc1a2170830a91132b",
+          "bytes": 27441
+        },
+        "test": {
+          "path": "data/external/experiment_datasets/entity_matching/dblp-acm/test.csv",
+          "sha256": "e49adc4590d24c18b1a9bbd96011d9c745e10432e10e93e050d856a206fac394",
+          "bytes": 27429
+        }
+      },
+      "split": {
+        "seed": 20261222,
+        "dev": 250,
+        "test": 1000,
+        "distinct": true,
+        "more_dev": 750
+      }
+    },
+    {
+      "id": "dblp_scholar",
+      "version": "2",
+      "files": {
+        "left": {
+          "path": "data/external/experiment_datasets/entity_matching/dblp-scholar/tableA.csv",
+          "sha256": "69ec4171886b68297f568fb78f63341cb2dd1e4e4aaa866a5c3f808edda26913",
+          "bytes": 291834
+        },
+        "right": {
+          "path": "data/external/experiment_datasets/entity_matching/dblp-scholar/tableB.csv",
+          "sha256": "82f1eb5f6ca85e64ccb28913ee22b7e6eda8f174692821b8aacff0b1c7d65713",
+          "bytes": 8057808
+        },
+        "train": {
+          "path": "data/external/experiment_datasets/entity_matching/dblp-scholar/train.csv",
+          "sha256": "80e38df7cc3bc58b6e5a662466c47a5b4b66445063fd0246554d9c68ca413d20",
+          "bytes": 214010
+        },
+        "valid": {
+          "path": "data/external/experiment_datasets/entity_matching/dblp-scholar/valid.csv",
+          "sha256": "ace1d272ee578259fd0750bd3dcfc5b838df7d1ce38b8e9f46b5889b781c90f7",
+          "bytes": 71364
+        },
+        "test": {
+          "path": "data/external/experiment_datasets/entity_matching/dblp-scholar/test.csv",
+          "sha256": "a6c735ec8f12f4ab492262337fac28c917d359e59088f14a69341d787c843615",
+          "bytes": 71391
+        }
+      },
+      "split": {
+        "seed": 20261222,
+        "dev": 250,
+        "test": 1000,
+        "distinct": true,
+        "more_dev": 750
+      }
+    }
+  ],
+  "groups": [
+    {
+      "name": "abt_buy",
+      "items": 800,
+      "source": "abt_buy v1"
+    },
+    {
+      "name": "amazon_google",
+      "items": 1000,
+      "source": "amazon_google v2"
+    },
+    {
+      "name": "dblp_acm",
+      "items": 1000,
+      "source": "dblp_acm v2"
+    },
+    {
+      "name": "dblp_scholar",
+      "items": 1000,
+      "source": "dblp_scholar v2"
+    }
+  ],
+  "models": {
+    "records_left_alone": {},
+    "exact_key_entity_resolver": {},
+    "normalized_string_resolver": {},
+    "rapidfuzz_resolver": {},
+    "embedding_resolver": {
+      "sentence-transformers/all-MiniLM-L6-v2": "c9745ed1d9f207416be6d2e6f8de32d1f16199bf"
+    },
+    "cross_encoder_resolver": {
+      "cross-encoder/stsb-roberta-base": "d576534b67143e2c70ee9966d7fdbf5835728d13"
+    },
+    "probabilistic_resolver": {},
+    "probabilistic_from_half": {},
+    "probabilistic_100_answers": {}
+  },
+  "techniques": {
+    "records_left_alone": {
+      "variant": "records_left_alone",
+      "config": {},
+      "labels": {},
+      "load_seconds": 0.0,
+      "groups": {
+        "abt_buy": {
+          "seconds": 0.011,
+          "cost": 0.0106,
+          "failures": 0
+        },
+        "amazon_google": {
+          "seconds": 0.01,
+          "cost": 0.0103,
+          "failures": 0
+        },
+        "dblp_acm": {
+          "seconds": 0.014,
+          "cost": 0.0138,
+          "failures": 0
+        },
+        "dblp_scholar": {
+          "seconds": 0.044,
+          "cost": 0.0437,
+          "failures": 0
+        }
+      }
+    },
+    "exact_key_entity_resolver": {
+      "variant": "exact_key_entity_resolver",
+      "config": {
+        "allow_cross_source_name_fallback": true
+      },
+      "labels": {},
+      "load_seconds": 0.003,
+      "groups": {
+        "abt_buy": {
+          "seconds": 0.024,
+          "cost": 0.0245,
+          "failures": 0
+        },
+        "amazon_google": {
+          "seconds": 0.023,
+          "cost": 0.0232,
+          "failures": 0
+        },
+        "dblp_acm": {
+          "seconds": 0.059,
+          "cost": 0.0586,
+          "failures": 0
+        },
+        "dblp_scholar": {
+          "seconds": 0.028,
+          "cost": 0.0284,
+          "failures": 0
+        }
+      }
+    },
+    "normalized_string_resolver": {
+      "variant": "normalized_string_resolver",
+      "config": {},
+      "labels": {},
+      "load_seconds": 0.002,
+      "groups": {
+        "abt_buy": {
+          "seconds": 0.028,
+          "cost": 0.0285,
+          "failures": 0
+        },
+        "amazon_google": {
+          "seconds": 0.028,
+          "cost": 0.0284,
+          "failures": 0
+        },
+        "dblp_acm": {
+          "seconds": 0.06,
+          "cost": 0.0599,
+          "failures": 0
+        },
+        "dblp_scholar": {
+          "seconds": 0.03,
+          "cost": 0.0296,
+          "failures": 0
+        }
+      }
+    },
+    "rapidfuzz_resolver": {
+      "variant": "rapidfuzz_resolver",
+      "config": {},
+      "labels": {},
+      "load_seconds": 0.002,
+      "groups": {
+        "abt_buy": {
+          "seconds": 0.304,
+          "cost": 0.3039,
+          "failures": 0
+        },
+        "amazon_google": {
+          "seconds": 0.226,
+          "cost": 0.2258,
+          "failures": 0
+        },
+        "dblp_acm": {
+          "seconds": 0.453,
+          "cost": 0.4534,
+          "failures": 0
+        },
+        "dblp_scholar": {
+          "seconds": 0.307,
+          "cost": 0.3067,
+          "failures": 0
+        }
+      }
+    },
+    "embedding_resolver": {
+      "variant": "embedding_resolver",
+      "config": {},
+      "labels": {},
+      "load_seconds": 2.756,
+      "groups": {
+        "abt_buy": {
+          "seconds": 1.337,
+          "cost": 1.3374,
+          "failures": 0
+        },
+        "amazon_google": {
+          "seconds": 0.689,
+          "cost": 0.6895,
+          "failures": 0
+        },
+        "dblp_acm": {
+          "seconds": 1.012,
+          "cost": 1.0123,
+          "failures": 0
+        },
+        "dblp_scholar": {
+          "seconds": 0.725,
+          "cost": 0.7251,
+          "failures": 0
+        }
+      }
+    },
+    "cross_encoder_resolver": {
+      "variant": "cross_encoder_resolver",
+      "config": {},
+      "labels": {},
+      "load_seconds": 0.003,
+      "groups": {
+        "abt_buy": {
+          "seconds": 8.274,
+          "cost": 8.2736,
+          "failures": 0
+        },
+        "amazon_google": {
+          "seconds": 6.424,
+          "cost": 6.4236,
+          "failures": 0
+        },
+        "dblp_acm": {
+          "seconds": 9.255,
+          "cost": 9.2546,
+          "failures": 0
+        },
+        "dblp_scholar": {
+          "seconds": 14.926,
+          "cost": 14.9262,
+          "failures": 0
+        }
+      }
+    },
+    "probabilistic_resolver": {
+      "variant": "probabilistic_resolver",
+      "config": {},
+      "labels": {},
+      "load_seconds": 0.003,
+      "groups": {
+        "abt_buy": {
+          "seconds": 0.295,
+          "cost": 0.2952,
+          "failures": 0
+        },
+        "amazon_google": {
+          "seconds": 0.279,
+          "cost": 0.2792,
+          "failures": 0
+        },
+        "dblp_acm": {
+          "seconds": 0.518,
+          "cost": 0.5178,
+          "failures": 0
+        },
+        "dblp_scholar": {
+          "seconds": 0.401,
+          "cost": 0.4013,
+          "failures": 0
+        }
+      }
+    },
+    "probabilistic_from_half": {
+      "variant": "probabilistic_resolver",
+      "config": {
+        "listed_threshold": 0.5
+      },
+      "labels": {},
+      "load_seconds": 0.003,
+      "groups": {
+        "abt_buy": {
+          "seconds": 0.292,
+          "cost": 0.292,
+          "failures": 0
+        },
+        "amazon_google": {
+          "seconds": 0.261,
+          "cost": 0.2607,
+          "failures": 0
+        },
+        "dblp_acm": {
+          "seconds": 0.501,
+          "cost": 0.5009,
+          "failures": 0
+        },
+        "dblp_scholar": {
+          "seconds": 0.401,
+          "cost": 0.4008,
+          "failures": 0
+        }
+      }
+    },
+    "probabilistic_100_answers": {
+      "variant": "probabilistic_resolver",
+      "config": {
+        "answered_questions": 100
+      },
+      "labels": {},
+      "load_seconds": 0.003,
+      "groups": {
+        "abt_buy": {
+          "seconds": 0.587,
+          "cost": 0.5866,
+          "failures": 0
+        },
+        "amazon_google": {
+          "seconds": 0.552,
+          "cost": 0.5516,
+          "failures": 0
+        },
+        "dblp_acm": {
+          "seconds": 1.104,
+          "cost": 1.1039,
+          "failures": 0
+        },
+        "dblp_scholar": {
+          "seconds": 0.794,
+          "cost": 0.794,
+          "failures": 0
+        }
+      }
+    }
+  },
+  "cost_label": "s in all",
+  "seeds": {
+    "bootstrap": 13
+  },
+  "bootstrap_iterations": 10000,
+  "git": {
+    "commit": "4fa8f7c6bb39a4d72937ba945a889e5508efb8e9",
+    "dirty": false
+  },
+  "machine": {
+    "chip": "Apple M4 Pro",
+    "memory_gb": 48.0,
+    "os": "macOS-26.7.3-arm64-arm-64bit",
+    "python": "3.12.9"
+  },
+  "packages": {
+    "knowledge-graphs": "0.2.0",
+    "numpy": "2.5.1",
+    "pandas": "3.0.5",
+    "torch": "2.13.0",
+    "transformers": "5.22.2",
+    "spacy": "3.8.14",
+    "gliner": "0.2.30",
+    "huggingface-hub": "1.33.0"
+  },
+  "wall_seconds": 53.646,
+  "peak_memory_mb": 1324.3,
+  "run_date": "2026-12-23"
+}
