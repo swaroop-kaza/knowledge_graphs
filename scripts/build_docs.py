@@ -66,6 +66,8 @@ INDEX_PAGES = {Path("README.md"), INDEX}
 _EXTERNAL = ("http://", "https://", "mailto:", "tel:", "data:")
 _TABLE_LINK = re.compile(r"^\|\s*\[[^\]]+\]\(([^)]+)\)\s*\|\s*(.*?)\s*\|\s*$")
 _LINK = re.compile(r"\[([^\]]+)\]\([^)]+\)")
+VERDICTS = {"🟢": "better", "🔴": "worse", "⚪": "same", "🟡": "open"}
+"""The marks of ``benchmarks/report.py``, and the atlas's class for each."""
 _MEASURED = re.compile(r"<!-- measured -->\n.*?<!-- /measured -->", re.S)
 
 
@@ -303,6 +305,9 @@ def render_page(source: Path, text: str, sections: dict[Path, str]) -> dict[str,
     for index, token in enumerate(tokens):
         if token.type == "bullet_list_open" and token.level == 0 and _is_page_contents(tokens, index):
             token.attrSet("class", "page-contents")
+        # A result marked better, worse, the same or open gets that colour as its cell's background too.
+        if token.type == "td_open" and (colour := VERDICTS.get(tokens[index + 1].content[:1])):
+            token.attrSet("class", f"verdict {colour}")
         if token.type == "heading_open":
             raw = tokens[index + 1].content
             base = _github_slug(raw)

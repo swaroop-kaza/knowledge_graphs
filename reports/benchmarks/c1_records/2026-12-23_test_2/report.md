@@ -21,14 +21,29 @@ Metric: Value F1, higher is better, with 95% intervals (10,000 resamples of one 
 | `csvw_mapper` | 94.4 | [94.4, 94.5] | 100.0 | 89.4 | 0 | 1.67 |
 | `rml_mapper` | 94.4 | [94.4, 94.5] | 100.0 | 89.4 | 0 | 1.79 |
 
-| Comparison (a − b) | Difference | 95% interval | p | p after Holm | Significant | Equivalent |
-|---|---|---|---|---|---|---|
-| `direct_table_mapper` − `semantic_table_mapper` | 0.0 | [0.0, 0.0] | 1.0000 | 1.0000 | no | yes |
-| `direct_table_mapper` − `csvw_mapper` | 0.0 | [0.0, 0.0] | 1.0000 | 1.0000 | no | yes |
-| `direct_table_mapper` − `rml_mapper` | 0.0 | [0.0, 0.0] | 1.0000 | 1.0000 | no | yes |
-| `semantic_table_mapper` − `csvw_mapper` | 0.0 | [0.0, 0.0] | 1.0000 | 1.0000 | no | yes |
-| `semantic_table_mapper` − `rml_mapper` | 0.0 | [0.0, 0.0] | 1.0000 | 1.0000 | no | yes |
-| `csvw_mapper` − `rml_mapper` | 0.0 | [0.0, 0.0] | 1.0000 | 1.0000 | no | yes |
+**Head to head,** best first. Read along a row: how that technique does against number 1, number 2 and so on, in points of Value F1.
+
+🟢 better · 🔴 worse · ⚪ no real difference (inside ±2.0 points) · 🟡 too close to call
+
+| # | Technique | Value F1 | vs 1 | vs 2 | vs 3 | vs 4 |
+|---:|---|---:|---|---|---|---|
+| 1 | `direct_table_mapper` | 94.4 | – | ⚪ 0.0 | ⚪ 0.0 | ⚪ 0.0 |
+| 2 | `semantic_table_mapper` | 94.4 | ⚪ 0.0 | – | ⚪ 0.0 | ⚪ 0.0 |
+| 3 | `csvw_mapper` | 94.4 | ⚪ 0.0 | ⚪ 0.0 | – | ⚪ 0.0 |
+| 4 | `rml_mapper` | 94.4 | ⚪ 0.0 | ⚪ 0.0 | ⚪ 0.0 | – |
+
+<details><summary>The tests behind it: 6 paired comparisons with their intervals and p-values</summary>
+
+| Better | Than | By | 95% interval | p after Holm | Verdict |
+|---|---|---:|---|---:|---|
+| `direct_table_mapper` | `semantic_table_mapper` | 0.0 | [0.0, 0.0] | 1.0000 | ⚪ no real difference |
+| `direct_table_mapper` | `csvw_mapper` | 0.0 | [0.0, 0.0] | 1.0000 | ⚪ no real difference |
+| `direct_table_mapper` | `rml_mapper` | 0.0 | [0.0, 0.0] | 1.0000 | ⚪ no real difference |
+| `semantic_table_mapper` | `csvw_mapper` | 0.0 | [0.0, 0.0] | 1.0000 | ⚪ no real difference |
+| `semantic_table_mapper` | `rml_mapper` | 0.0 | [0.0, 0.0] | 1.0000 | ⚪ no real difference |
+| `csvw_mapper` | `rml_mapper` | 0.0 | [0.0, 0.0] | 1.0000 | ⚪ no real difference |
+
+</details>
 
 **Decision (equivalent).** direct_table_mapper, semantic_table_mapper, csvw_mapper, rml_mapper are equivalent within ±0.02; the simplest, direct_table_mapper, is named.
 
@@ -44,18 +59,34 @@ Metric: Value F1, higher is better, with 95% intervals (10,000 resamples of one 
 | `semantic_table_mapper` | 96.3 | [96.3, 96.4] | 100.0 | 92.9 | 0 | 0.208 |
 | `rml_mapper` | 96.3 | [96.3, 96.4] | 100.0 | 92.9 | 0 | 2.15 |
 
-| Comparison (a − b) | Difference | 95% interval | p | p after Holm | Significant | Equivalent |
-|---|---|---|---|---|---|---|
-| `direct_table_mapper` − `dotted_path_json_mapper` | 0.0 | [0.0, 0.0] | 1.0000 | 1.0000 | no | yes |
-| `direct_table_mapper` − `jsonpath_mapper` | 0.0 | [0.0, 0.0] | 1.0000 | 1.0000 | no | yes |
-| `direct_table_mapper` − `semantic_table_mapper` | 0.0 | [0.0, 0.0] | 1.0000 | 1.0000 | no | yes |
-| `direct_table_mapper` − `rml_mapper` | 0.0 | [0.0, 0.0] | 1.0000 | 1.0000 | no | yes |
-| `dotted_path_json_mapper` − `jsonpath_mapper` | 0.0 | [0.0, 0.0] | 1.0000 | 1.0000 | no | yes |
-| `dotted_path_json_mapper` − `semantic_table_mapper` | 0.0 | [0.0, 0.0] | 1.0000 | 1.0000 | no | yes |
-| `dotted_path_json_mapper` − `rml_mapper` | 0.0 | [0.0, 0.0] | 1.0000 | 1.0000 | no | yes |
-| `jsonpath_mapper` − `semantic_table_mapper` | 0.0 | [0.0, 0.0] | 1.0000 | 1.0000 | no | yes |
-| `jsonpath_mapper` − `rml_mapper` | 0.0 | [0.0, 0.0] | 1.0000 | 1.0000 | no | yes |
-| `semantic_table_mapper` − `rml_mapper` | 0.0 | [0.0, 0.0] | 1.0000 | 1.0000 | no | yes |
+**Head to head,** best first. Read along a row: how that technique does against number 1, number 2 and so on, in points of Value F1.
+
+🟢 better · 🔴 worse · ⚪ no real difference (inside ±2.0 points) · 🟡 too close to call
+
+| # | Technique | Value F1 | vs 1 | vs 2 | vs 3 | vs 4 | vs 5 |
+|---:|---|---:|---|---|---|---|---|
+| 1 | `direct_table_mapper` | 96.3 | – | ⚪ 0.0 | ⚪ 0.0 | ⚪ 0.0 | ⚪ 0.0 |
+| 2 | `dotted_path_json_mapper` | 96.3 | ⚪ 0.0 | – | ⚪ 0.0 | ⚪ 0.0 | ⚪ 0.0 |
+| 3 | `jsonpath_mapper` | 96.3 | ⚪ 0.0 | ⚪ 0.0 | – | ⚪ 0.0 | ⚪ 0.0 |
+| 4 | `semantic_table_mapper` | 96.3 | ⚪ 0.0 | ⚪ 0.0 | ⚪ 0.0 | – | ⚪ 0.0 |
+| 5 | `rml_mapper` | 96.3 | ⚪ 0.0 | ⚪ 0.0 | ⚪ 0.0 | ⚪ 0.0 | – |
+
+<details><summary>The tests behind it: 10 paired comparisons with their intervals and p-values</summary>
+
+| Better | Than | By | 95% interval | p after Holm | Verdict |
+|---|---|---:|---|---:|---|
+| `direct_table_mapper` | `dotted_path_json_mapper` | 0.0 | [0.0, 0.0] | 1.0000 | ⚪ no real difference |
+| `direct_table_mapper` | `jsonpath_mapper` | 0.0 | [0.0, 0.0] | 1.0000 | ⚪ no real difference |
+| `direct_table_mapper` | `semantic_table_mapper` | 0.0 | [0.0, 0.0] | 1.0000 | ⚪ no real difference |
+| `direct_table_mapper` | `rml_mapper` | 0.0 | [0.0, 0.0] | 1.0000 | ⚪ no real difference |
+| `dotted_path_json_mapper` | `jsonpath_mapper` | 0.0 | [0.0, 0.0] | 1.0000 | ⚪ no real difference |
+| `dotted_path_json_mapper` | `semantic_table_mapper` | 0.0 | [0.0, 0.0] | 1.0000 | ⚪ no real difference |
+| `dotted_path_json_mapper` | `rml_mapper` | 0.0 | [0.0, 0.0] | 1.0000 | ⚪ no real difference |
+| `jsonpath_mapper` | `semantic_table_mapper` | 0.0 | [0.0, 0.0] | 1.0000 | ⚪ no real difference |
+| `jsonpath_mapper` | `rml_mapper` | 0.0 | [0.0, 0.0] | 1.0000 | ⚪ no real difference |
+| `semantic_table_mapper` | `rml_mapper` | 0.0 | [0.0, 0.0] | 1.0000 | ⚪ no real difference |
+
+</details>
 
 **Decision (equivalent).** direct_table_mapper, dotted_path_json_mapper, jsonpath_mapper, semantic_table_mapper, rml_mapper are equivalent within ±0.02; the simplest, direct_table_mapper, is named.
 
@@ -70,14 +101,29 @@ Metric: Value F1, higher is better, with 95% intervals (10,000 resamples of one 
 | `jsonpath_mapper` | 99.4 | [99.4, 99.4] | 100.0 | 98.8 | 0 | 4.57 |
 | `semantic_table_mapper` | 100.0 | [99.9, 100.0] | 100.0 | 99.9 | 0 | 2.27 |
 
-| Comparison (a − b) | Difference | 95% interval | p | p after Holm | Significant | Equivalent |
-|---|---|---|---|---|---|---|
-| `direct_table_mapper` − `dotted_path_json_mapper` | 0.0 | [0.0, 0.0] | 1.0000 | 1.0000 | no | yes |
-| `direct_table_mapper` − `jsonpath_mapper` | 0.0 | [0.0, 0.0] | 1.0000 | 1.0000 | no | yes |
-| `direct_table_mapper` − `semantic_table_mapper` | -0.6 | [-0.6, -0.5] | 0.0001 | 0.0006 | yes | yes |
-| `dotted_path_json_mapper` − `jsonpath_mapper` | 0.0 | [0.0, 0.0] | 1.0000 | 1.0000 | no | yes |
-| `dotted_path_json_mapper` − `semantic_table_mapper` | -0.6 | [-0.6, -0.5] | 0.0001 | 0.0006 | yes | yes |
-| `jsonpath_mapper` − `semantic_table_mapper` | -0.6 | [-0.6, -0.5] | 0.0001 | 0.0006 | yes | yes |
+**Head to head,** best first. Read along a row: how that technique does against number 1, number 2 and so on, in points of Value F1.
+
+🟢 better · 🔴 worse · ⚪ no real difference (inside ±2.0 points) · 🟡 too close to call
+
+| # | Technique | Value F1 | vs 1 | vs 2 | vs 3 | vs 4 |
+|---:|---|---:|---|---|---|---|
+| 1 | `semantic_table_mapper` | 100.0 | – | 🟢 +0.6 | 🟢 +0.6 | 🟢 +0.6 |
+| 2 | `direct_table_mapper` | 99.4 | 🔴 −0.6 | – | ⚪ 0.0 | ⚪ 0.0 |
+| 3 | `dotted_path_json_mapper` | 99.4 | 🔴 −0.6 | ⚪ 0.0 | – | ⚪ 0.0 |
+| 4 | `jsonpath_mapper` | 99.4 | 🔴 −0.6 | ⚪ 0.0 | ⚪ 0.0 | – |
+
+<details><summary>The tests behind it: 6 paired comparisons with their intervals and p-values</summary>
+
+| Better | Than | By | 95% interval | p after Holm | Verdict |
+|---|---|---:|---|---:|---|
+| `semantic_table_mapper` | `direct_table_mapper` | 0.6 | [0.5, 0.6] | 0.0006 | 🟢 better, but inside the margin |
+| `semantic_table_mapper` | `dotted_path_json_mapper` | 0.6 | [0.5, 0.6] | 0.0006 | 🟢 better, but inside the margin |
+| `semantic_table_mapper` | `jsonpath_mapper` | 0.6 | [0.5, 0.6] | 0.0006 | 🟢 better, but inside the margin |
+| `direct_table_mapper` | `dotted_path_json_mapper` | 0.0 | [0.0, 0.0] | 1.0000 | ⚪ no real difference |
+| `direct_table_mapper` | `jsonpath_mapper` | 0.0 | [0.0, 0.0] | 1.0000 | ⚪ no real difference |
+| `dotted_path_json_mapper` | `jsonpath_mapper` | 0.0 | [0.0, 0.0] | 1.0000 | ⚪ no real difference |
+
+</details>
 
 **Decision (best).** semantic_table_mapper is ahead of every other technique after Holm correction.
 
@@ -91,11 +137,25 @@ Metric: Value F1, higher is better, with 95% intervals (10,000 resamples of one 
 | `log_event_mapper` | 57.2 | [57.1, 57.3] | 100.0 | 40.0 | 0 | 0.95 |
 | `semantic_table_mapper` | 62.8 | [62.7, 62.8] | 100.0 | 45.8 | 0 | 0.199 |
 
-| Comparison (a − b) | Difference | 95% interval | p | p after Holm | Significant | Equivalent |
-|---|---|---|---|---|---|---|
-| `direct_table_mapper` − `log_event_mapper` | 5.6 | [5.5, 5.7] | 0.0001 | 0.0003 | yes | no |
-| `direct_table_mapper` − `semantic_table_mapper` | 0.0 | [0.0, 0.0] | 1.0000 | 1.0000 | no | yes |
-| `log_event_mapper` − `semantic_table_mapper` | -5.6 | [-5.7, -5.5] | 0.0001 | 0.0003 | yes | no |
+**Head to head,** best first. Read along a row: how that technique does against number 1, number 2 and so on, in points of Value F1.
+
+🟢 better · 🔴 worse · ⚪ no real difference (inside ±2.0 points) · 🟡 too close to call
+
+| # | Technique | Value F1 | vs 1 | vs 2 | vs 3 |
+|---:|---|---:|---|---|---|
+| 1 | `direct_table_mapper` | 62.8 | – | ⚪ 0.0 | 🟢 +5.6 |
+| 2 | `semantic_table_mapper` | 62.8 | ⚪ 0.0 | – | 🟢 +5.6 |
+| 3 | `log_event_mapper` | 57.2 | 🔴 −5.6 | 🔴 −5.6 | – |
+
+<details><summary>The tests behind it: 3 paired comparisons with their intervals and p-values</summary>
+
+| Better | Than | By | 95% interval | p after Holm | Verdict |
+|---|---|---:|---|---:|---|
+| `direct_table_mapper` | `semantic_table_mapper` | 0.0 | [0.0, 0.0] | 1.0000 | ⚪ no real difference |
+| `direct_table_mapper` | `log_event_mapper` | 5.6 | [5.5, 5.7] | 0.0003 | 🟢 better |
+| `semantic_table_mapper` | `log_event_mapper` | 5.6 | [5.5, 5.7] | 0.0003 | 🟢 better |
+
+</details>
 
 **Decision (equivalent).** direct_table_mapper, semantic_table_mapper are equivalent within ±0.02; the simplest, direct_table_mapper, is named.
 

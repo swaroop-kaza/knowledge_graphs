@@ -26,29 +26,47 @@ Only a technique whose whole interval of over merge rate is below 1.0 points can
 | `cross_encoder_resolver` | 77.6 | [76.5, 78.8] | 96.4 | 65.0 | 39.5 | 68.7 | 27.7 | 9.4 | [7.5, 11.6] ✗ | 0 | 19 |
 | `probabilistic_resolver` | 67.9 | [67.5, 68.3] | 100.0 | 51.4 | 0.0 | 0.0 | 0.0 | 0.0 | [0.0, 0.5] | 0 | 0.245 |
 
-| Comparison (a − b) | Difference | 95% interval | p | p after Holm | Significant | Equivalent |
-|---|---|---|---|---|---|---|
-| `records_left_alone` − `exact_key_entity_resolver` | -0.3 | [-0.7, -0.1] | 0.0353 | 0.3530 | no | yes |
-| `records_left_alone` − `normalized_string_resolver` | -0.3 | [-0.7, -0.1] | 0.0353 | 0.3530 | no | yes |
-| `records_left_alone` − `rapidfuzz_resolver` | -3.7 | [-4.6, -2.8] | 0.0001 | 0.0021 | yes | no |
-| `records_left_alone` − `embedding_resolver` | -0.4 | [-1.3, 0.3] | 0.2844 | 1.0000 | no | yes |
-| `records_left_alone` − `cross_encoder_resolver` | -9.7 | [-10.9, -8.6] | 0.0001 | 0.0021 | yes | no |
-| `records_left_alone` − `probabilistic_resolver` | 0.0 | [0.0, 0.0] | 1.0000 | 1.0000 | no | yes |
-| `exact_key_entity_resolver` − `normalized_string_resolver` | 0.0 | [0.0, 0.0] | 1.0000 | 1.0000 | no | yes |
-| `exact_key_entity_resolver` − `rapidfuzz_resolver` | -3.4 | [-4.3, -2.5] | 0.0001 | 0.0021 | yes | no |
-| `exact_key_entity_resolver` − `embedding_resolver` | -0.1 | [-0.9, 0.7] | 0.8093 | 1.0000 | no | yes |
-| `exact_key_entity_resolver` − `cross_encoder_resolver` | -9.4 | [-10.5, -8.3] | 0.0001 | 0.0021 | yes | no |
-| `exact_key_entity_resolver` − `probabilistic_resolver` | 0.3 | [0.1, 0.7] | 0.0353 | 0.3530 | no | yes |
-| `normalized_string_resolver` − `rapidfuzz_resolver` | -3.4 | [-4.3, -2.5] | 0.0001 | 0.0021 | yes | no |
-| `normalized_string_resolver` − `embedding_resolver` | -0.1 | [-0.9, 0.7] | 0.8093 | 1.0000 | no | yes |
-| `normalized_string_resolver` − `cross_encoder_resolver` | -9.4 | [-10.5, -8.3] | 0.0001 | 0.0021 | yes | no |
-| `normalized_string_resolver` − `probabilistic_resolver` | 0.3 | [0.1, 0.7] | 0.0353 | 0.3530 | no | yes |
-| `rapidfuzz_resolver` − `embedding_resolver` | 3.3 | [2.2, 4.4] | 0.0001 | 0.0021 | yes | no |
-| `rapidfuzz_resolver` − `cross_encoder_resolver` | -6.1 | [-7.2, -4.9] | 0.0001 | 0.0021 | yes | no |
-| `rapidfuzz_resolver` − `probabilistic_resolver` | 3.7 | [2.8, 4.6] | 0.0001 | 0.0021 | yes | no |
-| `embedding_resolver` − `cross_encoder_resolver` | -9.3 | [-10.6, -8.0] | 0.0001 | 0.0021 | yes | no |
-| `embedding_resolver` − `probabilistic_resolver` | 0.4 | [-0.3, 1.3] | 0.2844 | 1.0000 | no | yes |
-| `cross_encoder_resolver` − `probabilistic_resolver` | 9.7 | [8.6, 10.9] | 0.0001 | 0.0021 | yes | no |
+**Head to head,** best first. Read along a row: how that technique does against number 1, number 2 and so on, in points of B³ F1.
+
+🟢 better · 🔴 worse · ⚪ no real difference (inside ±2.0 points) · 🟡 too close to call
+
+| # | Technique | B³ F1 | vs 1 | vs 2 | vs 3 | vs 4 | vs 5 | vs 6 | vs 7 |
+|---:|---|---:|---|---|---|---|---|---|---|
+| 1 | `cross_encoder_resolver` ✗ | 77.6 | – | 🟢 +6.1 | 🟢 +9.3 | 🟢 +9.4 | 🟢 +9.4 | 🟢 +9.7 | 🟢 +9.7 |
+| 2 | `rapidfuzz_resolver` ✗ | 71.6 | 🔴 −6.1 | – | 🟢 +3.3 | 🟢 +3.4 | 🟢 +3.4 | 🟢 +3.7 | 🟢 +3.7 |
+| 3 | `embedding_resolver` ✗ | 68.3 | 🔴 −9.3 | 🔴 −3.3 | – | ⚪ +0.1 | ⚪ +0.1 | ⚪ +0.4 | ⚪ +0.4 |
+| 4 | `exact_key_entity_resolver` ✗ | 68.2 | 🔴 −9.4 | 🔴 −3.4 | ⚪ −0.1 | – | ⚪ 0.0 | ⚪ +0.3 | ⚪ +0.3 |
+| 5 | `normalized_string_resolver` ✗ | 68.2 | 🔴 −9.4 | 🔴 −3.4 | ⚪ −0.1 | ⚪ 0.0 | – | ⚪ +0.3 | ⚪ +0.3 |
+| 6 | `records_left_alone` | 67.9 | 🔴 −9.7 | 🔴 −3.7 | ⚪ −0.4 | ⚪ −0.3 | ⚪ −0.3 | – | ⚪ 0.0 |
+| 7 | `probabilistic_resolver` | 67.9 | 🔴 −9.7 | 🔴 −3.7 | ⚪ −0.4 | ⚪ −0.3 | ⚪ −0.3 | ⚪ 0.0 | – |
+
+<details><summary>The tests behind it: 21 paired comparisons with their intervals and p-values</summary>
+
+| Better | Than | By | 95% interval | p after Holm | Verdict |
+|---|---|---:|---|---:|---|
+| `cross_encoder_resolver` | `rapidfuzz_resolver` | 6.1 | [4.9, 7.2] | 0.0021 | 🟢 better |
+| `cross_encoder_resolver` | `embedding_resolver` | 9.3 | [8.0, 10.6] | 0.0021 | 🟢 better |
+| `cross_encoder_resolver` | `exact_key_entity_resolver` | 9.4 | [8.3, 10.5] | 0.0021 | 🟢 better |
+| `cross_encoder_resolver` | `normalized_string_resolver` | 9.4 | [8.3, 10.5] | 0.0021 | 🟢 better |
+| `cross_encoder_resolver` | `records_left_alone` | 9.7 | [8.6, 10.9] | 0.0021 | 🟢 better |
+| `cross_encoder_resolver` | `probabilistic_resolver` | 9.7 | [8.6, 10.9] | 0.0021 | 🟢 better |
+| `rapidfuzz_resolver` | `embedding_resolver` | 3.3 | [2.2, 4.4] | 0.0021 | 🟢 better |
+| `rapidfuzz_resolver` | `exact_key_entity_resolver` | 3.4 | [2.5, 4.3] | 0.0021 | 🟢 better |
+| `rapidfuzz_resolver` | `normalized_string_resolver` | 3.4 | [2.5, 4.3] | 0.0021 | 🟢 better |
+| `rapidfuzz_resolver` | `records_left_alone` | 3.7 | [2.8, 4.6] | 0.0021 | 🟢 better |
+| `rapidfuzz_resolver` | `probabilistic_resolver` | 3.7 | [2.8, 4.6] | 0.0021 | 🟢 better |
+| `embedding_resolver` | `exact_key_entity_resolver` | 0.1 | [−0.7, 0.9] | 1.0000 | ⚪ no real difference |
+| `embedding_resolver` | `normalized_string_resolver` | 0.1 | [−0.7, 0.9] | 1.0000 | ⚪ no real difference |
+| `embedding_resolver` | `records_left_alone` | 0.4 | [−0.3, 1.3] | 1.0000 | ⚪ no real difference |
+| `embedding_resolver` | `probabilistic_resolver` | 0.4 | [−0.3, 1.3] | 1.0000 | ⚪ no real difference |
+| `exact_key_entity_resolver` | `normalized_string_resolver` | 0.0 | [0.0, 0.0] | 1.0000 | ⚪ no real difference |
+| `exact_key_entity_resolver` | `records_left_alone` | 0.3 | [0.1, 0.7] | 0.3530 | ⚪ no real difference |
+| `exact_key_entity_resolver` | `probabilistic_resolver` | 0.3 | [0.1, 0.7] | 0.3530 | ⚪ no real difference |
+| `normalized_string_resolver` | `records_left_alone` | 0.3 | [0.1, 0.7] | 0.3530 | ⚪ no real difference |
+| `normalized_string_resolver` | `probabilistic_resolver` | 0.3 | [0.1, 0.7] | 0.3530 | ⚪ no real difference |
+| `records_left_alone` | `probabilistic_resolver` | 0.0 | [0.0, 0.0] | 1.0000 | ⚪ no real difference |
+
+</details>
 
 **Decision (equivalent).** records_left_alone, probabilistic_resolver are equivalent within ±0.02; the simplest, records_left_alone, is named; exact_key_entity_resolver, normalized_string_resolver, rapidfuzz_resolver, embedding_resolver, cross_encoder_resolver could not be named, because over_merge_rate is not surely below 0.01.
 
@@ -66,29 +84,47 @@ Only a technique whose whole interval of over merge rate is below 1.0 points can
 | `cross_encoder_resolver` | 81.3 | [80.2, 82.5] | 91.7 | 73.1 | 29.7 | 41.7 | 23.1 | 19.0 | [16.7, 21.5] ✗ | 0 | 15.9 |
 | `probabilistic_resolver` | 82.4 | [81.3, 83.6] | 96.5 | 72.0 | 28.9 | 52.3 | 20.0 | 7.1 | [5.7, 8.9] ✗ | 0 | 0.277 |
 
-| Comparison (a − b) | Difference | 95% interval | p | p after Holm | Significant | Equivalent |
-|---|---|---|---|---|---|---|
-| `records_left_alone` − `exact_key_entity_resolver` | -0.6 | [-1.1, -0.0] | 0.0424 | 0.1885 | no | yes |
-| `records_left_alone` − `normalized_string_resolver` | -0.6 | [-1.1, -0.0] | 0.0430 | 0.1885 | no | yes |
-| `records_left_alone` − `rapidfuzz_resolver` | -5.7 | [-7.0, -4.5] | 0.0001 | 0.0021 | yes | no |
-| `records_left_alone` − `embedding_resolver` | -4.4 | [-5.7, -3.1] | 0.0001 | 0.0021 | yes | no |
-| `records_left_alone` − `cross_encoder_resolver` | -2.1 | [-3.1, -1.1] | 0.0001 | 0.0021 | yes | no |
-| `records_left_alone` − `probabilistic_resolver` | -3.2 | [-4.0, -2.4] | 0.0001 | 0.0021 | yes | no |
-| `exact_key_entity_resolver` − `normalized_string_resolver` | -0.0 | [-0.1, 0.0] | 1.0000 | 1.0000 | no | yes |
-| `exact_key_entity_resolver` − `rapidfuzz_resolver` | -5.2 | [-6.3, -4.1] | 0.0001 | 0.0021 | yes | no |
-| `exact_key_entity_resolver` − `embedding_resolver` | -3.8 | [-5.0, -2.6] | 0.0001 | 0.0021 | yes | no |
-| `exact_key_entity_resolver` − `cross_encoder_resolver` | -1.5 | [-2.3, -0.7] | 0.0007 | 0.0049 | yes | no |
-| `exact_key_entity_resolver` − `probabilistic_resolver` | -2.6 | [-3.4, -1.8] | 0.0001 | 0.0021 | yes | no |
-| `normalized_string_resolver` − `rapidfuzz_resolver` | -5.2 | [-6.3, -4.1] | 0.0001 | 0.0021 | yes | no |
-| `normalized_string_resolver` − `embedding_resolver` | -3.8 | [-5.0, -2.6] | 0.0001 | 0.0021 | yes | no |
-| `normalized_string_resolver` − `cross_encoder_resolver` | -1.5 | [-2.3, -0.7] | 0.0006 | 0.0048 | yes | no |
-| `normalized_string_resolver` − `probabilistic_resolver` | -2.6 | [-3.4, -1.8] | 0.0001 | 0.0021 | yes | no |
-| `rapidfuzz_resolver` − `embedding_resolver` | 1.4 | [0.3, 2.4] | 0.0075 | 0.0450 | yes | no |
-| `rapidfuzz_resolver` − `cross_encoder_resolver` | 3.7 | [2.6, 4.7] | 0.0001 | 0.0021 | yes | no |
-| `rapidfuzz_resolver` − `probabilistic_resolver` | 2.6 | [1.5, 3.7] | 0.0001 | 0.0021 | yes | no |
-| `embedding_resolver` − `cross_encoder_resolver` | 2.3 | [1.2, 3.4] | 0.0001 | 0.0021 | yes | no |
-| `embedding_resolver` − `probabilistic_resolver` | 1.2 | [-0.0, 2.4] | 0.0437 | 0.1885 | no | no |
-| `cross_encoder_resolver` − `probabilistic_resolver` | -1.1 | [-2.2, -0.0] | 0.0377 | 0.1885 | no | no |
+**Head to head,** best first. Read along a row: how that technique does against number 1, number 2 and so on, in points of B³ F1.
+
+🟢 better · 🔴 worse · ⚪ no real difference (inside ±2.0 points) · 🟡 too close to call
+
+| # | Technique | B³ F1 | vs 1 | vs 2 | vs 3 | vs 4 | vs 5 | vs 6 | vs 7 |
+|---:|---|---:|---|---|---|---|---|---|---|
+| 1 | `rapidfuzz_resolver` ✗ | 85.0 | – | 🟢 +1.4 | 🟢 +2.6 | 🟢 +3.7 | 🟢 +5.2 | 🟢 +5.2 | 🟢 +5.7 |
+| 2 | `embedding_resolver` ✗ | 83.6 | 🔴 −1.4 | – | 🟡 +1.2 | 🟢 +2.3 | 🟢 +3.8 | 🟢 +3.8 | 🟢 +4.4 |
+| 3 | `probabilistic_resolver` ✗ | 82.4 | 🔴 −2.6 | 🟡 −1.2 | – | 🟡 +1.1 | 🟢 +2.6 | 🟢 +2.6 | 🟢 +3.2 |
+| 4 | `cross_encoder_resolver` ✗ | 81.3 | 🔴 −3.7 | 🔴 −2.3 | 🟡 −1.1 | – | 🟢 +1.5 | 🟢 +1.5 | 🟢 +2.1 |
+| 5 | `normalized_string_resolver` ✗ | 79.8 | 🔴 −5.2 | 🔴 −3.8 | 🔴 −2.6 | 🔴 −1.5 | – | ⚪ 0.0 | ⚪ +0.6 |
+| 6 | `exact_key_entity_resolver` ✗ | 79.8 | 🔴 −5.2 | 🔴 −3.8 | 🔴 −2.6 | 🔴 −1.5 | ⚪ 0.0 | – | ⚪ +0.6 |
+| 7 | `records_left_alone` | 79.3 | 🔴 −5.7 | 🔴 −4.4 | 🔴 −3.2 | 🔴 −2.1 | ⚪ −0.6 | ⚪ −0.6 | – |
+
+<details><summary>The tests behind it: 21 paired comparisons with their intervals and p-values</summary>
+
+| Better | Than | By | 95% interval | p after Holm | Verdict |
+|---|---|---:|---|---:|---|
+| `rapidfuzz_resolver` | `embedding_resolver` | 1.4 | [0.3, 2.4] | 0.0450 | 🟢 better |
+| `rapidfuzz_resolver` | `probabilistic_resolver` | 2.6 | [1.5, 3.7] | 0.0021 | 🟢 better |
+| `rapidfuzz_resolver` | `cross_encoder_resolver` | 3.7 | [2.6, 4.7] | 0.0021 | 🟢 better |
+| `rapidfuzz_resolver` | `normalized_string_resolver` | 5.2 | [4.1, 6.3] | 0.0021 | 🟢 better |
+| `rapidfuzz_resolver` | `exact_key_entity_resolver` | 5.2 | [4.1, 6.3] | 0.0021 | 🟢 better |
+| `rapidfuzz_resolver` | `records_left_alone` | 5.7 | [4.5, 7.0] | 0.0021 | 🟢 better |
+| `embedding_resolver` | `probabilistic_resolver` | 1.2 | [−0.0, 2.4] | 0.1885 | 🟡 too close to call |
+| `embedding_resolver` | `cross_encoder_resolver` | 2.3 | [1.2, 3.4] | 0.0021 | 🟢 better |
+| `embedding_resolver` | `normalized_string_resolver` | 3.8 | [2.6, 5.0] | 0.0021 | 🟢 better |
+| `embedding_resolver` | `exact_key_entity_resolver` | 3.8 | [2.6, 5.0] | 0.0021 | 🟢 better |
+| `embedding_resolver` | `records_left_alone` | 4.4 | [3.1, 5.7] | 0.0021 | 🟢 better |
+| `probabilistic_resolver` | `cross_encoder_resolver` | 1.1 | [0.0, 2.2] | 0.1885 | 🟡 too close to call |
+| `probabilistic_resolver` | `normalized_string_resolver` | 2.6 | [1.8, 3.4] | 0.0021 | 🟢 better |
+| `probabilistic_resolver` | `exact_key_entity_resolver` | 2.6 | [1.8, 3.4] | 0.0021 | 🟢 better |
+| `probabilistic_resolver` | `records_left_alone` | 3.2 | [2.4, 4.0] | 0.0021 | 🟢 better |
+| `cross_encoder_resolver` | `normalized_string_resolver` | 1.5 | [0.7, 2.3] | 0.0048 | 🟢 better |
+| `cross_encoder_resolver` | `exact_key_entity_resolver` | 1.5 | [0.7, 2.3] | 0.0049 | 🟢 better |
+| `cross_encoder_resolver` | `records_left_alone` | 2.1 | [1.1, 3.1] | 0.0021 | 🟢 better |
+| `normalized_string_resolver` | `exact_key_entity_resolver` | 0.0 | [−0.0, 0.1] | 1.0000 | ⚪ no real difference |
+| `normalized_string_resolver` | `records_left_alone` | 0.6 | [0.0, 1.1] | 0.1885 | ⚪ no real difference |
+| `exact_key_entity_resolver` | `records_left_alone` | 0.6 | [0.0, 1.1] | 0.1885 | ⚪ no real difference |
+
+</details>
 
 **Decision (only one).** records_left_alone is the only technique that can be named; exact_key_entity_resolver, normalized_string_resolver, rapidfuzz_resolver, embedding_resolver, cross_encoder_resolver, probabilistic_resolver could not be named, because over_merge_rate is not surely below 0.01.
 
@@ -106,29 +142,47 @@ Only a technique whose whole interval of over merge rate is below 1.0 points can
 | `cross_encoder_resolver` | 98.2 | [97.8, 98.6] | 97.6 | 98.8 | 91.9 | 86.8 | 97.6 | 5.1 | [3.9, 6.6] ✗ | 0 | 17.2 |
 | `probabilistic_resolver` | 98.9 | [98.5, 99.2] | 99.9 | 97.9 | 97.6 | 99.7 | 95.6 | 0.3 | [0.1, 0.9] | 0 | 0.44 |
 
-| Comparison (a − b) | Difference | 95% interval | p | p after Holm | Significant | Equivalent |
-|---|---|---|---|---|---|---|
-| `records_left_alone` − `exact_key_entity_resolver` | -27.8 | [-28.6, -27.1] | 0.0001 | 0.0021 | yes | no |
-| `records_left_alone` − `normalized_string_resolver` | -28.3 | [-29.0, -27.6] | 0.0001 | 0.0021 | yes | no |
-| `records_left_alone` − `rapidfuzz_resolver` | -29.7 | [-30.3, -29.0] | 0.0001 | 0.0021 | yes | no |
-| `records_left_alone` − `embedding_resolver` | -27.8 | [-28.5, -27.0] | 0.0001 | 0.0021 | yes | no |
-| `records_left_alone` − `cross_encoder_resolver` | -29.3 | [-30.0, -28.7] | 0.0001 | 0.0021 | yes | no |
-| `records_left_alone` − `probabilistic_resolver` | -30.0 | [-30.6, -29.5] | 0.0001 | 0.0021 | yes | no |
-| `exact_key_entity_resolver` − `normalized_string_resolver` | -0.4 | [-0.7, -0.2] | 0.0001 | 0.0021 | yes | yes |
-| `exact_key_entity_resolver` − `rapidfuzz_resolver` | -1.8 | [-2.4, -1.3] | 0.0001 | 0.0021 | yes | no |
-| `exact_key_entity_resolver` − `embedding_resolver` | 0.1 | [-0.6, 0.7] | 0.8622 | 0.8622 | no | yes |
-| `exact_key_entity_resolver` − `cross_encoder_resolver` | -1.5 | [-2.0, -1.0] | 0.0001 | 0.0021 | yes | no |
-| `exact_key_entity_resolver` − `probabilistic_resolver` | -2.2 | [-2.7, -1.7] | 0.0001 | 0.0021 | yes | no |
-| `normalized_string_resolver` − `rapidfuzz_resolver` | -1.4 | [-1.9, -0.9] | 0.0001 | 0.0021 | yes | yes |
-| `normalized_string_resolver` − `embedding_resolver` | 0.5 | [-0.1, 1.1] | 0.1041 | 0.3868 | no | yes |
-| `normalized_string_resolver` − `cross_encoder_resolver` | -1.1 | [-1.5, -0.6] | 0.0001 | 0.0021 | yes | yes |
-| `normalized_string_resolver` − `probabilistic_resolver` | -1.8 | [-2.2, -1.3] | 0.0001 | 0.0021 | yes | no |
-| `rapidfuzz_resolver` − `embedding_resolver` | 1.9 | [1.3, 2.4] | 0.0001 | 0.0021 | yes | no |
-| `rapidfuzz_resolver` − `cross_encoder_resolver` | 0.3 | [-0.1, 0.7] | 0.0967 | 0.3868 | no | yes |
-| `rapidfuzz_resolver` − `probabilistic_resolver` | -0.4 | [-0.8, 0.1] | 0.0990 | 0.3868 | no | yes |
-| `embedding_resolver` − `cross_encoder_resolver` | -1.6 | [-2.1, -1.1] | 0.0001 | 0.0021 | yes | no |
-| `embedding_resolver` − `probabilistic_resolver` | -2.3 | [-2.9, -1.6] | 0.0001 | 0.0021 | yes | no |
-| `cross_encoder_resolver` − `probabilistic_resolver` | -0.7 | [-1.2, -0.2] | 0.0037 | 0.0185 | yes | yes |
+**Head to head,** best first. Read along a row: how that technique does against number 1, number 2 and so on, in points of B³ F1.
+
+🟢 better · 🔴 worse · ⚪ no real difference (inside ±2.0 points) · 🟡 too close to call
+
+| # | Technique | B³ F1 | vs 1 | vs 2 | vs 3 | vs 4 | vs 5 | vs 6 | vs 7 |
+|---:|---|---:|---|---|---|---|---|---|---|
+| 1 | `probabilistic_resolver` | 98.9 | – | ⚪ +0.4 | 🟢 +0.7 | 🟢 +1.8 | 🟢 +2.2 | 🟢 +2.3 | 🟢 +30.0 |
+| 2 | `rapidfuzz_resolver` ✗ | 98.5 | ⚪ −0.4 | – | ⚪ +0.3 | 🟢 +1.4 | 🟢 +1.8 | 🟢 +1.9 | 🟢 +29.7 |
+| 3 | `cross_encoder_resolver` ✗ | 98.2 | 🔴 −0.7 | ⚪ −0.3 | – | 🟢 +1.1 | 🟢 +1.5 | 🟢 +1.6 | 🟢 +29.3 |
+| 4 | `normalized_string_resolver` ✗ | 97.1 | 🔴 −1.8 | 🔴 −1.4 | 🔴 −1.1 | – | 🟢 +0.4 | ⚪ +0.5 | 🟢 +28.3 |
+| 5 | `exact_key_entity_resolver` ✗ | 96.7 | 🔴 −2.2 | 🔴 −1.8 | 🔴 −1.5 | 🔴 −0.4 | – | ⚪ +0.1 | 🟢 +27.8 |
+| 6 | `embedding_resolver` ✗ | 96.6 | 🔴 −2.3 | 🔴 −1.9 | 🔴 −1.6 | ⚪ −0.5 | ⚪ −0.1 | – | 🟢 +27.8 |
+| 7 | `records_left_alone` | 68.8 | 🔴 −30.0 | 🔴 −29.7 | 🔴 −29.3 | 🔴 −28.3 | 🔴 −27.8 | 🔴 −27.8 | – |
+
+<details><summary>The tests behind it: 21 paired comparisons with their intervals and p-values</summary>
+
+| Better | Than | By | 95% interval | p after Holm | Verdict |
+|---|---|---:|---|---:|---|
+| `probabilistic_resolver` | `rapidfuzz_resolver` | 0.4 | [−0.1, 0.8] | 0.3868 | ⚪ no real difference |
+| `probabilistic_resolver` | `cross_encoder_resolver` | 0.7 | [0.2, 1.2] | 0.0185 | 🟢 better, but inside the margin |
+| `probabilistic_resolver` | `normalized_string_resolver` | 1.8 | [1.3, 2.2] | 0.0021 | 🟢 better |
+| `probabilistic_resolver` | `exact_key_entity_resolver` | 2.2 | [1.7, 2.7] | 0.0021 | 🟢 better |
+| `probabilistic_resolver` | `embedding_resolver` | 2.3 | [1.6, 2.9] | 0.0021 | 🟢 better |
+| `probabilistic_resolver` | `records_left_alone` | 30.0 | [29.5, 30.6] | 0.0021 | 🟢 better |
+| `rapidfuzz_resolver` | `cross_encoder_resolver` | 0.3 | [−0.1, 0.7] | 0.3868 | ⚪ no real difference |
+| `rapidfuzz_resolver` | `normalized_string_resolver` | 1.4 | [0.9, 1.9] | 0.0021 | 🟢 better, but inside the margin |
+| `rapidfuzz_resolver` | `exact_key_entity_resolver` | 1.8 | [1.3, 2.4] | 0.0021 | 🟢 better |
+| `rapidfuzz_resolver` | `embedding_resolver` | 1.9 | [1.3, 2.4] | 0.0021 | 🟢 better |
+| `rapidfuzz_resolver` | `records_left_alone` | 29.7 | [29.0, 30.3] | 0.0021 | 🟢 better |
+| `cross_encoder_resolver` | `normalized_string_resolver` | 1.1 | [0.6, 1.5] | 0.0021 | 🟢 better, but inside the margin |
+| `cross_encoder_resolver` | `exact_key_entity_resolver` | 1.5 | [1.0, 2.0] | 0.0021 | 🟢 better |
+| `cross_encoder_resolver` | `embedding_resolver` | 1.6 | [1.1, 2.1] | 0.0021 | 🟢 better |
+| `cross_encoder_resolver` | `records_left_alone` | 29.3 | [28.7, 30.0] | 0.0021 | 🟢 better |
+| `normalized_string_resolver` | `exact_key_entity_resolver` | 0.4 | [0.2, 0.7] | 0.0021 | 🟢 better, but inside the margin |
+| `normalized_string_resolver` | `embedding_resolver` | 0.5 | [−0.1, 1.1] | 0.3868 | ⚪ no real difference |
+| `normalized_string_resolver` | `records_left_alone` | 28.3 | [27.6, 29.0] | 0.0021 | 🟢 better |
+| `exact_key_entity_resolver` | `embedding_resolver` | 0.1 | [−0.6, 0.7] | 0.8622 | ⚪ no real difference |
+| `exact_key_entity_resolver` | `records_left_alone` | 27.8 | [27.1, 28.6] | 0.0021 | 🟢 better |
+| `embedding_resolver` | `records_left_alone` | 27.8 | [27.0, 28.5] | 0.0021 | 🟢 better |
+
+</details>
 
 **Decision (best).** probabilistic_resolver is ahead of every other technique within the limit after Holm correction; exact_key_entity_resolver, normalized_string_resolver, rapidfuzz_resolver, embedding_resolver, cross_encoder_resolver could not be named, because over_merge_rate is not surely below 0.01.
 
@@ -146,29 +200,47 @@ Only a technique whose whole interval of over merge rate is below 1.0 points can
 | `cross_encoder_resolver` | 91.5 | [90.0, 92.9] | 96.2 | 87.2 | 66.7 | 87.2 | 54.0 | 9.2 | [7.6, 11.2] ✗ | 0 | 15.6 |
 | `probabilistic_resolver` | 90.7 | [89.1, 92.4] | 99.6 | 83.3 | 62.4 | 98.3 | 45.7 | 1.2 | [0.7, 2.1] ✗ | 0 | 0.372 |
 
-| Comparison (a − b) | Difference | 95% interval | p | p after Holm | Significant | Equivalent |
-|---|---|---|---|---|---|---|
-| `records_left_alone` − `exact_key_entity_resolver` | -10.6 | [-11.7, -9.4] | 0.0001 | 0.0021 | yes | no |
-| `records_left_alone` − `normalized_string_resolver` | -11.8 | [-13.1, -10.6] | 0.0001 | 0.0021 | yes | no |
-| `records_left_alone` − `rapidfuzz_resolver` | -19.4 | [-21.6, -17.1] | 0.0001 | 0.0021 | yes | no |
-| `records_left_alone` − `embedding_resolver` | -17.3 | [-19.2, -15.3] | 0.0001 | 0.0021 | yes | no |
-| `records_left_alone` − `cross_encoder_resolver` | -15.4 | [-17.0, -13.7] | 0.0001 | 0.0021 | yes | no |
-| `records_left_alone` − `probabilistic_resolver` | -14.6 | [-16.1, -13.2] | 0.0001 | 0.0021 | yes | no |
-| `exact_key_entity_resolver` − `normalized_string_resolver` | -1.3 | [-1.8, -0.8] | 0.0001 | 0.0021 | yes | yes |
-| `exact_key_entity_resolver` − `rapidfuzz_resolver` | -8.8 | [-10.6, -7.1] | 0.0001 | 0.0021 | yes | no |
-| `exact_key_entity_resolver` − `embedding_resolver` | -6.7 | [-8.3, -5.2] | 0.0001 | 0.0021 | yes | no |
-| `exact_key_entity_resolver` − `cross_encoder_resolver` | -4.8 | [-6.0, -3.6] | 0.0001 | 0.0021 | yes | no |
-| `exact_key_entity_resolver` − `probabilistic_resolver` | -4.0 | [-5.1, -3.0] | 0.0001 | 0.0021 | yes | no |
-| `normalized_string_resolver` − `rapidfuzz_resolver` | -7.6 | [-9.2, -5.9] | 0.0001 | 0.0021 | yes | no |
-| `normalized_string_resolver` − `embedding_resolver` | -5.4 | [-6.9, -4.0] | 0.0001 | 0.0021 | yes | no |
-| `normalized_string_resolver` − `cross_encoder_resolver` | -3.5 | [-4.6, -2.5] | 0.0001 | 0.0021 | yes | no |
-| `normalized_string_resolver` − `probabilistic_resolver` | -2.8 | [-3.8, -1.8] | 0.0001 | 0.0021 | yes | no |
-| `rapidfuzz_resolver` − `embedding_resolver` | 2.1 | [1.0, 3.4] | 0.0005 | 0.0021 | yes | no |
-| `rapidfuzz_resolver` − `cross_encoder_resolver` | 4.0 | [2.9, 5.2] | 0.0001 | 0.0021 | yes | no |
-| `rapidfuzz_resolver` − `probabilistic_resolver` | 4.8 | [3.4, 6.1] | 0.0001 | 0.0021 | yes | no |
-| `embedding_resolver` − `cross_encoder_resolver` | 1.9 | [0.9, 3.0] | 0.0003 | 0.0021 | yes | no |
-| `embedding_resolver` − `probabilistic_resolver` | 2.7 | [1.4, 3.9] | 0.0001 | 0.0021 | yes | no |
-| `cross_encoder_resolver` − `probabilistic_resolver` | 0.8 | [-0.3, 1.8] | 0.1480 | 0.1480 | no | yes |
+**Head to head,** best first. Read along a row: how that technique does against number 1, number 2 and so on, in points of B³ F1.
+
+🟢 better · 🔴 worse · ⚪ no real difference (inside ±2.0 points) · 🟡 too close to call
+
+| # | Technique | B³ F1 | vs 1 | vs 2 | vs 3 | vs 4 | vs 5 | vs 6 | vs 7 |
+|---:|---|---:|---|---|---|---|---|---|---|
+| 1 | `rapidfuzz_resolver` ✗ | 95.5 | – | 🟢 +2.1 | 🟢 +4.0 | 🟢 +4.8 | 🟢 +7.6 | 🟢 +8.8 | 🟢 +19.4 |
+| 2 | `embedding_resolver` ✗ | 93.4 | 🔴 −2.1 | – | 🟢 +1.9 | 🟢 +2.7 | 🟢 +5.4 | 🟢 +6.7 | 🟢 +17.3 |
+| 3 | `cross_encoder_resolver` ✗ | 91.5 | 🔴 −4.0 | 🔴 −1.9 | – | ⚪ +0.8 | 🟢 +3.5 | 🟢 +4.8 | 🟢 +15.4 |
+| 4 | `probabilistic_resolver` ✗ | 90.7 | 🔴 −4.8 | 🔴 −2.7 | ⚪ −0.8 | – | 🟢 +2.8 | 🟢 +4.0 | 🟢 +14.6 |
+| 5 | `normalized_string_resolver` ✗ | 88.0 | 🔴 −7.6 | 🔴 −5.4 | 🔴 −3.5 | 🔴 −2.8 | – | 🟢 +1.3 | 🟢 +11.8 |
+| 6 | `exact_key_entity_resolver` ✗ | 86.7 | 🔴 −8.8 | 🔴 −6.7 | 🔴 −4.8 | 🔴 −4.0 | 🔴 −1.3 | – | 🟢 +10.6 |
+| 7 | `records_left_alone` | 76.1 | 🔴 −19.4 | 🔴 −17.3 | 🔴 −15.4 | 🔴 −14.6 | 🔴 −11.8 | 🔴 −10.6 | – |
+
+<details><summary>The tests behind it: 21 paired comparisons with their intervals and p-values</summary>
+
+| Better | Than | By | 95% interval | p after Holm | Verdict |
+|---|---|---:|---|---:|---|
+| `rapidfuzz_resolver` | `embedding_resolver` | 2.1 | [1.0, 3.4] | 0.0021 | 🟢 better |
+| `rapidfuzz_resolver` | `cross_encoder_resolver` | 4.0 | [2.9, 5.2] | 0.0021 | 🟢 better |
+| `rapidfuzz_resolver` | `probabilistic_resolver` | 4.8 | [3.4, 6.1] | 0.0021 | 🟢 better |
+| `rapidfuzz_resolver` | `normalized_string_resolver` | 7.6 | [5.9, 9.2] | 0.0021 | 🟢 better |
+| `rapidfuzz_resolver` | `exact_key_entity_resolver` | 8.8 | [7.1, 10.6] | 0.0021 | 🟢 better |
+| `rapidfuzz_resolver` | `records_left_alone` | 19.4 | [17.1, 21.6] | 0.0021 | 🟢 better |
+| `embedding_resolver` | `cross_encoder_resolver` | 1.9 | [0.9, 3.0] | 0.0021 | 🟢 better |
+| `embedding_resolver` | `probabilistic_resolver` | 2.7 | [1.4, 3.9] | 0.0021 | 🟢 better |
+| `embedding_resolver` | `normalized_string_resolver` | 5.4 | [4.0, 6.9] | 0.0021 | 🟢 better |
+| `embedding_resolver` | `exact_key_entity_resolver` | 6.7 | [5.2, 8.3] | 0.0021 | 🟢 better |
+| `embedding_resolver` | `records_left_alone` | 17.3 | [15.3, 19.2] | 0.0021 | 🟢 better |
+| `cross_encoder_resolver` | `probabilistic_resolver` | 0.8 | [−0.3, 1.8] | 0.1480 | ⚪ no real difference |
+| `cross_encoder_resolver` | `normalized_string_resolver` | 3.5 | [2.5, 4.6] | 0.0021 | 🟢 better |
+| `cross_encoder_resolver` | `exact_key_entity_resolver` | 4.8 | [3.6, 6.0] | 0.0021 | 🟢 better |
+| `cross_encoder_resolver` | `records_left_alone` | 15.4 | [13.7, 17.0] | 0.0021 | 🟢 better |
+| `probabilistic_resolver` | `normalized_string_resolver` | 2.8 | [1.8, 3.8] | 0.0021 | 🟢 better |
+| `probabilistic_resolver` | `exact_key_entity_resolver` | 4.0 | [3.0, 5.1] | 0.0021 | 🟢 better |
+| `probabilistic_resolver` | `records_left_alone` | 14.6 | [13.2, 16.1] | 0.0021 | 🟢 better |
+| `normalized_string_resolver` | `exact_key_entity_resolver` | 1.3 | [0.8, 1.8] | 0.0021 | 🟢 better, but inside the margin |
+| `normalized_string_resolver` | `records_left_alone` | 11.8 | [10.6, 13.1] | 0.0021 | 🟢 better |
+| `exact_key_entity_resolver` | `records_left_alone` | 10.6 | [9.4, 11.7] | 0.0021 | 🟢 better |
+
+</details>
 
 **Decision (only one).** records_left_alone is the only technique that can be named; exact_key_entity_resolver, normalized_string_resolver, rapidfuzz_resolver, embedding_resolver, cross_encoder_resolver, probabilistic_resolver could not be named, because over_merge_rate is not surely below 0.01.
 

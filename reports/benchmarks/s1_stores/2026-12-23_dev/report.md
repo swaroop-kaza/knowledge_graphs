@@ -23,23 +23,40 @@ Metric: Typical time, ms, lower is better, with 95% intervals (10,000 resamples 
 | `ladybug_bulk` | 135 | [134, 136] | 135 | 136 | 0.0 | 0 | 0.489 |
 | `neo4j` | 727 | [482, 1,334] | 598 | 1,261 | 0.0 | 0 | 3.11 |
 
-| Comparison (a − b) | Difference | 95% interval | p | p after Holm | Significant | Equivalent |
-|---|---|---|---|---|---|---|
-| `networkx` − `rdflib` | ×0.07 | [×0.02, ×0.49] | 0.2496 | 1.0000 | no | no |
-| `networkx` − `ladybug_view` | ×0.28 | [×0.05, ×2.86] | 0.5093 | 1.0000 | no | no |
-| `networkx` − `ladybug` | ×0.15 | [×0.06, ×0.90] | 0.2496 | 1.0000 | no | no |
-| `networkx` − `ladybug_bulk` | ×0.26 | [×0.10, ×1.55] | 0.5093 | 1.0000 | no | no |
-| `networkx` − `neo4j` | ×0.05 | [×0.01, ×0.35] | 0.2496 | 1.0000 | no | no |
-| `rdflib` − `ladybug_view` | ×3.86 | [×2.18, ×5.83] | 0.2496 | 1.0000 | no | no |
-| `rdflib` − `ladybug` | ×2.08 | [×1.73, ×2.83] | 0.2496 | 1.0000 | no | no |
-| `rdflib` − `ladybug_bulk` | ×3.59 | [×3.04, ×4.82] | 0.2496 | 1.0000 | no | no |
-| `rdflib` − `neo4j` | ×0.67 | [×0.30, ×1.35] | 0.4922 | 1.0000 | no | no |
-| `ladybug_view` − `ladybug` | ×0.54 | [×0.31, ×1.30] | 0.4922 | 1.0000 | no | no |
-| `ladybug_view` − `ladybug_bulk` | ×0.93 | [×0.54, ×2.21] | 1.0000 | 1.0000 | no | no |
-| `ladybug_view` − `neo4j` | ×0.17 | [×0.07, ×0.62] | 0.2496 | 1.0000 | no | no |
-| `ladybug` − `ladybug_bulk` | ×1.73 | [×1.70, ×1.76] | 0.2496 | 1.0000 | no | no |
-| `ladybug` − `neo4j` | ×0.32 | [×0.18, ×0.48] | 0.2496 | 1.0000 | no | no |
-| `ladybug_bulk` − `neo4j` | ×0.19 | [×0.10, ×0.28] | 0.2496 | 1.0000 | no | no |
+**Head to head,** best first. Read along a row: how that technique does against number 1, number 2 and so on, in time. ÷19 is a 19th of the time, ×19 is 19 times as long.
+
+🟢 better · 🔴 worse · ⚪ no real difference (inside a ratio of ×1.26) · 🟡 too close to call
+
+| # | Technique | Typical time, ms | vs 1 | vs 2 | vs 3 | vs 4 | vs 5 | vs 6 |
+|---:|---|---:|---|---|---|---|---|---|
+| 1 | `networkx` | 35.1 | – | 🟡 ÷3.6 | 🟡 ÷3.8 | 🟡 ÷6.7 | 🟡 ÷14 | 🟡 ÷21 |
+| 2 | `ladybug_view` | 125 | 🟡 ×3.6 | – | 🟡 ÷1.07 | 🟡 ÷1.86 | 🟡 ÷3.9 | 🟡 ÷5.8 |
+| 3 | `ladybug_bulk` | 135 | 🟡 ×3.8 | 🟡 ×1.07 | – | 🟡 ÷1.73 | 🟡 ÷3.6 | 🟡 ÷5.4 |
+| 4 | `ladybug` | 233 | 🟡 ×6.7 | 🟡 ×1.86 | 🟡 ×1.73 | – | 🟡 ÷2.1 | 🟡 ÷3.1 |
+| 5 | `rdflib` | 484 | 🟡 ×14 | 🟡 ×3.9 | 🟡 ×3.6 | 🟡 ×2.1 | – | 🟡 ÷1.50 |
+| 6 | `neo4j` | 727 | 🟡 ×21 | 🟡 ×5.8 | 🟡 ×5.4 | 🟡 ×3.1 | 🟡 ×1.50 | – |
+
+<details><summary>The tests behind it: 15 paired comparisons with their intervals and p-values</summary>
+
+| Faster | Than | By | 95% interval | p after Holm | Verdict |
+|---|---|---:|---|---:|---|
+| `networkx` | `ladybug_view` | 3.6× | [0.35×, 21×] | 1.0000 | 🟡 too close to call |
+| `networkx` | `ladybug_bulk` | 3.8× | [0.64×, 9.7×] | 1.0000 | 🟡 too close to call |
+| `networkx` | `ladybug` | 6.7× | [1.12×, 16×] | 1.0000 | 🟡 too close to call |
+| `networkx` | `rdflib` | 14× | [2.0×, 47×] | 1.0000 | 🟡 too close to call |
+| `networkx` | `neo4j` | 21× | [2.8×, 91×] | 1.0000 | 🟡 too close to call |
+| `ladybug_view` | `ladybug_bulk` | 1.07× | [0.45×, 1.84×] | 1.0000 | 🟡 too close to call |
+| `ladybug_view` | `ladybug` | 1.86× | [0.77×, 3.2×] | 1.0000 | 🟡 too close to call |
+| `ladybug_view` | `rdflib` | 3.9× | [2.2×, 5.8×] | 1.0000 | 🟡 too close to call |
+| `ladybug_view` | `neo4j` | 5.8× | [1.62×, 15×] | 1.0000 | 🟡 too close to call |
+| `ladybug_bulk` | `ladybug` | 1.73× | [1.70×, 1.76×] | 1.0000 | 🟡 too close to call |
+| `ladybug_bulk` | `rdflib` | 3.6× | [3.0×, 4.8×] | 1.0000 | 🟡 too close to call |
+| `ladybug_bulk` | `neo4j` | 5.4× | [3.6×, 10.0×] | 1.0000 | 🟡 too close to call |
+| `ladybug` | `rdflib` | 2.1× | [1.73×, 2.8×] | 1.0000 | 🟡 too close to call |
+| `ladybug` | `neo4j` | 3.1× | [2.1×, 5.7×] | 1.0000 | 🟡 too close to call |
+| `rdflib` | `neo4j` | 1.50× | [0.74×, 3.3×] | 1.0000 | 🟡 too close to call |
+
+</details>
 
 **Decision (no difference detected).** networkx leads, but its difference to rdflib, ladybug_view, ladybug, ladybug_bulk, neo4j is neither significant nor inside ±0.1: no difference detected at this sample size.
 
@@ -56,23 +73,40 @@ Metric: Typical time, ms, lower is better, with 95% intervals (10,000 resamples 
 | `ladybug_bulk` | 192 | [190, 195] | 191 | 195 | 0.0 | 0 | 0.581 |
 | `neo4j` | 369 | [332, 436] | 347 | 427 | 0.0 | 0 | 1.15 |
 
-| Comparison (a − b) | Difference | 95% interval | p | p after Holm | Significant | Equivalent |
-|---|---|---|---|---|---|---|
-| `networkx` − `rdflib` | ×0.03 | [×0.03, ×0.03] | 0.2496 | 1.0000 | no | no |
-| `networkx` − `ladybug_view` | ×0.10 | [×0.04, ×0.17] | 0.2496 | 1.0000 | no | no |
-| `networkx` − `ladybug` | ×0.05 | [×0.04, ×0.05] | 0.2496 | 1.0000 | no | no |
-| `networkx` − `ladybug_bulk` | ×0.07 | [×0.07, ×0.07] | 0.2496 | 1.0000 | no | no |
-| `networkx` − `neo4j` | ×0.03 | [×0.03, ×0.04] | 0.2496 | 1.0000 | no | no |
-| `rdflib` − `ladybug_view` | ×3.47 | [×1.38, ×5.56] | 0.2496 | 1.0000 | no | no |
-| `rdflib` − `ladybug` | ×1.57 | [×1.43, ×1.65] | 0.2496 | 1.0000 | no | no |
-| `rdflib` − `ladybug_bulk` | ×2.22 | [×2.14, ×2.26] | 0.2496 | 1.0000 | no | no |
-| `rdflib` − `neo4j` | ×1.15 | [×0.96, ×1.29] | 0.4977 | 1.0000 | no | no |
-| `ladybug_view` − `ladybug` | ×0.45 | [×0.30, ×1.03] | 0.4922 | 1.0000 | no | no |
-| `ladybug_view` − `ladybug_bulk` | ×0.64 | [×0.39, ×1.63] | 0.4922 | 1.0000 | no | no |
-| `ladybug_view` − `neo4j` | ×0.33 | [×0.18, ×0.94] | 0.2496 | 1.0000 | no | no |
-| `ladybug` − `ladybug_bulk` | ×1.41 | [×1.30, ×1.58] | 0.2496 | 1.0000 | no | no |
-| `ladybug` − `neo4j` | ×0.73 | [×0.58, ×0.91] | 0.2496 | 1.0000 | no | no |
-| `ladybug_bulk` − `neo4j` | ×0.52 | [×0.45, ×0.58] | 0.2496 | 1.0000 | no | no |
+**Head to head,** best first. Read along a row: how that technique does against number 1, number 2 and so on, in time. ÷19 is a 19th of the time, ×19 is 19 times as long.
+
+🟢 better · 🔴 worse · ⚪ no real difference (inside a ratio of ×1.26) · 🟡 too close to call
+
+| # | Technique | Typical time, ms | vs 1 | vs 2 | vs 3 | vs 4 | vs 5 | vs 6 |
+|---:|---|---:|---|---|---|---|---|---|
+| 1 | `networkx` | 12.8 | – | 🟡 ÷9.5 | 🟡 ÷15 | 🟡 ÷21 | 🟡 ÷29 | 🟡 ÷33 |
+| 2 | `ladybug_view` | 123 | 🟡 ×9.5 | – | 🟡 ÷1.57 | 🟡 ÷2.2 | 🟡 ÷3.0 | 🟡 ÷3.5 |
+| 3 | `ladybug_bulk` | 192 | 🟡 ×15 | 🟡 ×1.57 | – | 🟡 ÷1.41 | 🟡 ÷1.92 | 🟡 ÷2.2 |
+| 4 | `ladybug` | 271 | 🟡 ×21 | 🟡 ×2.2 | 🟡 ×1.41 | – | 🟡 ÷1.36 | 🟡 ÷1.57 |
+| 5 | `neo4j` | 369 | 🟡 ×29 | 🟡 ×3.0 | 🟡 ×1.92 | 🟡 ×1.36 | – | 🟡 ÷1.15 |
+| 6 | `rdflib` | 426 | 🟡 ×33 | 🟡 ×3.5 | 🟡 ×2.2 | 🟡 ×1.57 | 🟡 ×1.15 | – |
+
+<details><summary>The tests behind it: 15 paired comparisons with their intervals and p-values</summary>
+
+| Faster | Than | By | 95% interval | p after Holm | Verdict |
+|---|---|---:|---|---:|---|
+| `networkx` | `ladybug_view` | 9.5× | [5.8×, 25×] | 1.0000 | 🟡 too close to call |
+| `networkx` | `ladybug_bulk` | 15× | [15×, 15×] | 1.0000 | 🟡 too close to call |
+| `networkx` | `ladybug` | 21× | [19×, 24×] | 1.0000 | 🟡 too close to call |
+| `networkx` | `neo4j` | 29× | [27×, 33×] | 1.0000 | 🟡 too close to call |
+| `networkx` | `rdflib` | 33× | [31×, 34×] | 1.0000 | 🟡 too close to call |
+| `ladybug_view` | `ladybug_bulk` | 1.57× | [0.61×, 2.5×] | 1.0000 | 🟡 too close to call |
+| `ladybug_view` | `ladybug` | 2.2× | [0.97×, 3.4×] | 1.0000 | 🟡 too close to call |
+| `ladybug_view` | `neo4j` | 3.0× | [1.07×, 5.7×] | 1.0000 | 🟡 too close to call |
+| `ladybug_view` | `rdflib` | 3.5× | [1.38×, 5.6×] | 1.0000 | 🟡 too close to call |
+| `ladybug_bulk` | `ladybug` | 1.41× | [1.30×, 1.58×] | 1.0000 | 🟡 too close to call |
+| `ladybug_bulk` | `neo4j` | 1.92× | [1.74×, 2.2×] | 1.0000 | 🟡 too close to call |
+| `ladybug_bulk` | `rdflib` | 2.2× | [2.1×, 2.3×] | 1.0000 | 🟡 too close to call |
+| `ladybug` | `neo4j` | 1.36× | [1.10×, 1.72×] | 1.0000 | 🟡 too close to call |
+| `ladybug` | `rdflib` | 1.57× | [1.43×, 1.65×] | 1.0000 | 🟡 too close to call |
+| `neo4j` | `rdflib` | 1.15× | [0.96×, 1.29×] | 1.0000 | 🟡 too close to call |
+
+</details>
 
 **Decision (no difference detected).** networkx leads, but its difference to rdflib, ladybug_view, ladybug, ladybug_bulk, neo4j is neither significant nor inside ±0.1: no difference detected at this sample size.
 
@@ -89,23 +123,40 @@ Metric: Typical time, ms, lower is better, with 95% intervals (10,000 resamples 
 | `ladybug_bulk` | 0.392 | [0.376, 0.411] | 0.379 | 0.512 | 0.0 | 0 | 0.0134 |
 | `neo4j` | 3.24 | [3.1, 3.42] | 3.12 | 3.94 | 0.0 | 0 | 0.138 |
 
-| Comparison (a − b) | Difference | 95% interval | p | p after Holm | Significant | Equivalent |
-|---|---|---|---|---|---|---|
-| `networkx` − `rdflib` | ×0.00 | [×0.00, ×0.00] | 0.0001 | 0.0015 | yes | no |
-| `networkx` − `ladybug_view` | ×0.00 | [×0.00, ×0.00] | 0.0001 | 0.0015 | yes | no |
-| `networkx` − `ladybug` | ×0.00 | [×0.00, ×0.00] | 0.0001 | 0.0015 | yes | no |
-| `networkx` − `ladybug_bulk` | ×0.00 | [×0.00, ×0.00] | 0.0001 | 0.0015 | yes | no |
-| `networkx` − `neo4j` | ×0.00 | [×0.00, ×0.00] | 0.0001 | 0.0015 | yes | no |
-| `rdflib` − `ladybug_view` | ×1.65 | [×1.57, ×1.73] | 0.0001 | 0.0015 | yes | no |
-| `rdflib` − `ladybug` | ×1.48 | [×1.41, ×1.56] | 0.0001 | 0.0015 | yes | no |
-| `rdflib` − `ladybug_bulk` | ×1.41 | [×1.34, ×1.49] | 0.0001 | 0.0015 | yes | no |
-| `rdflib` − `neo4j` | ×0.17 | [×0.16, ×0.18] | 0.0001 | 0.0015 | yes | no |
-| `ladybug_view` − `ladybug` | ×0.90 | [×0.85, ×0.95] | 0.0006 | 0.0015 | yes | yes |
-| `ladybug_view` − `ladybug_bulk` | ×0.86 | [×0.80, ×0.91] | 0.0001 | 0.0015 | yes | yes |
-| `ladybug_view` − `neo4j` | ×0.10 | [×0.10, ×0.11] | 0.0001 | 0.0015 | yes | no |
-| `ladybug` − `ladybug_bulk` | ×0.95 | [×0.90, ×1.00] | 0.0594 | 0.0594 | no | yes |
-| `ladybug` − `neo4j` | ×0.12 | [×0.11, ×0.12] | 0.0001 | 0.0015 | yes | no |
-| `ladybug_bulk` − `neo4j` | ×0.12 | [×0.11, ×0.13] | 0.0001 | 0.0015 | yes | no |
+**Head to head,** best first. Read along a row: how that technique does against number 1, number 2 and so on, in time. ÷19 is a 19th of the time, ×19 is 19 times as long.
+
+🟢 better · 🔴 worse · ⚪ no real difference (inside a ratio of ×1.26) · 🟡 too close to call
+
+| # | Technique | Typical time, ms | vs 1 | vs 2 | vs 3 | vs 4 | vs 5 | vs 6 |
+|---:|---|---:|---|---|---|---|---|---|
+| 1 | `networkx` | 0.00108 | – | 🟢 ÷312 | 🟢 ÷347 | 🟢 ÷365 | 🟢 ÷515 | 🟢 ÷3,014 |
+| 2 | `ladybug_view` | 0.336 | 🔴 ×312 | – | 🟢 ÷1.11 | 🟢 ÷1.17 | 🟢 ÷1.65 | 🟢 ÷9.6 |
+| 3 | `ladybug` | 0.373 | 🔴 ×347 | 🔴 ×1.11 | – | ⚪ ÷1.05 | 🟢 ÷1.48 | 🟢 ÷8.7 |
+| 4 | `ladybug_bulk` | 0.392 | 🔴 ×365 | 🔴 ×1.17 | ⚪ ×1.05 | – | 🟢 ÷1.41 | 🟢 ÷8.3 |
+| 5 | `rdflib` | 0.554 | 🔴 ×515 | 🔴 ×1.65 | 🔴 ×1.48 | 🔴 ×1.41 | – | 🟢 ÷5.9 |
+| 6 | `neo4j` | 3.24 | 🔴 ×3,014 | 🔴 ×9.6 | 🔴 ×8.7 | 🔴 ×8.3 | 🔴 ×5.9 | – |
+
+<details><summary>The tests behind it: 15 paired comparisons with their intervals and p-values</summary>
+
+| Faster | Than | By | 95% interval | p after Holm | Verdict |
+|---|---|---:|---|---:|---|
+| `networkx` | `ladybug_view` | 312× | [291×, 332×] | 0.0015 | 🟢 better |
+| `networkx` | `ladybug` | 347× | [320×, 374×] | 0.0015 | 🟢 better |
+| `networkx` | `ladybug_bulk` | 365× | [338×, 392×] | 0.0015 | 🟢 better |
+| `networkx` | `rdflib` | 515× | [481×, 545×] | 0.0015 | 🟢 better |
+| `networkx` | `neo4j` | 3,014× | [2,771×, 3,264×] | 0.0015 | 🟢 better |
+| `ladybug_view` | `ladybug` | 1.11× | [1.05×, 1.18×] | 0.0015 | 🟢 better, but inside the margin |
+| `ladybug_view` | `ladybug_bulk` | 1.17× | [1.10×, 1.25×] | 0.0015 | 🟢 better, but inside the margin |
+| `ladybug_view` | `rdflib` | 1.65× | [1.57×, 1.73×] | 0.0015 | 🟢 better |
+| `ladybug_view` | `neo4j` | 9.6× | [9.2×, 10×] | 0.0015 | 🟢 better |
+| `ladybug` | `ladybug_bulk` | 1.05× | [1.00×, 1.11×] | 0.0594 | ⚪ no real difference |
+| `ladybug` | `rdflib` | 1.48× | [1.41×, 1.56×] | 0.0015 | 🟢 better |
+| `ladybug` | `neo4j` | 8.7× | [8.2×, 9.2×] | 0.0015 | 🟢 better |
+| `ladybug_bulk` | `rdflib` | 1.41× | [1.34×, 1.49×] | 0.0015 | 🟢 better |
+| `ladybug_bulk` | `neo4j` | 8.3× | [7.8×, 8.9×] | 0.0015 | 🟢 better |
+| `rdflib` | `neo4j` | 5.9× | [5.5×, 6.2×] | 0.0015 | 🟢 better |
+
+</details>
 
 **Decision (best).** networkx is ahead of every other technique after Holm correction.
 
@@ -122,23 +173,40 @@ Metric: Typical time, ms, lower is better, with 95% intervals (10,000 resamples 
 | `ladybug_bulk` | 1.57 | [1.53, 1.61] | 1.57 | 1.77 | 0.0 | 0 | 0.0526 |
 | `neo4j` | 5.16 | [4.94, 5.4] | 5.05 | 6.35 | 0.0 | 0 | 0.225 |
 
-| Comparison (a − b) | Difference | 95% interval | p | p after Holm | Significant | Equivalent |
-|---|---|---|---|---|---|---|
-| `networkx` − `rdflib` | ×0.00 | [×0.00, ×0.00] | 0.0001 | 0.0015 | yes | no |
-| `networkx` − `ladybug_view` | ×0.00 | [×0.00, ×0.00] | 0.0001 | 0.0015 | yes | no |
-| `networkx` − `ladybug` | ×0.00 | [×0.00, ×0.00] | 0.0001 | 0.0015 | yes | no |
-| `networkx` − `ladybug_bulk` | ×0.00 | [×0.00, ×0.00] | 0.0001 | 0.0015 | yes | no |
-| `networkx` − `neo4j` | ×0.00 | [×0.00, ×0.00] | 0.0001 | 0.0015 | yes | no |
-| `rdflib` − `ladybug_view` | ×0.50 | [×0.49, ×0.52] | 0.0001 | 0.0015 | yes | no |
-| `rdflib` − `ladybug` | ×0.50 | [×0.48, ×0.51] | 0.0001 | 0.0015 | yes | no |
-| `rdflib` − `ladybug_bulk` | ×0.51 | [×0.49, ×0.52] | 0.0001 | 0.0015 | yes | no |
-| `rdflib` − `neo4j` | ×0.15 | [×0.15, ×0.16] | 0.0001 | 0.0015 | yes | no |
-| `ladybug_view` − `ladybug` | ×0.99 | [×0.95, ×1.02] | 0.4250 | 0.8499 | no | yes |
-| `ladybug_view` − `ladybug_bulk` | ×1.01 | [×0.97, ×1.04] | 0.6644 | 0.8499 | no | yes |
-| `ladybug_view` − `neo4j` | ×0.31 | [×0.29, ×0.32] | 0.0001 | 0.0015 | yes | no |
-| `ladybug` − `ladybug_bulk` | ×1.02 | [×0.98, ×1.06] | 0.2826 | 0.8477 | no | yes |
-| `ladybug` − `neo4j` | ×0.31 | [×0.30, ×0.33] | 0.0001 | 0.0015 | yes | no |
-| `ladybug_bulk` − `neo4j` | ×0.30 | [×0.29, ×0.32] | 0.0001 | 0.0015 | yes | no |
+**Head to head,** best first. Read along a row: how that technique does against number 1, number 2 and so on, in time. ÷19 is a 19th of the time, ×19 is 19 times as long.
+
+🟢 better · 🔴 worse · ⚪ no real difference (inside a ratio of ×1.26) · 🟡 too close to call
+
+| # | Technique | Typical time, ms | vs 1 | vs 2 | vs 3 | vs 4 | vs 5 | vs 6 |
+|---:|---|---:|---|---|---|---|---|---|
+| 1 | `networkx` | 0.00142 | – | 🟢 ÷558 | 🟢 ÷1,102 | 🟢 ÷1,110 | 🟢 ÷1,127 | 🟢 ÷3,623 |
+| 2 | `rdflib` | 0.795 | 🔴 ×558 | – | 🟢 ÷1.97 | 🟢 ÷1.99 | 🟢 ÷2.0 | 🟢 ÷6.5 |
+| 3 | `ladybug_bulk` | 1.57 | 🔴 ×1,102 | 🔴 ×1.97 | – | ⚪ ÷1.01 | ⚪ ÷1.02 | 🟢 ÷3.3 |
+| 4 | `ladybug_view` | 1.58 | 🔴 ×1,110 | 🔴 ×1.99 | ⚪ ×1.01 | – | ⚪ ÷1.01 | 🟢 ÷3.3 |
+| 5 | `ladybug` | 1.6 | 🔴 ×1,127 | 🔴 ×2.0 | ⚪ ×1.02 | ⚪ ×1.01 | – | 🟢 ÷3.2 |
+| 6 | `neo4j` | 5.16 | 🔴 ×3,623 | 🔴 ×6.5 | 🔴 ×3.3 | 🔴 ×3.3 | 🔴 ×3.2 | – |
+
+<details><summary>The tests behind it: 15 paired comparisons with their intervals and p-values</summary>
+
+| Faster | Than | By | 95% interval | p after Holm | Verdict |
+|---|---|---:|---|---:|---|
+| `networkx` | `rdflib` | 558× | [530×, 581×] | 0.0015 | 🟢 better |
+| `networkx` | `ladybug_bulk` | 1,102× | [1,031×, 1,159×] | 0.0015 | 🟢 better |
+| `networkx` | `ladybug_view` | 1,110× | [1,052×, 1,161×] | 0.0015 | 🟢 better |
+| `networkx` | `ladybug` | 1,127× | [1,058×, 1,191×] | 0.0015 | 🟢 better |
+| `networkx` | `neo4j` | 3,623× | [3,372×, 3,873×] | 0.0015 | 🟢 better |
+| `rdflib` | `ladybug_bulk` | 1.97× | [1.92×, 2.0×] | 0.0015 | 🟢 better |
+| `rdflib` | `ladybug_view` | 1.99× | [1.93×, 2.0×] | 0.0015 | 🟢 better |
+| `rdflib` | `ladybug` | 2.0× | [1.94×, 2.1×] | 0.0015 | 🟢 better |
+| `rdflib` | `neo4j` | 6.5× | [6.2×, 6.8×] | 0.0015 | 🟢 better |
+| `ladybug_bulk` | `ladybug_view` | 1.01× | [0.97×, 1.04×] | 0.8499 | ⚪ no real difference |
+| `ladybug_bulk` | `ladybug` | 1.02× | [0.98×, 1.06×] | 0.8477 | ⚪ no real difference |
+| `ladybug_bulk` | `neo4j` | 3.3× | [3.1×, 3.5×] | 0.0015 | 🟢 better |
+| `ladybug_view` | `ladybug` | 1.01× | [0.98×, 1.05×] | 0.8499 | ⚪ no real difference |
+| `ladybug_view` | `neo4j` | 3.3× | [3.1×, 3.4×] | 0.0015 | 🟢 better |
+| `ladybug` | `neo4j` | 3.2× | [3.0×, 3.4×] | 0.0015 | 🟢 better |
+
+</details>
 
 **Decision (best).** networkx is ahead of every other technique after Holm correction.
 
@@ -154,18 +222,34 @@ Metric: Typical time, ms, lower is better, with 95% intervals (10,000 resamples 
 | `ladybug_bulk` | 1.41 | [1.36, 1.45] | 1.44 | 1.56 | 0.0 | 0 | 0.047 |
 | `neo4j` | 4.89 | [4.62, 5.18] | 4.9 | 6.19 | 0.0 | 0 | 0.221 |
 
-| Comparison (a − b) | Difference | 95% interval | p | p after Holm | Significant | Equivalent |
-|---|---|---|---|---|---|---|
-| `networkx` − `ladybug_view` | ×0.01 | [×0.01, ×0.01] | 0.0001 | 0.0010 | yes | no |
-| `networkx` − `ladybug` | ×0.01 | [×0.01, ×0.01] | 0.0001 | 0.0010 | yes | no |
-| `networkx` − `ladybug_bulk` | ×0.01 | [×0.01, ×0.01] | 0.0001 | 0.0010 | yes | no |
-| `networkx` − `neo4j` | ×0.00 | [×0.00, ×0.00] | 0.0001 | 0.0010 | yes | no |
-| `ladybug_view` − `ladybug` | ×0.93 | [×0.90, ×0.96] | 0.0005 | 0.0015 | yes | yes |
-| `ladybug_view` − `ladybug_bulk` | ×0.95 | [×0.92, ×0.97] | 0.0017 | 0.0034 | yes | yes |
-| `ladybug_view` − `neo4j` | ×0.27 | [×0.26, ×0.29] | 0.0001 | 0.0010 | yes | no |
-| `ladybug` − `ladybug_bulk` | ×1.02 | [×0.98, ×1.05] | 0.3491 | 0.3491 | no | yes |
-| `ladybug` − `neo4j` | ×0.29 | [×0.27, ×0.31] | 0.0001 | 0.0010 | yes | no |
-| `ladybug_bulk` − `neo4j` | ×0.29 | [×0.27, ×0.31] | 0.0001 | 0.0010 | yes | no |
+**Head to head,** best first. Read along a row: how that technique does against number 1, number 2 and so on, in time. ÷19 is a 19th of the time, ×19 is 19 times as long.
+
+🟢 better · 🔴 worse · ⚪ no real difference (inside a ratio of ×1.26) · 🟡 too close to call
+
+| # | Technique | Typical time, ms | vs 1 | vs 2 | vs 3 | vs 4 | vs 5 |
+|---:|---|---:|---|---|---|---|---|
+| 1 | `networkx` | 0.00969 | – | 🟢 ÷137 | 🟢 ÷145 | 🟢 ÷148 | 🟢 ÷505 |
+| 2 | `ladybug_view` | 1.33 | 🔴 ×137 | – | 🟢 ÷1.06 | 🟢 ÷1.08 | 🟢 ÷3.7 |
+| 3 | `ladybug_bulk` | 1.41 | 🔴 ×145 | 🔴 ×1.06 | – | ⚪ ÷1.02 | 🟢 ÷3.5 |
+| 4 | `ladybug` | 1.43 | 🔴 ×148 | 🔴 ×1.08 | ⚪ ×1.02 | – | 🟢 ÷3.4 |
+| 5 | `neo4j` | 4.89 | 🔴 ×505 | 🔴 ×3.7 | 🔴 ×3.5 | 🔴 ×3.4 | – |
+
+<details><summary>The tests behind it: 10 paired comparisons with their intervals and p-values</summary>
+
+| Faster | Than | By | 95% interval | p after Holm | Verdict |
+|---|---|---:|---|---:|---|
+| `networkx` | `ladybug_view` | 137× | [123×, 154×] | 0.0010 | 🟢 better |
+| `networkx` | `ladybug_bulk` | 145× | [130×, 163×] | 0.0010 | 🟢 better |
+| `networkx` | `ladybug` | 148× | [132×, 165×] | 0.0010 | 🟢 better |
+| `networkx` | `neo4j` | 505× | [436×, 583×] | 0.0010 | 🟢 better |
+| `ladybug_view` | `ladybug_bulk` | 1.06× | [1.03×, 1.09×] | 0.0034 | 🟢 better, but inside the margin |
+| `ladybug_view` | `ladybug` | 1.08× | [1.04×, 1.11×] | 0.0015 | 🟢 better, but inside the margin |
+| `ladybug_view` | `neo4j` | 3.7× | [3.5×, 3.9×] | 0.0010 | 🟢 better |
+| `ladybug_bulk` | `ladybug` | 1.02× | [0.98×, 1.05×] | 0.3491 | ⚪ no real difference |
+| `ladybug_bulk` | `neo4j` | 3.5× | [3.3×, 3.7×] | 0.0010 | 🟢 better |
+| `ladybug` | `neo4j` | 3.4× | [3.2×, 3.7×] | 0.0010 | 🟢 better |
+
+</details>
 
 **Decision (best).** networkx is ahead of every other technique after Holm correction.
 
@@ -182,23 +266,40 @@ Metric: Typical time, ms, lower is better, with 95% intervals (10,000 resamples 
 | `ladybug_bulk` | 1.91 | [1.86, 1.96] | 1.89 | 2.19 | 0.0 | 0 | 0.0641 |
 | `neo4j` | 8.14 | [7.74, 8.6] | 7.74 | 11 | 0.0 | 0 | 0.329 |
 
-| Comparison (a − b) | Difference | 95% interval | p | p after Holm | Significant | Equivalent |
-|---|---|---|---|---|---|---|
-| `networkx` − `rdflib` | ×0.01 | [×0.01, ×0.01] | 0.0001 | 0.0015 | yes | no |
-| `networkx` − `ladybug_view` | ×0.76 | [×0.75, ×0.77] | 0.0001 | 0.0015 | yes | no |
-| `networkx` − `ladybug` | ×0.77 | [×0.76, ×0.78] | 0.0001 | 0.0015 | yes | no |
-| `networkx` − `ladybug_bulk` | ×0.77 | [×0.75, ×0.79] | 0.0001 | 0.0015 | yes | no |
-| `networkx` − `neo4j` | ×0.18 | [×0.17, ×0.19] | 0.0001 | 0.0015 | yes | no |
-| `rdflib` − `ladybug_view` | ×68.28 | [×60.51, ×79.63] | 0.0001 | 0.0015 | yes | no |
-| `rdflib` − `ladybug` | ×69.04 | [×61.04, ×80.38] | 0.0001 | 0.0015 | yes | no |
-| `rdflib` − `ladybug_bulk` | ×69.16 | [×61.03, ×80.64] | 0.0001 | 0.0015 | yes | no |
-| `rdflib` − `neo4j` | ×16.19 | [×14.01, ×19.10] | 0.0001 | 0.0015 | yes | no |
-| `ladybug_view` − `ladybug` | ×1.01 | [×0.99, ×1.03] | 0.3549 | 1.0000 | no | yes |
-| `ladybug_view` − `ladybug_bulk` | ×1.01 | [×0.98, ×1.04] | 0.3923 | 1.0000 | no | yes |
-| `ladybug_view` − `neo4j` | ×0.24 | [×0.23, ×0.25] | 0.0001 | 0.0015 | yes | no |
-| `ladybug` − `ladybug_bulk` | ×1.00 | [×0.97, ×1.04] | 0.9302 | 1.0000 | no | yes |
-| `ladybug` − `neo4j` | ×0.23 | [×0.22, ×0.25] | 0.0001 | 0.0015 | yes | no |
-| `ladybug_bulk` − `neo4j` | ×0.23 | [×0.22, ×0.25] | 0.0001 | 0.0015 | yes | no |
+**Head to head,** best first. Read along a row: how that technique does against number 1, number 2 and so on, in time. ÷19 is a 19th of the time, ×19 is 19 times as long.
+
+🟢 better · 🔴 worse · ⚪ no real difference (inside a ratio of ×1.26) · 🟡 too close to call
+
+| # | Technique | Typical time, ms | vs 1 | vs 2 | vs 3 | vs 4 | vs 5 | vs 6 |
+|---:|---|---:|---|---|---|---|---|---|
+| 1 | `networkx` | 1.47 | – | 🟢 ÷1.30 | 🟢 ÷1.30 | 🟢 ÷1.31 | 🟢 ÷5.5 | 🟢 ÷90 |
+| 2 | `ladybug_bulk` | 1.91 | 🔴 ×1.30 | – | ⚪ ×1.00 | ⚪ ÷1.01 | 🟢 ÷4.3 | 🟢 ÷69 |
+| 3 | `ladybug` | 1.91 | 🔴 ×1.30 | ⚪ ×1.00 | – | ⚪ ÷1.01 | 🟢 ÷4.3 | 🟢 ÷69 |
+| 4 | `ladybug_view` | 1.93 | 🔴 ×1.31 | ⚪ ×1.01 | ⚪ ×1.01 | – | 🟢 ÷4.2 | 🟢 ÷68 |
+| 5 | `neo4j` | 8.14 | 🔴 ×5.5 | 🔴 ×4.3 | 🔴 ×4.3 | 🔴 ×4.2 | – | 🟢 ÷16 |
+| 6 | `rdflib` | 132 | 🔴 ×90 | 🔴 ×69 | 🔴 ×69 | 🔴 ×68 | 🔴 ×16 | – |
+
+<details><summary>The tests behind it: 15 paired comparisons with their intervals and p-values</summary>
+
+| Faster | Than | By | 95% interval | p after Holm | Verdict |
+|---|---|---:|---|---:|---|
+| `networkx` | `ladybug_bulk` | 1.30× | [1.26×, 1.33×] | 0.0015 | 🟢 better |
+| `networkx` | `ladybug` | 1.30× | [1.28×, 1.32×] | 0.0015 | 🟢 better |
+| `networkx` | `ladybug_view` | 1.31× | [1.30×, 1.33×] | 0.0015 | 🟢 better |
+| `networkx` | `neo4j` | 5.5× | [5.3×, 5.8×] | 0.0015 | 🟢 better |
+| `networkx` | `rdflib` | 90× | [80×, 105×] | 0.0015 | 🟢 better |
+| `ladybug_bulk` | `ladybug` | 1.00× | [0.97×, 1.04×] | 1.0000 | ⚪ no real difference |
+| `ladybug_bulk` | `ladybug_view` | 1.01× | [0.98×, 1.04×] | 1.0000 | ⚪ no real difference |
+| `ladybug_bulk` | `neo4j` | 4.3× | [4.0×, 4.6×] | 0.0015 | 🟢 better |
+| `ladybug_bulk` | `rdflib` | 69× | [61×, 81×] | 0.0015 | 🟢 better |
+| `ladybug` | `ladybug_view` | 1.01× | [0.99×, 1.03×] | 1.0000 | ⚪ no real difference |
+| `ladybug` | `neo4j` | 4.3× | [4.0×, 4.5×] | 0.0015 | 🟢 better |
+| `ladybug` | `rdflib` | 69× | [61×, 80×] | 0.0015 | 🟢 better |
+| `ladybug_view` | `neo4j` | 4.2× | [4.0×, 4.4×] | 0.0015 | 🟢 better |
+| `ladybug_view` | `rdflib` | 68× | [61×, 80×] | 0.0015 | 🟢 better |
+| `neo4j` | `rdflib` | 16× | [14×, 19×] | 0.0015 | 🟢 better |
+
+</details>
 
 **Decision (best).** networkx is ahead of every other technique after Holm correction.
 
@@ -215,23 +316,40 @@ Metric: Typical time, ms, lower is better, with 95% intervals (10,000 resamples 
 | `ladybug_bulk` | 728 | [725, 731] | 728 | 731 | 0.0 | 0 | 2.29 |
 | `neo4j` | 4,999 | [4,567, 5,951] | 4,597 | 5,815 | 0.0 | 0 | 18 |
 
-| Comparison (a − b) | Difference | 95% interval | p | p after Holm | Significant | Equivalent |
-|---|---|---|---|---|---|---|
-| `networkx` − `rdflib` | ×0.12 | [×0.10, ×0.16] | 0.2496 | 1.0000 | no | no |
-| `networkx` − `ladybug_view` | ×0.36 | [×0.29, ×0.48] | 0.2496 | 1.0000 | no | no |
-| `networkx` − `ladybug` | ×0.19 | [×0.16, ×0.26] | 0.2496 | 1.0000 | no | no |
-| `networkx` − `ladybug_bulk` | ×0.67 | [×0.56, ×0.92] | 0.2496 | 1.0000 | no | no |
-| `networkx` − `neo4j` | ×0.10 | [×0.07, ×0.15] | 0.2496 | 1.0000 | no | no |
-| `rdflib` − `ladybug_view` | ×3.07 | [×2.87, ×3.35] | 0.2496 | 1.0000 | no | no |
-| `rdflib` − `ladybug` | ×1.60 | [×1.54, ×1.66] | 0.2496 | 1.0000 | no | no |
-| `rdflib` − `ladybug_bulk` | ×5.65 | [×5.41, ×5.81] | 0.2496 | 1.0000 | no | no |
-| `rdflib` − `neo4j` | ×0.82 | [×0.67, ×0.92] | 0.2496 | 1.0000 | no | no |
-| `ladybug_view` − `ladybug` | ×0.52 | [×0.46, ×0.58] | 0.2496 | 1.0000 | no | no |
-| `ladybug_view` − `ladybug_bulk` | ×1.84 | [×1.62, ×2.03] | 0.2496 | 1.0000 | no | no |
-| `ladybug_view` − `neo4j` | ×0.27 | [×0.20, ×0.32] | 0.2496 | 1.0000 | no | no |
-| `ladybug` − `ladybug_bulk` | ×3.52 | [×3.51, ×3.53] | 0.2496 | 1.0000 | no | no |
-| `ladybug` − `neo4j` | ×0.51 | [×0.43, ×0.56] | 0.2496 | 1.0000 | no | no |
-| `ladybug_bulk` − `neo4j` | ×0.15 | [×0.12, ×0.16] | 0.2496 | 1.0000 | no | no |
+**Head to head,** best first. Read along a row: how that technique does against number 1, number 2 and so on, in time. ÷19 is a 19th of the time, ×19 is 19 times as long.
+
+🟢 better · 🔴 worse · ⚪ no real difference (inside a ratio of ×1.26) · 🟡 too close to call
+
+| # | Technique | Typical time, ms | vs 1 | vs 2 | vs 3 | vs 4 | vs 5 | vs 6 |
+|---:|---|---:|---|---|---|---|---|---|
+| 1 | `networkx` | 488 | – | 🟡 ÷1.49 | 🟡 ÷2.7 | 🟡 ÷5.2 | 🟡 ÷8.4 | 🟡 ÷10 |
+| 2 | `ladybug_bulk` | 728 | 🟡 ×1.49 | – | 🟡 ÷1.84 | 🟡 ÷3.5 | 🟡 ÷5.6 | 🟡 ÷6.9 |
+| 3 | `ladybug_view` | 1,341 | 🟡 ×2.7 | 🟡 ×1.84 | – | 🟡 ÷1.91 | 🟡 ÷3.1 | 🟡 ÷3.7 |
+| 4 | `ladybug` | 2,563 | 🟡 ×5.2 | 🟡 ×3.5 | 🟡 ×1.91 | – | 🟡 ÷1.60 | 🟡 ÷1.95 |
+| 5 | `rdflib` | 4,111 | 🟡 ×8.4 | 🟡 ×5.6 | 🟡 ×3.1 | 🟡 ×1.60 | – | 🟡 ÷1.22 |
+| 6 | `neo4j` | 4,999 | 🟡 ×10 | 🟡 ×6.9 | 🟡 ×3.7 | 🟡 ×1.95 | 🟡 ×1.22 | – |
+
+<details><summary>The tests behind it: 15 paired comparisons with their intervals and p-values</summary>
+
+| Faster | Than | By | 95% interval | p after Holm | Verdict |
+|---|---|---:|---|---:|---|
+| `networkx` | `ladybug_bulk` | 1.49× | [1.09×, 1.79×] | 1.0000 | 🟡 too close to call |
+| `networkx` | `ladybug_view` | 2.7× | [2.1×, 3.5×] | 1.0000 | 🟡 too close to call |
+| `networkx` | `ladybug` | 5.2× | [3.8×, 6.3×] | 1.0000 | 🟡 too close to call |
+| `networkx` | `rdflib` | 8.4× | [6.2×, 9.9×] | 1.0000 | 🟡 too close to call |
+| `networkx` | `neo4j` | 10× | [6.8×, 15×] | 1.0000 | 🟡 too close to call |
+| `ladybug_bulk` | `ladybug_view` | 1.84× | [1.62×, 2.0×] | 1.0000 | 🟡 too close to call |
+| `ladybug_bulk` | `ladybug` | 3.5× | [3.5×, 3.5×] | 1.0000 | 🟡 too close to call |
+| `ladybug_bulk` | `rdflib` | 5.6× | [5.4×, 5.8×] | 1.0000 | 🟡 too close to call |
+| `ladybug_bulk` | `neo4j` | 6.9× | [6.3×, 8.1×] | 1.0000 | 🟡 too close to call |
+| `ladybug_view` | `ladybug` | 1.91× | [1.73×, 2.2×] | 1.0000 | 🟡 too close to call |
+| `ladybug_view` | `rdflib` | 3.1× | [2.9×, 3.4×] | 1.0000 | 🟡 too close to call |
+| `ladybug_view` | `neo4j` | 3.7× | [3.1×, 5.0×] | 1.0000 | 🟡 too close to call |
+| `ladybug` | `rdflib` | 1.60× | [1.54×, 1.66×] | 1.0000 | 🟡 too close to call |
+| `ladybug` | `neo4j` | 1.95× | [1.78×, 2.3×] | 1.0000 | 🟡 too close to call |
+| `rdflib` | `neo4j` | 1.22× | [1.09×, 1.50×] | 1.0000 | 🟡 too close to call |
+
+</details>
 
 **Decision (no difference detected).** networkx leads, but its difference to rdflib, ladybug_view, ladybug, ladybug_bulk, neo4j is neither significant nor inside ±0.1: no difference detected at this sample size.
 
@@ -248,23 +366,40 @@ Metric: Typical time, ms, lower is better, with 95% intervals (10,000 resamples 
 | `ladybug_bulk` | 1,909 | [1,895, 1,920] | 1,914 | 1,919 | 0.0 | 0 | 5.74 |
 | `neo4j` | 3,742 | [3,504, 3,893] | 3,842 | 3,888 | 0.0 | 0 | 11.3 |
 
-| Comparison (a − b) | Difference | 95% interval | p | p after Holm | Significant | Equivalent |
-|---|---|---|---|---|---|---|
-| `networkx` − `rdflib` | ×0.14 | [×0.13, ×0.15] | 0.2496 | 1.0000 | no | no |
-| `networkx` − `ladybug_view` | ×0.34 | [×0.30, ×0.38] | 0.2496 | 1.0000 | no | no |
-| `networkx` − `ladybug` | ×0.14 | [×0.14, ×0.15] | 0.2496 | 1.0000 | no | no |
-| `networkx` − `ladybug_bulk` | ×0.23 | [×0.22, ×0.23] | 0.2496 | 1.0000 | no | no |
-| `networkx` − `neo4j` | ×0.12 | [×0.11, ×0.13] | 0.2496 | 1.0000 | no | no |
-| `rdflib` − `ladybug_view` | ×2.44 | [×2.29, ×2.57] | 0.2496 | 1.0000 | no | no |
-| `rdflib` − `ladybug` | ×1.03 | [×0.99, ×1.11] | 1.0000 | 1.0000 | no | yes |
-| `rdflib` − `ladybug_bulk` | ×1.62 | [×1.53, ×1.75] | 0.2496 | 1.0000 | no | no |
-| `rdflib` − `neo4j` | ×0.82 | [×0.75, ×0.87] | 0.2496 | 1.0000 | no | no |
-| `ladybug_view` − `ladybug` | ×0.42 | [×0.38, ×0.49] | 0.2496 | 1.0000 | no | no |
-| `ladybug_view` − `ladybug_bulk` | ×0.66 | [×0.61, ×0.76] | 0.2496 | 1.0000 | no | no |
-| `ladybug_view` − `neo4j` | ×0.34 | [×0.30, ×0.38] | 0.2496 | 1.0000 | no | no |
-| `ladybug` − `ladybug_bulk` | ×1.57 | [×1.55, ×1.59] | 0.2496 | 1.0000 | no | no |
-| `ladybug` − `neo4j` | ×0.80 | [×0.76, ×0.87] | 0.2496 | 1.0000 | no | no |
-| `ladybug_bulk` − `neo4j` | ×0.51 | [×0.49, ×0.55] | 0.2496 | 1.0000 | no | no |
+**Head to head,** best first. Read along a row: how that technique does against number 1, number 2 and so on, in time. ÷19 is a 19th of the time, ×19 is 19 times as long.
+
+🟢 better · 🔴 worse · ⚪ no real difference (inside a ratio of ×1.26) · 🟡 too close to call
+
+| # | Technique | Typical time, ms | vs 1 | vs 2 | vs 3 | vs 4 | vs 5 | vs 6 |
+|---:|---|---:|---|---|---|---|---|---|
+| 1 | `networkx` | 433 | – | 🟡 ÷2.9 | 🟡 ÷4.4 | 🟡 ÷6.9 | 🟡 ÷7.1 | 🟡 ÷8.6 |
+| 2 | `ladybug_view` | 1,261 | 🟡 ×2.9 | – | 🟡 ÷1.51 | 🟡 ÷2.4 | 🟡 ÷2.4 | 🟡 ÷3.0 |
+| 3 | `ladybug_bulk` | 1,909 | 🟡 ×4.4 | 🟡 ×1.51 | – | 🟡 ÷1.57 | 🟡 ÷1.62 | 🟡 ÷1.96 |
+| 4 | `ladybug` | 3,002 | 🟡 ×6.9 | 🟡 ×2.4 | 🟡 ×1.57 | – | ⚪ ÷1.03 | 🟡 ÷1.25 |
+| 5 | `rdflib` | 3,084 | 🟡 ×7.1 | 🟡 ×2.4 | 🟡 ×1.62 | ⚪ ×1.03 | – | 🟡 ÷1.21 |
+| 6 | `neo4j` | 3,742 | 🟡 ×8.6 | 🟡 ×3.0 | 🟡 ×1.96 | 🟡 ×1.25 | 🟡 ×1.21 | – |
+
+<details><summary>The tests behind it: 15 paired comparisons with their intervals and p-values</summary>
+
+| Faster | Than | By | 95% interval | p after Holm | Verdict |
+|---|---|---:|---|---:|---|
+| `networkx` | `ladybug_view` | 2.9× | [2.6×, 3.3×] | 1.0000 | 🟡 too close to call |
+| `networkx` | `ladybug_bulk` | 4.4× | [4.3×, 4.6×] | 1.0000 | 🟡 too close to call |
+| `networkx` | `ladybug` | 6.9× | [6.8×, 7.1×] | 1.0000 | 🟡 too close to call |
+| `networkx` | `rdflib` | 7.1× | [6.8×, 7.5×] | 1.0000 | 🟡 too close to call |
+| `networkx` | `neo4j` | 8.6× | [7.9×, 9.4×] | 1.0000 | 🟡 too close to call |
+| `ladybug_view` | `ladybug_bulk` | 1.51× | [1.31×, 1.64×] | 1.0000 | 🟡 too close to call |
+| `ladybug_view` | `ladybug` | 2.4× | [2.1×, 2.6×] | 1.0000 | 🟡 too close to call |
+| `ladybug_view` | `rdflib` | 2.4× | [2.3×, 2.6×] | 1.0000 | 🟡 too close to call |
+| `ladybug_view` | `neo4j` | 3.0× | [2.6×, 3.3×] | 1.0000 | 🟡 too close to call |
+| `ladybug_bulk` | `ladybug` | 1.57× | [1.55×, 1.59×] | 1.0000 | 🟡 too close to call |
+| `ladybug_bulk` | `rdflib` | 1.62× | [1.53×, 1.75×] | 1.0000 | 🟡 too close to call |
+| `ladybug_bulk` | `neo4j` | 1.96× | [1.83×, 2.1×] | 1.0000 | 🟡 too close to call |
+| `ladybug` | `rdflib` | 1.03× | [0.99×, 1.11×] | 1.0000 | ⚪ no real difference |
+| `ladybug` | `neo4j` | 1.25× | [1.15×, 1.32×] | 1.0000 | 🟡 too close to call |
+| `rdflib` | `neo4j` | 1.21× | [1.15×, 1.34×] | 1.0000 | 🟡 too close to call |
+
+</details>
 
 **Decision (no difference detected).** networkx leads, but its difference to rdflib, ladybug_view, ladybug, ladybug_bulk, neo4j is neither significant nor inside ±0.1: no difference detected at this sample size.
 
@@ -281,23 +416,40 @@ Metric: Typical time, ms, lower is better, with 95% intervals (10,000 resamples 
 | `ladybug_bulk` | 0.392 | [0.372, 0.413] | 0.377 | 0.501 | 0.0 | 0 | 0.0132 |
 | `neo4j` | 2.9 | [2.78, 3.04] | 2.92 | 3.44 | 0.0 | 0 | 0.493 |
 
-| Comparison (a − b) | Difference | 95% interval | p | p after Holm | Significant | Equivalent |
-|---|---|---|---|---|---|---|
-| `networkx` − `rdflib` | ×0.00 | [×0.00, ×0.00] | 0.0001 | 0.0015 | yes | no |
-| `networkx` − `ladybug_view` | ×0.00 | [×0.00, ×0.00] | 0.0001 | 0.0015 | yes | no |
-| `networkx` − `ladybug` | ×0.00 | [×0.00, ×0.00] | 0.0001 | 0.0015 | yes | no |
-| `networkx` − `ladybug_bulk` | ×0.00 | [×0.00, ×0.00] | 0.0001 | 0.0015 | yes | no |
-| `networkx` − `neo4j` | ×0.00 | [×0.00, ×0.00] | 0.0001 | 0.0015 | yes | no |
-| `rdflib` − `ladybug_view` | ×1.52 | [×1.43, ×1.61] | 0.0001 | 0.0015 | yes | no |
-| `rdflib` − `ladybug` | ×1.31 | [×1.26, ×1.37] | 0.0001 | 0.0015 | yes | no |
-| `rdflib` − `ladybug_bulk` | ×1.39 | [×1.32, ×1.48] | 0.0001 | 0.0015 | yes | no |
-| `rdflib` − `neo4j` | ×0.19 | [×0.18, ×0.20] | 0.0001 | 0.0015 | yes | no |
-| `ladybug_view` − `ladybug` | ×0.86 | [×0.82, ×0.90] | 0.0001 | 0.0015 | yes | yes |
-| `ladybug_view` − `ladybug_bulk` | ×0.92 | [×0.85, ×0.98] | 0.0273 | 0.0546 | no | yes |
-| `ladybug_view` − `neo4j` | ×0.12 | [×0.12, ×0.13] | 0.0001 | 0.0015 | yes | no |
-| `ladybug` − `ladybug_bulk` | ×1.07 | [×1.00, ×1.14] | 0.0659 | 0.0659 | no | yes |
-| `ladybug` − `neo4j` | ×0.14 | [×0.14, ×0.15] | 0.0001 | 0.0015 | yes | no |
-| `ladybug_bulk` − `neo4j` | ×0.14 | [×0.13, ×0.14] | 0.0001 | 0.0015 | yes | no |
+**Head to head,** best first. Read along a row: how that technique does against number 1, number 2 and so on, in time. ÷19 is a 19th of the time, ×19 is 19 times as long.
+
+🟢 better · 🔴 worse · ⚪ no real difference (inside a ratio of ×1.26) · 🟡 too close to call
+
+| # | Technique | Typical time, ms | vs 1 | vs 2 | vs 3 | vs 4 | vs 5 | vs 6 |
+|---:|---|---:|---|---|---|---|---|---|
+| 1 | `networkx` | 0.00124 | – | 🟢 ÷290 | 🟢 ÷316 | 🟢 ÷337 | 🟢 ÷441 | 🟢 ÷2,339 |
+| 2 | `ladybug_view` | 0.36 | 🔴 ×290 | – | ⚪ ÷1.09 | 🟢 ÷1.16 | 🟢 ÷1.52 | 🟢 ÷8.1 |
+| 3 | `ladybug_bulk` | 0.392 | 🔴 ×316 | ⚪ ×1.09 | – | ⚪ ÷1.07 | 🟢 ÷1.39 | 🟢 ÷7.4 |
+| 4 | `ladybug` | 0.418 | 🔴 ×337 | 🔴 ×1.16 | ⚪ ×1.07 | – | 🟢 ÷1.31 | 🟢 ÷6.9 |
+| 5 | `rdflib` | 0.546 | 🔴 ×441 | 🔴 ×1.52 | 🔴 ×1.39 | 🔴 ×1.31 | – | 🟢 ÷5.3 |
+| 6 | `neo4j` | 2.9 | 🔴 ×2,339 | 🔴 ×8.1 | 🔴 ×7.4 | 🔴 ×6.9 | 🔴 ×5.3 | – |
+
+<details><summary>The tests behind it: 15 paired comparisons with their intervals and p-values</summary>
+
+| Faster | Than | By | 95% interval | p after Holm | Verdict |
+|---|---|---:|---|---:|---|
+| `networkx` | `ladybug_view` | 290× | [239×, 339×] | 0.0015 | 🟢 better |
+| `networkx` | `ladybug_bulk` | 316× | [263×, 366×] | 0.0015 | 🟢 better |
+| `networkx` | `ladybug` | 337× | [277×, 393×] | 0.0015 | 🟢 better |
+| `networkx` | `rdflib` | 441× | [374×, 503×] | 0.0015 | 🟢 better |
+| `networkx` | `neo4j` | 2,339× | [1,928×, 2,739×] | 0.0015 | 🟢 better |
+| `ladybug_view` | `ladybug_bulk` | 1.09× | [1.02×, 1.17×] | 0.0546 | ⚪ no real difference |
+| `ladybug_view` | `ladybug` | 1.16× | [1.11×, 1.22×] | 0.0015 | 🟢 better, but inside the margin |
+| `ladybug_view` | `rdflib` | 1.52× | [1.43×, 1.61×] | 0.0015 | 🟢 better |
+| `ladybug_view` | `neo4j` | 8.1× | [7.6×, 8.5×] | 0.0015 | 🟢 better |
+| `ladybug_bulk` | `ladybug` | 1.07× | [1.00×, 1.14×] | 0.0659 | ⚪ no real difference |
+| `ladybug_bulk` | `rdflib` | 1.39× | [1.32×, 1.48×] | 0.0015 | 🟢 better |
+| `ladybug_bulk` | `neo4j` | 7.4× | [6.9×, 7.9×] | 0.0015 | 🟢 better |
+| `ladybug` | `rdflib` | 1.31× | [1.26×, 1.37×] | 0.0015 | 🟢 better |
+| `ladybug` | `neo4j` | 6.9× | [6.6×, 7.3×] | 0.0015 | 🟢 better |
+| `rdflib` | `neo4j` | 5.3× | [5.1×, 5.6×] | 0.0015 | 🟢 better |
+
+</details>
 
 **Decision (best).** networkx is ahead of every other technique after Holm correction.
 
@@ -314,23 +466,40 @@ Metric: Typical time, ms, lower is better, with 95% intervals (10,000 resamples 
 | `ladybug_bulk` | 2.24 | [2.19, 2.3] | 2.22 | 2.56 | 0.0 | 0 | 0.0747 |
 | `neo4j` | 3.27 | [3.16, 3.4] | 3.26 | 3.87 | 0.0 | 0 | 0.154 |
 
-| Comparison (a − b) | Difference | 95% interval | p | p after Holm | Significant | Equivalent |
-|---|---|---|---|---|---|---|
-| `networkx` − `rdflib` | ×0.00 | [×0.00, ×0.00] | 0.0001 | 0.0015 | yes | no |
-| `networkx` − `ladybug_view` | ×0.00 | [×0.00, ×0.00] | 0.0001 | 0.0015 | yes | no |
-| `networkx` − `ladybug` | ×0.00 | [×0.00, ×0.00] | 0.0001 | 0.0015 | yes | no |
-| `networkx` − `ladybug_bulk` | ×0.00 | [×0.00, ×0.00] | 0.0001 | 0.0015 | yes | no |
-| `networkx` − `neo4j` | ×0.00 | [×0.00, ×0.00] | 0.0001 | 0.0015 | yes | no |
-| `rdflib` − `ladybug_view` | ×0.35 | [×0.34, ×0.36] | 0.0001 | 0.0015 | yes | no |
-| `rdflib` − `ladybug` | ×0.35 | [×0.34, ×0.36] | 0.0001 | 0.0015 | yes | no |
-| `rdflib` − `ladybug_bulk` | ×0.35 | [×0.35, ×0.36] | 0.0001 | 0.0015 | yes | no |
-| `rdflib` − `neo4j` | ×0.24 | [×0.23, ×0.25] | 0.0001 | 0.0015 | yes | no |
-| `ladybug_view` − `ladybug` | ×0.99 | [×0.95, ×1.03] | 0.5914 | 1.0000 | no | yes |
-| `ladybug_view` − `ladybug_bulk` | ×1.01 | [×0.97, ×1.05] | 0.6734 | 1.0000 | no | yes |
-| `ladybug_view` − `neo4j` | ×0.69 | [×0.66, ×0.72] | 0.0001 | 0.0015 | yes | no |
-| `ladybug` − `ladybug_bulk` | ×1.02 | [×0.98, ×1.06] | 0.2941 | 0.8822 | no | yes |
-| `ladybug` − `neo4j` | ×0.70 | [×0.67, ×0.74] | 0.0001 | 0.0015 | yes | no |
-| `ladybug_bulk` − `neo4j` | ×0.69 | [×0.66, ×0.72] | 0.0001 | 0.0015 | yes | no |
+**Head to head,** best first. Read along a row: how that technique does against number 1, number 2 and so on, in time. ÷19 is a 19th of the time, ×19 is 19 times as long.
+
+🟢 better · 🔴 worse · ⚪ no real difference (inside a ratio of ×1.26) · 🟡 too close to call
+
+| # | Technique | Typical time, ms | vs 1 | vs 2 | vs 3 | vs 4 | vs 5 | vs 6 |
+|---:|---|---:|---|---|---|---|---|---|
+| 1 | `networkx` | 0.00264 | – | 🟢 ÷301 | 🟢 ÷850 | 🟢 ÷859 | 🟢 ÷869 | 🟢 ÷1,240 |
+| 2 | `rdflib` | 0.795 | 🔴 ×301 | – | 🟢 ÷2.8 | 🟢 ÷2.8 | 🟢 ÷2.9 | 🟢 ÷4.1 |
+| 3 | `ladybug_bulk` | 2.24 | 🔴 ×850 | 🔴 ×2.8 | – | ⚪ ÷1.01 | ⚪ ÷1.02 | 🟢 ÷1.46 |
+| 4 | `ladybug_view` | 2.27 | 🔴 ×859 | 🔴 ×2.8 | ⚪ ×1.01 | – | ⚪ ÷1.01 | 🟢 ÷1.44 |
+| 5 | `ladybug` | 2.29 | 🔴 ×869 | 🔴 ×2.9 | ⚪ ×1.02 | ⚪ ×1.01 | – | 🟢 ÷1.43 |
+| 6 | `neo4j` | 3.27 | 🔴 ×1,240 | 🔴 ×4.1 | 🔴 ×1.46 | 🔴 ×1.44 | 🔴 ×1.43 | – |
+
+<details><summary>The tests behind it: 15 paired comparisons with their intervals and p-values</summary>
+
+| Faster | Than | By | 95% interval | p after Holm | Verdict |
+|---|---|---:|---|---:|---|
+| `networkx` | `rdflib` | 301× | [271×, 343×] | 0.0015 | 🟢 better |
+| `networkx` | `ladybug_bulk` | 850× | [765×, 970×] | 0.0015 | 🟢 better |
+| `networkx` | `ladybug_view` | 859× | [763×, 991×] | 0.0015 | 🟢 better |
+| `networkx` | `ladybug` | 869× | [782×, 989×] | 0.0015 | 🟢 better |
+| `networkx` | `neo4j` | 1,240× | [1,091×, 1,448×] | 0.0015 | 🟢 better |
+| `rdflib` | `ladybug_bulk` | 2.8× | [2.8×, 2.9×] | 0.0015 | 🟢 better |
+| `rdflib` | `ladybug_view` | 2.8× | [2.8×, 3.0×] | 0.0015 | 🟢 better |
+| `rdflib` | `ladybug` | 2.9× | [2.8×, 3.0×] | 0.0015 | 🟢 better |
+| `rdflib` | `neo4j` | 4.1× | [4.0×, 4.3×] | 0.0015 | 🟢 better |
+| `ladybug_bulk` | `ladybug_view` | 1.01× | [0.97×, 1.05×] | 1.0000 | ⚪ no real difference |
+| `ladybug_bulk` | `ladybug` | 1.02× | [0.98×, 1.06×] | 0.8822 | ⚪ no real difference |
+| `ladybug_bulk` | `neo4j` | 1.46× | [1.39×, 1.53×] | 0.0015 | 🟢 better |
+| `ladybug_view` | `ladybug` | 1.01× | [0.97×, 1.06×] | 1.0000 | ⚪ no real difference |
+| `ladybug_view` | `neo4j` | 1.44× | [1.39×, 1.50×] | 0.0015 | 🟢 better |
+| `ladybug` | `neo4j` | 1.43× | [1.35×, 1.50×] | 0.0015 | 🟢 better |
+
+</details>
 
 **Decision (best).** networkx is ahead of every other technique after Holm correction.
 
@@ -346,18 +515,34 @@ Metric: Typical time, ms, lower is better, with 95% intervals (10,000 resamples 
 | `ladybug_bulk` | 1.87 | [1.78, 1.96] | 1.92 | 2.16 | 0.0 | 0 | 0.0619 |
 | `neo4j` | 3.43 | [3.33, 3.55] | 3.34 | 4.04 | 0.0 | 0 | 0.14 |
 
-| Comparison (a − b) | Difference | 95% interval | p | p after Holm | Significant | Equivalent |
-|---|---|---|---|---|---|---|
-| `networkx` − `ladybug_view` | ×0.01 | [×0.01, ×0.01] | 0.0001 | 0.0010 | yes | no |
-| `networkx` − `ladybug` | ×0.01 | [×0.01, ×0.01] | 0.0001 | 0.0010 | yes | no |
-| `networkx` − `ladybug_bulk` | ×0.01 | [×0.01, ×0.01] | 0.0001 | 0.0010 | yes | no |
-| `networkx` − `neo4j` | ×0.00 | [×0.00, ×0.01] | 0.0001 | 0.0010 | yes | no |
-| `ladybug_view` − `ladybug` | ×0.91 | [×0.89, ×0.94] | 0.0001 | 0.0010 | yes | yes |
-| `ladybug_view` − `ladybug_bulk` | ×0.97 | [×0.95, ×0.99] | 0.0004 | 0.0010 | yes | yes |
-| `ladybug_view` − `neo4j` | ×0.53 | [×0.50, ×0.56] | 0.0001 | 0.0010 | yes | no |
-| `ladybug` − `ladybug_bulk` | ×1.06 | [×1.03, ×1.10] | 0.0008 | 0.0010 | yes | yes |
-| `ladybug` − `neo4j` | ×0.58 | [×0.54, ×0.61] | 0.0001 | 0.0010 | yes | no |
-| `ladybug_bulk` − `neo4j` | ×0.54 | [×0.51, ×0.57] | 0.0001 | 0.0010 | yes | no |
+**Head to head,** best first. Read along a row: how that technique does against number 1, number 2 and so on, in time. ÷19 is a 19th of the time, ×19 is 19 times as long.
+
+🟢 better · 🔴 worse · ⚪ no real difference (inside a ratio of ×1.26) · 🟡 too close to call
+
+| # | Technique | Typical time, ms | vs 1 | vs 2 | vs 3 | vs 4 | vs 5 |
+|---:|---|---:|---|---|---|---|---|
+| 1 | `networkx` | 0.0157 | – | 🟢 ÷115 | 🟢 ÷119 | 🟢 ÷126 | 🟢 ÷219 |
+| 2 | `ladybug_view` | 1.81 | 🔴 ×115 | – | 🟢 ÷1.03 | 🟢 ÷1.09 | 🟢 ÷1.90 |
+| 3 | `ladybug_bulk` | 1.87 | 🔴 ×119 | 🔴 ×1.03 | – | 🟢 ÷1.06 | 🟢 ÷1.84 |
+| 4 | `ladybug` | 1.98 | 🔴 ×126 | 🔴 ×1.09 | 🔴 ×1.06 | – | 🟢 ÷1.73 |
+| 5 | `neo4j` | 3.43 | 🔴 ×219 | 🔴 ×1.90 | 🔴 ×1.84 | 🔴 ×1.73 | – |
+
+<details><summary>The tests behind it: 10 paired comparisons with their intervals and p-values</summary>
+
+| Faster | Than | By | 95% interval | p after Holm | Verdict |
+|---|---|---:|---|---:|---|
+| `networkx` | `ladybug_view` | 115× | [92×, 145×] | 0.0010 | 🟢 better |
+| `networkx` | `ladybug_bulk` | 119× | [95×, 151×] | 0.0010 | 🟢 better |
+| `networkx` | `ladybug` | 126× | [100×, 160×] | 0.0010 | 🟢 better |
+| `networkx` | `neo4j` | 219× | [171×, 282×] | 0.0010 | 🟢 better |
+| `ladybug_view` | `ladybug_bulk` | 1.03× | [1.01×, 1.05×] | 0.0010 | 🟢 better, but inside the margin |
+| `ladybug_view` | `ladybug` | 1.09× | [1.06×, 1.13×] | 0.0010 | 🟢 better, but inside the margin |
+| `ladybug_view` | `neo4j` | 1.90× | [1.79×, 2.0×] | 0.0010 | 🟢 better |
+| `ladybug_bulk` | `ladybug` | 1.06× | [1.03×, 1.10×] | 0.0010 | 🟢 better, but inside the margin |
+| `ladybug_bulk` | `neo4j` | 1.84× | [1.74×, 1.95×] | 0.0010 | 🟢 better |
+| `ladybug` | `neo4j` | 1.73× | [1.64×, 1.84×] | 0.0010 | 🟢 better |
+
+</details>
 
 **Decision (best).** networkx is ahead of every other technique after Holm correction.
 
@@ -374,23 +559,40 @@ Metric: Typical time, ms, lower is better, with 95% intervals (10,000 resamples 
 | `ladybug_bulk` | 12 | [11.9, 12.1] | 12 | 12.6 | 0.0 | 0 | 0.397 |
 | `neo4j` | 35 | [34.2, 35.8] | 34.6 | 38.5 | 0.0 | 0 | 1.21 |
 
-| Comparison (a − b) | Difference | 95% interval | p | p after Holm | Significant | Equivalent |
-|---|---|---|---|---|---|---|
-| `networkx` − `rdflib` | ×0.02 | [×0.02, ×0.02] | 0.0001 | 0.0015 | yes | no |
-| `networkx` − `ladybug_view` | ×2.07 | [×2.04, ×2.11] | 0.0001 | 0.0015 | yes | no |
-| `networkx` − `ladybug` | ×2.06 | [×2.04, ×2.08] | 0.0001 | 0.0015 | yes | no |
-| `networkx` − `ladybug_bulk` | ×2.08 | [×2.05, ×2.11] | 0.0001 | 0.0015 | yes | no |
-| `networkx` − `neo4j` | ×0.72 | [×0.70, ×0.73] | 0.0001 | 0.0015 | yes | no |
-| `rdflib` − `ladybug_view` | ×112.90 | [×107.74, ×117.88] | 0.0001 | 0.0015 | yes | no |
-| `rdflib` − `ladybug` | ×112.22 | [×107.29, ×117.14] | 0.0001 | 0.0015 | yes | no |
-| `rdflib` − `ladybug_bulk` | ×113.30 | [×108.36, ×118.15] | 0.0001 | 0.0015 | yes | no |
-| `rdflib` − `neo4j` | ×38.94 | [×36.97, ×40.93] | 0.0001 | 0.0015 | yes | no |
-| `ladybug_view` − `ladybug` | ×0.99 | [×0.98, ×1.01] | 0.4589 | 0.9177 | no | yes |
-| `ladybug_view` − `ladybug_bulk` | ×1.00 | [×0.98, ×1.02] | 0.7206 | 0.9177 | no | yes |
-| `ladybug_view` − `neo4j` | ×0.34 | [×0.33, ×0.36] | 0.0001 | 0.0015 | yes | no |
-| `ladybug` − `ladybug_bulk` | ×1.01 | [×1.00, ×1.02] | 0.1144 | 0.3432 | no | yes |
-| `ladybug` − `neo4j` | ×0.35 | [×0.34, ×0.35] | 0.0001 | 0.0015 | yes | no |
-| `ladybug_bulk` − `neo4j` | ×0.34 | [×0.34, ×0.35] | 0.0001 | 0.0015 | yes | no |
+**Head to head,** best first. Read along a row: how that technique does against number 1, number 2 and so on, in time. ÷19 is a 19th of the time, ×19 is 19 times as long.
+
+🟢 better · 🔴 worse · ⚪ no real difference (inside a ratio of ×1.26) · 🟡 too close to call
+
+| # | Technique | Typical time, ms | vs 1 | vs 2 | vs 3 | vs 4 | vs 5 | vs 6 |
+|---:|---|---:|---|---|---|---|---|---|
+| 1 | `ladybug_bulk` | 12 | – | ⚪ ×1.00 | ⚪ ÷1.01 | 🟢 ÷2.1 | 🟢 ÷2.9 | 🟢 ÷113 |
+| 2 | `ladybug_view` | 12.1 | ⚪ ×1.00 | – | ⚪ ÷1.01 | 🟢 ÷2.1 | 🟢 ÷2.9 | 🟢 ÷113 |
+| 3 | `ladybug` | 12.1 | ⚪ ×1.01 | ⚪ ×1.01 | – | 🟢 ÷2.1 | 🟢 ÷2.9 | 🟢 ÷112 |
+| 4 | `networkx` | 25 | 🔴 ×2.1 | 🔴 ×2.1 | 🔴 ×2.1 | – | 🟢 ÷1.40 | 🟢 ÷54 |
+| 5 | `neo4j` | 35 | 🔴 ×2.9 | 🔴 ×2.9 | 🔴 ×2.9 | 🔴 ×1.40 | – | 🟢 ÷39 |
+| 6 | `rdflib` | 1,361 | 🔴 ×113 | 🔴 ×113 | 🔴 ×112 | 🔴 ×54 | 🔴 ×39 | – |
+
+<details><summary>The tests behind it: 15 paired comparisons with their intervals and p-values</summary>
+
+| Faster | Than | By | 95% interval | p after Holm | Verdict |
+|---|---|---:|---|---:|---|
+| `ladybug_bulk` | `ladybug_view` | 1.00× | [0.98×, 1.02×] | 0.9177 | ⚪ no real difference |
+| `ladybug_bulk` | `ladybug` | 1.01× | [1.00×, 1.02×] | 0.3432 | ⚪ no real difference |
+| `ladybug_bulk` | `networkx` | 2.1× | [2.1×, 2.1×] | 0.0015 | 🟢 better |
+| `ladybug_bulk` | `neo4j` | 2.9× | [2.8×, 3.0×] | 0.0015 | 🟢 better |
+| `ladybug_bulk` | `rdflib` | 113× | [108×, 118×] | 0.0015 | 🟢 better |
+| `ladybug_view` | `ladybug` | 1.01× | [0.99×, 1.02×] | 0.9177 | ⚪ no real difference |
+| `ladybug_view` | `networkx` | 2.1× | [2.0×, 2.1×] | 0.0015 | 🟢 better |
+| `ladybug_view` | `neo4j` | 2.9× | [2.8×, 3.0×] | 0.0015 | 🟢 better |
+| `ladybug_view` | `rdflib` | 113× | [108×, 118×] | 0.0015 | 🟢 better |
+| `ladybug` | `networkx` | 2.1× | [2.0×, 2.1×] | 0.0015 | 🟢 better |
+| `ladybug` | `neo4j` | 2.9× | [2.8×, 3.0×] | 0.0015 | 🟢 better |
+| `ladybug` | `rdflib` | 112× | [107×, 117×] | 0.0015 | 🟢 better |
+| `networkx` | `neo4j` | 1.40× | [1.37×, 1.43×] | 0.0015 | 🟢 better |
+| `networkx` | `rdflib` | 54× | [52×, 57×] | 0.0015 | 🟢 better |
+| `neo4j` | `rdflib` | 39× | [37×, 41×] | 0.0015 | 🟢 better |
+
+</details>
 
 **Decision (equivalent).** ladybug_view, ladybug, ladybug_bulk are equivalent within ±0.1; the simplest, ladybug_view, is named.
 

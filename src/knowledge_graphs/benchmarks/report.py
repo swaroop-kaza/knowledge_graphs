@@ -17,7 +17,7 @@ from typing import Any
 
 import yaml
 
-from knowledge_graphs.benchmarks.analysis import Analysis, Comparison, TechniqueResult
+from knowledge_graphs.benchmarks.analysis import Analysis, TechniqueResult
 from knowledge_graphs.benchmarks.spec import BenchmarkSpec
 from knowledge_graphs.benchmarks.tasks import BenchmarkTask, Group, Scored
 from knowledge_graphs.capabilities.evaluation_metrics.statistics import Measure
@@ -121,6 +121,21 @@ def shown_difference(value: float, unit: str) -> str:
     return f"×{10**value:.2f}" if unit == "log10 ms" else shown(value, unit)
 
 
+def signed_difference(value: float, unit: str) -> str:
+    """How far one is from another: +3.4 points, or for times ÷19 (a 19th of the time) and ×19 (19 times as long)."""
+
+    if unit == "log10 ms":
+        factor = _factor(abs(value))
+        return f"{'÷' if value < 0 and factor != '1.00' else '×'}{factor}"
+    text = shown(abs(value), unit)
+    return text if not text.strip("0.") else f"{'+' if value > 0 else '−'}{text}"
+
+
+def _factor(logarithm: float) -> str:
+    factor = 10**logarithm
+    return f"{factor:.2f}" if factor < 2 else f"{factor:.1f}" if factor < 10 else f"{factor:,.0f}"
+
+
 def title(statistic: str) -> str:
     words = statistic.replace("_", " ").replace("f1", "F1").replace("b3", "B³").replace(" ms", " time, ms")
     return words[:1].upper() + words[1:]
@@ -128,6 +143,69 @@ def title(statistic: str) -> str:
 
 def plural(unit: str) -> str:
     return f"{unit[:-1]}ies" if unit.endswith("y") else f"{unit}s"
+
+
+# ---------------------------------------------------------------- techniques against each other
+
+BETTER, WORSE, SAME, OPEN = "🟢", "🔴", "⚪", "🟡"
+
+
+def mark(difference: float, *, significant: bool, equivalent: bool = False, lower_is_better: bool = False) -> str:
+    """The colour of a difference. One that is significant counts, however small; the number beside it says how small."""
+
+    if significant:
+        return BETTER if (difference < 0) == lower_is_better else WORSE
+    return SAME if equivalent else OPEN
+
+
+def head_to_head(group: Mapping[str, Any], margin: str) -> list[str]:
+    """Every technique against every other, from a group of ``results.json``: a grid to read, then the tests folded away."""
+
+    unit, lower, comparisons = group["unit"], group["lower_is_better"], group["comparisons"]
+    ranked = sorted(group["techniques"], key=lambda technique: technique["estimate"], reverse=not lower)
+    names = [technique["name"] for technique in ranked]
+    place = {name: number for number, name in enumerate(names, start=1)}
+    cells = {}
+    for test in comparisons:
+        for row, column, difference in ((test["a"], test["b"], test["difference"]), (test["b"], test["a"], -test["difference"])):
+            colour = mark(difference, significant=test["significant"], equivalent=test["equivalent"], lower_is_better=lower)
+            cells[row, column] = f"{colour}\u00a0{signed_difference(difference, unit)}"
+    # When only the control was compared with the others, it is the only column.
+    against = [name for name in names if all((other, name) in cells for other in names if other != name)]
+    times = unit == "log10 ms"
+    means = " ÷19 is a 19th of the time, ×19 is 19 times as long." if times else ""
+    lines = [
+        f"**Head to head,** best first. Read along a row: how that technique does against number {place[against[0]]}"
+        f"{', number ' + str(place[against[1]]) + ' and so on' if len(against) > 1 else ''}, in "
+        f"{'time' if times else unit + ' of ' + title(group['metric'])}.{means}",
+        "",
+        f"{BETTER} better · {WORSE} worse · {SAME} no real difference (inside {margin}) · {OPEN} too close to call",
+        "",
+        "| # | Technique | " + " | ".join([title(group["metric"]), *(f"vs\u00a0{place[name]}" for name in against)]) + " |",
+        "|---:|---|---:|" + "---|" * len(against),
+        *("| " + " | ".join([str(place[technique["name"]]),
+                             f"`{technique['name']}`" + ("" if technique.get("within_limit", True) else " ✗"),
+                             shown(technique["estimate"], unit),
+                             *(cells.get((technique["name"], name), "–") for name in against)]) + " |" for technique in ranked),
+        "",
+        f"<details><summary>The tests behind it: {len(comparisons)} paired comparisons with their intervals and p-values</summary>",
+        "",
+        f"| {'Faster' if times else 'Better'} | Than | By | 95% interval | p after Holm | Verdict |",
+        "|---|---|---:|---|---:|---|",
+    ]
+    for test in sorted(comparisons, key=lambda test: sorted((place[test["a"]], place[test["b"]]))):
+        first, second = sorted((test["a"], test["b"]), key=place.__getitem__)
+        # Turned so that the leading technique comes first and a positive number means "better".
+        turn = (1 if first == test["a"] else -1) * (-1 if lower else 1)
+        by, low, high = (f"{_factor(turn * value)}×" if times else shown(turn * value, unit).replace("-", "−")
+                         for value in (test["difference"], *test["ci95"]))
+        if turn < 0:
+            low, high = high, low
+        verdict = {BETTER: "better", WORSE: "worse", SAME: "no real difference", OPEN: "too close to call"}
+        colour = mark(turn * test["difference"], significant=test["significant"], equivalent=test["equivalent"])
+        small = ", but inside the margin" if test["significant"] and test["equivalent"] else ""
+        lines.append(f"| `{first}` | `{second}` | {by} | [{low}, {high}] | {test['p_holm']:.4f} | {colour} {verdict[colour]}{small} |")
+    return [*lines, "", "</details>"]
 
 
 # ---------------------------------------------------------------- the pages
@@ -149,17 +227,9 @@ def _tables(spec: BenchmarkSpec, task: BenchmarkTask, record: Mapping[str, Any],
                          + ("" if result.within_limit else " ✗"))
         return "| " + " | ".join([*cells, str(run["failures"]), f"{run['cost']:.3g}"]) + " |"
 
-    def compared(comparison: Comparison) -> str:
-        paired = comparison.paired
-        low, high = (shown_difference(value, unit) for value in paired.ci95)
-        return (f"| `{paired.a}` − `{paired.b}` | {shown_difference(paired.difference, unit)} | [{low}, {high}] | "
-                f"{paired.p_value:.4f} | {comparison.p_holm:.4f} | {'yes' if comparison.significant else 'no'} | "
-                f"{'yes' if comparison.equivalent else 'no'} |")
-
     lines = ["| " + " | ".join(header) + " |", "|" + "---|" * len(header), *map(line, analysis.techniques)]
     if analysis.comparisons:
-        lines += ["", "| Comparison (a − b) | Difference | 95% interval | p | p after Holm | Significant | Equivalent |",
-                  "|---|---|---|---|---|---|---|", *map(compared, analysis.comparisons)]
+        lines += ["", *head_to_head(analysis.as_dict(), _margin(spec.margin, unit))]
     return [*lines, "", f"**Decision ({analysis.decision.outcome.replace('_', ' ')}).** {analysis.decision.statement}."]
 
 
@@ -298,4 +368,7 @@ def write_indexes(root: Path) -> None:
     ]), encoding="utf-8")
 
 
-__all__ = ["RESULTS", "earlier_test_runs", "new_folder", "read_note", "read_results", "write_indexes", "write_run"]
+__all__ = [
+    "RESULTS", "earlier_test_runs", "head_to_head", "mark", "new_folder", "read_note", "read_results", "signed_difference",
+    "write_indexes", "write_run",
+]

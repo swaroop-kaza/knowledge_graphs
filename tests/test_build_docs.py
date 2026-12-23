@@ -155,6 +155,16 @@ def test_the_compiled_documentation_is_complete_and_every_route_resolves():
         assert result["report"].split("/", 2)[-1] in pages
 
 
+def test_the_atlas_tints_the_cells_that_say_better_or_worse():
+    from knowledge_graphs.benchmarks.report import BETTER, OPEN, SAME, WORSE
+
+    assert list(build_docs.VERDICTS) == [BETTER, WORSE, SAME, OPEN]
+    page = Path("reports/benchmarks/x1/run/report.md")
+    text = "# X\n\n| Technique | vs 1 |\n|---|---|\n| a | 🟢 +6.1 |\n| b | 🔴 −6.1 |\n| c | – |\n"
+    html = build_docs.render_page(page, text, {page: "results"})["html"]
+    assert '<td class="verdict better">🟢 +6.1</td>' in html and '<td class="verdict worse">' in html and "<td>–</td>" in html
+
+
 def _result(names: list[str], groups: list[str], note: str = "") -> dict:
     return {"benchmark": "x1", "version": "2", "date": "2026-12-23", "question": "Which?", "control": names[0], "note": note, "limit": None,
             "folder": "reports/benchmarks/x1/run",

@@ -12,7 +12,7 @@ import yaml
 
 from knowledge_graphs.benchmarks.analysis import analyse
 from knowledge_graphs.benchmarks.compare import NotComparable, write_comparison
-from knowledge_graphs.benchmarks.report import read_note, read_results, write_indexes
+from knowledge_graphs.benchmarks.report import head_to_head, read_note, read_results, write_indexes
 from knowledge_graphs.benchmarks.runner import RunRefused, dry_run, run
 from knowledge_graphs.benchmarks.spec import BenchmarkSpec, TechniqueEntry, load_spec
 from knowledge_graphs.benchmarks.tasks import TASKS, TechniqueCheck
@@ -235,8 +235,8 @@ def test_a_run_is_compared_with_an_earlier_one_item_by_item(tiny_root: Path):
     after = run(spec, "dev", tiny_root, iterations=500, task=EntitySpans(lambda name, config: _predictor(better[name], config)))
     text = write_comparison(before, after, spec, EntitySpans.measure, iterations=500).read_text(encoding="utf-8")
     changed, same = (line.split(" | ") for line in text.splitlines() if line.startswith(("| `partial`", "| `right`")))
-    assert changed[1:4] == ["0.0", "100.0", "100.0"] and float(changed[5]) < 0.05 and changed[6].startswith("0.0 → 100.0")
-    assert same[1:6] == ["100.0", "100.0", "0.0", "[0.0, 0.0]", "1.0000"]
+    assert changed[1:4] == ["0.0", "100.0", "🟢\u00a0+100.0"] and float(changed[5]) < 0.05 and changed[6].startswith("0.0 → 100.0")
+    assert same[1:6] == ["100.0", "100.0", "⚪\u00a00.0", "[0.0, 0.0]", "1.0000"]
     write_indexes(tiny_root)
     assert "[changes](" in (tiny_root / "reports" / "benchmarks" / "tiny" / "README.md").read_text()
 
@@ -333,3 +333,29 @@ def test_results_from_before_benchmarks_had_groups_still_read(tmp_path: Path):
     assert (group["group"], group["items"], group["source"], group["techniques"][0]["cost"]) == ("d", 5, "d v1", 0.5)
     write_indexes(tmp_path)
     assert "v1: a is ahead" in (tmp_path / "reports" / "benchmarks" / "README.md").read_text()
+
+
+def _compared(pairs: list[tuple[str, str, float, bool, bool]], **group: object) -> dict:
+    tests = [{"a": a, "b": b, "difference": difference, "ci95": [difference - 0.01, difference + 0.02], "p_holm": 0.01,
+              "significant": significant, "equivalent": equivalent} for a, b, difference, significant, equivalent in pairs]
+    return {"group": "g", "metric": "b3_f1", "unit": "points", "lower_is_better": False, "comparisons": tests, **group}
+
+
+def test_head_to_head_ranks_the_techniques_and_reads_along_a_row():
+    found = _compared([("low", "high", -0.30, True, False), ("low", "mid", -0.01, False, True), ("high", "mid", 0.29, False, False)],
+                      techniques=[{"name": "low", "estimate": 0.5}, {"name": "high", "estimate": 0.8, "within_limit": False},
+                                  {"name": "mid", "estimate": 0.51}])
+    text = "\n".join(head_to_head(found, "±2.0 points")).replace("\u00a0", " ")
+    assert "| 1 | `high` ✗ | 80.0 | – | 🟡 +29.0 | 🟢 +30.0 |" in text
+    assert "| 3 | `low` | 50.0 | 🔴 −30.0 | ⚪ −1.0 | – |" in text
+    assert "| `high` | `low` | 30.0 | [28.0, 31.0] | 0.0100 | 🟢 better |" in text, "turned, so that better comes first"
+
+
+def test_head_to_head_says_times_as_factors_and_a_shorter_time_is_better():
+    found = _compared([("slow", "fast", 2.0, True, False), ("slow", "near", 0.0, False, True)], unit="log10 ms", lower_is_better=True,
+                      metric="typical_ms", techniques=[{"name": "slow", "estimate": 2.0}, {"name": "fast", "estimate": 0.0},
+                                                       {"name": "near", "estimate": 2.0}])
+    text = "\n".join(head_to_head(found, "a ratio of ×1.26")).replace("\u00a0", " ")
+    assert "| # | Technique | Typical time, ms | vs 2 |" in text, "only slow was compared with every other"
+    assert "| 1 | `fast` | 1 | 🟢 ÷100 |" in text and "| 3 | `near` | 100 | ⚪ ×1.00 |" in text
+    assert "| `fast` | `slow` | 100× | [98×, 105×] | 0.0100 | 🟢 better |" in text

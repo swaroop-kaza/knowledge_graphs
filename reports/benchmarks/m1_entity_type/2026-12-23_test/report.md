@@ -26,44 +26,64 @@ Metric: Accuracy, higher is better, with 95% intervals (10,000 resamples of one 
 | `qwen3_8b` | 77.5 | [73.2, 81.3] | 0.5 | 264 | 329 | 2 | 0.269 |
 | `llama3.1_8b` | 78.8 | [74.5, 82.5] | 0.0 | 187 | 257 | 0 | 0.211 |
 
-| Comparison (a − b) | Difference | 95% interval | p | p after Holm | Significant | Equivalent |
-|---|---|---|---|---|---|---|
-| `qwen3_1.7b` − `qwen3_1.7b_default_prompt` | 9.3 | [5.8, 12.7] | 0.0001 | 0.0036 | yes | no |
-| `qwen3_1.7b` − `qwen3_1.7b_mlx` | 1.0 | [-1.5, 3.5] | 0.5581 | 1.0000 | no | no |
-| `qwen3_1.7b` − `qwen3_1.7b_transformers` | 4.0 | [1.8, 6.5] | 0.0013 | 0.0325 | yes | no |
-| `qwen3_1.7b` − `llama3.2_3b` | -1.2 | [-4.2, 1.5] | 0.5027 | 1.0000 | no | no |
-| `qwen3_1.7b` − `llama3.2_3b_mlx` | 1.0 | [-2.0, 4.0] | 0.6274 | 1.0000 | no | no |
-| `qwen3_1.7b` − `qwen3_4b_mlx` | -2.5 | [-5.5, 0.5] | 0.1635 | 1.0000 | no | no |
-| `qwen3_1.7b` − `qwen3_8b` | 0.0 | [-3.0, 3.0] | 1.0000 | 1.0000 | no | no |
-| `qwen3_1.7b` − `llama3.1_8b` | -1.2 | [-4.2, 1.8] | 0.5226 | 1.0000 | no | no |
-| `qwen3_1.7b_default_prompt` − `qwen3_1.7b_mlx` | -8.3 | [-11.7, -5.0] | 0.0001 | 0.0036 | yes | no |
-| `qwen3_1.7b_default_prompt` − `qwen3_1.7b_transformers` | -5.2 | [-8.5, -2.2] | 0.0009 | 0.0234 | yes | no |
-| `qwen3_1.7b_default_prompt` − `llama3.2_3b` | -10.5 | [-13.8, -7.3] | 0.0001 | 0.0036 | yes | no |
-| `qwen3_1.7b_default_prompt` − `llama3.2_3b_mlx` | -8.3 | [-11.5, -5.2] | 0.0001 | 0.0036 | yes | no |
-| `qwen3_1.7b_default_prompt` − `qwen3_4b_mlx` | -11.8 | [-15.3, -8.3] | 0.0001 | 0.0036 | yes | no |
-| `qwen3_1.7b_default_prompt` − `qwen3_8b` | -9.3 | [-12.5, -6.0] | 0.0001 | 0.0036 | yes | no |
-| `qwen3_1.7b_default_prompt` − `llama3.1_8b` | -10.5 | [-14.0, -7.3] | 0.0001 | 0.0036 | yes | no |
-| `qwen3_1.7b_mlx` − `qwen3_1.7b_transformers` | 3.0 | [0.5, 5.5] | 0.0288 | 0.6335 | no | no |
-| `qwen3_1.7b_mlx` − `llama3.2_3b` | -2.2 | [-5.0, 0.5] | 0.1596 | 1.0000 | no | no |
-| `qwen3_1.7b_mlx` − `llama3.2_3b_mlx` | 0.0 | [-3.0, 3.0] | 1.0000 | 1.0000 | no | no |
-| `qwen3_1.7b_mlx` − `qwen3_4b_mlx` | -3.5 | [-6.8, -0.3] | 0.0491 | 0.9819 | no | no |
-| `qwen3_1.7b_mlx` − `qwen3_8b` | -1.0 | [-4.0, 2.0] | 0.6263 | 1.0000 | no | no |
-| `qwen3_1.7b_mlx` − `llama3.1_8b` | -2.2 | [-5.3, 0.8] | 0.2148 | 1.0000 | no | no |
-| `qwen3_1.7b_transformers` − `llama3.2_3b` | -5.2 | [-8.3, -2.3] | 0.0008 | 0.0216 | yes | no |
-| `qwen3_1.7b_transformers` − `llama3.2_3b_mlx` | -3.0 | [-5.8, -0.3] | 0.0434 | 0.9113 | no | no |
-| `qwen3_1.7b_transformers` − `qwen3_4b_mlx` | -6.5 | [-9.8, -3.5] | 0.0003 | 0.0087 | yes | no |
-| `qwen3_1.7b_transformers` − `qwen3_8b` | -4.0 | [-6.8, -1.2] | 0.0091 | 0.2184 | no | no |
-| `qwen3_1.7b_transformers` − `llama3.1_8b` | -5.2 | [-8.0, -2.5] | 0.0005 | 0.0140 | yes | no |
-| `llama3.2_3b` − `llama3.2_3b_mlx` | 2.2 | [0.3, 4.3] | 0.0547 | 1.0000 | no | no |
-| `llama3.2_3b` − `qwen3_4b_mlx` | -1.3 | [-4.2, 1.8] | 0.5232 | 1.0000 | no | no |
-| `llama3.2_3b` − `qwen3_8b` | 1.2 | [-1.3, 3.8] | 0.4407 | 1.0000 | no | no |
-| `llama3.2_3b` − `llama3.1_8b` | 0.0 | [-3.0, 2.8] | 1.0000 | 1.0000 | no | yes |
-| `llama3.2_3b_mlx` − `qwen3_4b_mlx` | -3.5 | [-6.2, -0.7] | 0.0258 | 0.5933 | no | no |
-| `llama3.2_3b_mlx` − `qwen3_8b` | -1.0 | [-3.5, 1.5] | 0.5532 | 1.0000 | no | no |
-| `llama3.2_3b_mlx` − `llama3.1_8b` | -2.2 | [-5.0, 0.5] | 0.1423 | 1.0000 | no | no |
-| `qwen3_4b_mlx` − `qwen3_8b` | 2.5 | [-0.2, 5.2] | 0.1024 | 1.0000 | no | no |
-| `qwen3_4b_mlx` − `llama3.1_8b` | 1.3 | [-1.5, 4.0] | 0.4821 | 1.0000 | no | no |
-| `qwen3_8b` − `llama3.1_8b` | -1.2 | [-3.7, 1.2] | 0.4305 | 1.0000 | no | no |
+**Head to head,** best first. Read along a row: how that technique does against number 1, number 2 and so on, in points of Accuracy.
+
+🟢 better · 🔴 worse · ⚪ no real difference (inside ±3.0 points) · 🟡 too close to call
+
+| # | Technique | Accuracy | vs 1 | vs 2 | vs 3 | vs 4 | vs 5 | vs 6 | vs 7 | vs 8 | vs 9 |
+|---:|---|---:|---|---|---|---|---|---|---|---|---|
+| 1 | `qwen3_4b_mlx` | 80.0 | – | 🟡 +1.3 | 🟡 +1.3 | 🟡 +2.5 | 🟡 +2.5 | 🟡 +3.5 | 🟡 +3.5 | 🟢 +6.5 | 🟢 +11.8 |
+| 2 | `llama3.2_3b` | 78.8 | 🟡 −1.3 | – | ⚪ 0.0 | 🟡 +1.2 | 🟡 +1.2 | 🟡 +2.2 | 🟡 +2.2 | 🟢 +5.2 | 🟢 +10.5 |
+| 3 | `llama3.1_8b` | 78.8 | 🟡 −1.3 | ⚪ 0.0 | – | 🟡 +1.2 | 🟡 +1.2 | 🟡 +2.2 | 🟡 +2.2 | 🟢 +5.2 | 🟢 +10.5 |
+| 4 | `qwen3_1.7b` | 77.5 | 🟡 −2.5 | 🟡 −1.2 | 🟡 −1.2 | – | 🟡 0.0 | 🟡 +1.0 | 🟡 +1.0 | 🟢 +4.0 | 🟢 +9.3 |
+| 5 | `qwen3_8b` | 77.5 | 🟡 −2.5 | 🟡 −1.2 | 🟡 −1.2 | 🟡 0.0 | – | 🟡 +1.0 | 🟡 +1.0 | 🟡 +4.0 | 🟢 +9.3 |
+| 6 | `qwen3_1.7b_mlx` | 76.5 | 🟡 −3.5 | 🟡 −2.2 | 🟡 −2.2 | 🟡 −1.0 | 🟡 −1.0 | – | 🟡 0.0 | 🟡 +3.0 | 🟢 +8.3 |
+| 7 | `llama3.2_3b_mlx` | 76.5 | 🟡 −3.5 | 🟡 −2.2 | 🟡 −2.2 | 🟡 −1.0 | 🟡 −1.0 | 🟡 0.0 | – | 🟡 +3.0 | 🟢 +8.3 |
+| 8 | `qwen3_1.7b_transformers` | 73.5 | 🔴 −6.5 | 🔴 −5.2 | 🔴 −5.2 | 🔴 −4.0 | 🟡 −4.0 | 🟡 −3.0 | 🟡 −3.0 | – | 🟢 +5.2 |
+| 9 | `qwen3_1.7b_default_prompt` | 68.2 | 🔴 −11.8 | 🔴 −10.5 | 🔴 −10.5 | 🔴 −9.3 | 🔴 −9.3 | 🔴 −8.3 | 🔴 −8.3 | 🔴 −5.2 | – |
+
+<details><summary>The tests behind it: 36 paired comparisons with their intervals and p-values</summary>
+
+| Better | Than | By | 95% interval | p after Holm | Verdict |
+|---|---|---:|---|---:|---|
+| `qwen3_4b_mlx` | `llama3.2_3b` | 1.3 | [−1.8, 4.2] | 1.0000 | 🟡 too close to call |
+| `qwen3_4b_mlx` | `llama3.1_8b` | 1.3 | [−1.5, 4.0] | 1.0000 | 🟡 too close to call |
+| `qwen3_4b_mlx` | `qwen3_1.7b` | 2.5 | [−0.5, 5.5] | 1.0000 | 🟡 too close to call |
+| `qwen3_4b_mlx` | `qwen3_8b` | 2.5 | [−0.2, 5.2] | 1.0000 | 🟡 too close to call |
+| `qwen3_4b_mlx` | `qwen3_1.7b_mlx` | 3.5 | [0.3, 6.8] | 0.9819 | 🟡 too close to call |
+| `qwen3_4b_mlx` | `llama3.2_3b_mlx` | 3.5 | [0.7, 6.2] | 0.5933 | 🟡 too close to call |
+| `qwen3_4b_mlx` | `qwen3_1.7b_transformers` | 6.5 | [3.5, 9.8] | 0.0087 | 🟢 better |
+| `qwen3_4b_mlx` | `qwen3_1.7b_default_prompt` | 11.8 | [8.3, 15.3] | 0.0036 | 🟢 better |
+| `llama3.2_3b` | `llama3.1_8b` | 0.0 | [−3.0, 2.8] | 1.0000 | ⚪ no real difference |
+| `llama3.2_3b` | `qwen3_1.7b` | 1.2 | [−1.5, 4.2] | 1.0000 | 🟡 too close to call |
+| `llama3.2_3b` | `qwen3_8b` | 1.2 | [−1.3, 3.8] | 1.0000 | 🟡 too close to call |
+| `llama3.2_3b` | `qwen3_1.7b_mlx` | 2.2 | [−0.5, 5.0] | 1.0000 | 🟡 too close to call |
+| `llama3.2_3b` | `llama3.2_3b_mlx` | 2.2 | [0.3, 4.3] | 1.0000 | 🟡 too close to call |
+| `llama3.2_3b` | `qwen3_1.7b_transformers` | 5.2 | [2.3, 8.3] | 0.0216 | 🟢 better |
+| `llama3.2_3b` | `qwen3_1.7b_default_prompt` | 10.5 | [7.3, 13.8] | 0.0036 | 🟢 better |
+| `llama3.1_8b` | `qwen3_1.7b` | 1.2 | [−1.8, 4.2] | 1.0000 | 🟡 too close to call |
+| `llama3.1_8b` | `qwen3_8b` | 1.2 | [−1.2, 3.7] | 1.0000 | 🟡 too close to call |
+| `llama3.1_8b` | `qwen3_1.7b_mlx` | 2.2 | [−0.8, 5.3] | 1.0000 | 🟡 too close to call |
+| `llama3.1_8b` | `llama3.2_3b_mlx` | 2.2 | [−0.5, 5.0] | 1.0000 | 🟡 too close to call |
+| `llama3.1_8b` | `qwen3_1.7b_transformers` | 5.2 | [2.5, 8.0] | 0.0140 | 🟢 better |
+| `llama3.1_8b` | `qwen3_1.7b_default_prompt` | 10.5 | [7.3, 14.0] | 0.0036 | 🟢 better |
+| `qwen3_1.7b` | `qwen3_8b` | 0.0 | [−3.0, 3.0] | 1.0000 | 🟡 too close to call |
+| `qwen3_1.7b` | `qwen3_1.7b_mlx` | 1.0 | [−1.5, 3.5] | 1.0000 | 🟡 too close to call |
+| `qwen3_1.7b` | `llama3.2_3b_mlx` | 1.0 | [−2.0, 4.0] | 1.0000 | 🟡 too close to call |
+| `qwen3_1.7b` | `qwen3_1.7b_transformers` | 4.0 | [1.8, 6.5] | 0.0325 | 🟢 better |
+| `qwen3_1.7b` | `qwen3_1.7b_default_prompt` | 9.3 | [5.8, 12.7] | 0.0036 | 🟢 better |
+| `qwen3_8b` | `qwen3_1.7b_mlx` | 1.0 | [−2.0, 4.0] | 1.0000 | 🟡 too close to call |
+| `qwen3_8b` | `llama3.2_3b_mlx` | 1.0 | [−1.5, 3.5] | 1.0000 | 🟡 too close to call |
+| `qwen3_8b` | `qwen3_1.7b_transformers` | 4.0 | [1.2, 6.8] | 0.2184 | 🟡 too close to call |
+| `qwen3_8b` | `qwen3_1.7b_default_prompt` | 9.3 | [6.0, 12.5] | 0.0036 | 🟢 better |
+| `qwen3_1.7b_mlx` | `llama3.2_3b_mlx` | 0.0 | [−3.0, 3.0] | 1.0000 | 🟡 too close to call |
+| `qwen3_1.7b_mlx` | `qwen3_1.7b_transformers` | 3.0 | [0.5, 5.5] | 0.6335 | 🟡 too close to call |
+| `qwen3_1.7b_mlx` | `qwen3_1.7b_default_prompt` | 8.3 | [5.0, 11.7] | 0.0036 | 🟢 better |
+| `llama3.2_3b_mlx` | `qwen3_1.7b_transformers` | 3.0 | [0.3, 5.8] | 0.9113 | 🟡 too close to call |
+| `llama3.2_3b_mlx` | `qwen3_1.7b_default_prompt` | 8.3 | [5.2, 11.5] | 0.0036 | 🟢 better |
+| `qwen3_1.7b_transformers` | `qwen3_1.7b_default_prompt` | 5.2 | [2.2, 8.5] | 0.0234 | 🟢 better |
+
+</details>
 
 **Decision (no difference detected).** qwen3_4b_mlx leads, but its difference to qwen3_1.7b, qwen3_1.7b_mlx, llama3.2_3b, llama3.2_3b_mlx, qwen3_8b, llama3.1_8b is neither significant nor inside ±0.03: no difference detected at this sample size.
 
@@ -83,44 +103,64 @@ Metric: Accuracy, higher is better, with 95% intervals (10,000 resamples of one 
 | `qwen3_8b` | 74.0 | [69.5, 78.1] | 2.5 | 261 | 450 | 10 | 0.32 |
 | `llama3.1_8b` | 33.5 | [29.1, 38.3] | 17.8 | 186 | 305 | 71 | 0.204 |
 
-| Comparison (a − b) | Difference | 95% interval | p | p after Holm | Significant | Equivalent |
-|---|---|---|---|---|---|---|
-| `qwen3_1.7b` − `qwen3_1.7b_default_prompt` | -74.2 | [-78.5, -69.8] | 0.0001 | 0.0036 | yes | no |
-| `qwen3_1.7b` − `qwen3_1.7b_mlx` | -23.8 | [-28.0, -19.5] | 0.0001 | 0.0036 | yes | no |
-| `qwen3_1.7b` − `qwen3_1.7b_transformers` | -23.8 | [-28.0, -19.5] | 0.0001 | 0.0036 | yes | no |
-| `qwen3_1.7b` − `llama3.2_3b` | -29.8 | [-34.8, -24.8] | 0.0001 | 0.0036 | yes | no |
-| `qwen3_1.7b` − `llama3.2_3b_mlx` | -38.0 | [-43.0, -33.0] | 0.0001 | 0.0036 | yes | no |
-| `qwen3_1.7b` − `qwen3_4b_mlx` | -44.0 | [-49.2, -38.8] | 0.0001 | 0.0036 | yes | no |
-| `qwen3_1.7b` − `qwen3_8b` | -67.0 | [-71.5, -62.3] | 0.0001 | 0.0036 | yes | no |
-| `qwen3_1.7b` − `llama3.1_8b` | -26.5 | [-31.2, -22.0] | 0.0001 | 0.0036 | yes | no |
-| `qwen3_1.7b_default_prompt` − `qwen3_1.7b_mlx` | 50.5 | [45.5, 55.5] | 0.0001 | 0.0036 | yes | no |
-| `qwen3_1.7b_default_prompt` − `qwen3_1.7b_transformers` | 50.5 | [45.5, 55.5] | 0.0001 | 0.0036 | yes | no |
-| `qwen3_1.7b_default_prompt` − `llama3.2_3b` | 44.5 | [39.5, 49.8] | 0.0001 | 0.0036 | yes | no |
-| `qwen3_1.7b_default_prompt` − `llama3.2_3b_mlx` | 36.2 | [31.3, 41.2] | 0.0001 | 0.0036 | yes | no |
-| `qwen3_1.7b_default_prompt` − `qwen3_4b_mlx` | 30.2 | [25.0, 35.5] | 0.0001 | 0.0036 | yes | no |
-| `qwen3_1.7b_default_prompt` − `qwen3_8b` | 7.3 | [2.7, 11.8] | 0.0023 | 0.0184 | yes | no |
-| `qwen3_1.7b_default_prompt` − `llama3.1_8b` | 47.8 | [42.8, 53.0] | 0.0001 | 0.0036 | yes | no |
-| `qwen3_1.7b_mlx` − `qwen3_1.7b_transformers` | 0.0 | [-4.0, 4.2] | 1.0000 | 1.0000 | no | no |
-| `qwen3_1.7b_mlx` − `llama3.2_3b` | -6.0 | [-11.5, -0.5] | 0.0463 | 0.3241 | no | no |
-| `qwen3_1.7b_mlx` − `llama3.2_3b_mlx` | -14.3 | [-20.0, -8.5] | 0.0001 | 0.0036 | yes | no |
-| `qwen3_1.7b_mlx` − `qwen3_4b_mlx` | -20.2 | [-26.2, -14.3] | 0.0001 | 0.0036 | yes | no |
-| `qwen3_1.7b_mlx` − `qwen3_8b` | -43.2 | [-48.8, -37.8] | 0.0001 | 0.0036 | yes | no |
-| `qwen3_1.7b_mlx` − `llama3.1_8b` | -2.8 | [-8.3, 2.5] | 0.3656 | 1.0000 | no | no |
-| `qwen3_1.7b_transformers` − `llama3.2_3b` | -6.0 | [-11.8, -0.3] | 0.0491 | 0.3241 | no | no |
-| `qwen3_1.7b_transformers` − `llama3.2_3b_mlx` | -14.3 | [-19.8, -8.8] | 0.0001 | 0.0036 | yes | no |
-| `qwen3_1.7b_transformers` − `qwen3_4b_mlx` | -20.2 | [-25.8, -14.7] | 0.0001 | 0.0036 | yes | no |
-| `qwen3_1.7b_transformers` − `qwen3_8b` | -43.2 | [-48.8, -37.8] | 0.0001 | 0.0036 | yes | no |
-| `qwen3_1.7b_transformers` − `llama3.1_8b` | -2.8 | [-8.0, 2.3] | 0.3316 | 1.0000 | no | no |
-| `llama3.2_3b` − `llama3.2_3b_mlx` | -8.3 | [-12.2, -4.5] | 0.0003 | 0.0036 | yes | no |
-| `llama3.2_3b` − `qwen3_4b_mlx` | -14.3 | [-20.2, -8.5] | 0.0001 | 0.0036 | yes | no |
-| `llama3.2_3b` − `qwen3_8b` | -37.2 | [-42.5, -32.2] | 0.0001 | 0.0036 | yes | no |
-| `llama3.2_3b` − `llama3.1_8b` | 3.2 | [-2.2, 8.5] | 0.2772 | 1.0000 | no | no |
-| `llama3.2_3b_mlx` − `qwen3_4b_mlx` | -6.0 | [-11.8, -0.3] | 0.0502 | 0.3241 | no | no |
-| `llama3.2_3b_mlx` − `qwen3_8b` | -29.0 | [-34.0, -24.0] | 0.0001 | 0.0036 | yes | no |
-| `llama3.2_3b_mlx` − `llama3.1_8b` | 11.5 | [6.5, 16.7] | 0.0002 | 0.0036 | yes | no |
-| `qwen3_4b_mlx` − `qwen3_8b` | -23.0 | [-28.0, -18.0] | 0.0001 | 0.0036 | yes | no |
-| `qwen3_4b_mlx` − `llama3.1_8b` | 17.5 | [11.8, 23.3] | 0.0001 | 0.0036 | yes | no |
-| `qwen3_8b` − `llama3.1_8b` | 40.5 | [35.0, 46.0] | 0.0001 | 0.0036 | yes | no |
+**Head to head,** best first. Read along a row: how that technique does against number 1, number 2 and so on, in points of Accuracy.
+
+🟢 better · 🔴 worse · ⚪ no real difference (inside ±3.0 points) · 🟡 too close to call
+
+| # | Technique | Accuracy | vs 1 | vs 2 | vs 3 | vs 4 | vs 5 | vs 6 | vs 7 | vs 8 | vs 9 |
+|---:|---|---:|---|---|---|---|---|---|---|---|---|
+| 1 | `qwen3_1.7b_default_prompt` | 81.2 | – | 🟢 +7.3 | 🟢 +30.2 | 🟢 +36.2 | 🟢 +44.5 | 🟢 +47.8 | 🟢 +50.5 | 🟢 +50.5 | 🟢 +74.2 |
+| 2 | `qwen3_8b` | 74.0 | 🔴 −7.3 | – | 🟢 +23.0 | 🟢 +29.0 | 🟢 +37.2 | 🟢 +40.5 | 🟢 +43.2 | 🟢 +43.2 | 🟢 +67.0 |
+| 3 | `qwen3_4b_mlx` | 51.0 | 🔴 −30.2 | 🔴 −23.0 | – | 🟡 +6.0 | 🟢 +14.3 | 🟢 +17.5 | 🟢 +20.2 | 🟢 +20.2 | 🟢 +44.0 |
+| 4 | `llama3.2_3b_mlx` | 45.0 | 🔴 −36.2 | 🔴 −29.0 | 🟡 −6.0 | – | 🟢 +8.3 | 🟢 +11.5 | 🟢 +14.3 | 🟢 +14.3 | 🟢 +38.0 |
+| 5 | `llama3.2_3b` | 36.8 | 🔴 −44.5 | 🔴 −37.2 | 🔴 −14.3 | 🔴 −8.3 | – | 🟡 +3.2 | 🟡 +6.0 | 🟡 +6.0 | 🟢 +29.8 |
+| 6 | `llama3.1_8b` | 33.5 | 🔴 −47.8 | 🔴 −40.5 | 🔴 −17.5 | 🔴 −11.5 | 🟡 −3.2 | – | 🟡 +2.8 | 🟡 +2.8 | 🟢 +26.5 |
+| 7 | `qwen3_1.7b_mlx` | 30.8 | 🔴 −50.5 | 🔴 −43.2 | 🔴 −20.2 | 🔴 −14.3 | 🟡 −6.0 | 🟡 −2.8 | – | 🟡 0.0 | 🟢 +23.8 |
+| 8 | `qwen3_1.7b_transformers` | 30.8 | 🔴 −50.5 | 🔴 −43.2 | 🔴 −20.2 | 🔴 −14.3 | 🟡 −6.0 | 🟡 −2.8 | 🟡 0.0 | – | 🟢 +23.8 |
+| 9 | `qwen3_1.7b` | 7.0 | 🔴 −74.2 | 🔴 −67.0 | 🔴 −44.0 | 🔴 −38.0 | 🔴 −29.8 | 🔴 −26.5 | 🔴 −23.8 | 🔴 −23.8 | – |
+
+<details><summary>The tests behind it: 36 paired comparisons with their intervals and p-values</summary>
+
+| Better | Than | By | 95% interval | p after Holm | Verdict |
+|---|---|---:|---|---:|---|
+| `qwen3_1.7b_default_prompt` | `qwen3_8b` | 7.3 | [2.7, 11.8] | 0.0184 | 🟢 better |
+| `qwen3_1.7b_default_prompt` | `qwen3_4b_mlx` | 30.2 | [25.0, 35.5] | 0.0036 | 🟢 better |
+| `qwen3_1.7b_default_prompt` | `llama3.2_3b_mlx` | 36.2 | [31.3, 41.2] | 0.0036 | 🟢 better |
+| `qwen3_1.7b_default_prompt` | `llama3.2_3b` | 44.5 | [39.5, 49.8] | 0.0036 | 🟢 better |
+| `qwen3_1.7b_default_prompt` | `llama3.1_8b` | 47.8 | [42.8, 53.0] | 0.0036 | 🟢 better |
+| `qwen3_1.7b_default_prompt` | `qwen3_1.7b_mlx` | 50.5 | [45.5, 55.5] | 0.0036 | 🟢 better |
+| `qwen3_1.7b_default_prompt` | `qwen3_1.7b_transformers` | 50.5 | [45.5, 55.5] | 0.0036 | 🟢 better |
+| `qwen3_1.7b_default_prompt` | `qwen3_1.7b` | 74.2 | [69.8, 78.5] | 0.0036 | 🟢 better |
+| `qwen3_8b` | `qwen3_4b_mlx` | 23.0 | [18.0, 28.0] | 0.0036 | 🟢 better |
+| `qwen3_8b` | `llama3.2_3b_mlx` | 29.0 | [24.0, 34.0] | 0.0036 | 🟢 better |
+| `qwen3_8b` | `llama3.2_3b` | 37.2 | [32.2, 42.5] | 0.0036 | 🟢 better |
+| `qwen3_8b` | `llama3.1_8b` | 40.5 | [35.0, 46.0] | 0.0036 | 🟢 better |
+| `qwen3_8b` | `qwen3_1.7b_mlx` | 43.2 | [37.8, 48.8] | 0.0036 | 🟢 better |
+| `qwen3_8b` | `qwen3_1.7b_transformers` | 43.2 | [37.8, 48.8] | 0.0036 | 🟢 better |
+| `qwen3_8b` | `qwen3_1.7b` | 67.0 | [62.3, 71.5] | 0.0036 | 🟢 better |
+| `qwen3_4b_mlx` | `llama3.2_3b_mlx` | 6.0 | [0.3, 11.8] | 0.3241 | 🟡 too close to call |
+| `qwen3_4b_mlx` | `llama3.2_3b` | 14.3 | [8.5, 20.2] | 0.0036 | 🟢 better |
+| `qwen3_4b_mlx` | `llama3.1_8b` | 17.5 | [11.8, 23.3] | 0.0036 | 🟢 better |
+| `qwen3_4b_mlx` | `qwen3_1.7b_mlx` | 20.2 | [14.3, 26.2] | 0.0036 | 🟢 better |
+| `qwen3_4b_mlx` | `qwen3_1.7b_transformers` | 20.2 | [14.7, 25.8] | 0.0036 | 🟢 better |
+| `qwen3_4b_mlx` | `qwen3_1.7b` | 44.0 | [38.8, 49.2] | 0.0036 | 🟢 better |
+| `llama3.2_3b_mlx` | `llama3.2_3b` | 8.3 | [4.5, 12.2] | 0.0036 | 🟢 better |
+| `llama3.2_3b_mlx` | `llama3.1_8b` | 11.5 | [6.5, 16.7] | 0.0036 | 🟢 better |
+| `llama3.2_3b_mlx` | `qwen3_1.7b_mlx` | 14.3 | [8.5, 20.0] | 0.0036 | 🟢 better |
+| `llama3.2_3b_mlx` | `qwen3_1.7b_transformers` | 14.3 | [8.8, 19.8] | 0.0036 | 🟢 better |
+| `llama3.2_3b_mlx` | `qwen3_1.7b` | 38.0 | [33.0, 43.0] | 0.0036 | 🟢 better |
+| `llama3.2_3b` | `llama3.1_8b` | 3.2 | [−2.2, 8.5] | 1.0000 | 🟡 too close to call |
+| `llama3.2_3b` | `qwen3_1.7b_mlx` | 6.0 | [0.5, 11.5] | 0.3241 | 🟡 too close to call |
+| `llama3.2_3b` | `qwen3_1.7b_transformers` | 6.0 | [0.3, 11.8] | 0.3241 | 🟡 too close to call |
+| `llama3.2_3b` | `qwen3_1.7b` | 29.8 | [24.8, 34.8] | 0.0036 | 🟢 better |
+| `llama3.1_8b` | `qwen3_1.7b_mlx` | 2.8 | [−2.5, 8.3] | 1.0000 | 🟡 too close to call |
+| `llama3.1_8b` | `qwen3_1.7b_transformers` | 2.8 | [−2.3, 8.0] | 1.0000 | 🟡 too close to call |
+| `llama3.1_8b` | `qwen3_1.7b` | 26.5 | [22.0, 31.2] | 0.0036 | 🟢 better |
+| `qwen3_1.7b_mlx` | `qwen3_1.7b_transformers` | 0.0 | [−4.0, 4.2] | 1.0000 | 🟡 too close to call |
+| `qwen3_1.7b_mlx` | `qwen3_1.7b` | 23.8 | [19.5, 28.0] | 0.0036 | 🟢 better |
+| `qwen3_1.7b_transformers` | `qwen3_1.7b` | 23.8 | [19.5, 28.0] | 0.0036 | 🟢 better |
+
+</details>
 
 **Decision (best).** qwen3_1.7b_default_prompt is ahead of every other technique after Holm correction.
 

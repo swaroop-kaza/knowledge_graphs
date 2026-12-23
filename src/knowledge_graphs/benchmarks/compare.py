@@ -13,7 +13,18 @@ from pathlib import Path
 from typing import Any
 
 from knowledge_graphs.benchmarks.analysis import SEED
-from knowledge_graphs.benchmarks.report import plural, shown, shown_difference, shown_range, title
+from knowledge_graphs.benchmarks.report import (
+    BETTER,
+    OPEN,
+    SAME,
+    WORSE,
+    mark,
+    plural,
+    shown,
+    shown_range,
+    signed_difference,
+    title,
+)
 from knowledge_graphs.benchmarks.spec import BenchmarkSpec
 from knowledge_graphs.capabilities.evaluation_metrics.statistics import (
     BOOTSTRAP_RESAMPLES,
@@ -54,7 +65,8 @@ def write_comparison(before: Path, after: Path, spec: BenchmarkSpec, measure: Me
          f"v{about[1]['spec_version']}, commit `{about[1]['git']['commit'][:12]}`"
          f"{' with uncommitted changes' if about[1]['git']['dirty'] else ''})."), "",
         (f"Each difference is after − before in {title(spec.metric)}, paired by {spec.unit}, with its 95% interval and "
-         f"its p-value after Holm's correction within the group ({iterations:,} resamples)."),
+         f"its p-value after Holm's correction within the group ({iterations:,} resamples)."), "",
+        f"{BETTER} better than before · {WORSE} worse · {SAME} exactly the same · {OPEN} too close to call",
     ]
     for group in new:
         shared = [name for name in new[group] if name in old.get(group, {})]
@@ -73,9 +85,11 @@ def write_comparison(before: Path, after: Path, spec: BenchmarkSpec, measure: Me
                   *([f"{title(limit)}, before → after"] if limit else [])]
         lines += ["", f"## {group}", "", "| " + " | ".join(header) + " |", "|" + "---|" * len(header)]
         for name, (paired, earlier, later) in cells.items():
-            low, high = (shown_difference(value, unit) for value in paired.ci95)
+            low, high = (signed_difference(value, unit) for value in paired.ci95)
+            colour = mark(paired.difference, significant=adjusted[name] < spec.alpha, equivalent=not any(paired.ci95),
+                          lower_is_better=spec.metric in measure.lower_is_better)
             row = [f"`{name}`", shown(paired.estimate_b, unit), shown(paired.estimate_a, unit),
-                   shown_difference(paired.difference, unit), f"[{low}, {high}]", f"{adjusted[name]:.4f}"]
+                   f"{colour}\u00a0{signed_difference(paired.difference, unit)}", f"[{low}, {high}]", f"{adjusted[name]:.4f}"]
             if limit:
                 interval = measure.interval(limit, later, iterations=iterations, seed=SEED)
                 was, now = (shown(measure.estimates(rows)[limit], measure.unit(limit)) for rows in (earlier, later))

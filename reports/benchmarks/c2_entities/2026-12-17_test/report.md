@@ -16,11 +16,25 @@ Data: wikiann_en v1, test split, 2000 items (unit: sentence). Metric: strict_spa
 | `transformer_ner_extractor` | 49.3 | [47.0, 51.5] | 50.1 | 48.4 | 68.8 | 0 | 1.1288 | `dslim/bert-base-NER@d1a3e8f13f` |
 | `gliner_entity_extractor` | 56.0 | [53.9, 58.2] | 54.0 | 58.1 | 70.9 | 0 | 2.7663 | `gliner-community/gliner_small-v2.5@f227d3cd63` |
 
-| Comparison (a − b) | Difference | 95% interval | p | p after Holm | Significant | Equivalent |
-|---|---|---|---|---|---|---|
-| `spacy_ner_extractor` − `transformer_ner_extractor` | -12.6 | [-14.6, -10.6] | 0.0001 | 0.0003 | yes | no |
-| `spacy_ner_extractor` − `gliner_entity_extractor` | -19.3 | [-21.3, -17.4] | 0.0001 | 0.0003 | yes | no |
-| `transformer_ner_extractor` − `gliner_entity_extractor` | -6.7 | [-8.1, -5.4] | 0.0001 | 0.0003 | yes | no |
+**Head to head,** best first. Read along a row: how that technique does against number 1, number 2 and so on, in points of Strict span F1.
+
+🟢 better · 🔴 worse · ⚪ no real difference (inside ±2.0 points) · 🟡 too close to call
+
+| # | Technique | Strict span F1 | vs 1 | vs 2 | vs 3 |
+|---:|---|---:|---|---|---|
+| 1 | `gliner_entity_extractor` | 56.0 | – | 🟢 +6.7 | 🟢 +19.3 |
+| 2 | `transformer_ner_extractor` | 49.3 | 🔴 −6.7 | – | 🟢 +12.6 |
+| 3 | `spacy_ner_extractor` | 36.7 | 🔴 −19.3 | 🔴 −12.6 | – |
+
+<details><summary>The tests behind it: 3 paired comparisons with their intervals and p-values</summary>
+
+| Better | Than | By | 95% interval | p after Holm | Verdict |
+|---|---|---:|---|---:|---|
+| `gliner_entity_extractor` | `transformer_ner_extractor` | 6.7 | [5.4, 8.1] | 0.0003 | 🟢 better |
+| `gliner_entity_extractor` | `spacy_ner_extractor` | 19.3 | [17.4, 21.3] | 0.0003 | 🟢 better |
+| `transformer_ner_extractor` | `spacy_ner_extractor` | 12.6 | [10.6, 14.6] | 0.0003 | 🟢 better |
+
+</details>
 
 **Decision (best).** gliner_entity_extractor is ahead of every other technique after Holm correction.
 
