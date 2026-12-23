@@ -1,0 +1,3693 @@
+{
+  "groups": [
+    {
+      "group": "load_10k",
+      "metric": "typical_ms",
+      "unit": "log10 ms",
+      "lower_is_better": true,
+      "iterations": 10000,
+      "seed": 13,
+      "techniques": [
+        {
+          "name": "networkx",
+          "estimate": 1.3721232796857026,
+          "ci95": [
+            1.1209204528676227,
+            1.7288921875343626
+          ],
+          "scores": {
+            "typical_ms": 1.3721232796857026,
+            "median_ms": 13.636957970447838,
+            "p95_ms": 224.39945218502538,
+            "failed": 0.0
+          },
+          "n": 10,
+          "limit_ci95": null,
+          "within_limit": true
+        },
+        {
+          "name": "rdflib",
+          "estimate": 2.6507209003170793,
+          "ci95": [
+            2.611812940990021,
+            2.703137600742951
+          ],
+          "scores": {
+            "typical_ms": 2.6507209003170793,
+            "median_ms": 415.5397084541619,
+            "p95_ms": 624.6558731596451,
+            "failed": 0.0
+          },
+          "n": 10,
+          "limit_ci95": null,
+          "within_limit": true
+        },
+        {
+          "name": "ladybug_view",
+          "estimate": 2.0689098018703005,
+          "ci95": [
+            1.9102339933079096,
+            2.2352240444611886
+          ],
+          "scores": {
+            "typical_ms": 2.0689098018703005,
+            "median_ms": 79.37795849284157,
+            "p95_ms": 290.1549314148724,
+            "failed": 0.0
+          },
+          "n": 10,
+          "limit_ci95": null,
+          "within_limit": true
+        },
+        {
+          "name": "ladybug",
+          "estimate": 4.379781101592849,
+          "ci95": [
+            4.353515931093339,
+            4.403564984199214
+          ],
+          "scores": {
+            "typical_ms": 4.379781101592849,
+            "median_ms": 24591.466896003112,
+            "p95_ms": 26631.45511263283,
+            "failed": 0.0
+          },
+          "n": 10,
+          "limit_ci95": null,
+          "within_limit": true
+        },
+        {
+          "name": "ladybug_bulk",
+          "estimate": 2.150803535579544,
+          "ci95": [
+            2.140679127971534,
+            2.1637646598929243
+          ],
+          "scores": {
+            "typical_ms": 2.150803535579544,
+            "median_ms": 138.72416701633483,
+            "p95_ms": 153.82944635348395,
+            "failed": 0.0
+          },
+          "n": 10,
+          "limit_ci95": null,
+          "within_limit": true
+        },
+        {
+          "name": "neo4j",
+          "estimate": 2.761114904018008,
+          "ci95": [
+            2.68787908888624,
+            2.855415497594542
+          ],
+          "scores": {
+            "typical_ms": 2.761114904018008,
+            "median_ms": 509.83924994943663,
+            "p95_ms": 1053.2070474175266,
+            "failed": 0.0
+          },
+          "n": 10,
+          "limit_ci95": null,
+          "within_limit": true
+        }
+      ],
+      "comparisons": [
+        {
+          "a": "networkx",
+          "b": "rdflib",
+          "estimate_a": 1.3721232796857026,
+          "estimate_b": 2.6507209003170793,
+          "difference": -1.2785976206313767,
+          "ci95": [
+            -1.551159914272412,
+            -0.9159106215632685
+          ],
+          "p_value": 0.0025997400259974,
+          "n": 10,
+          "iterations": 10000,
+          "p_holm": 0.038996100389961,
+          "significant": true,
+          "equivalent": false
+        },
+        {
+          "a": "networkx",
+          "b": "ladybug_view",
+          "estimate_a": 1.3721232796857026,
+          "estimate_b": 2.0689098018703005,
+          "difference": -0.6967865221845979,
+          "ci95": [
+            -0.9919764598481534,
+            -0.37828953758529393
+          ],
+          "p_value": 0.0057994200579942,
+          "n": 10,
+          "iterations": 10000,
+          "p_holm": 0.038996100389961,
+          "significant": true,
+          "equivalent": false
+        },
+        {
+          "a": "networkx",
+          "b": "ladybug",
+          "estimate_a": 1.3721232796857026,
+          "estimate_b": 4.379781101592849,
+          "difference": -3.007657821907147,
+          "ci95": [
+            -3.269340723874276,
+            -2.652601285777459
+          ],
+          "p_value": 0.0025997400259974,
+          "n": 10,
+          "iterations": 10000,
+          "p_holm": 0.038996100389961,
+          "significant": true,
+          "equivalent": false
+        },
+        {
+          "a": "networkx",
+          "b": "ladybug_bulk",
+          "estimate_a": 1.3721232796857026,
+          "estimate_b": 2.150803535579544,
+          "difference": -0.7786802558938415,
+          "ci95": [
+            -1.0229337756227672,
+            -0.432721878202114
+          ],
+          "p_value": 0.0081991800819918,
+          "n": 10,
+          "iterations": 10000,
+          "p_holm": 0.038996100389961,
+          "significant": true,
+          "equivalent": false
+        },
+        {
+          "a": "networkx",
+          "b": "neo4j",
+          "estimate_a": 1.3721232796857026,
+          "estimate_b": 2.761114904018008,
+          "difference": -1.3889916243323055,
+          "ci95": [
+            -1.6347001816565365,
+            -1.0682635901244255
+          ],
+          "p_value": 0.0025997400259974,
+          "n": 10,
+          "iterations": 10000,
+          "p_holm": 0.038996100389961,
+          "significant": true,
+          "equivalent": false
+        },
+        {
+          "a": "rdflib",
+          "b": "ladybug_view",
+          "estimate_a": 2.6507209003170793,
+          "estimate_b": 2.0689098018703005,
+          "difference": 0.5818110984467788,
+          "ci95": [
+            0.41773839367333376,
+            0.7289027116309418
+          ],
+          "p_value": 0.0025997400259974,
+          "n": 10,
+          "iterations": 10000,
+          "p_holm": 0.038996100389961,
+          "significant": true,
+          "equivalent": false
+        },
+        {
+          "a": "rdflib",
+          "b": "ladybug",
+          "estimate_a": 2.6507209003170793,
+          "estimate_b": 4.379781101592849,
+          "difference": -1.7290602012757699,
+          "ci95": [
+            -1.7761185773204393,
+            -1.6761477815926433
+          ],
+          "p_value": 0.0025997400259974,
+          "n": 10,
+          "iterations": 10000,
+          "p_holm": 0.038996100389961,
+          "significant": true,
+          "equivalent": false
+        },
+        {
+          "a": "rdflib",
+          "b": "ladybug_bulk",
+          "estimate_a": 2.6507209003170793,
+          "estimate_b": 2.150803535579544,
+          "difference": 0.49991736473753523,
+          "ci95": [
+            0.4556763191156517,
+            0.5545659220148533
+          ],
+          "p_value": 0.0025997400259974,
+          "n": 10,
+          "iterations": 10000,
+          "p_holm": 0.038996100389961,
+          "significant": true,
+          "equivalent": false
+        },
+        {
+          "a": "rdflib",
+          "b": "neo4j",
+          "estimate_a": 2.6507209003170793,
+          "estimate_b": 2.761114904018008,
+          "difference": -0.11039400370092878,
+          "ci95": [
+            -0.2293213844538808,
+            -0.006594102313682519
+          ],
+          "p_value": 0.09219078092190781,
+          "n": 10,
+          "iterations": 10000,
+          "p_holm": 0.18438156184381563,
+          "significant": false,
+          "equivalent": false
+        },
+        {
+          "a": "ladybug_view",
+          "b": "ladybug",
+          "estimate_a": 2.0689098018703005,
+          "estimate_b": 4.379781101592849,
+          "difference": -2.3108712997225487,
+          "ci95": [
+            -2.4569979593791986,
+            -2.1497559896226397
+          ],
+          "p_value": 0.0025997400259974,
+          "n": 10,
+          "iterations": 10000,
+          "p_holm": 0.038996100389961,
+          "significant": true,
+          "equivalent": false
+        },
+        {
+          "a": "ladybug_view",
+          "b": "ladybug_bulk",
+          "estimate_a": 2.0689098018703005,
+          "estimate_b": 2.150803535579544,
+          "difference": -0.08189373370924358,
+          "ci95": [
+            -0.2440591055572192,
+            0.08977437691743953
+          ],
+          "p_value": 0.3357664233576642,
+          "n": 10,
+          "iterations": 10000,
+          "p_holm": 0.3357664233576642,
+          "significant": false,
+          "equivalent": false
+        },
+        {
+          "a": "ladybug_view",
+          "b": "neo4j",
+          "estimate_a": 2.0689098018703005,
+          "estimate_b": 2.761114904018008,
+          "difference": -0.6922051021477076,
+          "ci95": [
+            -0.8525837946993197,
+            -0.5202001942872763
+          ],
+          "p_value": 0.0025997400259974,
+          "n": 10,
+          "iterations": 10000,
+          "p_holm": 0.038996100389961,
+          "significant": true,
+          "equivalent": false
+        },
+        {
+          "a": "ladybug",
+          "b": "ladybug_bulk",
+          "estimate_a": 4.379781101592849,
+          "estimate_b": 2.150803535579544,
+          "difference": 2.228977566013305,
+          "ci95": [
+            2.1931259029431334,
+            2.2594650135254377
+          ],
+          "p_value": 0.0025997400259974,
+          "n": 10,
+          "iterations": 10000,
+          "p_holm": 0.038996100389961,
+          "significant": true,
+          "equivalent": false
+        },
+        {
+          "a": "ladybug",
+          "b": "neo4j",
+          "estimate_a": 4.379781101592849,
+          "estimate_b": 2.761114904018008,
+          "difference": 1.618666197574841,
+          "ci95": [
+            1.5055255442576363,
+            1.7048786859497986
+          ],
+          "p_value": 0.0025997400259974,
+          "n": 10,
+          "iterations": 10000,
+          "p_holm": 0.038996100389961,
+          "significant": true,
+          "equivalent": false
+        },
+        {
+          "a": "ladybug_bulk",
+          "b": "neo4j",
+          "estimate_a": 2.150803535579544,
+          "estimate_b": 2.761114904018008,
+          "difference": -0.610311368438464,
+          "ci95": [
+            -0.6988539732049678,
+            -0.5420903701782291
+          ],
+          "p_value": 0.0025997400259974,
+          "n": 10,
+          "iterations": 10000,
+          "p_holm": 0.038996100389961,
+          "significant": true,
+          "equivalent": false
+        }
+      ],
+      "decision": {
+        "outcome": "best",
+        "named": "networkx",
+        "statement": "networkx is ahead of every other technique after Holm correction"
+      }
+    },
+    {
+      "group": "load_again_10k",
+      "metric": "typical_ms",
+      "unit": "log10 ms",
+      "lower_is_better": true,
+      "iterations": 10000,
+      "seed": 13,
+      "techniques": [
+        {
+          "name": "networkx",
+          "estimate": 1.248380560158085,
+          "ci95": [
+            1.1124098424519573,
+            1.506998715473214
+          ],
+          "scores": {
+            "typical_ms": 1.248380560158085,
+            "median_ms": 13.00783344777301,
+            "p95_ms": 141.480618616333,
+            "failed": 0.0
+          },
+          "n": 10,
+          "limit_ci95": null,
+          "within_limit": true
+        },
+        {
+          "name": "rdflib",
+          "estimate": 2.627951864138551,
+          "ci95": [
+            2.53546206359144,
+            2.6984235081221746
+          ],
+          "scores": {
+            "typical_ms": 2.627951864138551,
+            "median_ms": 452.3363955086097,
+            "p95_ms": 575.8724975690709,
+            "failed": 0.0
+          },
+          "n": 10,
+          "limit_ci95": null,
+          "within_limit": true
+        },
+        {
+          "name": "ladybug_view",
+          "estimate": 2.060410366288667,
+          "ci95": [
+            1.8906784277971644,
+            2.2324502675879057
+          ],
+          "scores": {
+            "typical_ms": 2.060410366288667,
+            "median_ms": 77.47527048923075,
+            "p95_ms": 290.62898123520426,
+            "failed": 0.0
+          },
+          "n": 10,
+          "limit_ci95": null,
+          "within_limit": true
+        },
+        {
+          "name": "ladybug",
+          "estimate": 4.315125821274247,
+          "ci95": [
+            4.297362306793701,
+            4.331499327114179
+          ],
+          "scores": {
+            "typical_ms": 4.315125821274247,
+            "median_ms": 21082.87406247109,
+            "p95_ms": 22232.526239252184,
+            "failed": 0.0
+          },
+          "n": 10,
+          "limit_ci95": null,
+          "within_limit": true
+        },
+        {
+          "name": "ladybug_bulk",
+          "estimate": 4.477121254719663,
+          "ci95": [
+            4.477121254719663,
+            4.477121254719663
+          ],
+          "scores": {
+            "typical_ms": 4.477121254719663,
+            "median_ms": 30000.0,
+            "p95_ms": 30000.0,
+            "failed": 1.0
+          },
+          "n": 10,
+          "limit_ci95": null,
+          "within_limit": true
+        },
+        {
+          "name": "neo4j",
+          "estimate": 2.669418097990353,
+          "ci95": [
+            2.6215133740908136,
+            2.7268167545132354
+          ],
+          "scores": {
+            "typical_ms": 2.669418097990353,
+            "median_ms": 456.61883300635964,
+            "p95_ms": 643.9180122106334,
+            "failed": 0.0
+          },
+          "n": 10,
+          "limit_ci95": null,
+          "within_limit": true
+        }
+      ],
+      "comparisons": [
+        {
+          "a": "networkx",
+          "b": "rdflib",
+          "estimate_a": 1.248380560158085,
+          "estimate_b": 2.627951864138551,
+          "difference": -1.3795713039804658,
+          "ci95": [
+            -1.5627623930017758,
+            -1.1027017769238026
+          ],
+          "p_value": 0.0025997400259974,
+          "n": 10,
+          "iterations": 10000,
+          "p_holm": 0.038996100389961,
+          "significant": true,
+          "equivalent": false
+        },
+        {
+          "a": "networkx",
+          "b": "ladybug_view",
+          "estimate_a": 1.248380560158085,
+          "estimate_b": 2.060410366288667,
+          "difference": -0.812029806130582,
+          "ci95": [
+            -1.104532729354143,
+            -0.45041765996586397
+          ],
+          "p_value": 0.0045995400459954,
+          "n": 10,
+          "iterations": 10000,
+          "p_holm": 0.038996100389961,
+          "significant": true,
+          "equivalent": false
+        },
+        {
+          "a": "networkx",
+          "b": "ladybug",
+          "estimate_a": 1.248380560158085,
+          "estimate_b": 4.315125821274247,
+          "difference": -3.0667452611161616,
+          "ci95": [
+            -3.2064510448978463,
+            -2.813427919428338
+          ],
+          "p_value": 0.0025997400259974,
+          "n": 10,
+          "iterations": 10000,
+          "p_holm": 0.038996100389961,
+          "significant": true,
+          "equivalent": false
+        },
+        {
+          "a": "networkx",
+          "b": "ladybug_bulk",
+          "estimate_a": 1.248380560158085,
+          "estimate_b": 4.477121254719663,
+          "difference": -3.2287406945615773,
+          "ci95": [
+            -3.3647114122677055,
+            -2.9701225392464483
+          ],
+          "p_value": 0.0025997400259974,
+          "n": 10,
+          "iterations": 10000,
+          "p_holm": 0.038996100389961,
+          "significant": true,
+          "equivalent": false
+        },
+        {
+          "a": "networkx",
+          "b": "neo4j",
+          "estimate_a": 1.248380560158085,
+          "estimate_b": 2.669418097990353,
+          "difference": -1.421037537832268,
+          "ci95": [
+            -1.5965487076011786,
+            -1.1289801720675334
+          ],
+          "p_value": 0.0025997400259974,
+          "n": 10,
+          "iterations": 10000,
+          "p_holm": 0.038996100389961,
+          "significant": true,
+          "equivalent": false
+        },
+        {
+          "a": "rdflib",
+          "b": "ladybug_view",
+          "estimate_a": 2.627951864138551,
+          "estimate_b": 2.060410366288667,
+          "difference": 0.5675414978498838,
+          "ci95": [
+            0.4117320437191343,
+            0.7084992678213763
+          ],
+          "p_value": 0.0025997400259974,
+          "n": 10,
+          "iterations": 10000,
+          "p_holm": 0.038996100389961,
+          "significant": true,
+          "equivalent": false
+        },
+        {
+          "a": "rdflib",
+          "b": "ladybug",
+          "estimate_a": 2.627951864138551,
+          "estimate_b": 4.315125821274247,
+          "difference": -1.687173957135696,
+          "ci95": [
+            -1.775314100129156,
+            -1.6123315346991114
+          ],
+          "p_value": 0.0025997400259974,
+          "n": 10,
+          "iterations": 10000,
+          "p_holm": 0.038996100389961,
+          "significant": true,
+          "equivalent": false
+        },
+        {
+          "a": "rdflib",
+          "b": "ladybug_bulk",
+          "estimate_a": 2.627951864138551,
+          "estimate_b": 4.477121254719663,
+          "difference": -1.8491693905811117,
+          "ci95": [
+            -1.9416591911282228,
+            -1.7786977465974878
+          ],
+          "p_value": 0.0025997400259974,
+          "n": 10,
+          "iterations": 10000,
+          "p_holm": 0.038996100389961,
+          "significant": true,
+          "equivalent": false
+        },
+        {
+          "a": "rdflib",
+          "b": "neo4j",
+          "estimate_a": 2.627951864138551,
+          "estimate_b": 2.669418097990353,
+          "difference": -0.04146623385180215,
+          "ci95": [
+            -0.15771051445956347,
+            0.055763198927548094
+          ],
+          "p_value": 0.5707429257074292,
+          "n": 10,
+          "iterations": 10000,
+          "p_holm": 0.5707429257074292,
+          "significant": false,
+          "equivalent": false
+        },
+        {
+          "a": "ladybug_view",
+          "b": "ladybug",
+          "estimate_a": 2.060410366288667,
+          "estimate_b": 4.315125821274247,
+          "difference": -2.25471545498558,
+          "ci95": [
+            -2.41907620426061,
+            -2.0775269793720677
+          ],
+          "p_value": 0.0025997400259974,
+          "n": 10,
+          "iterations": 10000,
+          "p_holm": 0.038996100389961,
+          "significant": true,
+          "equivalent": false
+        },
+        {
+          "a": "ladybug_view",
+          "b": "ladybug_bulk",
+          "estimate_a": 2.060410366288667,
+          "estimate_b": 4.477121254719663,
+          "difference": -2.4167108884309956,
+          "ci95": [
+            -2.5864428269224984,
+            -2.244670987131757
+          ],
+          "p_value": 0.0025997400259974,
+          "n": 10,
+          "iterations": 10000,
+          "p_holm": 0.038996100389961,
+          "significant": true,
+          "equivalent": false
+        },
+        {
+          "a": "ladybug_view",
+          "b": "neo4j",
+          "estimate_a": 2.060410366288667,
+          "estimate_b": 2.669418097990353,
+          "difference": -0.609007731701686,
+          "ci95": [
+            -0.7923760879566228,
+            -0.4026159255964914
+          ],
+          "p_value": 0.0025997400259974,
+          "n": 10,
+          "iterations": 10000,
+          "p_holm": 0.038996100389961,
+          "significant": true,
+          "equivalent": false
+        },
+        {
+          "a": "ladybug",
+          "b": "ladybug_bulk",
+          "estimate_a": 4.315125821274247,
+          "estimate_b": 4.477121254719663,
+          "difference": -0.16199543344541567,
+          "ci95": [
+            -0.17975894792596156,
+            -0.14562192760548331
+          ],
+          "p_value": 0.0025997400259974,
+          "n": 10,
+          "iterations": 10000,
+          "p_holm": 0.038996100389961,
+          "significant": true,
+          "equivalent": false
+        },
+        {
+          "a": "ladybug",
+          "b": "neo4j",
+          "estimate_a": 4.315125821274247,
+          "estimate_b": 2.669418097990353,
+          "difference": 1.645707723283894,
+          "ci95": [
+            1.5857572389940486,
+            1.701373557500332
+          ],
+          "p_value": 0.0025997400259974,
+          "n": 10,
+          "iterations": 10000,
+          "p_holm": 0.038996100389961,
+          "significant": true,
+          "equivalent": false
+        },
+        {
+          "a": "ladybug_bulk",
+          "b": "neo4j",
+          "estimate_a": 4.477121254719663,
+          "estimate_b": 2.669418097990353,
+          "difference": 1.8077031567293096,
+          "ci95": [
+            1.7503045002064275,
+            1.855607880628849
+          ],
+          "p_value": 0.0025997400259974,
+          "n": 10,
+          "iterations": 10000,
+          "p_holm": 0.038996100389961,
+          "significant": true,
+          "equivalent": false
+        }
+      ],
+      "decision": {
+        "outcome": "best",
+        "named": "networkx",
+        "statement": "networkx is ahead of every other technique after Holm correction"
+      }
+    },
+    {
+      "group": "look_up_10k",
+      "metric": "typical_ms",
+      "unit": "log10 ms",
+      "lower_is_better": true,
+      "iterations": 10000,
+      "seed": 13,
+      "techniques": [
+        {
+          "name": "networkx",
+          "estimate": -3.0,
+          "ci95": [
+            -3.0,
+            -3.0
+          ],
+          "scores": {
+            "typical_ms": -3.0,
+            "median_ms": 0.0002919696271419525,
+            "p95_ms": 0.0004169996827840805,
+            "failed": 0.0
+          },
+          "n": 100,
+          "limit_ci95": null,
+          "within_limit": true
+        },
+        {
+          "name": "rdflib",
+          "estimate": -0.23509745278851624,
+          "ci95": [
+            -0.2444799813871724,
+            -0.22475112011104248
+          ],
+          "scores": {
+            "typical_ms": -0.23509745278851624,
+            "median_ms": 0.5740834749303758,
+            "p95_ms": 0.785281608114019,
+            "failed": 0.0
+          },
+          "n": 100,
+          "limit_ci95": null,
+          "within_limit": true
+        },
+        {
+          "name": "ladybug_view",
+          "estimate": -0.5087427965501587,
+          "ci95": [
+            -0.5184711490401109,
+            -0.4989681034999588
+          ],
+          "scores": {
+            "typical_ms": -0.5087427965501587,
+            "median_ms": 0.306937494315207,
+            "p95_ms": 0.373546191258356,
+            "failed": 0.0
+          },
+          "n": 100,
+          "limit_ci95": null,
+          "within_limit": true
+        },
+        {
+          "name": "ladybug",
+          "estimate": -0.41881079649046216,
+          "ci95": [
+            -0.43176158612819554,
+            -0.40588936280102994
+          ],
+          "scores": {
+            "typical_ms": -0.41881079649046216,
+            "median_ms": 0.36854203790426254,
+            "p95_ms": 0.4815398657228797,
+            "failed": 0.0
+          },
+          "n": 100,
+          "limit_ci95": null,
+          "within_limit": true
+        },
+        {
+          "name": "ladybug_bulk",
+          "estimate": -0.42225504513716056,
+          "ci95": [
+            -0.4297162433940307,
+            -0.4145945607897736
+          ],
+          "scores": {
+            "typical_ms": -0.42225504513716056,
+            "median_ms": 0.37256296491250396,
+            "p95_ms": 0.4435374634340405,
+            "failed": 0.0
+          },
+          "n": 100,
+          "limit_ci95": null,
+          "within_limit": true
+        },
+        {
+          "name": "neo4j",
+          "estimate": 0.7156288538841171,
+          "ci95": [
+            0.6629391631604746,
+            0.7725494348345369
+          ],
+          "scores": {
+            "typical_ms": 0.7156288538841171,
+            "median_ms": 3.987166506703943,
+            "p95_ms": 17.85824821563437,
+            "failed": 0.0
+          },
+          "n": 100,
+          "limit_ci95": null,
+          "within_limit": true
+        }
+      ],
+      "comparisons": [
+        {
+          "a": "networkx",
+          "b": "rdflib",
+          "estimate_a": -3.0,
+          "estimate_b": -0.23509745278851624,
+          "difference": -2.764902547211484,
+          "ci95": [
+            -2.7752488798889576,
+            -2.7555200186128275
+          ],
+          "p_value": 9.999000099990002e-05,
+          "n": 100,
+          "iterations": 10000,
+          "p_holm": 0.0014998500149985003,
+          "significant": true,
+          "equivalent": false
+        },
+        {
+          "a": "networkx",
+          "b": "ladybug_view",
+          "estimate_a": -3.0,
+          "estimate_b": -0.5087427965501587,
+          "difference": -2.491257203449841,
+          "ci95": [
+            -2.501031896500041,
+            -2.481528850959889
+          ],
+          "p_value": 9.999000099990002e-05,
+          "n": 100,
+          "iterations": 10000,
+          "p_holm": 0.0014998500149985003,
+          "significant": true,
+          "equivalent": false
+        },
+        {
+          "a": "networkx",
+          "b": "ladybug",
+          "estimate_a": -3.0,
+          "estimate_b": -0.41881079649046216,
+          "difference": -2.581189203509538,
+          "ci95": [
+            -2.59411063719897,
+            -2.5682384138718044
+          ],
+          "p_value": 9.999000099990002e-05,
+          "n": 100,
+          "iterations": 10000,
+          "p_holm": 0.0014998500149985003,
+          "significant": true,
+          "equivalent": false
+        },
+        {
+          "a": "networkx",
+          "b": "ladybug_bulk",
+          "estimate_a": -3.0,
+          "estimate_b": -0.42225504513716056,
+          "difference": -2.5777449548628395,
+          "ci95": [
+            -2.5854054392102266,
+            -2.5702837566059693
+          ],
+          "p_value": 9.999000099990002e-05,
+          "n": 100,
+          "iterations": 10000,
+          "p_holm": 0.0014998500149985003,
+          "significant": true,
+          "equivalent": false
+        },
+        {
+          "a": "networkx",
+          "b": "neo4j",
+          "estimate_a": -3.0,
+          "estimate_b": 0.7156288538841171,
+          "difference": -3.715628853884117,
+          "ci95": [
+            -3.7725494348345365,
+            -3.6629391631604746
+          ],
+          "p_value": 9.999000099990002e-05,
+          "n": 100,
+          "iterations": 10000,
+          "p_holm": 0.0014998500149985003,
+          "significant": true,
+          "equivalent": false
+        },
+        {
+          "a": "rdflib",
+          "b": "ladybug_view",
+          "estimate_a": -0.23509745278851624,
+          "estimate_b": -0.5087427965501587,
+          "difference": 0.2736453437616425,
+          "ci95": [
+            0.2594553000664178,
+            0.288173529534315
+          ],
+          "p_value": 9.999000099990002e-05,
+          "n": 100,
+          "iterations": 10000,
+          "p_holm": 0.0014998500149985003,
+          "significant": true,
+          "equivalent": false
+        },
+        {
+          "a": "rdflib",
+          "b": "ladybug",
+          "estimate_a": -0.23509745278851624,
+          "estimate_b": -0.41881079649046216,
+          "difference": 0.18371334370194592,
+          "ci95": [
+            0.1678179355470458,
+            0.19971875223328034
+          ],
+          "p_value": 9.999000099990002e-05,
+          "n": 100,
+          "iterations": 10000,
+          "p_holm": 0.0014998500149985003,
+          "significant": true,
+          "equivalent": false
+        },
+        {
+          "a": "rdflib",
+          "b": "ladybug_bulk",
+          "estimate_a": -0.23509745278851624,
+          "estimate_b": -0.42225504513716056,
+          "difference": 0.18715759234864432,
+          "ci95": [
+            0.17480630046872048,
+            0.200353502416551
+          ],
+          "p_value": 9.999000099990002e-05,
+          "n": 100,
+          "iterations": 10000,
+          "p_holm": 0.0014998500149985003,
+          "significant": true,
+          "equivalent": false
+        },
+        {
+          "a": "rdflib",
+          "b": "neo4j",
+          "estimate_a": -0.23509745278851624,
+          "estimate_b": 0.7156288538841171,
+          "difference": -0.9507263066726334,
+          "ci95": [
+            -1.0075434924254731,
+            -0.8978896067233932
+          ],
+          "p_value": 9.999000099990002e-05,
+          "n": 100,
+          "iterations": 10000,
+          "p_holm": 0.0014998500149985003,
+          "significant": true,
+          "equivalent": false
+        },
+        {
+          "a": "ladybug_view",
+          "b": "ladybug",
+          "estimate_a": -0.5087427965501587,
+          "estimate_b": -0.41881079649046216,
+          "difference": -0.08993200005969659,
+          "ci95": [
+            -0.10427618329602183,
+            -0.07573317328248472
+          ],
+          "p_value": 9.999000099990002e-05,
+          "n": 100,
+          "iterations": 10000,
+          "p_holm": 0.0014998500149985003,
+          "significant": true,
+          "equivalent": false
+        },
+        {
+          "a": "ladybug_view",
+          "b": "ladybug_bulk",
+          "estimate_a": -0.5087427965501587,
+          "estimate_b": -0.42225504513716056,
+          "difference": -0.08648775141299819,
+          "ci95": [
+            -0.09726288742370658,
+            -0.07571131198295766
+          ],
+          "p_value": 9.999000099990002e-05,
+          "n": 100,
+          "iterations": 10000,
+          "p_holm": 0.0014998500149985003,
+          "significant": true,
+          "equivalent": true
+        },
+        {
+          "a": "ladybug_view",
+          "b": "neo4j",
+          "estimate_a": -0.5087427965501587,
+          "estimate_b": 0.7156288538841171,
+          "difference": -1.2243716504342759,
+          "ci95": [
+            -1.2804873702003963,
+            -1.1718574844276934
+          ],
+          "p_value": 9.999000099990002e-05,
+          "n": 100,
+          "iterations": 10000,
+          "p_holm": 0.0014998500149985003,
+          "significant": true,
+          "equivalent": false
+        },
+        {
+          "a": "ladybug",
+          "b": "ladybug_bulk",
+          "estimate_a": -0.41881079649046216,
+          "estimate_b": -0.42225504513716056,
+          "difference": 0.0034442486466984,
+          "ci95": [
+            -0.010620115276005516,
+            0.017393078607456404
+          ],
+          "p_value": 0.6261373862613738,
+          "n": 100,
+          "iterations": 10000,
+          "p_holm": 0.6261373862613738,
+          "significant": false,
+          "equivalent": true
+        },
+        {
+          "a": "ladybug",
+          "b": "neo4j",
+          "estimate_a": -0.41881079649046216,
+          "estimate_b": 0.7156288538841171,
+          "difference": -1.1344396503745793,
+          "ci95": [
+            -1.1888500458563032,
+            -1.0840241953456389
+          ],
+          "p_value": 9.999000099990002e-05,
+          "n": 100,
+          "iterations": 10000,
+          "p_holm": 0.0014998500149985003,
+          "significant": true,
+          "equivalent": false
+        },
+        {
+          "a": "ladybug_bulk",
+          "b": "neo4j",
+          "estimate_a": -0.42225504513716056,
+          "estimate_b": 0.7156288538841171,
+          "difference": -1.1378838990212776,
+          "ci95": [
+            -1.1919001453440803,
+            -1.0881190359386852
+          ],
+          "p_value": 9.999000099990002e-05,
+          "n": 100,
+          "iterations": 10000,
+          "p_holm": 0.0014998500149985003,
+          "significant": true,
+          "equivalent": false
+        }
+      ],
+      "decision": {
+        "outcome": "best",
+        "named": "networkx",
+        "statement": "networkx is ahead of every other technique after Holm correction"
+      }
+    },
+    {
+      "group": "two_steps_10k",
+      "metric": "typical_ms",
+      "unit": "log10 ms",
+      "lower_is_better": true,
+      "iterations": 10000,
+      "seed": 13,
+      "techniques": [
+        {
+          "name": "networkx",
+          "estimate": -2.8533676022917915,
+          "ci95": [
+            -2.8591228810215155,
+            -2.847335676878133
+          ],
+          "scores": {
+            "typical_ms": -2.8533676022917915,
+            "median_ms": 0.0014159595593810081,
+            "p95_ms": 0.0015830621123313904,
+            "failed": 0.0
+          },
+          "n": 100,
+          "limit_ci95": null,
+          "within_limit": true
+        },
+        {
+          "name": "rdflib",
+          "estimate": -0.05668067806151325,
+          "ci95": [
+            -0.06288953098069142,
+            -0.04994039696821173
+          ],
+          "scores": {
+            "typical_ms": -0.05668067806151325,
+            "median_ms": 0.869104522280395,
+            "p95_ms": 1.0400934552308172,
+            "failed": 0.0
+          },
+          "n": 100,
+          "limit_ci95": null,
+          "within_limit": true
+        },
+        {
+          "name": "ladybug_view",
+          "estimate": 0.19036855234446914,
+          "ci95": [
+            0.18490840977244177,
+            0.19613354956687468
+          ],
+          "scores": {
+            "typical_ms": 0.19036855234446914,
+            "median_ms": 1.544520549941808,
+            "p95_ms": 1.7645742860622704,
+            "failed": 0.0
+          },
+          "n": 100,
+          "limit_ci95": null,
+          "within_limit": true
+        },
+        {
+          "name": "ladybug",
+          "estimate": 0.2769313599122008,
+          "ci95": [
+            0.2549734768659096,
+            0.2991693102002962
+          ],
+          "scores": {
+            "typical_ms": 0.2769313599122008,
+            "median_ms": 1.6602085088379681,
+            "p95_ms": 2.8866079752333462,
+            "failed": 0.0
+          },
+          "n": 100,
+          "limit_ci95": null,
+          "within_limit": true
+        },
+        {
+          "name": "ladybug_bulk",
+          "estimate": 0.22969116110393792,
+          "ci95": [
+            0.22061175750767612,
+            0.23989493290512287
+          ],
+          "scores": {
+            "typical_ms": 0.22969116110393792,
+            "median_ms": 1.65200000628829,
+            "p95_ms": 2.229785051895305,
+            "failed": 0.0
+          },
+          "n": 100,
+          "limit_ci95": null,
+          "within_limit": true
+        },
+        {
+          "name": "neo4j",
+          "estimate": 0.714457100374201,
+          "ci95": [
+            0.6793253080845247,
+            0.755470931456469
+          ],
+          "scores": {
+            "typical_ms": 0.714457100374201,
+            "median_ms": 4.59016696549952,
+            "p95_ms": 17.096702614799142,
+            "failed": 0.0
+          },
+          "n": 100,
+          "limit_ci95": null,
+          "within_limit": true
+        }
+      ],
+      "comparisons": [
+        {
+          "a": "networkx",
+          "b": "rdflib",
+          "estimate_a": -2.8533676022917915,
+          "estimate_b": -0.05668067806151325,
+          "difference": -2.7966869242302783,
+          "ci95": [
+            -2.804912896828986,
+            -2.7885592938353883
+          ],
+          "p_value": 9.999000099990002e-05,
+          "n": 100,
+          "iterations": 10000,
+          "p_holm": 0.0014998500149985003,
+          "significant": true,
+          "equivalent": false
+        },
+        {
+          "a": "networkx",
+          "b": "ladybug_view",
+          "estimate_a": -2.8533676022917915,
+          "estimate_b": 0.19036855234446914,
+          "difference": -3.0437361546362607,
+          "ci95": [
+            -3.051442365212315,
+            -3.0360256364681195
+          ],
+          "p_value": 9.999000099990002e-05,
+          "n": 100,
+          "iterations": 10000,
+          "p_holm": 0.0014998500149985003,
+          "significant": true,
+          "equivalent": false
+        },
+        {
+          "a": "networkx",
+          "b": "ladybug",
+          "estimate_a": -2.8533676022917915,
+          "estimate_b": 0.2769313599122008,
+          "difference": -3.1302989622039923,
+          "ci95": [
+            -3.15314151405507,
+            -3.108004745683585
+          ],
+          "p_value": 9.999000099990002e-05,
+          "n": 100,
+          "iterations": 10000,
+          "p_holm": 0.0014998500149985003,
+          "significant": true,
+          "equivalent": false
+        },
+        {
+          "a": "networkx",
+          "b": "ladybug_bulk",
+          "estimate_a": -2.8533676022917915,
+          "estimate_b": 0.22969116110393792,
+          "difference": -3.0830587633957296,
+          "ci95": [
+            -3.0950280976607294,
+            -3.072138139117736
+          ],
+          "p_value": 9.999000099990002e-05,
+          "n": 100,
+          "iterations": 10000,
+          "p_holm": 0.0014998500149985003,
+          "significant": true,
+          "equivalent": false
+        },
+        {
+          "a": "networkx",
+          "b": "neo4j",
+          "estimate_a": -2.8533676022917915,
+          "estimate_b": 0.714457100374201,
+          "difference": -3.5678247026659924,
+          "ci95": [
+            -3.6084057317368905,
+            -3.5326005707212134
+          ],
+          "p_value": 9.999000099990002e-05,
+          "n": 100,
+          "iterations": 10000,
+          "p_holm": 0.0014998500149985003,
+          "significant": true,
+          "equivalent": false
+        },
+        {
+          "a": "rdflib",
+          "b": "ladybug_view",
+          "estimate_a": -0.05668067806151325,
+          "estimate_b": 0.19036855234446914,
+          "difference": -0.2470492304059824,
+          "ci95": [
+            -0.25637501160543796,
+            -0.23756232864115923
+          ],
+          "p_value": 9.999000099990002e-05,
+          "n": 100,
+          "iterations": 10000,
+          "p_holm": 0.0014998500149985003,
+          "significant": true,
+          "equivalent": false
+        },
+        {
+          "a": "rdflib",
+          "b": "ladybug",
+          "estimate_a": -0.05668067806151325,
+          "estimate_b": 0.2769313599122008,
+          "difference": -0.3336120379737141,
+          "ci95": [
+            -0.35718322606844494,
+            -0.3103197359055868
+          ],
+          "p_value": 9.999000099990002e-05,
+          "n": 100,
+          "iterations": 10000,
+          "p_holm": 0.0014998500149985003,
+          "significant": true,
+          "equivalent": false
+        },
+        {
+          "a": "rdflib",
+          "b": "ladybug_bulk",
+          "estimate_a": -0.05668067806151325,
+          "estimate_b": 0.22969116110393792,
+          "difference": -0.28637183916545117,
+          "ci95": [
+            -0.29790186219058007,
+            -0.2754534487003464
+          ],
+          "p_value": 9.999000099990002e-05,
+          "n": 100,
+          "iterations": 10000,
+          "p_holm": 0.0014998500149985003,
+          "significant": true,
+          "equivalent": false
+        },
+        {
+          "a": "rdflib",
+          "b": "neo4j",
+          "estimate_a": -0.05668067806151325,
+          "estimate_b": 0.714457100374201,
+          "difference": -0.7711377784357142,
+          "ci95": [
+            -0.8118437159772185,
+            -0.7352412717830452
+          ],
+          "p_value": 9.999000099990002e-05,
+          "n": 100,
+          "iterations": 10000,
+          "p_holm": 0.0014998500149985003,
+          "significant": true,
+          "equivalent": false
+        },
+        {
+          "a": "ladybug_view",
+          "b": "ladybug",
+          "estimate_a": 0.19036855234446914,
+          "estimate_b": 0.2769313599122008,
+          "difference": -0.08656280756773166,
+          "ci95": [
+            -0.10955841224513105,
+            -0.0640581662806585
+          ],
+          "p_value": 9.999000099990002e-05,
+          "n": 100,
+          "iterations": 10000,
+          "p_holm": 0.0014998500149985003,
+          "significant": true,
+          "equivalent": false
+        },
+        {
+          "a": "ladybug_view",
+          "b": "ladybug_bulk",
+          "estimate_a": 0.19036855234446914,
+          "estimate_b": 0.22969116110393792,
+          "difference": -0.039322608759468775,
+          "ci95": [
+            -0.051097033064917814,
+            -0.028246441954139116
+          ],
+          "p_value": 9.999000099990002e-05,
+          "n": 100,
+          "iterations": 10000,
+          "p_holm": 0.0014998500149985003,
+          "significant": true,
+          "equivalent": true
+        },
+        {
+          "a": "ladybug_view",
+          "b": "neo4j",
+          "estimate_a": 0.19036855234446914,
+          "estimate_b": 0.714457100374201,
+          "difference": -0.5240885480297318,
+          "ci95": [
+            -0.5654929858284161,
+            -0.4885143612474672
+          ],
+          "p_value": 9.999000099990002e-05,
+          "n": 100,
+          "iterations": 10000,
+          "p_holm": 0.0014998500149985003,
+          "significant": true,
+          "equivalent": false
+        },
+        {
+          "a": "ladybug",
+          "b": "ladybug_bulk",
+          "estimate_a": 0.2769313599122008,
+          "estimate_b": 0.22969116110393792,
+          "difference": 0.047240198808262884,
+          "ci95": [
+            0.021573142678907243,
+            0.07281521345608953
+          ],
+          "p_value": 0.00029997000299970003,
+          "n": 100,
+          "iterations": 10000,
+          "p_holm": 0.0014998500149985003,
+          "significant": true,
+          "equivalent": true
+        },
+        {
+          "a": "ladybug",
+          "b": "neo4j",
+          "estimate_a": 0.2769313599122008,
+          "estimate_b": 0.714457100374201,
+          "difference": -0.43752574046200016,
+          "ci95": [
+            -0.48395730724978,
+            -0.39393929814727385
+          ],
+          "p_value": 9.999000099990002e-05,
+          "n": 100,
+          "iterations": 10000,
+          "p_holm": 0.0014998500149985003,
+          "significant": true,
+          "equivalent": false
+        },
+        {
+          "a": "ladybug_bulk",
+          "b": "neo4j",
+          "estimate_a": 0.22969116110393792,
+          "estimate_b": 0.714457100374201,
+          "difference": -0.484765939270263,
+          "ci95": [
+            -0.5246619807617513,
+            -0.449991350224727
+          ],
+          "p_value": 9.999000099990002e-05,
+          "n": 100,
+          "iterations": 10000,
+          "p_holm": 0.0014998500149985003,
+          "significant": true,
+          "equivalent": false
+        }
+      ],
+      "decision": {
+        "outcome": "best",
+        "named": "networkx",
+        "statement": "networkx is ahead of every other technique after Holm correction"
+      }
+    },
+    {
+      "group": "shortest_path_10k",
+      "metric": "typical_ms",
+      "unit": "log10 ms",
+      "lower_is_better": true,
+      "iterations": 10000,
+      "seed": 13,
+      "techniques": [
+        {
+          "name": "networkx",
+          "estimate": -2.050525882945314,
+          "ci95": [
+            -2.087725623006749,
+            -2.012951399056108
+          ],
+          "scores": {
+            "typical_ms": -2.050525882945314,
+            "median_ms": 0.008937495294958353,
+            "p95_ms": 0.016118458006530997,
+            "failed": 0.0
+          },
+          "n": 100,
+          "limit_ci95": null,
+          "within_limit": true
+        },
+        {
+          "name": "ladybug_view",
+          "estimate": 0.12544830140679689,
+          "ci95": [
+            0.11701151200371834,
+            0.1338884481870538
+          ],
+          "scores": {
+            "typical_ms": 0.12544830140679689,
+            "median_ms": 1.3590835151262581,
+            "p95_ms": 1.5204211114905775,
+            "failed": 0.0
+          },
+          "n": 100,
+          "limit_ci95": null,
+          "within_limit": true
+        },
+        {
+          "name": "ladybug",
+          "estimate": 0.17154230130330517,
+          "ci95": [
+            0.16195629395469638,
+            0.18153799295373108
+          ],
+          "scores": {
+            "typical_ms": 0.17154230130330517,
+            "median_ms": 1.4909585006535053,
+            "p95_ms": 1.763039332581684,
+            "failed": 0.0
+          },
+          "n": 100,
+          "limit_ci95": null,
+          "within_limit": true
+        },
+        {
+          "name": "ladybug_bulk",
+          "estimate": 0.16113321338465605,
+          "ci95": [
+            0.15337543422335093,
+            0.1686883974796066
+          ],
+          "scores": {
+            "typical_ms": 0.16113321338465605,
+            "median_ms": 1.4487294247373939,
+            "p95_ms": 1.6550770786125213,
+            "failed": 0.0
+          },
+          "n": 100,
+          "limit_ci95": null,
+          "within_limit": true
+        },
+        {
+          "name": "neo4j",
+          "estimate": 0.6829531725459916,
+          "ci95": [
+            0.6580411869502228,
+            0.7088268402945059
+          ],
+          "scores": {
+            "typical_ms": 0.6829531725459916,
+            "median_ms": 4.529750032816082,
+            "p95_ms": 8.711358363507316,
+            "failed": 0.0
+          },
+          "n": 100,
+          "limit_ci95": null,
+          "within_limit": true
+        }
+      ],
+      "comparisons": [
+        {
+          "a": "networkx",
+          "b": "ladybug_view",
+          "estimate_a": -2.050525882945314,
+          "estimate_b": 0.12544830140679689,
+          "difference": -2.175974184352111,
+          "ci95": [
+            -2.2091146627744283,
+            -2.1424001480789516
+          ],
+          "p_value": 9.999000099990002e-05,
+          "n": 100,
+          "iterations": 10000,
+          "p_holm": 0.000999900009999,
+          "significant": true,
+          "equivalent": false
+        },
+        {
+          "a": "networkx",
+          "b": "ladybug",
+          "estimate_a": -2.050525882945314,
+          "estimate_b": 0.17154230130330517,
+          "difference": -2.222068184248619,
+          "ci95": [
+            -2.2562608193819575,
+            -2.187581689911045
+          ],
+          "p_value": 9.999000099990002e-05,
+          "n": 100,
+          "iterations": 10000,
+          "p_holm": 0.000999900009999,
+          "significant": true,
+          "equivalent": false
+        },
+        {
+          "a": "networkx",
+          "b": "ladybug_bulk",
+          "estimate_a": -2.050525882945314,
+          "estimate_b": 0.16113321338465605,
+          "difference": -2.2116590963299703,
+          "ci95": [
+            -2.245691231274172,
+            -2.1775057379217952
+          ],
+          "p_value": 9.999000099990002e-05,
+          "n": 100,
+          "iterations": 10000,
+          "p_holm": 0.000999900009999,
+          "significant": true,
+          "equivalent": false
+        },
+        {
+          "a": "networkx",
+          "b": "neo4j",
+          "estimate_a": -2.050525882945314,
+          "estimate_b": 0.6829531725459916,
+          "difference": -2.7334790554913058,
+          "ci95": [
+            -2.775606914891974,
+            -2.6908301648750164
+          ],
+          "p_value": 9.999000099990002e-05,
+          "n": 100,
+          "iterations": 10000,
+          "p_holm": 0.000999900009999,
+          "significant": true,
+          "equivalent": false
+        },
+        {
+          "a": "ladybug_view",
+          "b": "ladybug",
+          "estimate_a": 0.12544830140679689,
+          "estimate_b": 0.17154230130330517,
+          "difference": -0.04609399989650828,
+          "ci95": [
+            -0.05421171526908599,
+            -0.03830370224113393
+          ],
+          "p_value": 9.999000099990002e-05,
+          "n": 100,
+          "iterations": 10000,
+          "p_holm": 0.000999900009999,
+          "significant": true,
+          "equivalent": true
+        },
+        {
+          "a": "ladybug_view",
+          "b": "ladybug_bulk",
+          "estimate_a": 0.12544830140679689,
+          "estimate_b": 0.16113321338465605,
+          "difference": -0.03568491197785917,
+          "ci95": [
+            -0.04263361139304122,
+            -0.02851337595796975
+          ],
+          "p_value": 9.999000099990002e-05,
+          "n": 100,
+          "iterations": 10000,
+          "p_holm": 0.000999900009999,
+          "significant": true,
+          "equivalent": true
+        },
+        {
+          "a": "ladybug_view",
+          "b": "neo4j",
+          "estimate_a": 0.12544830140679689,
+          "estimate_b": 0.6829531725459916,
+          "difference": -0.5575048711391948,
+          "ci95": [
+            -0.5838293848034066,
+            -0.5315926317090873
+          ],
+          "p_value": 9.999000099990002e-05,
+          "n": 100,
+          "iterations": 10000,
+          "p_holm": 0.000999900009999,
+          "significant": true,
+          "equivalent": false
+        },
+        {
+          "a": "ladybug",
+          "b": "ladybug_bulk",
+          "estimate_a": 0.17154230130330517,
+          "estimate_b": 0.16113321338465605,
+          "difference": 0.010409087918649113,
+          "ci95": [
+            0.0025396400632008444,
+            0.018361633420661733
+          ],
+          "p_value": 0.012398760123987601,
+          "n": 100,
+          "iterations": 10000,
+          "p_holm": 0.012398760123987601,
+          "significant": true,
+          "equivalent": true
+        },
+        {
+          "a": "ladybug",
+          "b": "neo4j",
+          "estimate_a": 0.17154230130330517,
+          "estimate_b": 0.6829531725459916,
+          "difference": -0.5114108712426865,
+          "ci95": [
+            -0.5381910327617652,
+            -0.48533477972839645
+          ],
+          "p_value": 9.999000099990002e-05,
+          "n": 100,
+          "iterations": 10000,
+          "p_holm": 0.000999900009999,
+          "significant": true,
+          "equivalent": false
+        },
+        {
+          "a": "ladybug_bulk",
+          "b": "neo4j",
+          "estimate_a": 0.16113321338465605,
+          "estimate_b": 0.6829531725459916,
+          "difference": -0.5218199591613356,
+          "ci95": [
+            -0.5482778389732277,
+            -0.49623322200852293
+          ],
+          "p_value": 9.999000099990002e-05,
+          "n": 100,
+          "iterations": 10000,
+          "p_holm": 0.000999900009999,
+          "significant": true,
+          "equivalent": false
+        }
+      ],
+      "decision": {
+        "outcome": "best",
+        "named": "networkx",
+        "statement": "networkx is ahead of every other technique after Holm correction"
+      }
+    },
+    {
+      "group": "most_linked_10k",
+      "metric": "typical_ms",
+      "unit": "log10 ms",
+      "lower_is_better": true,
+      "iterations": 10000,
+      "seed": 13,
+      "techniques": [
+        {
+          "name": "networkx",
+          "estimate": 0.1741186118854514,
+          "ci95": [
+            0.1733755792088818,
+            0.17491200792186332
+          ],
+          "scores": {
+            "typical_ms": 0.1741186118854514,
+            "median_ms": 1.4885414275340736,
+            "p95_ms": 1.5207021788228303,
+            "failed": 0.0
+          },
+          "n": 100,
+          "limit_ci95": null,
+          "within_limit": true
+        },
+        {
+          "name": "rdflib",
+          "estimate": 2.1457249213895304,
+          "ci95": [
+            2.1163256396656256,
+            2.179542457299505
+          ],
+          "scores": {
+            "typical_ms": 2.1457249213895304,
+            "median_ms": 120.3815414919518,
+            "p95_ms": 358.54662224883214,
+            "failed": 0.0
+          },
+          "n": 100,
+          "limit_ci95": null,
+          "within_limit": true
+        },
+        {
+          "name": "ladybug_view",
+          "estimate": 0.27414135123055794,
+          "ci95": [
+            0.2690086892990911,
+            0.27932303714116236
+          ],
+          "scores": {
+            "typical_ms": 0.27414135123055794,
+            "median_ms": 1.874791516456753,
+            "p95_ms": 2.0857083378359675,
+            "failed": 0.0
+          },
+          "n": 100,
+          "limit_ci95": null,
+          "within_limit": true
+        },
+        {
+          "name": "ladybug",
+          "estimate": 0.34257905646121306,
+          "ci95": [
+            0.3325699442666045,
+            0.3530346250687616
+          ],
+          "scores": {
+            "typical_ms": 0.34257905646121306,
+            "median_ms": 2.1125005441717803,
+            "p95_ms": 2.8138439753092825,
+            "failed": 0.0
+          },
+          "n": 100,
+          "limit_ci95": null,
+          "within_limit": true
+        },
+        {
+          "name": "ladybug_bulk",
+          "estimate": 0.14830447211235054,
+          "ci95": [
+            0.14339462079439555,
+            0.15411342890232985
+          ],
+          "scores": {
+            "typical_ms": 0.14830447211235054,
+            "median_ms": 1.3984584948047996,
+            "p95_ms": 1.521406922256574,
+            "failed": 0.0
+          },
+          "n": 100,
+          "limit_ci95": null,
+          "within_limit": true
+        },
+        {
+          "name": "neo4j",
+          "estimate": 0.7686614095747363,
+          "ci95": [
+            0.7581438287049245,
+            0.7807776932023672
+          ],
+          "scores": {
+            "typical_ms": 0.7686614095747363,
+            "median_ms": 5.696082953363657,
+            "p95_ms": 7.940586062613875,
+            "failed": 0.0
+          },
+          "n": 100,
+          "limit_ci95": null,
+          "within_limit": true
+        }
+      ],
+      "comparisons": [
+        {
+          "a": "networkx",
+          "b": "rdflib",
+          "estimate_a": 0.1741186118854514,
+          "estimate_b": 2.1457249213895304,
+          "difference": -1.971606309504079,
+          "ci95": [
+            -2.005500859851733,
+            -1.9417946031483988
+          ],
+          "p_value": 9.999000099990002e-05,
+          "n": 100,
+          "iterations": 10000,
+          "p_holm": 0.0014998500149985003,
+          "significant": true,
+          "equivalent": false
+        },
+        {
+          "a": "networkx",
+          "b": "ladybug_view",
+          "estimate_a": 0.1741186118854514,
+          "estimate_b": 0.27414135123055794,
+          "difference": -0.10002273934510653,
+          "ci95": [
+            -0.10531077185983842,
+            -0.09479753412819622
+          ],
+          "p_value": 9.999000099990002e-05,
+          "n": 100,
+          "iterations": 10000,
+          "p_holm": 0.0014998500149985003,
+          "significant": true,
+          "equivalent": false
+        },
+        {
+          "a": "networkx",
+          "b": "ladybug",
+          "estimate_a": 0.1741186118854514,
+          "estimate_b": 0.34257905646121306,
+          "difference": -0.16846044457576165,
+          "ci95": [
+            -0.17909127129267638,
+            -0.1583322245813593
+          ],
+          "p_value": 9.999000099990002e-05,
+          "n": 100,
+          "iterations": 10000,
+          "p_holm": 0.0014998500149985003,
+          "significant": true,
+          "equivalent": false
+        },
+        {
+          "a": "networkx",
+          "b": "ladybug_bulk",
+          "estimate_a": 0.1741186118854514,
+          "estimate_b": 0.14830447211235054,
+          "difference": 0.025814139773100875,
+          "ci95": [
+            0.019930732254635517,
+            0.030721886353321185
+          ],
+          "p_value": 9.999000099990002e-05,
+          "n": 100,
+          "iterations": 10000,
+          "p_holm": 0.0014998500149985003,
+          "significant": true,
+          "equivalent": true
+        },
+        {
+          "a": "networkx",
+          "b": "neo4j",
+          "estimate_a": 0.1741186118854514,
+          "estimate_b": 0.7686614095747363,
+          "difference": -0.5945427976892849,
+          "ci95": [
+            -0.6066980248243165,
+            -0.5838632317782435
+          ],
+          "p_value": 9.999000099990002e-05,
+          "n": 100,
+          "iterations": 10000,
+          "p_holm": 0.0014998500149985003,
+          "significant": true,
+          "equivalent": false
+        },
+        {
+          "a": "rdflib",
+          "b": "ladybug_view",
+          "estimate_a": 2.1457249213895304,
+          "estimate_b": 0.27414135123055794,
+          "difference": 1.8715835701589725,
+          "ci95": [
+            1.841048683373753,
+            1.906068756280846
+          ],
+          "p_value": 9.999000099990002e-05,
+          "n": 100,
+          "iterations": 10000,
+          "p_holm": 0.0014998500149985003,
+          "significant": true,
+          "equivalent": false
+        },
+        {
+          "a": "rdflib",
+          "b": "ladybug",
+          "estimate_a": 2.1457249213895304,
+          "estimate_b": 0.34257905646121306,
+          "difference": 1.8031458649283174,
+          "ci95": [
+            1.7710571256804832,
+            1.8377547616741796
+          ],
+          "p_value": 9.999000099990002e-05,
+          "n": 100,
+          "iterations": 10000,
+          "p_holm": 0.0014998500149985003,
+          "significant": true,
+          "equivalent": false
+        },
+        {
+          "a": "rdflib",
+          "b": "ladybug_bulk",
+          "estimate_a": 2.1457249213895304,
+          "estimate_b": 0.14830447211235054,
+          "difference": 1.9974204492771799,
+          "ci95": [
+            1.9661000514337952,
+            2.0319774516519296
+          ],
+          "p_value": 9.999000099990002e-05,
+          "n": 100,
+          "iterations": 10000,
+          "p_holm": 0.0014998500149985003,
+          "significant": true,
+          "equivalent": false
+        },
+        {
+          "a": "rdflib",
+          "b": "neo4j",
+          "estimate_a": 2.1457249213895304,
+          "estimate_b": 0.7686614095747363,
+          "difference": 1.3770635118147942,
+          "ci95": [
+            1.3432265268811912,
+            1.4135078938592958
+          ],
+          "p_value": 9.999000099990002e-05,
+          "n": 100,
+          "iterations": 10000,
+          "p_holm": 0.0014998500149985003,
+          "significant": true,
+          "equivalent": false
+        },
+        {
+          "a": "ladybug_view",
+          "b": "ladybug",
+          "estimate_a": 0.27414135123055794,
+          "estimate_b": 0.34257905646121306,
+          "difference": -0.06843770523065512,
+          "ci95": [
+            -0.07834878655155701,
+            -0.058820685914490384
+          ],
+          "p_value": 9.999000099990002e-05,
+          "n": 100,
+          "iterations": 10000,
+          "p_holm": 0.0014998500149985003,
+          "significant": true,
+          "equivalent": true
+        },
+        {
+          "a": "ladybug_view",
+          "b": "ladybug_bulk",
+          "estimate_a": 0.27414135123055794,
+          "estimate_b": 0.14830447211235054,
+          "difference": 0.1258368791182074,
+          "ci95": [
+            0.11836395270846052,
+            0.132657009884725
+          ],
+          "p_value": 9.999000099990002e-05,
+          "n": 100,
+          "iterations": 10000,
+          "p_holm": 0.0014998500149985003,
+          "significant": true,
+          "equivalent": false
+        },
+        {
+          "a": "ladybug_view",
+          "b": "neo4j",
+          "estimate_a": 0.27414135123055794,
+          "estimate_b": 0.7686614095747363,
+          "difference": -0.49452005834417834,
+          "ci95": [
+            -0.5073240236039195,
+            -0.4830182061534095
+          ],
+          "p_value": 9.999000099990002e-05,
+          "n": 100,
+          "iterations": 10000,
+          "p_holm": 0.0014998500149985003,
+          "significant": true,
+          "equivalent": false
+        },
+        {
+          "a": "ladybug",
+          "b": "ladybug_bulk",
+          "estimate_a": 0.34257905646121306,
+          "estimate_b": 0.14830447211235054,
+          "difference": 0.19427458434886252,
+          "ci95": [
+            0.1824777415128309,
+            0.2063227216964047
+          ],
+          "p_value": 9.999000099990002e-05,
+          "n": 100,
+          "iterations": 10000,
+          "p_holm": 0.0014998500149985003,
+          "significant": true,
+          "equivalent": false
+        },
+        {
+          "a": "ladybug",
+          "b": "neo4j",
+          "estimate_a": 0.34257905646121306,
+          "estimate_b": 0.7686614095747363,
+          "difference": -0.4260823531135232,
+          "ci95": [
+            -0.44156164227597366,
+            -0.41144339612008657
+          ],
+          "p_value": 9.999000099990002e-05,
+          "n": 100,
+          "iterations": 10000,
+          "p_holm": 0.0014998500149985003,
+          "significant": true,
+          "equivalent": false
+        },
+        {
+          "a": "ladybug_bulk",
+          "b": "neo4j",
+          "estimate_a": 0.14830447211235054,
+          "estimate_b": 0.7686614095747363,
+          "difference": -0.6203569374623857,
+          "ci95": [
+            -0.6334724648589278,
+            -0.6081849061715984
+          ],
+          "p_value": 9.999000099990002e-05,
+          "n": 100,
+          "iterations": 10000,
+          "p_holm": 0.0014998500149985003,
+          "significant": true,
+          "equivalent": false
+        }
+      ],
+      "decision": {
+        "outcome": "best",
+        "named": "ladybug_bulk",
+        "statement": "ladybug_bulk is ahead of every other technique after Holm correction"
+      }
+    },
+    {
+      "group": "load_100k",
+      "metric": "typical_ms",
+      "unit": "log10 ms",
+      "lower_is_better": true,
+      "iterations": 10000,
+      "seed": 13,
+      "techniques": [
+        {
+          "name": "networkx",
+          "estimate": 2.6548548674898473,
+          "ci95": [
+            2.6158059478511024,
+            2.7085038314056353
+          ],
+          "scores": {
+            "typical_ms": 2.6548548674898473,
+            "median_ms": 416.1962085054256,
+            "p95_ms": 633.5040834033862,
+            "failed": 0.0
+          },
+          "n": 10,
+          "limit_ci95": null,
+          "within_limit": true
+        },
+        {
+          "name": "rdflib",
+          "estimate": 3.596857980758762,
+          "ci95": [
+            3.5835402522623947,
+            3.6110395098680876
+          ],
+          "scores": {
+            "typical_ms": 3.596857980758762,
+            "median_ms": 3914.651250524912,
+            "p95_ms": 4300.513701635646,
+            "failed": 0.0
+          },
+          "n": 10,
+          "limit_ci95": null,
+          "within_limit": true
+        },
+        {
+          "name": "ladybug_view",
+          "estimate": 3.104816585715394,
+          "ci95": [
+            3.0785249121681284,
+            3.1307890434791394
+          ],
+          "scores": {
+            "typical_ms": 3.104816585715394,
+            "median_ms": 1273.36104150163,
+            "p95_ms": 1436.997602059273,
+            "failed": 0.0
+          },
+          "n": 10,
+          "limit_ci95": null,
+          "within_limit": true
+        },
+        {
+          "name": "ladybug_bulk",
+          "estimate": 2.8926124778435587,
+          "ci95": [
+            2.884063805711276,
+            2.901722722376197
+          ],
+          "scores": {
+            "typical_ms": 2.8926124778435587,
+            "median_ms": 769.1437084577046,
+            "p95_ms": 819.696881249547,
+            "failed": 0.0
+          },
+          "n": 10,
+          "limit_ci95": null,
+          "within_limit": true
+        },
+        {
+          "name": "neo4j",
+          "estimate": 3.6538133062172093,
+          "ci95": [
+            3.6452406176194496,
+            3.663813194786948
+          ],
+          "scores": {
+            "typical_ms": 3.6538133062172093,
+            "median_ms": 4415.718958538491,
+            "p95_ms": 4775.843762519071,
+            "failed": 0.0
+          },
+          "n": 10,
+          "limit_ci95": null,
+          "within_limit": true
+        }
+      ],
+      "comparisons": [
+        {
+          "a": "networkx",
+          "b": "rdflib",
+          "estimate_a": 2.6548548674898473,
+          "estimate_b": 3.596857980758762,
+          "difference": -0.9420031132689148,
+          "ci95": [
+            -0.980829115366523,
+            -0.8972637244085052
+          ],
+          "p_value": 0.0025997400259974,
+          "n": 10,
+          "iterations": 10000,
+          "p_holm": 0.025997400259974,
+          "significant": true,
+          "equivalent": false
+        },
+        {
+          "a": "networkx",
+          "b": "ladybug_view",
+          "estimate_a": 2.6548548674898473,
+          "estimate_b": 3.104816585715394,
+          "difference": -0.44996171822554665,
+          "ci95": [
+            -0.4999199885845872,
+            -0.3919761795311545
+          ],
+          "p_value": 0.0025997400259974,
+          "n": 10,
+          "iterations": 10000,
+          "p_holm": 0.025997400259974,
+          "significant": true,
+          "equivalent": false
+        },
+        {
+          "a": "networkx",
+          "b": "ladybug_bulk",
+          "estimate_a": 2.6548548674898473,
+          "estimate_b": 2.8926124778435587,
+          "difference": -0.23775761035371135,
+          "ci95": [
+            -0.2778886547816437,
+            -0.18722469398595276
+          ],
+          "p_value": 0.0025997400259974,
+          "n": 10,
+          "iterations": 10000,
+          "p_holm": 0.025997400259974,
+          "significant": true,
+          "equivalent": false
+        },
+        {
+          "a": "networkx",
+          "b": "neo4j",
+          "estimate_a": 2.6548548674898473,
+          "estimate_b": 3.6538133062172093,
+          "difference": -0.998958438727362,
+          "ci95": [
+            -1.0433093474555237,
+            -0.9440573805809476
+          ],
+          "p_value": 0.0025997400259974,
+          "n": 10,
+          "iterations": 10000,
+          "p_holm": 0.025997400259974,
+          "significant": true,
+          "equivalent": false
+        },
+        {
+          "a": "rdflib",
+          "b": "ladybug_view",
+          "estimate_a": 3.596857980758762,
+          "estimate_b": 3.104816585715394,
+          "difference": 0.4920413950433682,
+          "ci95": [
+            0.46344308251813554,
+            0.5219839774101996
+          ],
+          "p_value": 0.0025997400259974,
+          "n": 10,
+          "iterations": 10000,
+          "p_holm": 0.025997400259974,
+          "significant": true,
+          "equivalent": false
+        },
+        {
+          "a": "rdflib",
+          "b": "ladybug_bulk",
+          "estimate_a": 3.596857980758762,
+          "estimate_b": 2.8926124778435587,
+          "difference": 0.7042455029152035,
+          "ci95": [
+            0.6891179041578904,
+            0.7187995794462493
+          ],
+          "p_value": 0.0025997400259974,
+          "n": 10,
+          "iterations": 10000,
+          "p_holm": 0.025997400259974,
+          "significant": true,
+          "equivalent": false
+        },
+        {
+          "a": "rdflib",
+          "b": "neo4j",
+          "estimate_a": 3.596857980758762,
+          "estimate_b": 3.6538133062172093,
+          "difference": -0.05695532545844717,
+          "ci95": [
+            -0.07578625817096123,
+            -0.03821385535763716
+          ],
+          "p_value": 0.0025997400259974,
+          "n": 10,
+          "iterations": 10000,
+          "p_holm": 0.025997400259974,
+          "significant": true,
+          "equivalent": true
+        },
+        {
+          "a": "ladybug_view",
+          "b": "ladybug_bulk",
+          "estimate_a": 3.104816585715394,
+          "estimate_b": 2.8926124778435587,
+          "difference": 0.2122041078718353,
+          "ci95": [
+            0.18002979477027165,
+            0.24393610342323507
+          ],
+          "p_value": 0.0025997400259974,
+          "n": 10,
+          "iterations": 10000,
+          "p_holm": 0.025997400259974,
+          "significant": true,
+          "equivalent": false
+        },
+        {
+          "a": "ladybug_view",
+          "b": "neo4j",
+          "estimate_a": 3.104816585715394,
+          "estimate_b": 3.6538133062172093,
+          "difference": -0.5489967205018154,
+          "ci95": [
+            -0.5746784795305363,
+            -0.5215704784013473
+          ],
+          "p_value": 0.0025997400259974,
+          "n": 10,
+          "iterations": 10000,
+          "p_holm": 0.025997400259974,
+          "significant": true,
+          "equivalent": false
+        },
+        {
+          "a": "ladybug_bulk",
+          "b": "neo4j",
+          "estimate_a": 2.8926124778435587,
+          "estimate_b": 3.6538133062172093,
+          "difference": -0.7612008283736507,
+          "ci95": [
+            -0.7709639585856937,
+            -0.7516053646717624
+          ],
+          "p_value": 0.0025997400259974,
+          "n": 10,
+          "iterations": 10000,
+          "p_holm": 0.025997400259974,
+          "significant": true,
+          "equivalent": false
+        }
+      ],
+      "decision": {
+        "outcome": "best",
+        "named": "networkx",
+        "statement": "networkx is ahead of every other technique after Holm correction"
+      }
+    },
+    {
+      "group": "load_again_100k",
+      "metric": "typical_ms",
+      "unit": "log10 ms",
+      "lower_is_better": true,
+      "iterations": 10000,
+      "seed": 13,
+      "techniques": [
+        {
+          "name": "networkx",
+          "estimate": 2.640794422858561,
+          "ci95": [
+            2.6294688578811583,
+            2.6488833219583587
+          ],
+          "scores": {
+            "typical_ms": 2.640794422858561,
+            "median_ms": 445.4025629675016,
+            "p95_ms": 449.04885811847635,
+            "failed": 0.0
+          },
+          "n": 10,
+          "limit_ci95": null,
+          "within_limit": true
+        },
+        {
+          "name": "rdflib",
+          "estimate": 3.510308473188234,
+          "ci95": [
+            3.4936376151099022,
+            3.5246999459742794
+          ],
+          "scores": {
+            "typical_ms": 3.510308473188234,
+            "median_ms": 3281.7752919509076,
+            "p95_ms": 3473.383691679919,
+            "failed": 0.0
+          },
+          "n": 10,
+          "limit_ci95": null,
+          "within_limit": true
+        },
+        {
+          "name": "ladybug_view",
+          "estimate": 3.0977739172008985,
+          "ci95": [
+            3.0712792125315658,
+            3.1240676757231163
+          ],
+          "scores": {
+            "typical_ms": 3.0977739172008985,
+            "median_ms": 1243.2369164889678,
+            "p95_ms": 1423.3106293424498,
+            "failed": 0.0
+          },
+          "n": 10,
+          "limit_ci95": null,
+          "within_limit": true
+        },
+        {
+          "name": "ladybug_bulk",
+          "estimate": 4.477121254719663,
+          "ci95": [
+            4.477121254719663,
+            4.477121254719663
+          ],
+          "scores": {
+            "typical_ms": 4.477121254719663,
+            "median_ms": 30000.0,
+            "p95_ms": 30000.0,
+            "failed": 1.0
+          },
+          "n": 10,
+          "limit_ci95": null,
+          "within_limit": true
+        },
+        {
+          "name": "neo4j",
+          "estimate": 3.5732900277198887,
+          "ci95": [
+            3.5674158298190455,
+            3.5798628715075704
+          ],
+          "scores": {
+            "typical_ms": 3.5732900277198887,
+            "median_ms": 3722.555978980381,
+            "p95_ms": 3893.3859688637313,
+            "failed": 0.0
+          },
+          "n": 10,
+          "limit_ci95": null,
+          "within_limit": true
+        }
+      ],
+      "comparisons": [
+        {
+          "a": "networkx",
+          "b": "rdflib",
+          "estimate_a": 2.640794422858561,
+          "estimate_b": 3.510308473188234,
+          "difference": -0.869514050329673,
+          "ci95": [
+            -0.8818890893113758,
+            -0.8563029147502981
+          ],
+          "p_value": 0.0025997400259974,
+          "n": 10,
+          "iterations": 10000,
+          "p_holm": 0.025997400259974,
+          "significant": true,
+          "equivalent": false
+        },
+        {
+          "a": "networkx",
+          "b": "ladybug_view",
+          "estimate_a": 2.640794422858561,
+          "estimate_b": 3.0977739172008985,
+          "difference": -0.4569794943423373,
+          "ci95": [
+            -0.48241022142490736,
+            -0.43113902484966965
+          ],
+          "p_value": 0.0025997400259974,
+          "n": 10,
+          "iterations": 10000,
+          "p_holm": 0.025997400259974,
+          "significant": true,
+          "equivalent": false
+        },
+        {
+          "a": "networkx",
+          "b": "ladybug_bulk",
+          "estimate_a": 2.640794422858561,
+          "estimate_b": 4.477121254719663,
+          "difference": -1.8363268318611015,
+          "ci95": [
+            -1.8476523968385044,
+            -1.8282379327613036
+          ],
+          "p_value": 0.0025997400259974,
+          "n": 10,
+          "iterations": 10000,
+          "p_holm": 0.025997400259974,
+          "significant": true,
+          "equivalent": false
+        },
+        {
+          "a": "networkx",
+          "b": "neo4j",
+          "estimate_a": 2.640794422858561,
+          "estimate_b": 3.5732900277198887,
+          "difference": -0.9324956048613275,
+          "ci95": [
+            -0.9470987707236097,
+            -0.9206118352304689
+          ],
+          "p_value": 0.0025997400259974,
+          "n": 10,
+          "iterations": 10000,
+          "p_holm": 0.025997400259974,
+          "significant": true,
+          "equivalent": false
+        },
+        {
+          "a": "rdflib",
+          "b": "ladybug_view",
+          "estimate_a": 3.510308473188234,
+          "estimate_b": 3.0977739172008985,
+          "difference": 0.4125345559873357,
+          "ci95": [
+            0.3861646143459471,
+            0.44123583745802536
+          ],
+          "p_value": 0.0025997400259974,
+          "n": 10,
+          "iterations": 10000,
+          "p_holm": 0.025997400259974,
+          "significant": true,
+          "equivalent": false
+        },
+        {
+          "a": "rdflib",
+          "b": "ladybug_bulk",
+          "estimate_a": 3.510308473188234,
+          "estimate_b": 4.477121254719663,
+          "difference": -0.9668127815314285,
+          "ci95": [
+            -0.9834836396097604,
+            -0.9524213087453833
+          ],
+          "p_value": 0.0025997400259974,
+          "n": 10,
+          "iterations": 10000,
+          "p_holm": 0.025997400259974,
+          "significant": true,
+          "equivalent": false
+        },
+        {
+          "a": "rdflib",
+          "b": "neo4j",
+          "estimate_a": 3.510308473188234,
+          "estimate_b": 3.5732900277198887,
+          "difference": -0.06298155453165455,
+          "ci95": [
+            -0.08118011775461906,
+            -0.046806036783618624
+          ],
+          "p_value": 0.0025997400259974,
+          "n": 10,
+          "iterations": 10000,
+          "p_holm": 0.025997400259974,
+          "significant": true,
+          "equivalent": true
+        },
+        {
+          "a": "ladybug_view",
+          "b": "ladybug_bulk",
+          "estimate_a": 3.0977739172008985,
+          "estimate_b": 4.477121254719663,
+          "difference": -1.3793473375187641,
+          "ci95": [
+            -1.4058420421880968,
+            -1.3530535789965463
+          ],
+          "p_value": 0.0025997400259974,
+          "n": 10,
+          "iterations": 10000,
+          "p_holm": 0.025997400259974,
+          "significant": true,
+          "equivalent": false
+        },
+        {
+          "a": "ladybug_view",
+          "b": "neo4j",
+          "estimate_a": 3.0977739172008985,
+          "estimate_b": 3.5732900277198887,
+          "difference": -0.47551611051899023,
+          "ci95": [
+            -0.5008309455670256,
+            -0.4508349395512278
+          ],
+          "p_value": 0.0025997400259974,
+          "n": 10,
+          "iterations": 10000,
+          "p_holm": 0.025997400259974,
+          "significant": true,
+          "equivalent": false
+        },
+        {
+          "a": "ladybug_bulk",
+          "b": "neo4j",
+          "estimate_a": 4.477121254719663,
+          "estimate_b": 3.5732900277198887,
+          "difference": 0.9038312269997739,
+          "ci95": [
+            0.8972583832120923,
+            0.9097054249006171
+          ],
+          "p_value": 0.0025997400259974,
+          "n": 10,
+          "iterations": 10000,
+          "p_holm": 0.025997400259974,
+          "significant": true,
+          "equivalent": false
+        }
+      ],
+      "decision": {
+        "outcome": "best",
+        "named": "networkx",
+        "statement": "networkx is ahead of every other technique after Holm correction"
+      }
+    },
+    {
+      "group": "look_up_100k",
+      "metric": "typical_ms",
+      "unit": "log10 ms",
+      "lower_is_better": true,
+      "iterations": 10000,
+      "seed": 13,
+      "techniques": [
+        {
+          "name": "networkx",
+          "estimate": -2.993416863863,
+          "ci95": [
+            -2.9979217034260945,
+            -2.9874990096415237
+          ],
+          "scores": {
+            "typical_ms": -2.993416863863,
+            "median_ms": 0.0007915077731013298,
+            "p95_ms": 0.0010851130355149505,
+            "failed": 0.0
+          },
+          "n": 100,
+          "limit_ci95": null,
+          "within_limit": true
+        },
+        {
+          "name": "rdflib",
+          "estimate": -0.23669395353887954,
+          "ci95": [
+            -0.24422928660558701,
+            -0.22828291319070892
+          ],
+          "scores": {
+            "typical_ms": -0.23669395353887954,
+            "median_ms": 0.5716250161640346,
+            "p95_ms": 0.7649042061530054,
+            "failed": 0.0
+          },
+          "n": 100,
+          "limit_ci95": null,
+          "within_limit": true
+        },
+        {
+          "name": "ladybug_view",
+          "estimate": -0.4978692585466176,
+          "ci95": [
+            -0.5073880109009576,
+            -0.488471286202635
+          ],
+          "scores": {
+            "typical_ms": -0.4978692585466176,
+            "median_ms": 0.31539599876850843,
+            "p95_ms": 0.38019176572561264,
+            "failed": 0.0
+          },
+          "n": 100,
+          "limit_ci95": null,
+          "within_limit": true
+        },
+        {
+          "name": "ladybug_bulk",
+          "estimate": -0.4214155735968307,
+          "ci95": [
+            -0.4280308904721247,
+            -0.41478654614374166
+          ],
+          "scores": {
+            "typical_ms": -0.4214155735968307,
+            "median_ms": 0.3772085183300078,
+            "p95_ms": 0.42873984202742577,
+            "failed": 0.0
+          },
+          "n": 100,
+          "limit_ci95": null,
+          "within_limit": true
+        },
+        {
+          "name": "neo4j",
+          "estimate": 0.22596912393855614,
+          "ci95": [
+            0.21827893186692765,
+            0.23508534261692135
+          ],
+          "scores": {
+            "typical_ms": 0.22596912393855614,
+            "median_ms": 1.6531869769096375,
+            "p95_ms": 1.9185604411177335,
+            "failed": 0.0
+          },
+          "n": 100,
+          "limit_ci95": null,
+          "within_limit": true
+        }
+      ],
+      "comparisons": [
+        {
+          "a": "networkx",
+          "b": "rdflib",
+          "estimate_a": -2.993416863863,
+          "estimate_b": -0.23669395353887954,
+          "difference": -2.7567229103241204,
+          "ci95": [
+            -2.7666212379380157,
+            -2.747178073266974
+          ],
+          "p_value": 9.999000099990002e-05,
+          "n": 100,
+          "iterations": 10000,
+          "p_holm": 0.000999900009999,
+          "significant": true,
+          "equivalent": false
+        },
+        {
+          "a": "networkx",
+          "b": "ladybug_view",
+          "estimate_a": -2.993416863863,
+          "estimate_b": -0.4978692585466176,
+          "difference": -2.4955476053163825,
+          "ci95": [
+            -2.506334928827114,
+            -2.484541439815133
+          ],
+          "p_value": 9.999000099990002e-05,
+          "n": 100,
+          "iterations": 10000,
+          "p_holm": 0.000999900009999,
+          "significant": true,
+          "equivalent": false
+        },
+        {
+          "a": "networkx",
+          "b": "ladybug_bulk",
+          "estimate_a": -2.993416863863,
+          "estimate_b": -0.4214155735968307,
+          "difference": -2.5720012902661695,
+          "ci95": [
+            -2.5803650921085404,
+            -2.5632679843408757
+          ],
+          "p_value": 9.999000099990002e-05,
+          "n": 100,
+          "iterations": 10000,
+          "p_holm": 0.000999900009999,
+          "significant": true,
+          "equivalent": false
+        },
+        {
+          "a": "networkx",
+          "b": "neo4j",
+          "estimate_a": -2.993416863863,
+          "estimate_b": 0.22596912393855614,
+          "difference": -3.219385987801556,
+          "ci95": [
+            -3.2291972169208885,
+            -3.210209270787041
+          ],
+          "p_value": 9.999000099990002e-05,
+          "n": 100,
+          "iterations": 10000,
+          "p_holm": 0.000999900009999,
+          "significant": true,
+          "equivalent": false
+        },
+        {
+          "a": "rdflib",
+          "b": "ladybug_view",
+          "estimate_a": -0.23669395353887954,
+          "estimate_b": -0.4978692585466176,
+          "difference": 0.2611753050077381,
+          "ci95": [
+            0.24966829810026364,
+            0.27299034652641313
+          ],
+          "p_value": 9.999000099990002e-05,
+          "n": 100,
+          "iterations": 10000,
+          "p_holm": 0.000999900009999,
+          "significant": true,
+          "equivalent": false
+        },
+        {
+          "a": "rdflib",
+          "b": "ladybug_bulk",
+          "estimate_a": -0.23669395353887954,
+          "estimate_b": -0.4214155735968307,
+          "difference": 0.18472162005795115,
+          "ci95": [
+            0.1744647875681415,
+            0.19507926175485835
+          ],
+          "p_value": 9.999000099990002e-05,
+          "n": 100,
+          "iterations": 10000,
+          "p_holm": 0.000999900009999,
+          "significant": true,
+          "equivalent": false
+        },
+        {
+          "a": "rdflib",
+          "b": "neo4j",
+          "estimate_a": -0.23669395353887954,
+          "estimate_b": 0.22596912393855614,
+          "difference": -0.4626630774774357,
+          "ci95": [
+            -0.4750293412926978,
+            -0.45069220779419145
+          ],
+          "p_value": 9.999000099990002e-05,
+          "n": 100,
+          "iterations": 10000,
+          "p_holm": 0.000999900009999,
+          "significant": true,
+          "equivalent": false
+        },
+        {
+          "a": "ladybug_view",
+          "b": "ladybug_bulk",
+          "estimate_a": -0.4978692585466176,
+          "estimate_b": -0.4214155735968307,
+          "difference": -0.07645368494978694,
+          "ci95": [
+            -0.08708308814416738,
+            -0.06613382083451894
+          ],
+          "p_value": 9.999000099990002e-05,
+          "n": 100,
+          "iterations": 10000,
+          "p_holm": 0.000999900009999,
+          "significant": true,
+          "equivalent": true
+        },
+        {
+          "a": "ladybug_view",
+          "b": "neo4j",
+          "estimate_a": -0.4978692585466176,
+          "estimate_b": 0.22596912393855614,
+          "difference": -0.7238383824851737,
+          "ci95": [
+            -0.7376006205899246,
+            -0.711549625210969
+          ],
+          "p_value": 9.999000099990002e-05,
+          "n": 100,
+          "iterations": 10000,
+          "p_holm": 0.000999900009999,
+          "significant": true,
+          "equivalent": false
+        },
+        {
+          "a": "ladybug_bulk",
+          "b": "neo4j",
+          "estimate_a": -0.4214155735968307,
+          "estimate_b": 0.22596912393855614,
+          "difference": -0.6473846975353869,
+          "ci95": [
+            -0.6568490935973335,
+            -0.6386321657779525
+          ],
+          "p_value": 9.999000099990002e-05,
+          "n": 100,
+          "iterations": 10000,
+          "p_holm": 0.000999900009999,
+          "significant": true,
+          "equivalent": false
+        }
+      ],
+      "decision": {
+        "outcome": "best",
+        "named": "networkx",
+        "statement": "networkx is ahead of every other technique after Holm correction"
+      }
+    },
+    {
+      "group": "two_steps_100k",
+      "metric": "typical_ms",
+      "unit": "log10 ms",
+      "lower_is_better": true,
+      "iterations": 10000,
+      "seed": 13,
+      "techniques": [
+        {
+          "name": "networkx",
+          "estimate": -2.555735152298977,
+          "ci95": [
+            -2.573515001499294,
+            -2.5402089304382196
+          ],
+          "scores": {
+            "typical_ms": -2.555735152298977,
+            "median_ms": 0.002874992787837982,
+            "p95_ms": 0.003374996595084667,
+            "failed": 0.0
+          },
+          "n": 100,
+          "limit_ci95": null,
+          "within_limit": true
+        },
+        {
+          "name": "rdflib",
+          "estimate": -0.07603616079152245,
+          "ci95": [
+            -0.07858325854580846,
+            -0.07284002554481923
+          ],
+          "scores": {
+            "typical_ms": -0.07603616079152245,
+            "median_ms": 0.8358545019291341,
+            "p95_ms": 0.863283290527761,
+            "failed": 0.0
+          },
+          "n": 100,
+          "limit_ci95": null,
+          "within_limit": true
+        },
+        {
+          "name": "ladybug_view",
+          "estimate": 0.32144385347909044,
+          "ci95": [
+            0.31484038004136583,
+            0.3280186079761137
+          ],
+          "scores": {
+            "typical_ms": 0.32144385347909044,
+            "median_ms": 2.089041576255113,
+            "p95_ms": 2.398186788195744,
+            "failed": 0.0
+          },
+          "n": 100,
+          "limit_ci95": null,
+          "within_limit": true
+        },
+        {
+          "name": "ladybug_bulk",
+          "estimate": 0.7665777438913345,
+          "ci95": [
+            0.7617571707319359,
+            0.7718226588530793
+          ],
+          "scores": {
+            "typical_ms": 0.7665777438913345,
+            "median_ms": 5.785646033473313,
+            "p95_ms": 6.6802731598727405,
+            "failed": 0.0
+          },
+          "n": 100,
+          "limit_ci95": null,
+          "within_limit": true
+        },
+        {
+          "name": "neo4j",
+          "estimate": 0.3303718767926444,
+          "ci95": [
+            0.3182853557411545,
+            0.3426913779991238
+          ],
+          "scores": {
+            "typical_ms": 0.3303718767926444,
+            "median_ms": 2.109042019583285,
+            "p95_ms": 2.754866343457252,
+            "failed": 0.0
+          },
+          "n": 100,
+          "limit_ci95": null,
+          "within_limit": true
+        }
+      ],
+      "comparisons": [
+        {
+          "a": "networkx",
+          "b": "rdflib",
+          "estimate_a": -2.555735152298977,
+          "estimate_b": -0.07603616079152245,
+          "difference": -2.4796989915074543,
+          "ci95": [
+            -2.4977271834925987,
+            -2.463903150695569
+          ],
+          "p_value": 9.999000099990002e-05,
+          "n": 100,
+          "iterations": 10000,
+          "p_holm": 0.000999900009999,
+          "significant": true,
+          "equivalent": false
+        },
+        {
+          "a": "networkx",
+          "b": "ladybug_view",
+          "estimate_a": -2.555735152298977,
+          "estimate_b": 0.32144385347909044,
+          "difference": -2.8771790057780673,
+          "ci95": [
+            -2.8962942706667145,
+            -2.8607270545151184
+          ],
+          "p_value": 9.999000099990002e-05,
+          "n": 100,
+          "iterations": 10000,
+          "p_holm": 0.000999900009999,
+          "significant": true,
+          "equivalent": false
+        },
+        {
+          "a": "networkx",
+          "b": "ladybug_bulk",
+          "estimate_a": -2.555735152298977,
+          "estimate_b": 0.7665777438913345,
+          "difference": -3.3223128961903114,
+          "ci95": [
+            -3.3403604324011127,
+            -3.306031376017297
+          ],
+          "p_value": 9.999000099990002e-05,
+          "n": 100,
+          "iterations": 10000,
+          "p_holm": 0.000999900009999,
+          "significant": true,
+          "equivalent": false
+        },
+        {
+          "a": "networkx",
+          "b": "neo4j",
+          "estimate_a": -2.555735152298977,
+          "estimate_b": 0.3303718767926444,
+          "difference": -2.886107029091621,
+          "ci95": [
+            -2.9098283409286743,
+            -2.8649487478075986
+          ],
+          "p_value": 9.999000099990002e-05,
+          "n": 100,
+          "iterations": 10000,
+          "p_holm": 0.000999900009999,
+          "significant": true,
+          "equivalent": false
+        },
+        {
+          "a": "rdflib",
+          "b": "ladybug_view",
+          "estimate_a": -0.07603616079152245,
+          "estimate_b": 0.32144385347909044,
+          "difference": -0.39748001427061286,
+          "ci95": [
+            -0.4047604164110297,
+            -0.3899390360295499
+          ],
+          "p_value": 9.999000099990002e-05,
+          "n": 100,
+          "iterations": 10000,
+          "p_holm": 0.000999900009999,
+          "significant": true,
+          "equivalent": false
+        },
+        {
+          "a": "rdflib",
+          "b": "ladybug_bulk",
+          "estimate_a": -0.07603616079152245,
+          "estimate_b": 0.7665777438913345,
+          "difference": -0.8426139046828569,
+          "ci95": [
+            -0.8477552567449149,
+            -0.83764070450662
+          ],
+          "p_value": 9.999000099990002e-05,
+          "n": 100,
+          "iterations": 10000,
+          "p_holm": 0.000999900009999,
+          "significant": true,
+          "equivalent": false
+        },
+        {
+          "a": "rdflib",
+          "b": "neo4j",
+          "estimate_a": -0.07603616079152245,
+          "estimate_b": 0.3303718767926444,
+          "difference": -0.4064080375841669,
+          "ci95": [
+            -0.41927749338825715,
+            -0.3935784096688352
+          ],
+          "p_value": 9.999000099990002e-05,
+          "n": 100,
+          "iterations": 10000,
+          "p_holm": 0.000999900009999,
+          "significant": true,
+          "equivalent": false
+        },
+        {
+          "a": "ladybug_view",
+          "b": "ladybug_bulk",
+          "estimate_a": 0.32144385347909044,
+          "estimate_b": 0.7665777438913345,
+          "difference": -0.44513389041224405,
+          "ci95": [
+            -0.45324829780560294,
+            -0.4372483108611238
+          ],
+          "p_value": 9.999000099990002e-05,
+          "n": 100,
+          "iterations": 10000,
+          "p_holm": 0.000999900009999,
+          "significant": true,
+          "equivalent": false
+        },
+        {
+          "a": "ladybug_view",
+          "b": "neo4j",
+          "estimate_a": 0.32144385347909044,
+          "estimate_b": 0.3303718767926444,
+          "difference": -0.008928023313553968,
+          "ci95": [
+            -0.024075114580128308,
+            0.006256592019046313
+          ],
+          "p_value": 0.26177382261773824,
+          "n": 100,
+          "iterations": 10000,
+          "p_holm": 0.26177382261773824,
+          "significant": false,
+          "equivalent": true
+        },
+        {
+          "a": "ladybug_bulk",
+          "b": "neo4j",
+          "estimate_a": 0.7665777438913345,
+          "estimate_b": 0.3303718767926444,
+          "difference": 0.4362058670986901,
+          "ci95": [
+            0.42295793295897566,
+            0.4492994449672736
+          ],
+          "p_value": 9.999000099990002e-05,
+          "n": 100,
+          "iterations": 10000,
+          "p_holm": 0.000999900009999,
+          "significant": true,
+          "equivalent": false
+        }
+      ],
+      "decision": {
+        "outcome": "best",
+        "named": "networkx",
+        "statement": "networkx is ahead of every other technique after Holm correction"
+      }
+    },
+    {
+      "group": "shortest_path_100k",
+      "metric": "typical_ms",
+      "unit": "log10 ms",
+      "lower_is_better": true,
+      "iterations": 10000,
+      "seed": 13,
+      "techniques": [
+        {
+          "name": "networkx",
+          "estimate": -1.768070341909122,
+          "ci95": [
+            -1.8238461004742592,
+            -1.7110542570244842
+          ],
+          "scores": {
+            "typical_ms": -1.768070341909122,
+            "median_ms": 0.01722906017675996,
+            "p95_ms": 0.04312710370868442,
+            "failed": 0.0
+          },
+          "n": 100,
+          "limit_ci95": null,
+          "within_limit": true
+        },
+        {
+          "name": "ladybug_view",
+          "estimate": 0.25517420349619707,
+          "ci95": [
+            0.24003068750003825,
+            0.2705435320637405
+          ],
+          "scores": {
+            "typical_ms": 0.25517420349619707,
+            "median_ms": 1.800250494852662,
+            "p95_ms": 2.2712461301125586,
+            "failed": 0.0
+          },
+          "n": 100,
+          "limit_ci95": null,
+          "within_limit": true
+        },
+        {
+          "name": "ladybug_bulk",
+          "estimate": 0.27644423824205716,
+          "ci95": [
+            0.2631199616852948,
+            0.28946060904164533
+          ],
+          "scores": {
+            "typical_ms": 0.27644423824205716,
+            "median_ms": 1.9658750388771296,
+            "p95_ms": 2.293708670185879,
+            "failed": 0.0
+          },
+          "n": 100,
+          "limit_ci95": null,
+          "within_limit": true
+        },
+        {
+          "name": "neo4j",
+          "estimate": 0.34768495211848716,
+          "ci95": [
+            0.33340856053639084,
+            0.36229753124260067
+          ],
+          "scores": {
+            "typical_ms": 0.34768495211848716,
+            "median_ms": 2.1855829982087016,
+            "p95_ms": 2.973550005117431,
+            "failed": 0.0
+          },
+          "n": 100,
+          "limit_ci95": null,
+          "within_limit": true
+        }
+      ],
+      "comparisons": [
+        {
+          "a": "networkx",
+          "b": "ladybug_view",
+          "estimate_a": -1.768070341909122,
+          "estimate_b": 0.25517420349619707,
+          "difference": -2.023244545405319,
+          "ci95": [
+            -2.0708754655753383,
+            -1.9752429179790651
+          ],
+          "p_value": 9.999000099990002e-05,
+          "n": 100,
+          "iterations": 10000,
+          "p_holm": 0.0005999400059994001,
+          "significant": true,
+          "equivalent": false
+        },
+        {
+          "a": "networkx",
+          "b": "ladybug_bulk",
+          "estimate_a": -1.768070341909122,
+          "estimate_b": 0.27644423824205716,
+          "difference": -2.044514580151179,
+          "ci95": [
+            -2.0922428529200316,
+            -1.9947422556866778
+          ],
+          "p_value": 9.999000099990002e-05,
+          "n": 100,
+          "iterations": 10000,
+          "p_holm": 0.0005999400059994001,
+          "significant": true,
+          "equivalent": false
+        },
+        {
+          "a": "networkx",
+          "b": "neo4j",
+          "estimate_a": -1.768070341909122,
+          "estimate_b": 0.34768495211848716,
+          "difference": -2.115755294027609,
+          "ci95": [
+            -2.1734565957362255,
+            -2.0566335847573463
+          ],
+          "p_value": 9.999000099990002e-05,
+          "n": 100,
+          "iterations": 10000,
+          "p_holm": 0.0005999400059994001,
+          "significant": true,
+          "equivalent": false
+        },
+        {
+          "a": "ladybug_view",
+          "b": "ladybug_bulk",
+          "estimate_a": 0.25517420349619707,
+          "estimate_b": 0.27644423824205716,
+          "difference": -0.02127003474586009,
+          "ci95": [
+            -0.029459198952202805,
+            -0.01281417635447858
+          ],
+          "p_value": 9.999000099990002e-05,
+          "n": 100,
+          "iterations": 10000,
+          "p_holm": 0.0005999400059994001,
+          "significant": true,
+          "equivalent": true
+        },
+        {
+          "a": "ladybug_view",
+          "b": "neo4j",
+          "estimate_a": 0.25517420349619707,
+          "estimate_b": 0.34768495211848716,
+          "difference": -0.09251074862229008,
+          "ci95": [
+            -0.11338013191658555,
+            -0.07212029265763135
+          ],
+          "p_value": 9.999000099990002e-05,
+          "n": 100,
+          "iterations": 10000,
+          "p_holm": 0.0005999400059994001,
+          "significant": true,
+          "equivalent": false
+        },
+        {
+          "a": "ladybug_bulk",
+          "b": "neo4j",
+          "estimate_a": 0.27644423824205716,
+          "estimate_b": 0.34768495211848716,
+          "difference": -0.07124071387643,
+          "ci95": [
+            -0.09090770778735693,
+            -0.05211551172301046
+          ],
+          "p_value": 9.999000099990002e-05,
+          "n": 100,
+          "iterations": 10000,
+          "p_holm": 0.0005999400059994001,
+          "significant": true,
+          "equivalent": true
+        }
+      ],
+      "decision": {
+        "outcome": "best",
+        "named": "networkx",
+        "statement": "networkx is ahead of every other technique after Holm correction"
+      }
+    },
+    {
+      "group": "most_linked_100k",
+      "metric": "typical_ms",
+      "unit": "log10 ms",
+      "lower_is_better": true,
+      "iterations": 10000,
+      "seed": 13,
+      "techniques": [
+        {
+          "name": "networkx",
+          "estimate": 1.4417975007347565,
+          "ci95": [
+            1.4359457460050402,
+            1.4476492846522402
+          ],
+          "scores": {
+            "typical_ms": 1.4417975007347565,
+            "median_ms": 28.113978973124176,
+            "p95_ms": 30.41912085027434,
+            "failed": 0.0
+          },
+          "n": 100,
+          "limit_ci95": null,
+          "within_limit": true
+        },
+        {
+          "name": "rdflib",
+          "estimate": 3.145915109589596,
+          "ci95": [
+            3.135463402387308,
+            3.1558283558186626
+          ],
+          "scores": {
+            "typical_ms": 3.145915109589596,
+            "median_ms": 1494.544104556553,
+            "p95_ms": 1577.1277266554534,
+            "failed": 0.0
+          },
+          "n": 100,
+          "limit_ci95": null,
+          "within_limit": true
+        },
+        {
+          "name": "ladybug_view",
+          "estimate": 1.089276580041635,
+          "ci95": [
+            1.0865375880388422,
+            1.0920352852959083
+          ],
+          "scores": {
+            "typical_ms": 1.089276580041635,
+            "median_ms": 12.226229475345463,
+            "p95_ms": 13.08308063307777,
+            "failed": 0.0
+          },
+          "n": 100,
+          "limit_ci95": null,
+          "within_limit": true
+        },
+        {
+          "name": "ladybug_bulk",
+          "estimate": 0.7978215844357434,
+          "ci95": [
+            0.7916885456843408,
+            0.804136342450257
+          ],
+          "scores": {
+            "typical_ms": 0.7978215844357434,
+            "median_ms": 6.204250501468778,
+            "p95_ms": 7.146782969357446,
+            "failed": 0.0
+          },
+          "n": 100,
+          "limit_ci95": null,
+          "within_limit": true
+        },
+        {
+          "name": "neo4j",
+          "estimate": 1.513590163450866,
+          "ci95": [
+            1.5080349499735806,
+            1.5200745567861906
+          ],
+          "scores": {
+            "typical_ms": 1.513590163450866,
+            "median_ms": 31.99937497265637,
+            "p95_ms": 36.55790630145929,
+            "failed": 0.0
+          },
+          "n": 100,
+          "limit_ci95": null,
+          "within_limit": true
+        }
+      ],
+      "comparisons": [
+        {
+          "a": "networkx",
+          "b": "rdflib",
+          "estimate_a": 1.4417975007347565,
+          "estimate_b": 3.145915109589596,
+          "difference": -1.7041176088548395,
+          "ci95": [
+            -1.715216446863496,
+            -1.6926488557716552
+          ],
+          "p_value": 9.999000099990002e-05,
+          "n": 100,
+          "iterations": 10000,
+          "p_holm": 0.000999900009999,
+          "significant": true,
+          "equivalent": false
+        },
+        {
+          "a": "networkx",
+          "b": "ladybug_view",
+          "estimate_a": 1.4417975007347565,
+          "estimate_b": 1.089276580041635,
+          "difference": 0.35252092069312146,
+          "ci95": [
+            0.34641153923689944,
+            0.3586714271520047
+          ],
+          "p_value": 9.999000099990002e-05,
+          "n": 100,
+          "iterations": 10000,
+          "p_holm": 0.000999900009999,
+          "significant": true,
+          "equivalent": false
+        },
+        {
+          "a": "networkx",
+          "b": "ladybug_bulk",
+          "estimate_a": 1.4417975007347565,
+          "estimate_b": 0.7978215844357434,
+          "difference": 0.6439759162990132,
+          "ci95": [
+            0.6357061128356997,
+            0.6526163047947354
+          ],
+          "p_value": 9.999000099990002e-05,
+          "n": 100,
+          "iterations": 10000,
+          "p_holm": 0.000999900009999,
+          "significant": true,
+          "equivalent": false
+        },
+        {
+          "a": "networkx",
+          "b": "neo4j",
+          "estimate_a": 1.4417975007347565,
+          "estimate_b": 1.513590163450866,
+          "difference": -0.0717926627161094,
+          "ci95": [
+            -0.08078780375016535,
+            -0.06335836574880753
+          ],
+          "p_value": 9.999000099990002e-05,
+          "n": 100,
+          "iterations": 10000,
+          "p_holm": 0.000999900009999,
+          "significant": true,
+          "equivalent": true
+        },
+        {
+          "a": "rdflib",
+          "b": "ladybug_view",
+          "estimate_a": 3.145915109589596,
+          "estimate_b": 1.089276580041635,
+          "difference": 2.056638529547961,
+          "ci95": [
+            2.0462499812782915,
+            2.066759086206984
+          ],
+          "p_value": 9.999000099990002e-05,
+          "n": 100,
+          "iterations": 10000,
+          "p_holm": 0.000999900009999,
+          "significant": true,
+          "equivalent": false
+        },
+        {
+          "a": "rdflib",
+          "b": "ladybug_bulk",
+          "estimate_a": 3.145915109589596,
+          "estimate_b": 0.7978215844357434,
+          "difference": 2.348093525153853,
+          "ci95": [
+            2.337133920726559,
+            2.359008490498186
+          ],
+          "p_value": 9.999000099990002e-05,
+          "n": 100,
+          "iterations": 10000,
+          "p_holm": 0.000999900009999,
+          "significant": true,
+          "equivalent": false
+        },
+        {
+          "a": "rdflib",
+          "b": "neo4j",
+          "estimate_a": 3.145915109589596,
+          "estimate_b": 1.513590163450866,
+          "difference": 1.6323249461387301,
+          "ci95": [
+            1.6192765309525945,
+            1.6448658172592532
+          ],
+          "p_value": 9.999000099990002e-05,
+          "n": 100,
+          "iterations": 10000,
+          "p_holm": 0.000999900009999,
+          "significant": true,
+          "equivalent": false
+        },
+        {
+          "a": "ladybug_view",
+          "b": "ladybug_bulk",
+          "estimate_a": 1.089276580041635,
+          "estimate_b": 0.7978215844357434,
+          "difference": 0.2914549956058917,
+          "ci95": [
+            0.28489919562516847,
+            0.2979311841955355
+          ],
+          "p_value": 9.999000099990002e-05,
+          "n": 100,
+          "iterations": 10000,
+          "p_holm": 0.000999900009999,
+          "significant": true,
+          "equivalent": false
+        },
+        {
+          "a": "ladybug_view",
+          "b": "neo4j",
+          "estimate_a": 1.089276580041635,
+          "estimate_b": 1.513590163450866,
+          "difference": -0.42431358340923087,
+          "ci95": [
+            -0.4311385259054337,
+            -0.41803159795992695
+          ],
+          "p_value": 9.999000099990002e-05,
+          "n": 100,
+          "iterations": 10000,
+          "p_holm": 0.000999900009999,
+          "significant": true,
+          "equivalent": false
+        },
+        {
+          "a": "ladybug_bulk",
+          "b": "neo4j",
+          "estimate_a": 0.7978215844357434,
+          "estimate_b": 1.513590163450866,
+          "difference": -0.7157685790151226,
+          "ci95": [
+            -0.7246996691621539,
+            -0.7073852957830787
+          ],
+          "p_value": 9.999000099990002e-05,
+          "n": 100,
+          "iterations": 10000,
+          "p_holm": 0.000999900009999,
+          "significant": true,
+          "equivalent": false
+        }
+      ],
+      "decision": {
+        "outcome": "best",
+        "named": "ladybug_bulk",
+        "statement": "ladybug_bulk is ahead of every other technique after Holm correction"
+      }
+    }
+  ]
+}

@@ -603,6 +603,7 @@
       return `<article class="card conclusion measured" id="measured-${esc(m.benchmark)}">
         <div class="num">${esc(m.benchmark)} v${esc(m.version)} · measured ${esc(m.date)}</div>
         <h3>${esc(m.question)}</h3>
+        ${m.note ? `<p class="caution">${ico(I().heading.caution)}<b>Read with care:</b> ${esc(m.note)}</p>` : ""}
         ${m.groups.map((g) => measuredGroup(m, g)).join("")}
         <p class="small muted">${margin} count as no difference.</p>
         <div class="links"><a class="btn" href="${esc(m.report)}">Report</a><a class="btn" href="${esc(m.conclusion)}">Conclusion and limits</a><a class="btn" href="${esc(m.runs)}">Every run</a></div>

@@ -22,16 +22,17 @@ RECORD_LABELS = frozenset({
 """Nodes that record the making of the graph."""
 
 RECORD_PROPERTIES = frozenset({
+    "_array_index", "_json_path", "_json_property_paths", "_root_index", "_row_index", "_source_table", "_stable_row_id",
     "assertion_count", "assertion_support", "business_key", "candidate_id", "candidate_ids", "candidate_names",
     "candidate_provenance", "canonical_edge_id", "canonical_entity_id", "canonical_id", "canonical_name",
     "canonical_value", "claim_kind", "concept_scheme", "confidence", "content_digest", "coreference_anchor",
-    "coreference_cluster_id", "created_at", "document_id", "document_version", "domain_claim_id", "domain_document_id",
+    "coreference_cluster_id", "created_at", "csvw_primary_key", "csvw_table_url", "document_id", "document_version", "domain_claim_id", "domain_document_id",
     "domain_evidence_ids", "domain_mention_id", "event_roles", "evidence_ids", "evidence_locations", "evidence_support",
     "evidence_texts", "external_identity_decision_reason", "external_identity_nil", "external_identity_review_required",
-    "external_identity_status", "extractor_name", "identity_key", "identity_layer", "identity_scope", "identity_status",
+    "external_identity_status", "extractor_name", "identity_key", "identity_key_status", "identity_layer", "identity_scope", "identity_status",
     "mention_ids", "merge_group_size", "merge_reason", "merged_from", "modality", "negated", "object_entity_id",
     "object_mention_id", "object_surface", "original_source", "original_target", "promotion_status", "property_conflicts",
-    "property_sources", "provenance_metadata", "raw_value", "raw_values", "relation_provenance",
+    "property_sources", "provenance_metadata", "raw_value", "raw_values", "rdf_subject_iri", "relation_provenance",
     "resolution_confidence", "resolution_method", "resolution_status", "resolver", "resource_role", "review_required",
     "review_state", "schema_version", "semantic_entity_type", "semantic_relation_key", "source_column",
     "source_columns", "source_ids", "source_names", "source_occurrences", "source_paths", "source_row_id",

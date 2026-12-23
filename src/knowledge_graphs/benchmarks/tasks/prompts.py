@@ -31,7 +31,6 @@ from knowledge_graphs.capabilities.evaluation_metrics.accuracy_metrics import AN
 from knowledge_graphs.llm import LLM
 from knowledge_graphs.runtime.model_contracts import (
     ModelNotAvailable,
-    default_device,
     local_snapshot,
 )
 from knowledge_graphs.runtime.ollama import ollama_tags
@@ -90,8 +89,6 @@ class EntityType:
         config = dict(entry.config)
         if config["provider"] in IN_PROCESS:
             config["connection"] = {"model_path": str(local_snapshot(config["model"]))}
-        if config["provider"] == "transformers":
-            config["connection"]["device"] = default_device()  # the provider itself would stay on the CPU
         llm = self._model(**config)
 
         def ask(question: TypeQuestion) -> Any:

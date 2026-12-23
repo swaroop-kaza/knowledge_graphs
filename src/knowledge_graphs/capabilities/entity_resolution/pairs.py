@@ -1,0 +1,207 @@
+"""What every pair-scoring resolver shares: which pairs to look at, and which never to join.
+
+A similarity score alone joins things that merely look alike. Two rules guard against
+it, whatever computed the score: records that contradict each other stay apart, and two
+groups become one only when enough of their members match, so likeness is not passed on.
+"""
+
+from __future__ import annotations
+
+import math
+import re
+from collections import Counter, defaultdict
+from collections.abc import Iterable, Mapping, Sequence
+from typing import Literal
+
+import numpy as np
+from pydantic import BaseModel, ConfigDict, Field
+
+from knowledge_graphs.capabilities.entity_resolution.common import (
+    MergeDecision,
+    current_canonical_name,
+    resolution_key,
+)
+from knowledge_graphs.domain.models import EntityCandidate
+
+Pair = tuple[str, str]
+
+_DIGITS = re.compile(r"\d+")
+
+
+class JoiningRules(BaseModel):
+    """Settings that keep look-alikes apart; every pair-scoring resolver's config has them."""
+
+    model_config = ConfigDict(extra="forbid")
+
+    numbers_agree: bool = Field(
+        default=True, description="Names whose numbers contradict each other, such as Office 2003 and Office 2007, stay apart."
+    )
+    agree_on: list[str] = Field(
+        default_factory=list, description="Properties, such as a year, that must be equal when both records have them."
+    )
+    grouping: Literal["complete", "half", "connected"] = Field(
+        default="half",
+        description="How many of the pairs between two groups must match before they become one: all, half, or a single one.",
+    )
+
+
+def numbers_in(entity: EntityCandidate) -> set[str]:
+    """The runs of digits in an entity's name, such as a year or a model number."""
+
+    return set(_DIGITS.findall(current_canonical_name(entity)))
+
+
+def by_type(entities: Sequence[EntityCandidate], *, block_by_type: bool) -> list[list[EntityCandidate]]:
+    """The entities to compare with each other: those of one type, or all of them."""
+
+    groups: dict[str, list[EntityCandidate]] = {}
+    for entity in entities:
+        groups.setdefault(entity.entity_type if block_by_type else "", []).append(entity)
+    return list(groups.values())
+
+
+def contradict(left: EntityCandidate, right: EntityCandidate, rules: JoiningRules) -> bool:
+    """Whether something both records state rules out that they are the same thing."""
+
+    if rules.numbers_agree:
+        ours, theirs = numbers_in(left), numbers_in(right)
+        # One may say more than the other ("Office" and "Office 2007"), but each having its own is a contradiction.
+        if ours - theirs and theirs - ours:
+            return True
+    for name in rules.agree_on:
+        ours_, theirs_ = (resolution_key(str(entity.properties.get(name) or "")) for entity in (left, right))
+        if ours_ and theirs_ and ours_ != theirs_:
+            return True
+    return False
+
+
+def group_by_pairs(ids: Iterable[str], accepted: Mapping[Pair, float], *, share: float) -> list[list[str]]:
+    """Turn accepted pairs into groups, best pair first; every id is in exactly one group.
+
+    Two groups become one when at least ``share`` of the pairs between their members were
+    accepted. With 1, A≈B and B≈C do not make A the same as C; with 0, they do.
+    """
+
+    matches: dict[str, set[str]] = defaultdict(set)
+    for left, right in accepted:
+        matches[left].add(right)
+        matches[right].add(left)
+    group_of = {item: [item] for item in ids}
+    for (left, right), _score in sorted(accepted.items(), key=lambda item: (-item[1], item[0])):
+        ours, theirs = group_of[left], group_of[right]
+        if ours is theirs or sum(len(matches[one].intersection(theirs)) for one in ours) < share * len(ours) * len(theirs):
+            continue
+        ours.extend(theirs)
+        for member in theirs:
+            group_of[member] = ours
+    return list({id(group): group for group in group_of.values()}.values())
+
+
+def decisions_from_pair_scores(
+    entities: Sequence[EntityCandidate],
+    pair_scores: Mapping[Pair, float],
+    *,
+    threshold: float,
+    review_threshold: float,
+    reason: str,
+    rules: JoiningRules,
+    include_singletons: bool = False,
+) -> dict[str, MergeDecision]:
+    """Join the entities whose pair scores, in [0, 1], reach ``threshold``, as far as ``rules`` allow.
+
+    A group's canonical member has the longest current name (ties broken alphabetically),
+    and each member's confidence is its weakest accepted pair within the group (1.0 with
+    none). ``include_singletons`` also emits a decision for an entity that joined no other.
+    """
+
+    by_id = {entity.candidate_id: entity for entity in entities}
+    accepted = {(left, right): score for (left, right), score in pair_scores.items()
+                if score >= threshold and not contradict(by_id[left], by_id[right], rules)}
+    groups = group_by_pairs(by_id, accepted, share={"complete": 1.0, "half": 0.5, "connected": 0.0}[rules.grouping])
+    group_of = {member: number for number, group in enumerate(groups) for member in group}
+    weakest: dict[str, float] = {}
+    for (left, right), score in accepted.items():
+        if group_of[left] == group_of[right]:
+            for member in (left, right):
+                weakest[member] = min(score, weakest.get(member, 1.0))
+
+    decisions: dict[str, MergeDecision] = {}
+    taken: set[str] = set()
+    for group in sorted(groups, key=min):
+        if len(group) == 1 and not include_singletons:
+            continue
+        names = {current_canonical_name(by_id[member]) for member in group}
+        canonical_name = min(names, key=lambda name: (-len(name), name.casefold(), name))
+        key = resolution_key(canonical_name)
+        if key in taken:  # another group has this name and was kept apart, so the name alone cannot identify this one
+            key = f"{key}#{min(group)}"
+        taken.add(key)
+        for member in group:
+            confidence = weakest.get(member, 1.0)
+            decisions[member] = MergeDecision(
+                candidate_id=member,
+                canonical_key=f"{by_id[member].entity_type}:{key}",
+                canonical_name=canonical_name,
+                confidence=confidence,
+                review_required=confidence < review_threshold,
+                reason=reason,
+            )
+    return decisions
+
+
+def likely_pairs(texts: Sequence[str], neighbours: int) -> dict[tuple[int, int], float]:
+    """Each text with the ``neighbours`` that share most of its rare words, and how much they share, in [0, 1].
+
+    Scoring every pair with a model grows with the square of the records; this picks the
+    few that could match. A pair that shares no word is never picked.
+    """
+
+    words = [Counter(resolution_key(text).split()) for text in texts]
+    where: dict[str, list[int]] = defaultdict(list)
+    for index, counted in enumerate(words):
+        for word in counted:
+            where[word].append(index)
+    weight = {word: math.log(1 + len(texts) / len(found)) for word, found in where.items()}
+    places = {word: np.asarray(found) for word, found in where.items()}
+    length = np.asarray([math.sqrt(sum(weight[word] ** 2 for word in counted)) or 1.0 for counted in words])
+    best: dict[tuple[int, int], float] = {}
+    for index, counted in enumerate(words):
+        shared = np.zeros(len(texts))
+        for word in counted:
+            shared[places[word]] += weight[word] ** 2
+        shared /= length * length[index]
+        shared[index] = 0.0
+        near = np.flatnonzero(shared)
+        for other in near[np.argsort(-shared[near], kind="stable")][:neighbours].tolist():
+            best[min(index, other), max(index, other)] = float(shared[other])
+    return best
+
+
+def similar_vectors(vectors: Sequence[Sequence[float]], threshold: float, *, at_once: int = 1024) -> dict[tuple[int, int], float]:
+    """Every pair of vectors whose cosine similarity, clipped to [0, 1], is at least ``threshold``.
+
+    Vectors that cannot be compared (empty, all zero, or of different lengths) score 0.
+    """
+
+    by_length: dict[int, list[int]] = defaultdict(list)
+    for index, vector in enumerate(vectors):
+        by_length[len(vector)].append(index)
+    found: dict[tuple[int, int], float] = {}
+    for size, members in by_length.items():
+        if not size:
+            continue
+        matrix = np.asarray([vectors[index] for index in members], dtype=np.float64)
+        norms = np.linalg.norm(matrix, axis=1, keepdims=True)
+        unit = np.divide(matrix, norms, out=np.zeros_like(matrix), where=norms > 0)
+        for start in range(0, len(members), at_once):
+            scores = np.clip(unit[start:start + at_once] @ unit[start:].T, 0.0, 1.0)
+            rows, columns = np.nonzero(np.triu(scores >= max(threshold, 1e-12), k=1))
+            for row, column in zip(rows.tolist(), columns.tolist(), strict=True):
+                found[members[start + row], members[start + column]] = float(scores[row, column])
+    return found
+
+
+__all__ = [
+    "JoiningRules", "Pair", "by_type", "contradict", "decisions_from_pair_scores", "group_by_pairs", "likely_pairs", "numbers_in",
+    "similar_vectors",
+]

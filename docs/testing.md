@@ -75,7 +75,7 @@ make test-real
 ## 📓 Running the notebooks
 
 - **Stored without outputs:** `make notebook-check` enforces it.
-- **Every technique covered:** `scripts/check_notebook_coverage.py` fails if a registered technique is not used in some notebook; it currently reports 114 of 114.
+- **Every technique covered:** `scripts/check_notebook_coverage.py` fails if a registered technique is not used in some notebook; it currently reports 115 of 115.
 - **Services:** the same as the real tier; notebook 10 needs Neo4j.
 - **Kernel:** the notebooks use the kernel named `python3`. It has to be this project's `.venv`; with another Python, a notebook stops at the first missing package.
 

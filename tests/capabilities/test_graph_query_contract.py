@@ -417,6 +417,22 @@ def test_ladybug_gives_back_exactly_the_graph_it_was_given(write, tmp_path):
     check_awkward_values(LadybugCypherEngine(adapter.connection().database))
 
 
+@pytest.mark.parametrize("first", ["write_property_graph", "bulk_import_property_graph"])
+@pytest.mark.parametrize("again", ["write_property_graph", "bulk_import_property_graph"])
+def test_ladybug_keeps_one_copy_of_a_graph_that_is_loaded_again(first, again, tmp_path):
+    adapter = LadybugIngestionAdapter(LadybugIngestionConfig(database_path=str(tmp_path / "graph"), batch_size=2))
+    getattr(adapter, first)(AWKWARD)
+    getattr(adapter, again)(AWKWARD)
+    engine = LadybugCypherEngine(adapter.connection().database)
+    check_awkward_values(engine)
+    assert engine.execute("MATCH (n:KGNode) RETURN count(n)").rows == ((len(AWKWARD.nodes),),)
+    assert engine.execute("MATCH ()-[r:KGEdge]->() RETURN count(r)").rows == ((len(AWKWARD.edges),),)
+
+    newer = AWKWARD.model_copy(update={"nodes": [node.model_copy(update={"properties": {"changed": True}}) for node in AWKWARD.nodes]})
+    getattr(adapter, again)(newer)
+    assert all(row[0]["properties"] == {"changed": True} for row in engine.execute("MATCH (n:KGNode) RETURN n").rows)
+
+
 def test_a_graph_stored_before_that_was_fixed_says_to_write_it_again(tmp_path):
     engine = ladybug_engine(tmp_path)
     writer = LadybugIngestionAdapter(LadybugIngestionConfig(), connection=engine._connection).connection()

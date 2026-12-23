@@ -8,7 +8,6 @@ import tempfile
 from collections import defaultdict
 from collections.abc import Mapping, Sequence
 from dataclasses import dataclass
-from math import ceil
 from pathlib import Path
 from typing import Any, Protocol
 
@@ -175,7 +174,7 @@ class LadybugIngestionConfig:
     database_path: str = "data/processed/ladybug_graph"
     node_table: str = "KGNode"
     edge_table: str = "KGEdge"
-    batch_size: int = 500
+    batch_size: int = 5000
     create_schema: bool = True
     use_manual_transactions: bool = True
     checkpoint_after_write: bool = False
@@ -582,7 +581,11 @@ class LadybugIngestionAdapter(_PropertyGraphStoreAdapter):
         )
 
     def bulk_import_property_graph(self, graph: PropertyGraph, output_dir: str | Path | None = None) -> IngestionWriteReport:
-        """Write large graphs through CSV files and Ladybug ``COPY`` statements."""
+        """Write large graphs through CSV files: ``COPY`` into an empty store, a merge into one that holds something.
+
+        ``COPY`` is the faster of the two but stops at the first key it already has, so only
+        a merge leaves one copy of a graph that is loaded again.
+        """
 
         directory = (
             Path(output_dir)
@@ -597,9 +600,18 @@ class LadybugIngestionAdapter(_PropertyGraphStoreAdapter):
         statement_count = 0
         if self.config.create_schema:
             statement_count += self._ensure_schema(connection)
-        self._execute(connection, f"COPY {self._node_table} FROM '{node_path}' (HEADER=true)")
-        self._execute(connection, f"COPY {self._edge_table} FROM '{edge_path}' (HEADER=true)")
-        statement_count += 2
+        held = self._execute(connection, f"MATCH (n:{self._node_table}) RETURN count(n)").get_next()[0]
+        if held:
+            read = "LOAD WITH HEADERS ({}) FROM '{}' (HEADER=true, PARALLEL=false) "
+            self._execute(connection, read.format("id STRING, labels STRING, properties STRING", node_path)
+                          + self._node_merge("id", "labels", "properties"))
+            self._execute(connection, read.format(
+                "source_id STRING, target_id STRING, id STRING, type STRING, properties STRING", edge_path)
+                + self._edge_merge("source_id", "target_id", "id", "type", "properties"))
+        else:
+            self._execute(connection, f"COPY {self._node_table} FROM '{node_path}' (HEADER=true)")
+            self._execute(connection, f"COPY {self._edge_table} FROM '{edge_path}' (HEADER=true)")
+        statement_count += 3
         return IngestionWriteReport(
             store_name=self.name,
             graph_model="property_graph",
@@ -610,6 +622,7 @@ class LadybugIngestionAdapter(_PropertyGraphStoreAdapter):
             transaction_count=2,
             metadata={
                 "bulk_import": True,
+                "merged_into_existing": bool(held),
                 "node_csv": str(node_path),
                 "edge_csv": str(edge_path),
                 "database_path": self.config.database_path,
@@ -633,19 +646,20 @@ class LadybugIngestionAdapter(_PropertyGraphStoreAdapter):
 
     def _write_property_graph_once(self, graph: PropertyGraph) -> IngestionWriteReport:
         connection = self.connection()
-        statement_count = 0
+        statement_count = batch_count = 0
         if self.config.create_schema:
             statement_count += self._ensure_schema(connection)
         if self.config.use_manual_transactions:
             self._execute(connection, "BEGIN TRANSACTION")
             statement_count += 1
         try:
-            for node in graph.nodes:
-                self._execute(connection, self._node_merge_query(), self._node_parameters(node))
-                statement_count += 1
-            for edge in graph.edges:
-                self._execute(connection, self._edge_merge_query(), self._edge_parameters(edge))
-                statement_count += 1
+            node_rows = map(self._node_parameters, graph.nodes)
+            edge_rows = map(self._edge_parameters, graph.edges)
+            for query, rows in ((self._node_merge_query(), node_rows), (self._edge_merge_query(), edge_rows)):
+                for batch in chunks(list(rows), self.config.batch_size):
+                    self._execute(connection, query, {"rows": batch})
+                    statement_count += 1
+                    batch_count += 1
             if self.config.use_manual_transactions:
                 self._execute(connection, "COMMIT")
                 statement_count += 1
@@ -657,15 +671,14 @@ class LadybugIngestionAdapter(_PropertyGraphStoreAdapter):
             self._execute(connection, "CHECKPOINT")
             statement_count += 1
 
-        item_count = len(graph.nodes) + len(graph.edges)
         return IngestionWriteReport(
             store_name=self.name,
             graph_model="property_graph",
             node_count=len(graph.nodes),
             edge_count=len(graph.edges),
             statement_count=statement_count,
-            transaction_count=1 if self.config.use_manual_transactions else item_count,
-            attempted_batches=ceil(item_count / self.config.batch_size) if item_count else 0,
+            transaction_count=1 if self.config.use_manual_transactions else batch_count,
+            attempted_batches=batch_count,
             metadata={
                 "database_path": self.config.database_path,
                 "node_table": self._node_table,
@@ -709,20 +722,32 @@ class LadybugIngestionAdapter(_PropertyGraphStoreAdapter):
         return _safe_identifier(self.config.edge_table, fallback="KGEdge")
 
     def _node_merge_query(self) -> str:
-        return (
-            f"MERGE (n:{self._node_table} {{id: $id}}) "
-            "ON CREATE SET n.labels = $labels, n.properties = $properties "
-            "ON MATCH SET n.labels = $labels, n.properties = $properties"
-        )
+        return "UNWIND $rows AS row " + self._node_merge("row.id", "row.labels", "row.properties")
 
     def _edge_merge_query(self) -> str:
-        return (
-            f"MATCH (s:{self._node_table} {{id: $source_id}}), "
-            f"(t:{self._node_table} {{id: $target_id}}) "
-            f"MERGE (s)-[r:{self._edge_table} {{id: $id}}]->(t) "
-            "ON CREATE SET r.type = $type, r.properties = $properties "
-            "ON MATCH SET r.type = $type, r.properties = $properties"
-        )
+        return "UNWIND $rows AS row " + self._edge_merge(
+            "row.source_id", "row.target_id", "row.id", "row.type", "row.properties")
+
+    # Ladybug 0.16 plans these two statements well only as written. An id compared with a field of a row
+    # (``{id: row.id}``), or both ends of an edge matched at once, makes it pair every node with every
+    # other. A plain SET after a relationship MERGE fails, so both ON clauses are needed.
+
+    def _node_merge(self, node_id: str, labels: str, properties: str) -> str:
+        """One node per row of whatever comes before, from the row's columns named here."""
+
+        said = "n.labels = labels_in, n.properties = properties_in"
+        return (f"WITH {node_id} AS id_in, {labels} AS labels_in, {properties} AS properties_in "
+                f"MERGE (n:{self._node_table} {{id: id_in}}) ON CREATE SET {said} ON MATCH SET {said}")
+
+    def _edge_merge(self, source_id: str, target_id: str, edge_id: str, kind: str, properties: str) -> str:
+        """One edge per row whose two ends are in the store."""
+
+        said = "r.type = type_in, r.properties = properties_in"
+        return (f"WITH {source_id} AS source_in, {target_id} AS target_in, {edge_id} AS id_in, {kind} AS type_in, "
+                f"{properties} AS properties_in "
+                f"MATCH (s:{self._node_table}) WHERE s.id = source_in WITH s, target_in, id_in, type_in, properties_in "
+                f"MATCH (t:{self._node_table}) WHERE t.id = target_in "
+                f"MERGE (s)-[r:{self._edge_table} {{id: id_in}}]->(t) ON CREATE SET {said} ON MATCH SET {said}")
 
     @staticmethod
     def _node_parameters(node: PropertyNode) -> JsonDict:

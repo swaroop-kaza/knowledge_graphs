@@ -12,8 +12,8 @@ The plan for measuring the library and drawing conclusions about knowledge-graph
 |---|---|
 | Starting point | nothing: on 2026-12-16 every earlier benchmark, result and conclusion was removed, and none of them counts |
 | A conclusion is published | only after a benchmark written down on this page has run and its decision rule has been met |
-| Run on its test split | `c2_entities`, the entity layer of [C2](#c2-text-to-graph); its result is in [`reports/benchmarks/`](../reports/benchmarks/README.md) |
-| Run on development data only | the first parts of [C1](#c1-structured-and-semi-structured-data-to-graph), [E1](#e1-the-same-entity-across-sources), [M1](#m1-best-local-model-and-provider) and [S1](#s1-graph-stores), as baselines. They found faults to fix ([Phase 3](improvement-plan.md#-phase-3-measure-what-is-built)) and are not conclusions |
+| Run on its test split | `c2_entities`, the entity layer of [C2](#c2-text-to-graph), and version 1 of the first parts of [C1](#c1-structured-and-semi-structured-data-to-graph), [E1](#e1-the-same-entity-across-sources), [M1](#m1-best-local-model-and-provider) and [S1](#s1-graph-stores); the results are in [`reports/benchmarks/`](../reports/benchmarks/README.md) |
+| Run on development data only | version 2 of C1, E1, M1 and S1, with the faults fixed that version 1 found ([Phase 3](improvement-plan.md#-phase-3-measure-what-is-built)). Its test runs come next |
 
 - [The questions](#-the-questions)
 - [From a question to a conclusion](#-from-a-question-to-a-conclusion)
@@ -98,6 +98,7 @@ One harness runs every benchmark, so no benchmark has its own runner, metrics or
 make bench BENCH=c2_entities ARGS=--dry-run       # check data, models and techniques first
 make bench BENCH=c2_entities                      # the development split (the default)
 make bench BENCH=c2_entities ARGS="--split test"  # the test split, once per spec version
+make bench-compare BENCH=c1_records BEFORE=2026-12-22_dev AFTER=2026-12-23_dev  # did a change help?
 ```
 
 A spec names its **kind of task**, and the task says what one item is, how a technique is called and which numbers are kept for each item:
@@ -119,7 +120,8 @@ A spec names its **kind of task**, and the task says what one item is, how a tec
 
 - **No metric or model code in the runner:** a test fails if any module of the harness imports a model library or defines a scoring function.
 - **One decision per group:** a spec may name several datasets, or a task may divide its items (S1 by kind of request). Each group is analysed and decided on its own.
-- **A limit comes before the ranking:** a spec may say that a technique can only be named if another number stays below a bound, as E1 does with wrong merges.
+- **A limit comes before the ranking:** a spec may say that a technique can only be named if another number stays below a bound, as E1 does with wrong merges. Doing nothing meets such a limit, so it must be one of the techniques; version 1 of E1 lacked it and named a resolver that joined almost nothing.
+- **Before and after:** `make bench-compare` compares each technique with itself in an earlier run on the same items, with the same paired tests, and writes `changes.md` beside the later results. It refuses two runs whose items differ.
 - **One test run per spec version:** the runner refuses a second one, and refuses a test run whose spec is not committed.
 
 ## 🏁 The benchmarks
@@ -153,12 +155,12 @@ A spec names its **kind of task**, and the task says what one item is, how a tec
 
 | | |
 |---|---|
-| Techniques | resolution: `exact_key_entity_resolver`, `normalized_string_resolver`, `alias_table_resolver`, `rapidfuzz_resolver`, `embedding_resolver`, `cross_encoder_resolver`; linking: `wikidata_linker`, `dbpedia_linker`, `openrefine_reconciler`. To build: blocking, Splink probabilistic matching, conflict-aware clustering, an LLM step for uncertain pairs only, a calibrated "not in the knowledge base" threshold |
-| Control | `exact_key_entity_resolver` |
+| Techniques | resolution: `exact_key_entity_resolver`, `normalized_string_resolver`, `alias_table_resolver`, `rapidfuzz_resolver`, `embedding_resolver`, `cross_encoder_resolver`, `probabilistic_resolver`; linking: `wikidata_linker`, `dbpedia_linker`, `openrefine_reconciler`. To build: an LLM step for uncertain pairs only, a calibrated "not in the knowledge base" threshold |
+| Control | `records_left_alone`, which joins nothing and so is never wrong; `exact_key_entity_resolver` is the simplest resolver |
 | Data | the Leipzig entity-resolution benchmarks (Abt-Buy, Amazon-Google, DBLP-ACM, DBLP-Scholar), which give the true matching pairs; an entity-linking test set that includes mentions with no knowledge-base entry |
 | Metrics | pairwise precision, recall and F1; B³ F1 over clusters; the over-merge rate (share of true entities with a record that was joined to another entity's); for blocking, the reduction ratio and the share of true pairs kept; linking accuracy split into in-knowledge-base and not-in-knowledge-base mentions; time (`entity_resolution_metrics.py`) |
 | Decision rule | the resolver with the highest B³ F1 among those whose over-merge rate has an upper interval bound below 1%; for linking, the highest accuracy among linkers whose not-in-knowledge-base accuracy is at least 90% |
-| So far | `e1_matching`: five resolvers with default settings on all four datasets, on samples of the real things. Not yet: `alias_table_resolver` (these datasets have no aliases), blocking and linking |
+| So far | `e1_matching`: six resolvers with default settings, and leaving the records alone, on samples of all four datasets. Not yet: `alias_table_resolver` (these datasets have no aliases), blocking measured on its own, and linking |
 
 ### M1 Best local model and provider
 
@@ -292,6 +294,7 @@ A spec names its **kind of task**, and the task says what one item is, how a tec
 | What the research literature concludes | `catalog/conclusions.yaml`, also on the atlas's Findings page, but kept apart: the atlas can show "the literature says X; on this machine we measured Y", and one is never presented as the other |
 
 - **Replacing a conclusion:** only a newer run of a newer spec version can.
+- **When a rule turns out to be poor:** the decision stands, because the rule was written first. A `note.txt` in the run's folder says how to read it, and is shown beside the decision in the index and on the Findings page.
 - **Nothing is lost:** the old run stays in `reports/benchmarks/`, so the change can be traced.
 
 <!-- pager -->

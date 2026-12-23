@@ -166,6 +166,31 @@ class EnterpriseLoaderTests(unittest.TestCase):
         self.assertEqual(source.records[3]["parser"], "generic")
         assert_source_evidence(self, source.metadata)
 
+    def test_log_loader_reads_when_who_and_what_from_log4j_lines(self) -> None:
+        cases = {
+            "081109 203518 143 INFO dfs.DataNode$DataXceiver: Receiving block blk_-16 src: /10.0.0.6:54106":
+                {"timestamp": "2008-11-09T20:35:18", "pid": "143", "level": "INFO", "logger": "dfs.DataNode$DataXceiver",
+                 "message": "Receiving block blk_-16 src: /10.0.0.6:54106"},
+            "2015-10-18 18:01:47,978 WARN [main] org.apache.hadoop.mapreduce.Job: retry=3 of 5":
+                {"timestamp": "2015-10-18 18:01:47,978", "level": "WARN", "thread": "main",
+                 "logger": "org.apache.hadoop.mapreduce.Job", "message": "retry=3 of 5", "retry": "3"},
+            "991350 256199 7 ERROR Disk: full": {"timestamp": "991350 256199", "logger": "Disk", "message": "full"},
+        }
+        for line, wanted in cases.items():
+            row = LogLoader()._parse_line(line, 1)
+            self.assertEqual({key: row.get(key) for key in wanted}, wanted)
+            self.assertEqual((row["parser"], row["raw"]), ("log4j", line))
+
+    def test_log_loader_does_not_take_the_first_word_of_a_message_for_the_logger(self) -> None:
+        for line, logger, message in (
+            ("INFO Starting the service", None, "Starting the service"),
+            ("INFO 17 blocks received", None, "17 blocks received"),
+            ("2026-07-09 10:22:00 INFO scheduler.rollback Rollback started", "scheduler.rollback", "Rollback started"),
+            ("INFO worker: Rollback started", "worker", "Rollback started"),
+        ):
+            row = LogLoader()._parse_line(line, 1)
+            self.assertEqual((row["logger"], row["message"], row["level"]), (logger, message, "INFO"))
+
     def test_scientific_paper_loader_extracts_jats_metadata_sections_and_citations(self) -> None:
         source = ScientificPaperLoader().load(FIXTURES / "kg_construction_article.jats")[0]
 

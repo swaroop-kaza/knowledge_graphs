@@ -4,10 +4,9 @@ from __future__ import annotations
 
 import re
 import unicodedata
-from collections.abc import Callable, Mapping
+from collections.abc import Callable
 from dataclasses import dataclass
 
-from knowledge_graphs.common.union_find import find, union
 from knowledge_graphs.domain.models import (
     ConstructionBatch,
     EntityCandidate,
@@ -362,61 +361,6 @@ def decisions_from_groups(
     return decisions
 
 
-def decisions_from_pair_scores(
-    entities: list[EntityCandidate],
-    pair_scores: Mapping[tuple[str, str], float],
-    *,
-    threshold: float,
-    review_threshold: float,
-    reason: str,
-    include_singletons: bool = False,
-) -> dict[str, MergeDecision]:
-    """Merge the entities joined by pair scores at or above ``threshold``.
-
-    Scores are in [0, 1]. A cluster is a connected component of the accepted
-    pairs; its canonical member has the longest current name (ties broken
-    alphabetically), and each member's confidence is its weakest accepted pair
-    (1.0 with none). ``include_singletons`` also emits a decision for an entity
-    that joined no pair.
-    """
-
-    parent = {entity.candidate_id: entity.candidate_id for entity in entities}
-    score_lookup: dict[tuple[str, str], float] = {}
-    for (left, right), score in pair_scores.items():
-        if score < threshold:
-            continue
-        union(parent, left, right)
-        left_key, right_key = sorted((left, right))
-        score_lookup[(left_key, right_key)] = score
-
-    clusters: dict[str, list[EntityCandidate]] = {}
-    for entity in entities:
-        clusters.setdefault(find(parent, entity.candidate_id), []).append(entity)
-
-    decisions: dict[str, MergeDecision] = {}
-    for cluster in clusters.values():
-        if len(cluster) <= 1 and not include_singletons:
-            continue
-        canonical = sorted(
-            cluster,
-            key=lambda item: (-len(current_canonical_name(item)), current_canonical_name(item).casefold()),
-        )[0]
-        canonical_name = current_canonical_name(canonical)
-        canonical_key = resolution_key(canonical_name)
-        for entity in cluster:
-            scores = [score for pair, score in score_lookup.items() if entity.candidate_id in pair]
-            confidence = min(scores) if scores else 1.0
-            decisions[entity.candidate_id] = MergeDecision(
-                candidate_id=entity.candidate_id,
-                canonical_key=f"{entity.entity_type}:{canonical_key}",
-                canonical_name=canonical_name,
-                confidence=confidence,
-                review_required=confidence < review_threshold,
-                reason=reason,
-            )
-    return decisions
-
-
 __all__ = [
     "MergeDecision",
     "apply_merge_decisions",
@@ -424,7 +368,6 @@ __all__ = [
     "compact_resolution_key",
     "current_canonical_name",
     "decisions_from_groups",
-    "decisions_from_pair_scores",
     "reconcile_entity_references",
     "resolution_key",
 ]

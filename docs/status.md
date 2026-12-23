@@ -8,7 +8,7 @@
 
 A dated snapshot of where the repository stands: what runs, what has been measured, and what is known to be wrong or missing.
 
-Last brought up to date on 2026-12-22, on an Apple M4 Pro with 48 GB of memory.
+Last brought up to date on 2026-12-23, on an Apple M4 Pro with 48 GB of memory.
 
 - [At a glance](#-at-a-glance)
 - [Benchmarks](#-benchmarks)
@@ -19,11 +19,11 @@ Last brought up to date on 2026-12-22, on an Apple M4 Pro with 48 GB of memory.
 
 | Area | State |
 |---|---|
-| Techniques | 114 implementations in 32 of the 52 capabilities; [techniques.md](techniques.md) has the live list |
-| Fast tests (`make test`) | 1,636 pass, in under a minute; two of them need the Wikidata copy and are skipped without it |
+| Techniques | 115 implementations in 32 of the 52 capabilities; [techniques.md](techniques.md) has the live list |
+| Fast tests (`make test`) | 1,755 pass, in under a minute; two of them need the Wikidata copy and are skipped without it |
 | Real tests (`make test-real`) | 34 pass, in about 30 seconds, with Ollama, the Hugging Face cache and Neo4j |
-| Notebooks | 13, stored without outputs; together they use all 114 implementations (`make notebook-check`) |
-| Benchmarks | one has a conclusion: `c2_entities`, the entity layer of C2. Four more (C1, E1, M1, S1) have run on development data only (see below) |
+| Notebooks | 13, stored without outputs; together they use all 115 implementations (`make notebook-check`) |
+| Benchmarks | five have a conclusion: `c2_entities`, and version 1 of `c1_records`, `e1_matching`, `m1_entity_type` and `s1_stores`. Version 2 of those four, with the faults fixed that version 1 found, has run on development data only |
 
 ## 📏 Benchmarks
 
@@ -32,7 +32,7 @@ Last brought up to date on 2026-12-22, on an Apple M4 Pro with 48 GB of memory.
 | A fresh start | the earlier benchmarks, their code and every result they produced were removed on 2026-12-16; each conclusion is drawn again from scratch through one shared harness (`make bench`) |
 | Where measured conclusions live | one place, [`reports/benchmarks/`](../reports/benchmarks/README.md): one folder per run with its report, conclusion and limits; the atlas shows them on its Findings page |
 | Anywhere else | nothing else in the documentation claims that one technique, model or graph shape is better than another |
-| Development runs | `c1_records`, `e1_matching`, `m1_entity_type` and `s1_stores` ran on 2026-12-22 to find faults. They are not conclusions; [what they found](improvement-plan.md#what-the-baselines-found) is in the improvement plan |
+| What they led to | version 1 of C1, E1, M1 and S1 found [eleven faults](improvement-plan.md#what-the-baselines-found). All are fixed, and [the plan shows what each fix changed](improvement-plan.md#what-the-fixes-changed-2026-12-23) on development data; the test runs of version 2 come next |
 | The plan | [benchmarks.md](benchmarks.md) for the measurements, [improvement-plan.md](improvement-plan.md) for what will be improved and built |
 
 ## 📤 Publishing the sample graphs
@@ -53,10 +53,9 @@ Last brought up to date on 2026-12-22, on an Apple M4 Pro with 48 GB of memory.
 | Small local models are weak at open-ended steps | the text sample fails the held-out check; label proposal and entity discovery are poor with `qwen3:1.7b` | a larger model under `llm:` in the config |
 | Question answering is only checked on one small database | the numbers in [questions.md](questions.md#-how-well-it-works) say nothing about other graphs, and a small model gives valid queries that answer another question | Q1 and Q2 of the benchmark plan |
 | The checks of business terms, claims and memory were written by the author of the code | their numbers in [governance.md](governance.md#-how-well-it-works), [questions.md](questions.md#-how-well-it-works) and [agents.md](agents.md#-how-well-the-memory-works) show that the parts work together, not how well they do on other data | Q2, T1 and G1 of the benchmark plan |
-| Few conclusions | only the entity layer of C2 has a test run, so most choices between techniques have no evidence yet | the test runs of C1, E1, M1 and S1, then the rest of [benchmarks.md](benchmarks.md#-build-and-run-order) |
-| The default model nearly always picks a type, even when none fits | with `qwen3:1.7b` and its own prompt, the right answer "none" came 5 times in 100, so a text graph gets wrong types | [fault 1 of Phase 3](improvement-plan.md#what-the-baselines-found) |
-| Resolvers join look-alikes | with default settings, 2% to 36% of the things in four public datasets were joined to another one by the fuzzy and embedding resolvers | faults 2, 4 and 6 of [Phase 3](improvement-plan.md#what-the-baselines-found) |
-| HDFS logs are misread | the time, process and component stay inside the message | fault 3 of [Phase 3](improvement-plan.md#what-the-baselines-found) |
+| Conclusions about the code as it was | version 1 of C1, E1, M1 and S1 measured the library before the fixes, so its conclusions do not describe today's code | the test runs of version 2, then the rest of [benchmarks.md](benchmarks.md#-build-and-run-order) |
+| Local models are often wrong about types | on development data `qwen3:1.7b` is right 61% of the time when a type fits and 81% when none does | a larger model helps little (`qwen3:8b`: 67% and 82%); [the M1 results](../reports/benchmarks/m1_entity_type/README.md) compare eight |
+| Resolvers join some look-alikes | on development data, those that find many matches still join 1% to 7% of the products to another one. On papers, `probabilistic_resolver` joined none | sending the uncertain pairs to a model or a person ([Phase 3](improvement-plan.md#what-the-fixes-changed-2026-12-23)) |
 | spaCy's detector maps NORP to Organization | nationalities and political groups ("American", "Democrats") become organisation mentions | map NORP to its own type, then measure the change with a new version of `c2_entities` |
 
 <!-- pager -->

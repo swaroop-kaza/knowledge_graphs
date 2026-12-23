@@ -11,7 +11,7 @@ import pytest
 from knowledge_graphs.benchmarks.spec import BenchmarkSpec, TechniqueEntry
 from knowledge_graphs.benchmarks.tasks import Group
 from knowledge_graphs.benchmarks.tasks import stores as stores_module
-from knowledge_graphs.benchmarks.tasks.matching import EntityMatching, as_batch
+from knowledge_graphs.benchmarks.tasks.matching import LEFT_ALONE, EntityMatching, as_batch
 from knowledge_graphs.benchmarks.tasks.prompts import EntityType, TypeQuestion
 from knowledge_graphs.benchmarks.tasks.records import RecordToGraph, one_file
 from knowledge_graphs.benchmarks.tasks.stores import (
@@ -89,6 +89,14 @@ def test_a_resolver_is_scored_per_true_entity():
     joined = [item.row[3] for item in scored]
     assert joined == [0.0, 1.0, 1.0]  # "Canon A1" and "canon a1" are two different things
     assert scored[0].row == (2.0, 2.0, 2.0, 0.0, 1.0, 1.0, 1.0)
+
+
+def test_joining_nothing_can_be_entered_as_a_technique():
+    task, entry = EntityMatching(), TechniqueEntry(name=LEFT_ALONE)
+    assert not task.check(entry).problems and task.check(TechniqueEntry(name="no_such_resolver")).problems
+    with task.open(entry, _spec(task.name)) as answer:
+        (scored,) = answer(Group("tiny", [_entity(1, "same", "same")], "tiny v1"))
+    assert scored.row == (2.0, 1.0, 2.0, 0.0, 0.0, 0.0, 1.0) and scored.error is None
 
 
 def test_a_resolver_that_fails_leaves_every_record_alone_and_is_counted():

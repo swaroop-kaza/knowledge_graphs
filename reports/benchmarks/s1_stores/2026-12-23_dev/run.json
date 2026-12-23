@@ -1,0 +1,510 @@
+{
+  "benchmark": "s1_stores",
+  "spec_version": "2",
+  "spec_sha256": "7176b9410b6c385f26b309c3e8ba4914ef3541c4ff6ea68771f7c654935b8c72",
+  "spec_path": "benchmarks/s1_stores/spec.yaml",
+  "split": "dev",
+  "datasets": [],
+  "groups": [
+    {
+      "name": "load_10k",
+      "items": 3,
+      "source": "synthetic graph, 10,000 edges, seed 20261222"
+    },
+    {
+      "name": "load_again_10k",
+      "items": 3,
+      "source": "synthetic graph, 10,000 edges, seed 20261222"
+    },
+    {
+      "name": "look_up_10k",
+      "items": 30,
+      "source": "synthetic graph, 10,000 edges, seed 20261222"
+    },
+    {
+      "name": "two_steps_10k",
+      "items": 30,
+      "source": "synthetic graph, 10,000 edges, seed 20261222"
+    },
+    {
+      "name": "shortest_path_10k",
+      "items": 30,
+      "source": "synthetic graph, 10,000 edges, seed 20261222"
+    },
+    {
+      "name": "most_linked_10k",
+      "items": 30,
+      "source": "synthetic graph, 10,000 edges, seed 20261222"
+    },
+    {
+      "name": "load_100k",
+      "items": 3,
+      "source": "synthetic graph, 100,000 edges, seed 20261222"
+    },
+    {
+      "name": "load_again_100k",
+      "items": 3,
+      "source": "synthetic graph, 100,000 edges, seed 20261222"
+    },
+    {
+      "name": "look_up_100k",
+      "items": 30,
+      "source": "synthetic graph, 100,000 edges, seed 20261222"
+    },
+    {
+      "name": "two_steps_100k",
+      "items": 30,
+      "source": "synthetic graph, 100,000 edges, seed 20261222"
+    },
+    {
+      "name": "shortest_path_100k",
+      "items": 30,
+      "source": "synthetic graph, 100,000 edges, seed 20261222"
+    },
+    {
+      "name": "most_linked_100k",
+      "items": 30,
+      "source": "synthetic graph, 100,000 edges, seed 20261222"
+    }
+  ],
+  "models": {
+    "networkx": {},
+    "rdflib": {},
+    "ladybug_view": {},
+    "ladybug": {},
+    "ladybug_bulk": {},
+    "neo4j": {
+      "Neo4j Kernel": "5.26.28"
+    }
+  },
+  "techniques": {
+    "networkx": {
+      "variant": "networkx_exporter",
+      "config": {},
+      "labels": {},
+      "load_seconds": 0.082,
+      "groups": {
+        "load_10k": {
+          "seconds": 0.246,
+          "cost": 0.2456,
+          "failures": 0
+        },
+        "load_again_10k": {
+          "seconds": 0.044,
+          "cost": 0.0436,
+          "failures": 0
+        },
+        "look_up_10k": {
+          "seconds": 0.0,
+          "cost": 0.0001,
+          "failures": 0
+        },
+        "two_steps_10k": {
+          "seconds": 0.0,
+          "cost": 0.0001,
+          "failures": 0
+        },
+        "shortest_path_10k": {
+          "seconds": 0.001,
+          "cost": 0.0006,
+          "failures": 0
+        },
+        "most_linked_10k": {
+          "seconds": 0.049,
+          "cost": 0.0489,
+          "failures": 0
+        },
+        "load_100k": {
+          "seconds": 1.577,
+          "cost": 1.5773,
+          "failures": 0
+        },
+        "load_again_100k": {
+          "seconds": 1.375,
+          "cost": 1.3753,
+          "failures": 0
+        },
+        "look_up_100k": {
+          "seconds": 0.0,
+          "cost": 0.0001,
+          "failures": 0
+        },
+        "two_steps_100k": {
+          "seconds": 0.0,
+          "cost": 0.0001,
+          "failures": 0
+        },
+        "shortest_path_100k": {
+          "seconds": 0.001,
+          "cost": 0.0007,
+          "failures": 0
+        },
+        "most_linked_100k": {
+          "seconds": 0.83,
+          "cost": 0.8303,
+          "failures": 0
+        }
+      }
+    },
+    "rdflib": {
+      "variant": "rdflib_sparql_engine",
+      "config": {},
+      "labels": {},
+      "load_seconds": 0.0,
+      "groups": {
+        "load_10k": {
+          "seconds": 1.616,
+          "cost": 1.6161,
+          "failures": 0
+        },
+        "load_again_10k": {
+          "seconds": 1.399,
+          "cost": 1.3987,
+          "failures": 0
+        },
+        "look_up_10k": {
+          "seconds": 0.019,
+          "cost": 0.0186,
+          "failures": 0
+        },
+        "two_steps_10k": {
+          "seconds": 0.026,
+          "cost": 0.0264,
+          "failures": 0
+        },
+        "most_linked_10k": {
+          "seconds": 4.705,
+          "cost": 4.7051,
+          "failures": 0
+        },
+        "load_100k": {
+          "seconds": 13.518,
+          "cost": 13.5181,
+          "failures": 0
+        },
+        "load_again_100k": {
+          "seconds": 10.438,
+          "cost": 10.4384,
+          "failures": 0
+        },
+        "look_up_100k": {
+          "seconds": 0.018,
+          "cost": 0.0184,
+          "failures": 0
+        },
+        "two_steps_100k": {
+          "seconds": 0.026,
+          "cost": 0.0265,
+          "failures": 0
+        },
+        "most_linked_100k": {
+          "seconds": 45.449,
+          "cost": 45.4494,
+          "failures": 0
+        }
+      }
+    },
+    "ladybug_view": {
+      "variant": "ladybug_cypher_engine",
+      "config": {},
+      "labels": {},
+      "load_seconds": 0.0,
+      "groups": {
+        "load_10k": {
+          "seconds": 0.473,
+          "cost": 0.4735,
+          "failures": 0
+        },
+        "load_again_10k": {
+          "seconds": 0.469,
+          "cost": 0.4694,
+          "failures": 0
+        },
+        "look_up_10k": {
+          "seconds": 0.013,
+          "cost": 0.0127,
+          "failures": 0
+        },
+        "two_steps_10k": {
+          "seconds": 0.053,
+          "cost": 0.0534,
+          "failures": 0
+        },
+        "shortest_path_10k": {
+          "seconds": 0.046,
+          "cost": 0.0459,
+          "failures": 0
+        },
+        "most_linked_10k": {
+          "seconds": 0.067,
+          "cost": 0.0666,
+          "failures": 0
+        },
+        "load_100k": {
+          "seconds": 4.058,
+          "cost": 4.0578,
+          "failures": 0
+        },
+        "load_again_100k": {
+          "seconds": 3.814,
+          "cost": 3.8139,
+          "failures": 0
+        },
+        "look_up_100k": {
+          "seconds": 0.012,
+          "cost": 0.0122,
+          "failures": 0
+        },
+        "two_steps_100k": {
+          "seconds": 0.076,
+          "cost": 0.0758,
+          "failures": 0
+        },
+        "shortest_path_100k": {
+          "seconds": 0.06,
+          "cost": 0.0601,
+          "failures": 0
+        },
+        "most_linked_100k": {
+          "seconds": 0.399,
+          "cost": 0.3988,
+          "failures": 0
+        }
+      }
+    },
+    "ladybug": {
+      "variant": "ladybug_ingestion_adapter",
+      "config": {},
+      "labels": {},
+      "load_seconds": 0.012,
+      "groups": {
+        "load_10k": {
+          "seconds": 0.832,
+          "cost": 0.8317,
+          "failures": 0
+        },
+        "load_again_10k": {
+          "seconds": 0.82,
+          "cost": 0.8199,
+          "failures": 0
+        },
+        "look_up_10k": {
+          "seconds": 0.013,
+          "cost": 0.0126,
+          "failures": 0
+        },
+        "two_steps_10k": {
+          "seconds": 0.053,
+          "cost": 0.0534,
+          "failures": 0
+        },
+        "shortest_path_10k": {
+          "seconds": 0.048,
+          "cost": 0.0478,
+          "failures": 0
+        },
+        "most_linked_10k": {
+          "seconds": 0.064,
+          "cost": 0.0645,
+          "failures": 0
+        },
+        "load_100k": {
+          "seconds": 7.929,
+          "cost": 7.9293,
+          "failures": 0
+        },
+        "load_again_100k": {
+          "seconds": 9.015,
+          "cost": 9.0155,
+          "failures": 0
+        },
+        "look_up_100k": {
+          "seconds": 0.014,
+          "cost": 0.0142,
+          "failures": 0
+        },
+        "two_steps_100k": {
+          "seconds": 0.076,
+          "cost": 0.0761,
+          "failures": 0
+        },
+        "shortest_path_100k": {
+          "seconds": 0.066,
+          "cost": 0.0656,
+          "failures": 0
+        },
+        "most_linked_100k": {
+          "seconds": 0.401,
+          "cost": 0.4011,
+          "failures": 0
+        }
+      }
+    },
+    "ladybug_bulk": {
+      "variant": "ladybug_ingestion_adapter",
+      "config": {
+        "bulk": true
+      },
+      "labels": {},
+      "load_seconds": 0.009,
+      "groups": {
+        "load_10k": {
+          "seconds": 0.489,
+          "cost": 0.489,
+          "failures": 0
+        },
+        "load_again_10k": {
+          "seconds": 0.581,
+          "cost": 0.5809,
+          "failures": 0
+        },
+        "look_up_10k": {
+          "seconds": 0.013,
+          "cost": 0.0134,
+          "failures": 0
+        },
+        "two_steps_10k": {
+          "seconds": 0.053,
+          "cost": 0.0526,
+          "failures": 0
+        },
+        "shortest_path_10k": {
+          "seconds": 0.047,
+          "cost": 0.047,
+          "failures": 0
+        },
+        "most_linked_10k": {
+          "seconds": 0.064,
+          "cost": 0.0641,
+          "failures": 0
+        },
+        "load_100k": {
+          "seconds": 2.291,
+          "cost": 2.2915,
+          "failures": 0
+        },
+        "load_again_100k": {
+          "seconds": 5.736,
+          "cost": 5.7357,
+          "failures": 0
+        },
+        "look_up_100k": {
+          "seconds": 0.013,
+          "cost": 0.0132,
+          "failures": 0
+        },
+        "two_steps_100k": {
+          "seconds": 0.075,
+          "cost": 0.0747,
+          "failures": 0
+        },
+        "shortest_path_100k": {
+          "seconds": 0.062,
+          "cost": 0.0619,
+          "failures": 0
+        },
+        "most_linked_100k": {
+          "seconds": 0.397,
+          "cost": 0.3974,
+          "failures": 0
+        }
+      }
+    },
+    "neo4j": {
+      "variant": "neo4j_ingestion_adapter",
+      "config": {},
+      "labels": {},
+      "load_seconds": 0.0,
+      "groups": {
+        "load_10k": {
+          "seconds": 3.108,
+          "cost": 3.1084,
+          "failures": 0
+        },
+        "load_again_10k": {
+          "seconds": 1.155,
+          "cost": 1.1548,
+          "failures": 0
+        },
+        "look_up_10k": {
+          "seconds": 0.138,
+          "cost": 0.1382,
+          "failures": 0
+        },
+        "two_steps_10k": {
+          "seconds": 0.224,
+          "cost": 0.2245,
+          "failures": 0
+        },
+        "shortest_path_10k": {
+          "seconds": 0.221,
+          "cost": 0.221,
+          "failures": 0
+        },
+        "most_linked_10k": {
+          "seconds": 0.329,
+          "cost": 0.3292,
+          "failures": 0
+        },
+        "load_100k": {
+          "seconds": 17.965,
+          "cost": 17.9655,
+          "failures": 0
+        },
+        "load_again_100k": {
+          "seconds": 11.326,
+          "cost": 11.3264,
+          "failures": 0
+        },
+        "look_up_100k": {
+          "seconds": 0.493,
+          "cost": 0.4928,
+          "failures": 0
+        },
+        "two_steps_100k": {
+          "seconds": 0.154,
+          "cost": 0.1538,
+          "failures": 0
+        },
+        "shortest_path_100k": {
+          "seconds": 0.14,
+          "cost": 0.1404,
+          "failures": 0
+        },
+        "most_linked_100k": {
+          "seconds": 1.211,
+          "cost": 1.2111,
+          "failures": 0
+        }
+      }
+    }
+  },
+  "cost_label": "s in all",
+  "seeds": {
+    "bootstrap": 13
+  },
+  "bootstrap_iterations": 10000,
+  "git": {
+    "commit": "f4f747f92c8352d12c1bb40d11d3d6ef3bda46cc",
+    "dirty": true
+  },
+  "machine": {
+    "chip": "Apple M4 Pro",
+    "memory_gb": 48.0,
+    "os": "macOS-26.7.3-arm64-arm-64bit",
+    "python": "3.12.9"
+  },
+  "packages": {
+    "knowledge-graphs": "0.2.0",
+    "numpy": "2.5.1",
+    "pandas": "3.0.5",
+    "torch": "2.13.0",
+    "transformers": "5.22.2",
+    "spacy": "3.8.14",
+    "gliner": "0.2.30",
+    "huggingface-hub": "1.33.0"
+  },
+  "wall_seconds": 160.07,
+  "peak_memory_mb": 2168.2,
+  "run_date": "2026-12-23"
+}

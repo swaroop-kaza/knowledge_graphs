@@ -15,7 +15,7 @@ ZIZMOR_FORMAT ?= plain
 UV ?= uv
 
 .DEFAULT_GOAL := help
-.PHONY: test-real all-checks atlas audit bench check clean compile config-check docs-check docs doctor help install lock next notebook-check package-check product-smoke quality quickstart research security smoke test updates venv verify workflow-check
+.PHONY: test-real all-checks atlas audit bench bench-compare check clean compile config-check docs-check docs doctor help install lock next notebook-check package-check product-smoke quality quickstart research security smoke test updates venv verify workflow-check
 
 help:
 	@echo "knowledge-graphs — common tasks"
@@ -47,6 +47,7 @@ help:
 	@echo "  make bench BENCH=<id>               Run benchmarks/<id>/spec.yaml on its development split"
 	@echo "  make bench BENCH=<id> ARGS=--dry-run Check its data, techniques and models; run nothing"
 	@echo "  make bench BENCH=<id> ARGS='--split test'  The test split: once per spec version"
+	@echo "  make bench-compare BENCH=<id> BEFORE=<run> AFTER=<run>  Each technique against its earlier self"
 	@echo ""
 	@echo "Documentation"
 	@echo "  make docs          Regenerate docs/techniques.md, then compile docs and benchmark results into atlas/data/docs.json"
@@ -177,6 +178,11 @@ bench:
 	@test -n "$(BENCH)" || { echo "usage: make bench BENCH=<id> [ARGS='--dry-run | --split test']"; $(PYTHON) -m knowledge_graphs.benchmarks list; exit 2; }
 	$(PYTHON) -m knowledge_graphs.benchmarks run $(BENCH) $(ARGS)
 	$(PYTHON) scripts/build_docs.py    # new reports get their navigation, and the atlas its results
+
+bench-compare:
+	@test -n "$(BENCH)" -a -n "$(BEFORE)" -a -n "$(AFTER)" || { echo "usage: make bench-compare BENCH=<id> BEFORE=<run folder> AFTER=<run folder>"; exit 2; }
+	$(PYTHON) -m knowledge_graphs.benchmarks compare $(BENCH) $(BEFORE) $(AFTER)
+	$(PYTHON) scripts/build_docs.py
 
 clean:
 	find . -type d -name __pycache__ -prune -exec rm -rf {} +

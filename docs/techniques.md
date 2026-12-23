@@ -8,7 +8,7 @@
 
 Every technique the library implements, by the layers and capabilities of the taxonomy. `make docs` generates this page from the registry ([`scripts/build_docs.py`](../scripts/build_docs.py)), and the atlas shows the same page, so do not edit it by hand. A capability's name (the heading rows) opens its folder; in the atlas it opens the capability's page, with the research behind it. [glossary.md](glossary.md) has the words and [implementation-pattern.md](implementation-pattern.md) the rules.
 
-In total: **114 implementations** in **32 of 52 capabilities**, covering **67 of the 196 techniques** in [`catalog/taxonomy.yaml`](../catalog/taxonomy.yaml). *Kind* says how a technique works, *Reads* is the input it accepts and *Needs* the models or services it loads (`hf:` is a model in the Hugging Face cache).
+In total: **115 implementations** in **32 of 52 capabilities**, covering **68 of the 196 techniques** in [`catalog/taxonomy.yaml`](../catalog/taxonomy.yaml). *Kind* says how a technique works, *Reads* is the input it accepts and *Needs* the models or services it loads (`hf:` is a model in the Hugging Face cache).
 
 ## 📐 Model & represent
 
@@ -92,6 +92,7 @@ Not implemented yet in this layer: Events, causality & temporal facts from text,
 | **[Entity resolution & deduplication](../src/knowledge_graphs/capabilities/entity_resolution/)** | | | | |
 | [`cross_encoder_resolver`](../src/knowledge_graphs/capabilities/entity_resolution/neural_matching.py) | ML / LLM entity matching | ml | any | `hf:cross-encoder/stsb-roberta-base` |
 | [`embedding_resolver`](../src/knowledge_graphs/capabilities/entity_resolution/neural_matching.py) | ML / LLM entity matching | embedding | any | `hf:sentence-transformers/all-MiniLM-L6-v2` |
+| [`probabilistic_resolver`](../src/knowledge_graphs/capabilities/entity_resolution/probabilistic.py) | Probabilistic record linkage (Fellegi–Sunter, Splink) | ml | any | nothing |
 | [`alias_table_resolver`](../src/knowledge_graphs/capabilities/entity_resolution/matchers.py) | Deterministic and string-similarity matching | rules | any | nothing |
 | [`exact_key_entity_resolver`](../src/knowledge_graphs/capabilities/entity_resolution/exact.py) | Deterministic and string-similarity matching | deterministic | any | nothing |
 | [`normalized_string_resolver`](../src/knowledge_graphs/capabilities/entity_resolution/matchers.py) | Deterministic and string-similarity matching | rules | any | nothing |

@@ -228,8 +228,8 @@ def _conclusion(spec: BenchmarkSpec, measure: Measure, record: Mapping[str, Any]
         "",
         *(f"- {limit}" for limit in spec.limits or ["none stated in the spec"]),
         "",
-        "**What would overturn it.** A test run of a newer spec version (other data, other text, tuned settings) "
-        "that reaches a different decision.",
+        ("**What would overturn it.** A test run of a newer spec version (other data, other text, tuned settings) "
+         "that reaches a different decision."),
         "",
     ])
 
@@ -239,6 +239,17 @@ def _decisions(groups: Sequence[Mapping[str, Any]]) -> str:
         return str(groups[0]["decision"]["statement"])
     return "<br>".join(f"**{group['group']}**: {group['decision']['named'] or 'nothing named'} "
                        f"({group['decision']['outcome'].replace('_', ' ')})" for group in groups)
+
+
+def read_note(folder: Path) -> str:
+    """What a reader must know to read this run's decision rightly, written by hand after it; empty for most runs.
+
+    The rule in the spec decides, even when it turns out to have been a poor one. The note
+    says so beside the decision, and nothing in the results is changed.
+    """
+
+    path = folder / "note.txt"
+    return " ".join(path.read_text(encoding="utf-8").split()) if path.exists() else ""
 
 
 def write_indexes(root: Path) -> None:
@@ -254,10 +265,14 @@ def write_indexes(root: Path) -> None:
             files = f"[report]({folder}/report.md)"
             if (record_path.parent / "conclusion.md").exists():
                 files += f" · [conclusion]({folder}/conclusion.md)"
+            if (record_path.parent / "changes.md").exists():
+                files += f" · [changes]({folder}/changes.md)"
+            note = read_note(record_path.parent)
+            decision = _decisions(groups) + (f"<br>⚠️ {note}" if note else "")
             if record["split"] == "test":
-                latest_test = f"v{record['spec_version']}: {_decisions(groups)}"
+                latest_test = f"v{record['spec_version']}: {decision}"
             rows.append(f"| {folder} | v{record['spec_version']} | {record['split']} | "
-                        f"{sum(group['items'] for group in groups)} | {_decisions(groups)} | {files} |")
+                        f"{sum(group['items'] for group in groups)} | {decision} | {files} |")
         (bench / "README.md").write_text("\n".join([
             f"# 🏁 Benchmark runs: {bench.name}",
             "",
@@ -283,4 +298,4 @@ def write_indexes(root: Path) -> None:
     ]), encoding="utf-8")
 
 
-__all__ = ["RESULTS", "earlier_test_runs", "new_folder", "read_results", "write_indexes", "write_run"]
+__all__ = ["RESULTS", "earlier_test_runs", "new_folder", "read_note", "read_results", "write_indexes", "write_run"]

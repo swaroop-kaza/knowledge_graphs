@@ -7,6 +7,7 @@ import re
 import urllib.parse
 import xml.etree.ElementTree as ET
 from collections.abc import Mapping
+from datetime import datetime
 from email import policy
 from email.message import EmailMessage, Message
 from email.parser import BytesParser
@@ -40,10 +41,18 @@ _APACHE_LOG_RE = re.compile(
     r"(?:\s+\"(?P<referrer>[^\"]*)\"\s+\"(?P<user_agent>[^\"]*)\")?$"
 )
 _KEY_VALUE_RE = re.compile(r"(?P<key>[A-Za-z_][A-Za-z0-9_.-]*)=(?P<value>\"[^\"]*\"|\S+)")
+# Log4j and its relatives: when, a process or thread id, how bad, who, a colon, what.
+_LOG4J_RE = re.compile(
+    r"^(?P<timestamp>\d{6}\s\d{6}|\d{4}-\d{2}-\d{2}[ T]\d{2}:\d{2}:\d{2}(?:[,.]\d+)?Z?)\s+"
+    r"(?:(?P<pid>\d+)\s+)?"
+    r"(?P<level>TRACE|DEBUG|INFO|WARN|WARNING|ERROR|FATAL|CRITICAL)\s+"
+    r"(?:\[(?P<thread>[^\]]+)\]\s+)?"
+    r"(?P<logger>[A-Za-z_][\w.$-]*):\s+(?P<message>.*)$"
+)
 _GENERIC_LOG_RE = re.compile(
     r"^(?:(?P<timestamp>\d{4}-\d{2}-\d{2}[ T]\d{2}:\d{2}:\d{2}(?:[,.]\d+)?Z?)\s+)?"
     r"(?:(?P<level>TRACE|DEBUG|INFO|WARN|WARNING|ERROR|CRITICAL)\s+)?"
-    r"(?:(?P<logger>[A-Za-z0-9_.:-]+)\s+)?"
+    r"(?:(?P<logger>[A-Za-z_][\w$-]*(?:\.[\w$-]+)+|[A-Za-z_][\w$-]*(?=:\s)):?\s+)?"  # a dotted name, or one before a colon
     r"(?P<message>.*)$",
     flags=re.IGNORECASE,
 )
@@ -811,7 +820,7 @@ class WebPageLoader(HTMLLoader):
     inputs=('logs',),
 )
 class LogLoader:
-    """Load JSON, Apache, key-value, and generic text logs as event rows."""
+    """Load JSON, Apache, Log4j (Hadoop, HDFS), key-value and generic text logs as event rows."""
 
     name = "log_loader"
     source_type = "logs"
@@ -880,6 +889,16 @@ class LogLoader:
             match.group("key"): match.group("value").strip('"')
             for match in _KEY_VALUE_RE.finditer(stripped)
         }
+        if match := _LOG4J_RE.match(stripped):
+            written = {key: value for key, value in match.groupdict().items() if value is not None}
+            return {
+                **key_values,
+                **written,
+                "timestamp": _iso_log_time(written["timestamp"]),
+                "line_number": line_number,
+                "raw": stripped,
+                "parser": "log4j",
+            }
         if key_values:
             return {
                 **key_values,
@@ -925,6 +944,15 @@ class LogLoader:
         template = _TEMPLATE_ID_RE.sub("<ID>", template)
         template = _TEMPLATE_NUMBER_RE.sub("<NUM>", template)
         return _collapse_space(template)
+
+
+def _iso_log_time(text: str) -> str:
+    """A log's own time; Hadoop's ``081109 203518`` (year, month, day, then the clock) in ISO form."""
+
+    try:
+        return datetime.strptime(" ".join(text.split()), "%y%m%d %H%M%S").isoformat()
+    except ValueError:
+        return text
 
 
 def stable_log_template_id(template: str) -> str:

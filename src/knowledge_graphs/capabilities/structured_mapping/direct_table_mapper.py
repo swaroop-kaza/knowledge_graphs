@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import re
 from collections import Counter
 
 from pydantic import BaseModel, ConfigDict, Field
@@ -45,12 +46,21 @@ class DirectTableMappingConfig(BaseModel):
     schema_version: str = "v1"
 
 
+_LEADING_ZERO = re.compile(r"\s*[-+]?0\d+\s*$")
+
+
 def infer_column_type(values: list[object]) -> str:
-    """Infer a simple column type from observed values."""
+    """Infer a simple column type from observed values.
+
+    A column where any value is written with a leading zero holds codes, such as postcodes
+    or month numbers: read as numbers, ``07030`` and ``7030`` would become the same value.
+    """
 
     non_empty = [value for value in values if value not in (None, "")]
     if not non_empty:
         return "unknown"
+    if any(_LEADING_ZERO.match(value) for value in non_empty if isinstance(value, str)):
+        return "string"
     if all(str(value).isdigit() for value in non_empty):
         return "integer"
     for caster, type_name in ((float, "number"),):

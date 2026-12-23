@@ -1,17 +1,21 @@
 # E1, resolvers (docs/benchmarks.md, "E1 The same entity across sources"). Written before any run; a change
 # after a run is a new version. Run: make bench BENCH=e1_matching [ARGS=--dry-run | ARGS='--split test']
 id: e1_matching
-version: "1"
+# Version 2: names with contradicting numbers stay apart; two groups join only when half of their pairs match; the
+# cross-encoder reads names and only likely pairs; a resolver with learned field weights is new. Joining nothing is now
+# the control, because in version 1 the cross-encoder was named for joining almost nothing: with no wrong merges it was
+# the only one within the limit. The thresholds were chosen on the development split.
+version: "2"
 question: >-
   Which resolver finds the records of two sources that are the same product or paper, without joining
-  different ones, as the resolvers exist today with their default settings?
+  different ones, with its default settings?
 hypotheses:
   - id: H1
-    statement: rapidfuzz_resolver has a higher B³ F1 than the exact-key control on all four datasets.
+    statement: On both sets of papers, probabilistic_resolver keeps its over-merge rate surely below 1% and beats leaving the records alone.
   - id: H2
-    statement: embedding_resolver has a higher B³ F1 than rapidfuzz_resolver where names are rephrased (Abt-Buy, Amazon-Google).
+    statement: On both sets of products, whose records share a price and a maker at most, no resolver both stays below 1% and beats leaving the records alone.
   - id: H3
-    statement: No resolver keeps the over-merge rate surely below 1% on Amazon-Google, whose products differ only in an edition or a licence.
+    statement: rapidfuzz_resolver and embedding_resolver join fewer than half as many products of Abt-Buy to another one as in version 1 (38% and 58%).
 task: entity_matching
 datasets:
   - {id: abt_buy, version: "1"}
@@ -21,13 +25,15 @@ datasets:
 unit: entity
 # Simplest first: on a tie the first is named.
 techniques:
+  - name: records_left_alone
   - name: exact_key_entity_resolver
     config: {allow_cross_source_name_fallback: true}
   - name: normalized_string_resolver
   - name: rapidfuzz_resolver
   - name: embedding_resolver
   - name: cross_encoder_resolver
-control: exact_key_entity_resolver
+  - name: probabilistic_resolver
+control: records_left_alone
 metric: b3_f1
 margin: 0.02
 limit: {statistic: over_merge_rate, below: 0.01}
@@ -43,6 +49,6 @@ limits:
   - A sample of each dataset is resolved, not the whole. With fewer records there are fewer look-alikes, so every over-merge rate here is lower than it would be on all of them.
   - The true matches are the labelled candidate pairs of the DeepMatcher copies. Two records of one thing that nobody paired count as different.
   - Joined entities are not independent, because one wrong merge involves at least two of them. The intervals treat each entity as independent, so they are somewhat too narrow.
-  - Default settings; nothing was tuned, so a tuned resolver may rank differently.
+  - The thresholds, the rule about numbers and the grouping were chosen on the development split of these same four datasets. On another kind of record a resolver may do worse.
   - alias_table_resolver is left out, because these datasets come with no aliases. The linkers to Wikidata and DBpedia are another question.
   - With the 250 entities of the development split no resolver can meet the 1% limit, even one that never joins two entities (its upper bound is 1.5%). The test split is large enough.

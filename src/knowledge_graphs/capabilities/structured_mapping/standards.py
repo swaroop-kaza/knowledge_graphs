@@ -801,8 +801,6 @@ def _map_rows_with_triples_maps(
                     properties={
                         **row,
                         "rdf_subject_iri": subject.value,
-                        "mapping_id": triples_map.mapping_id,
-                        "standard": standard,
                         "_row_index": row_index,
                     },
                     evidence=[evidence],

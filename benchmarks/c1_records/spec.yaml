@@ -1,17 +1,19 @@
 # C1, records layer (docs/benchmarks.md, "C1 Structured and semi-structured data to graph"). Written before
 # any run; a change after a run is a new version. Run: make bench BENCH=c1_records [ARGS=--dry-run | ARGS='--split test']
 id: c1_records
-version: "1"
+# Version 2: the log loader reads the HDFS layout, knowledge_view hides the rest of the pipeline's own fields, and codes
+# with leading zeros stay text. The files, the split and the measure are those of version 1.
+version: "2"
 question: >-
   Which mapper turns a file of records (CSV, JSON, XML, a log) into a graph that keeps every value of every
   record and states nothing else?
 hypotheses:
   - id: H1
-    statement: On CSV and JSON, a mapping written by hand (CSVW, RML) is more faithful than the mappers that need none.
+    statement: No mapper keeps less than 95% of the values of any file. In version 1 every mapper lost 80% of those in the log.
   - id: H2
-    statement: On XML, whose records are nested, the JSONPath mapper is more faithful than direct_table_mapper.
+    statement: On CSV and JSON, direct_table_mapper is at least 5 points more faithful than in version 1, because its bookkeeping no longer shows.
   - id: H3
-    statement: On HDFS logs, log_event_mapper is more faithful than direct_table_mapper.
+    statement: On CSV and JSON every mapper is now as faithful as the best within the margin, so the simplest, direct_table_mapper, is named.
 task: record_to_graph
 datasets:
   - {id: nyc_311, version: "1"}
@@ -112,4 +114,5 @@ limits:
   - The graph is read as a question sees it, through knowledge_view, so a bookkeeping value that this view lets through counts against every mapper that writes one.
   - Relational databases are left out. The W3C mapping tests, the gold standard for R2RML and direct mappings, are not on disk.
   - The mappings for CSVW and RML were written for these files by hand; the other mappers got none, which is how they are meant to be used.
+  - The log loader adds six values to each line on purpose, such as the whole line, the message's template and the kind of event. They are not in the file's own columns, so they count against every mapper, and no mapper can score far above 60 on the log.
   - PubMed has 40 test articles, so only large differences can show there.

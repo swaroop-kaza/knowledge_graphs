@@ -8,7 +8,7 @@ Connection keys (from the provider YAML, overridable per ``LLM``):
 
 ``model_path``         local directory / file to load instead of the model id
 ``local_files_only``   never download (the default); a missing path fails
-``device``             transformers only: ``cpu``, ``cuda``, ``mps``
+``device``             transformers only: ``cpu``, ``cuda``, ``mps``; unset means the fastest there is
 """
 
 from __future__ import annotations
@@ -16,6 +16,8 @@ from __future__ import annotations
 from collections.abc import Mapping, Sequence
 from pathlib import Path
 from typing import Any, ClassVar
+
+from knowledge_graphs.runtime.model_contracts import default_device
 
 from ..registry import provider_implementation
 from ..types import Message, ProviderUnavailable
@@ -113,13 +115,12 @@ class TransformersLM(_LocalProvider):
             raise ProviderUnavailable("transformers: install transformers and torch") from exc
         path = self.source(model)
         local_only = bool(self.connection.get("local_files_only", True))
-        device = self.connection.get("device")
+        device = self.connection.get("device") or default_device()
 
         def load() -> tuple[Any, Any]:
             tokenizer = transformers.AutoTokenizer.from_pretrained(path, local_files_only=local_only, trust_remote_code=False)
             lm = transformers.AutoModelForCausalLM.from_pretrained(path, local_files_only=local_only, trust_remote_code=False)
-            if device:
-                lm = lm.to(device)
+            lm = lm.to(device)
             lm.eval()
             return lm, tokenizer
 
@@ -127,9 +128,7 @@ class TransformersLM(_LocalProvider):
         rendered = tokenizer.apply_chat_template(
             _chat(messages), tokenize=False, add_generation_prompt=True, **dict(template_kwargs or {})
         )
-        inputs = tokenizer(rendered, return_tensors="pt")
-        if device:
-            inputs = {key: value.to(device) for key, value in inputs.items()}
+        inputs = {key: value.to(device) for key, value in tokenizer(rendered, return_tensors="pt").items()}
         kwargs = dict(params)
         seed = kwargs.pop("seed", None)
         if seed is not None:

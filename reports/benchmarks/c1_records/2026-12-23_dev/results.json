@@ -1,0 +1,753 @@
+{
+  "groups": [
+    {
+      "group": "nyc_311",
+      "metric": "value_f1",
+      "unit": "points",
+      "lower_is_better": false,
+      "iterations": 10000,
+      "seed": 13,
+      "techniques": [
+        {
+          "name": "direct_table_mapper",
+          "estimate": 0.9437253798536861,
+          "ci95": [
+            0.9430199430199431,
+            0.9444444444444444
+          ],
+          "scores": {
+            "value_f1": 0.9437253798536861,
+            "source_values_kept": 1.0,
+            "graph_values_from_source": 0.8934469898774641
+          },
+          "n": 200,
+          "limit_ci95": null,
+          "within_limit": true
+        },
+        {
+          "name": "semantic_table_mapper",
+          "estimate": 0.9437253798536861,
+          "ci95": [
+            0.9430199430199431,
+            0.9444444444444444
+          ],
+          "scores": {
+            "value_f1": 0.9437253798536861,
+            "source_values_kept": 1.0,
+            "graph_values_from_source": 0.8934469898774641
+          },
+          "n": 200,
+          "limit_ci95": null,
+          "within_limit": true
+        },
+        {
+          "name": "csvw_mapper",
+          "estimate": 0.9437253798536861,
+          "ci95": [
+            0.9430199430199431,
+            0.9444444444444444
+          ],
+          "scores": {
+            "value_f1": 0.9437253798536861,
+            "source_values_kept": 1.0,
+            "graph_values_from_source": 0.8934469898774641
+          },
+          "n": 200,
+          "limit_ci95": null,
+          "within_limit": true
+        },
+        {
+          "name": "rml_mapper",
+          "estimate": 0.9437253798536861,
+          "ci95": [
+            0.9430199430199431,
+            0.9444444444444444
+          ],
+          "scores": {
+            "value_f1": 0.9437253798536861,
+            "source_values_kept": 1.0,
+            "graph_values_from_source": 0.8934469898774641
+          },
+          "n": 200,
+          "limit_ci95": null,
+          "within_limit": true
+        }
+      ],
+      "comparisons": [
+        {
+          "a": "direct_table_mapper",
+          "b": "semantic_table_mapper",
+          "estimate_a": 0.9437253798536861,
+          "estimate_b": 0.9437253798536861,
+          "difference": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "p_value": 1.0,
+          "n": 200,
+          "iterations": 10000,
+          "p_holm": 1.0,
+          "significant": false,
+          "equivalent": true
+        },
+        {
+          "a": "direct_table_mapper",
+          "b": "csvw_mapper",
+          "estimate_a": 0.9437253798536861,
+          "estimate_b": 0.9437253798536861,
+          "difference": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "p_value": 1.0,
+          "n": 200,
+          "iterations": 10000,
+          "p_holm": 1.0,
+          "significant": false,
+          "equivalent": true
+        },
+        {
+          "a": "direct_table_mapper",
+          "b": "rml_mapper",
+          "estimate_a": 0.9437253798536861,
+          "estimate_b": 0.9437253798536861,
+          "difference": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "p_value": 1.0,
+          "n": 200,
+          "iterations": 10000,
+          "p_holm": 1.0,
+          "significant": false,
+          "equivalent": true
+        },
+        {
+          "a": "semantic_table_mapper",
+          "b": "csvw_mapper",
+          "estimate_a": 0.9437253798536861,
+          "estimate_b": 0.9437253798536861,
+          "difference": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "p_value": 1.0,
+          "n": 200,
+          "iterations": 10000,
+          "p_holm": 1.0,
+          "significant": false,
+          "equivalent": true
+        },
+        {
+          "a": "semantic_table_mapper",
+          "b": "rml_mapper",
+          "estimate_a": 0.9437253798536861,
+          "estimate_b": 0.9437253798536861,
+          "difference": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "p_value": 1.0,
+          "n": 200,
+          "iterations": 10000,
+          "p_holm": 1.0,
+          "significant": false,
+          "equivalent": true
+        },
+        {
+          "a": "csvw_mapper",
+          "b": "rml_mapper",
+          "estimate_a": 0.9437253798536861,
+          "estimate_b": 0.9437253798536861,
+          "difference": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "p_value": 1.0,
+          "n": 200,
+          "iterations": 10000,
+          "p_holm": 1.0,
+          "significant": false,
+          "equivalent": true
+        }
+      ],
+      "decision": {
+        "outcome": "equivalent",
+        "named": "direct_table_mapper",
+        "statement": "direct_table_mapper, semantic_table_mapper, csvw_mapper, rml_mapper are equivalent within \u00b10.02; the simplest, direct_table_mapper, is named"
+      }
+    },
+    {
+      "group": "sec_apple_facts",
+      "metric": "value_f1",
+      "unit": "points",
+      "lower_is_better": false,
+      "iterations": 10000,
+      "seed": 13,
+      "techniques": [
+        {
+          "name": "direct_table_mapper",
+          "estimate": 0.963226571767497,
+          "ci95": [
+            0.9625151148730351,
+            0.9638273045507585
+          ],
+          "scores": {
+            "value_f1": 0.963226571767497,
+            "source_values_kept": 1.0,
+            "graph_values_from_source": 0.9290617848970252
+          },
+          "n": 31,
+          "limit_ci95": null,
+          "within_limit": true
+        },
+        {
+          "name": "dotted_path_json_mapper",
+          "estimate": 0.963226571767497,
+          "ci95": [
+            0.9625151148730351,
+            0.9638273045507585
+          ],
+          "scores": {
+            "value_f1": 0.963226571767497,
+            "source_values_kept": 1.0,
+            "graph_values_from_source": 0.9290617848970252
+          },
+          "n": 31,
+          "limit_ci95": null,
+          "within_limit": true
+        },
+        {
+          "name": "jsonpath_mapper",
+          "estimate": 0.963226571767497,
+          "ci95": [
+            0.9625151148730351,
+            0.9638273045507585
+          ],
+          "scores": {
+            "value_f1": 0.963226571767497,
+            "source_values_kept": 1.0,
+            "graph_values_from_source": 0.9290617848970252
+          },
+          "n": 31,
+          "limit_ci95": null,
+          "within_limit": true
+        },
+        {
+          "name": "semantic_table_mapper",
+          "estimate": 0.963226571767497,
+          "ci95": [
+            0.9625151148730351,
+            0.9638273045507585
+          ],
+          "scores": {
+            "value_f1": 0.963226571767497,
+            "source_values_kept": 1.0,
+            "graph_values_from_source": 0.9290617848970252
+          },
+          "n": 31,
+          "limit_ci95": null,
+          "within_limit": true
+        },
+        {
+          "name": "rml_mapper",
+          "estimate": 0.963226571767497,
+          "ci95": [
+            0.9625151148730351,
+            0.9638273045507585
+          ],
+          "scores": {
+            "value_f1": 0.963226571767497,
+            "source_values_kept": 1.0,
+            "graph_values_from_source": 0.9290617848970252
+          },
+          "n": 31,
+          "limit_ci95": null,
+          "within_limit": true
+        }
+      ],
+      "comparisons": [
+        {
+          "a": "direct_table_mapper",
+          "b": "dotted_path_json_mapper",
+          "estimate_a": 0.963226571767497,
+          "estimate_b": 0.963226571767497,
+          "difference": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "p_value": 1.0,
+          "n": 31,
+          "iterations": 10000,
+          "p_holm": 1.0,
+          "significant": false,
+          "equivalent": true
+        },
+        {
+          "a": "direct_table_mapper",
+          "b": "jsonpath_mapper",
+          "estimate_a": 0.963226571767497,
+          "estimate_b": 0.963226571767497,
+          "difference": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "p_value": 1.0,
+          "n": 31,
+          "iterations": 10000,
+          "p_holm": 1.0,
+          "significant": false,
+          "equivalent": true
+        },
+        {
+          "a": "direct_table_mapper",
+          "b": "semantic_table_mapper",
+          "estimate_a": 0.963226571767497,
+          "estimate_b": 0.963226571767497,
+          "difference": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "p_value": 1.0,
+          "n": 31,
+          "iterations": 10000,
+          "p_holm": 1.0,
+          "significant": false,
+          "equivalent": true
+        },
+        {
+          "a": "direct_table_mapper",
+          "b": "rml_mapper",
+          "estimate_a": 0.963226571767497,
+          "estimate_b": 0.963226571767497,
+          "difference": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "p_value": 1.0,
+          "n": 31,
+          "iterations": 10000,
+          "p_holm": 1.0,
+          "significant": false,
+          "equivalent": true
+        },
+        {
+          "a": "dotted_path_json_mapper",
+          "b": "jsonpath_mapper",
+          "estimate_a": 0.963226571767497,
+          "estimate_b": 0.963226571767497,
+          "difference": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "p_value": 1.0,
+          "n": 31,
+          "iterations": 10000,
+          "p_holm": 1.0,
+          "significant": false,
+          "equivalent": true
+        },
+        {
+          "a": "dotted_path_json_mapper",
+          "b": "semantic_table_mapper",
+          "estimate_a": 0.963226571767497,
+          "estimate_b": 0.963226571767497,
+          "difference": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "p_value": 1.0,
+          "n": 31,
+          "iterations": 10000,
+          "p_holm": 1.0,
+          "significant": false,
+          "equivalent": true
+        },
+        {
+          "a": "dotted_path_json_mapper",
+          "b": "rml_mapper",
+          "estimate_a": 0.963226571767497,
+          "estimate_b": 0.963226571767497,
+          "difference": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "p_value": 1.0,
+          "n": 31,
+          "iterations": 10000,
+          "p_holm": 1.0,
+          "significant": false,
+          "equivalent": true
+        },
+        {
+          "a": "jsonpath_mapper",
+          "b": "semantic_table_mapper",
+          "estimate_a": 0.963226571767497,
+          "estimate_b": 0.963226571767497,
+          "difference": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "p_value": 1.0,
+          "n": 31,
+          "iterations": 10000,
+          "p_holm": 1.0,
+          "significant": false,
+          "equivalent": true
+        },
+        {
+          "a": "jsonpath_mapper",
+          "b": "rml_mapper",
+          "estimate_a": 0.963226571767497,
+          "estimate_b": 0.963226571767497,
+          "difference": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "p_value": 1.0,
+          "n": 31,
+          "iterations": 10000,
+          "p_holm": 1.0,
+          "significant": false,
+          "equivalent": true
+        },
+        {
+          "a": "semantic_table_mapper",
+          "b": "rml_mapper",
+          "estimate_a": 0.963226571767497,
+          "estimate_b": 0.963226571767497,
+          "difference": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "p_value": 1.0,
+          "n": 31,
+          "iterations": 10000,
+          "p_holm": 1.0,
+          "significant": false,
+          "equivalent": true
+        }
+      ],
+      "decision": {
+        "outcome": "equivalent",
+        "named": "direct_table_mapper",
+        "statement": "direct_table_mapper, dotted_path_json_mapper, jsonpath_mapper, semantic_table_mapper, rml_mapper are equivalent within \u00b10.02; the simplest, direct_table_mapper, is named"
+      }
+    },
+    {
+      "group": "pubmed_articles",
+      "metric": "value_f1",
+      "unit": "points",
+      "lower_is_better": false,
+      "iterations": 10000,
+      "seed": 13,
+      "techniques": [
+        {
+          "name": "direct_table_mapper",
+          "estimate": 0.9936708860759493,
+          "ci95": [
+            0.9929873772791024,
+            0.9942594718714122
+          ],
+          "scores": {
+            "value_f1": 0.9936708860759493,
+            "source_values_kept": 1.0,
+            "graph_values_from_source": 0.9874213836477987
+          },
+          "n": 10,
+          "limit_ci95": null,
+          "within_limit": true
+        },
+        {
+          "name": "dotted_path_json_mapper",
+          "estimate": 0.9936708860759493,
+          "ci95": [
+            0.9929873772791024,
+            0.9942594718714122
+          ],
+          "scores": {
+            "value_f1": 0.9936708860759493,
+            "source_values_kept": 1.0,
+            "graph_values_from_source": 0.9874213836477987
+          },
+          "n": 10,
+          "limit_ci95": null,
+          "within_limit": true
+        },
+        {
+          "name": "jsonpath_mapper",
+          "estimate": 0.9936708860759493,
+          "ci95": [
+            0.9929873772791024,
+            0.9942594718714122
+          ],
+          "scores": {
+            "value_f1": 0.9936708860759493,
+            "source_values_kept": 1.0,
+            "graph_values_from_source": 0.9874213836477987
+          },
+          "n": 10,
+          "limit_ci95": null,
+          "within_limit": true
+        },
+        {
+          "name": "semantic_table_mapper",
+          "estimate": 1.0,
+          "ci95": [
+            1.0,
+            1.0
+          ],
+          "scores": {
+            "value_f1": 1.0,
+            "source_values_kept": 1.0,
+            "graph_values_from_source": 1.0
+          },
+          "n": 10,
+          "limit_ci95": null,
+          "within_limit": true
+        }
+      ],
+      "comparisons": [
+        {
+          "a": "direct_table_mapper",
+          "b": "dotted_path_json_mapper",
+          "estimate_a": 0.9936708860759493,
+          "estimate_b": 0.9936708860759493,
+          "difference": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "p_value": 1.0,
+          "n": 10,
+          "iterations": 10000,
+          "p_holm": 1.0,
+          "significant": false,
+          "equivalent": true
+        },
+        {
+          "a": "direct_table_mapper",
+          "b": "jsonpath_mapper",
+          "estimate_a": 0.9936708860759493,
+          "estimate_b": 0.9936708860759493,
+          "difference": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "p_value": 1.0,
+          "n": 10,
+          "iterations": 10000,
+          "p_holm": 1.0,
+          "significant": false,
+          "equivalent": true
+        },
+        {
+          "a": "direct_table_mapper",
+          "b": "semantic_table_mapper",
+          "estimate_a": 0.9936708860759493,
+          "estimate_b": 1.0,
+          "difference": -0.006329113924050667,
+          "ci95": [
+            -0.007012622720897643,
+            -0.00574052812858783
+          ],
+          "p_value": 0.0025997400259974,
+          "n": 10,
+          "iterations": 10000,
+          "p_holm": 0.0155984401559844,
+          "significant": true,
+          "equivalent": true
+        },
+        {
+          "a": "dotted_path_json_mapper",
+          "b": "jsonpath_mapper",
+          "estimate_a": 0.9936708860759493,
+          "estimate_b": 0.9936708860759493,
+          "difference": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "p_value": 1.0,
+          "n": 10,
+          "iterations": 10000,
+          "p_holm": 1.0,
+          "significant": false,
+          "equivalent": true
+        },
+        {
+          "a": "dotted_path_json_mapper",
+          "b": "semantic_table_mapper",
+          "estimate_a": 0.9936708860759493,
+          "estimate_b": 1.0,
+          "difference": -0.006329113924050667,
+          "ci95": [
+            -0.007012622720897643,
+            -0.00574052812858783
+          ],
+          "p_value": 0.0025997400259974,
+          "n": 10,
+          "iterations": 10000,
+          "p_holm": 0.0155984401559844,
+          "significant": true,
+          "equivalent": true
+        },
+        {
+          "a": "jsonpath_mapper",
+          "b": "semantic_table_mapper",
+          "estimate_a": 0.9936708860759493,
+          "estimate_b": 1.0,
+          "difference": -0.006329113924050667,
+          "ci95": [
+            -0.007012622720897643,
+            -0.00574052812858783
+          ],
+          "p_value": 0.0025997400259974,
+          "n": 10,
+          "iterations": 10000,
+          "p_holm": 0.0155984401559844,
+          "significant": true,
+          "equivalent": true
+        }
+      ],
+      "decision": {
+        "outcome": "best",
+        "named": "semantic_table_mapper",
+        "statement": "semantic_table_mapper is ahead of every other technique after Holm correction"
+      }
+    },
+    {
+      "group": "loghub_hdfs",
+      "metric": "value_f1",
+      "unit": "points",
+      "lower_is_better": false,
+      "iterations": 10000,
+      "seed": 13,
+      "techniques": [
+        {
+          "name": "direct_table_mapper",
+          "estimate": 0.6273525721455457,
+          "ci95": [
+            0.6264682850430697,
+            0.6283380458686774
+          ],
+          "scores": {
+            "value_f1": 0.6273525721455457,
+            "source_values_kept": 1.0,
+            "graph_values_from_source": 0.4570383912248629
+          },
+          "n": 400,
+          "limit_ci95": null,
+          "within_limit": true
+        },
+        {
+          "name": "log_event_mapper",
+          "estimate": 0.5691519635742743,
+          "ci95": [
+            0.5676174258549738,
+            0.5707762557077626
+          ],
+          "scores": {
+            "value_f1": 0.5691519635742743,
+            "source_values_kept": 1.0,
+            "graph_values_from_source": 0.39777247414478917
+          },
+          "n": 400,
+          "limit_ci95": null,
+          "within_limit": true
+        },
+        {
+          "name": "semantic_table_mapper",
+          "estimate": 0.6273525721455457,
+          "ci95": [
+            0.6264682850430697,
+            0.6283380458686774
+          ],
+          "scores": {
+            "value_f1": 0.6273525721455457,
+            "source_values_kept": 1.0,
+            "graph_values_from_source": 0.4570383912248629
+          },
+          "n": 400,
+          "limit_ci95": null,
+          "within_limit": true
+        }
+      ],
+      "comparisons": [
+        {
+          "a": "direct_table_mapper",
+          "b": "log_event_mapper",
+          "estimate_a": 0.6273525721455457,
+          "estimate_b": 0.5691519635742743,
+          "difference": 0.058200608571271406,
+          "ci95": [
+            0.05659326667730025,
+            0.059761666904524
+          ],
+          "p_value": 9.999000099990002e-05,
+          "n": 400,
+          "iterations": 10000,
+          "p_holm": 0.00029997000299970003,
+          "significant": true,
+          "equivalent": false
+        },
+        {
+          "a": "direct_table_mapper",
+          "b": "semantic_table_mapper",
+          "estimate_a": 0.6273525721455457,
+          "estimate_b": 0.6273525721455457,
+          "difference": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "p_value": 1.0,
+          "n": 400,
+          "iterations": 10000,
+          "p_holm": 1.0,
+          "significant": false,
+          "equivalent": true
+        },
+        {
+          "a": "log_event_mapper",
+          "b": "semantic_table_mapper",
+          "estimate_a": 0.5691519635742743,
+          "estimate_b": 0.6273525721455457,
+          "difference": -0.058200608571271406,
+          "ci95": [
+            -0.059761666904524,
+            -0.05659326667730025
+          ],
+          "p_value": 9.999000099990002e-05,
+          "n": 400,
+          "iterations": 10000,
+          "p_holm": 0.00029997000299970003,
+          "significant": true,
+          "equivalent": false
+        }
+      ],
+      "decision": {
+        "outcome": "equivalent",
+        "named": "direct_table_mapper",
+        "statement": "direct_table_mapper, semantic_table_mapper are equivalent within \u00b10.02; the simplest, direct_table_mapper, is named"
+      }
+    }
+  ]
+}

@@ -2,19 +2,22 @@
 # after a run is a new version. Run: make bench BENCH=s1_stores [ARGS=--dry-run | ARGS='--split test']
 # Neo4j must be an empty server, because the run empties it; the dry run says how to start one.
 id: s1_stores
-version: "1"
+# Version 2: Ladybug's adapter writes in batches, in a form its planner handles well, so it runs at both sizes; its bulk
+# import merges into a store that already holds something.
+# The graph, the requests and the measure are those of version 1.
+version: "2"
 question: >-
   Which graph store answers which kind of request fastest on one machine, at 10,000 and 100,000 edges, when
   each is written and asked the way this library does it?
 hypotheses:
   - id: H1
-    statement: No store is fastest at every kind of request.
+    statement: Ladybug's adapter loads 10,000 edges at least ten times faster than in version 1, where it sent one statement per node and edge.
   - id: H2
-    statement: NetworkX, plain dictionaries in the same process, is faster than every store at looking up a node.
+    statement: Every store can load a graph again and holds one copy of it. In version 1 Ladybug's bulk import failed every time.
   - id: H3
-    statement: At 100,000 edges, finding the most linked nodes is faster in Ladybug, which stores columns, than in Neo4j.
+    statement: Into an empty store of 100,000 edges, Ladybug's bulk import is still faster than its adapter.
   - id: H4
-    statement: Ladybug's bulk import loads 100,000 edges faster than Neo4j's adapter does.
+    statement: NetworkX is the fastest at everything except finding the most linked nodes among 100,000 edges, where Ladybug takes about half its time.
 task: store_requests
 settings:
   edges: [10000, 100000]
@@ -22,8 +25,7 @@ settings:
   loads: {dev: 3, test: 10}
 unit: request
 # Simplest first: on a tie the first is named. SPARQL 1.1 cannot return the length of a path, so rdflib is
-# not asked for shortest paths. Ladybug's row-by-row adapter took 19 seconds for 10,000 edges in a trial, so
-# it runs at that size only.
+# not asked for shortest paths.
 techniques:
   - name: networkx
     variant: networkx_exporter
@@ -35,7 +37,6 @@ techniques:
     variant: ladybug_cypher_engine
   - name: ladybug
     variant: ladybug_ingestion_adapter
-    groups: [load_10k, load_again_10k, look_up_10k, two_steps_10k, shortest_path_10k, most_linked_10k]
   - name: ladybug_bulk
     variant: ladybug_ingestion_adapter
     config: {bulk: true}
@@ -58,4 +59,5 @@ limits:
   - Neo4j runs in Docker with its default memory and is reached over the network interface; the others run inside the Python process.
   - The adapters write what the pipeline writes, with evidence and constraints, so a loading time is the adapter's and not the database's best.
   - Loading is repeated ten times per size on the test split, enough to show a difference only when nearly every repetition agrees, and three times on the development split, where none can be shown.
+  - The questions are asked after the graph has been loaded a second time. Ladybug lays out a merged graph differently from a freshly copied one, which made one question faster and another slower in its bulk-loaded store.
   - NetworkX and rdflib keep everything in memory and lose it when the process ends, unless the graph is saved.

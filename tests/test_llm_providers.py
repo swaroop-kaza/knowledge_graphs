@@ -105,6 +105,17 @@ class ConfigFilesTests(unittest.TestCase):
         self.assertIn("default", families)
         self.assertEqual(len(families), len(set(families)))
 
+    def test_a_choice_prompt_that_shows_examples_shows_one_where_nothing_fits(self) -> None:
+        """Without one, the default model said "none" to 5 questions in 100 whose answer it was (M1, development data)."""
+        for task in task_names(ROOTS):
+            for family in prompt_families(task, ROOTS):
+                prompt = load_prompt(task, [family], ROOTS)
+                shown = [message.content.strip() for message in prompt.render(SAMPLE_INPUTS[task]) if message.role == "assistant"]
+                if prompt.output.kind == "label" and shown:
+                    with self.subTest(task=task, family=family):
+                        self.assertIn(prompt.output.none, shown)
+                        self.assertGreater(len(set(shown)), 1, "and one where something does")
+
     def test_every_prompt_renders_for_every_family_and_asks_for_one_value_not_json(self) -> None:
         self.assertEqual(set(task_names(ROOTS)), set(SAMPLE_INPUTS))
         for task in task_names(ROOTS):

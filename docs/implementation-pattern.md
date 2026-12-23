@@ -55,7 +55,7 @@ The one owner of each shared concern:
 | The sources behind a node, an edge or a property | `origins` in `provenance_versioning/lineage.py` | read back from the graph's own evidence, never tracked a second time |
 | Ids and digests | `domain/models.py` | `stable_id` and `canonical_sha256` |
 | Confidence intervals and significance tests | `evaluation_metrics/statistics.py` | no other module computes them |
-| Turning matches into clusters | `common/union_find.py` and `decisions_from_pair_scores` in `entity_resolution/common.py` | resolvers return scored pairs; clustering happens in one place |
+| Which records to compare, and turning matches into groups | `entity_resolution/pairs.py` | resolvers only score pairs. The choice of likely pairs, the rules that keep look-alikes apart (`JoiningRules`) and the grouping are the same for all of them |
 | Shapes (SHACL) | `domain/shapes.py` | every builder describes its shapes with `NodeShape` and `PropertyShape`; only `shapes_turtle` writes Turtle |
 | Graph rates | `evaluation_metrics/schema_quality.py` | `orphan_rate` and `duplicate_rate` are the only implementations |
 

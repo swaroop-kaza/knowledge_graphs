@@ -7,17 +7,24 @@ loading a model of its own, so each model is loaded and scored in one place.
 
 from __future__ import annotations
 
+import logging
 import math
 from collections.abc import Sequence
-from itertools import combinations
-from typing import Protocol
+from typing import Literal, Protocol
 
-from pydantic import BaseModel, ConfigDict, Field
+from pydantic import Field
 
 from knowledge_graphs.capabilities.entity_resolution.common import (
     apply_merge_decisions,
     current_canonical_name,
+)
+from knowledge_graphs.capabilities.entity_resolution.pairs import (
+    JoiningRules,
+    Pair,
+    by_type,
     decisions_from_pair_scores,
+    likely_pairs,
+    similar_vectors,
 )
 from knowledge_graphs.common.vectors import cosine
 from knowledge_graphs.core.registry import variant
@@ -27,6 +34,11 @@ from knowledge_graphs.runtime.model_contracts import (
     load_cross_encoder,
     load_sentence_transformer,
 )
+
+log = logging.getLogger(__name__)
+
+
+Compared = Literal["name", "name_and_description"]
 
 
 class EmbeddingModelProtocol(Protocol):
@@ -43,30 +55,29 @@ class CrossEncoderModelProtocol(Protocol):
         """Return one score per text pair."""
 
 
-class EmbeddingResolverConfig(BaseModel):
+class EmbeddingResolverConfig(JoiningRules):
     """Configuration for embedding similarity entity resolution."""
-
-    model_config = ConfigDict(extra="forbid")
 
     model_name: str = "sentence-transformers/all-MiniLM-L6-v2"
     device: str | None = None
     threshold: float = Field(default=0.86, ge=0.0, le=1.0)
     review_threshold: float = Field(default=0.94, ge=0.0, le=1.0)
     block_by_type: bool = True
+    compare: Compared = "name_and_description"
     schema_version: str = "v1"
 
 
-class CrossEncoderResolverConfig(BaseModel):
+class CrossEncoderResolverConfig(JoiningRules):
     """Configuration for cross-encoder pairwise entity resolution."""
-
-    model_config = ConfigDict(extra="forbid")
 
     model_name: str = "cross-encoder/stsb-roberta-base"
     device: str | None = None
     threshold: float = Field(default=0.82, ge=0.0, le=1.0)
     review_threshold: float = Field(default=0.93, ge=0.0, le=1.0)
     block_by_type: bool = True
-    max_pairs: int = Field(default=5000, ge=1)
+    compare: Compared = Field(default="name", description="A description that only one record has makes the model score a true pair low.")
+    neighbours: int = Field(default=10, ge=1, description="How many records with the most rare words in common each one is scored against.")
+    max_pairs: int = Field(default=20_000, ge=1, description="At most this many pairs are scored, the likeliest first; a warning tells how many were left out.")
     schema_version: str = "v1"
 
 
@@ -112,15 +123,20 @@ class EmbeddingResolver:
         return self._model().encode(texts)
 
     def resolve(self, batch: ConstructionBatch) -> ConstructionBatch:
-        texts = [_entity_resolution_text(entity) for entity in batch.entities]
-        vectors = self.encode(texts)
-        pair_scores = _embedding_pair_scores(batch.entities, vectors, block_by_type=self.config.block_by_type)
+        vectors = dict(zip((entity.candidate_id for entity in batch.entities),
+                           self.encode([_resolution_text(entity, self.config.compare) for entity in batch.entities]), strict=True))
+        pair_scores: dict[Pair, float] = {}
+        for entities in by_type(batch.entities, block_by_type=self.config.block_by_type):
+            alike = similar_vectors([vectors[entity.candidate_id] for entity in entities], self.config.threshold)
+            pair_scores |= {(entities[left].candidate_id, entities[right].candidate_id): score
+                            for (left, right), score in alike.items()}
         decisions = decisions_from_pair_scores(
             batch.entities,
             pair_scores,
             threshold=self.config.threshold,
             review_threshold=self.config.review_threshold,
             reason="embedding_cosine_similarity",
+            rules=self.config,
         )
         return apply_merge_decisions(
             batch,
@@ -150,7 +166,11 @@ class EmbeddingResolver:
     ],
 )
 class CrossEncoderResolver:
-    """Resolve entities using pairwise cross-encoder scores."""
+    """Resolve entities using pairwise cross-encoder scores.
+
+    A cross-encoder reads both texts together, which is too slow for every pair, so only
+    the pairs that share the most rare words are scored.
+    """
 
     name = "cross_encoder_resolver"
     technique = "cross_encoder_pair_scoring"
@@ -180,24 +200,26 @@ class CrossEncoderResolver:
         return [cross_encoder_probability(value) for value in self._model().predict(pairs)]
 
     def resolve(self, batch: ConstructionBatch) -> ConstructionBatch:
-        pairs: list[tuple[EntityCandidate, EntityCandidate]] = []
-        text_pairs: list[tuple[str, str]] = []
-        for left, right in _candidate_pairs(batch.entities, block_by_type=self.config.block_by_type):
-            pairs.append((left, right))
-            text_pairs.append((_entity_resolution_text(left), _entity_resolution_text(right)))
-            if len(pairs) >= self.config.max_pairs:
-                break
-        scores = self.score(text_pairs)
-        pair_scores = {
-            (left.candidate_id, right.candidate_id): score
-            for (left, right), score in zip(pairs, scores, strict=False)
-        }
+        texts = {entity.candidate_id: _resolution_text(entity, self.config.compare) for entity in batch.entities}
+        likely: dict[Pair, float] = {}
+        for entities in by_type(batch.entities, block_by_type=self.config.block_by_type):
+            ids = [entity.candidate_id for entity in entities]
+            likely |= {(ids[left], ids[right]): shared
+                       for (left, right), shared in likely_pairs([texts[item] for item in ids], self.config.neighbours).items()}
+        pairs = sorted(likely, key=lambda pair: (-likely[pair], pair))
+        if len(pairs) > self.config.max_pairs:
+            log.warning("%s: %d of %d likely pairs were not scored. Fix: raise max_pairs (now %d) or lower neighbours",
+                        self.name, len(pairs) - self.config.max_pairs, len(pairs), self.config.max_pairs)
+            pairs = pairs[: self.config.max_pairs]
+        scores = self.score([(texts[left], texts[right]) for left, right in pairs]) if pairs else []
+        pair_scores = dict(zip(pairs, scores, strict=True))
         decisions = decisions_from_pair_scores(
             batch.entities,
             pair_scores,
             threshold=self.config.threshold,
             review_threshold=self.config.review_threshold,
             reason="cross_encoder_pair_score",
+            rules=self.config,
         )
         return apply_merge_decisions(
             batch,
@@ -213,44 +235,11 @@ class CrossEncoderResolver:
         return self.model
 
 
-def _entity_resolution_text(entity: EntityCandidate) -> str:
+def _resolution_text(entity: EntityCandidate, compare: Compared) -> str:
+    if compare == "name":
+        return current_canonical_name(entity)
     description = entity.properties.get("description") or entity.properties.get("label") or ""
     return f"{entity.entity_type}: {current_canonical_name(entity)} {description}".strip()
-
-
-def _candidate_pairs(
-    entities: list[EntityCandidate],
-    *,
-    block_by_type: bool,
-) -> list[tuple[EntityCandidate, EntityCandidate]]:
-    if not block_by_type:
-        return list(combinations(entities, 2))
-    pairs: list[tuple[EntityCandidate, EntityCandidate]] = []
-    entities_by_type: dict[str, list[EntityCandidate]] = {}
-    for entity in entities:
-        entities_by_type.setdefault(entity.entity_type, []).append(entity)
-    for typed_entities in entities_by_type.values():
-        pairs.extend(combinations(typed_entities, 2))
-    return pairs
-
-
-def _embedding_pair_scores(
-    entities: list[EntityCandidate],
-    vectors: Sequence[Sequence[float]],
-    *,
-    block_by_type: bool,
-) -> dict[tuple[str, str], float]:
-    vector_by_id = {
-        entity.candidate_id: vector
-        for entity, vector in zip(entities, vectors, strict=False)
-    }
-    scores: dict[tuple[str, str], float] = {}
-    for left, right in _candidate_pairs(entities, block_by_type=block_by_type):
-        scores[(left.candidate_id, right.candidate_id)] = unit_cosine(
-            vector_by_id.get(left.candidate_id, []),
-            vector_by_id.get(right.candidate_id, []),
-        )
-    return scores
 
 
 def unit_cosine(left: Sequence[float], right: Sequence[float], *, strict: bool = False) -> float:

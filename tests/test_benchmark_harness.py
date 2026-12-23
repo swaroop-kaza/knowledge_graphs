@@ -11,10 +11,12 @@ import pytest
 import yaml
 
 from knowledge_graphs.benchmarks.analysis import analyse
-from knowledge_graphs.benchmarks.report import read_results, write_indexes
+from knowledge_graphs.benchmarks.compare import NotComparable, write_comparison
+from knowledge_graphs.benchmarks.report import read_note, read_results, write_indexes
 from knowledge_graphs.benchmarks.runner import RunRefused, dry_run, run
 from knowledge_graphs.benchmarks.spec import BenchmarkSpec, TechniqueEntry, load_spec
 from knowledge_graphs.benchmarks.tasks import TASKS, TechniqueCheck
+from knowledge_graphs.benchmarks.tasks.matching import LEFT_ALONE
 from knowledge_graphs.benchmarks.tasks.spans import EntitySpans
 from knowledge_graphs.benchmarks.tasks.stores import STORES
 from knowledge_graphs.capabilities.evaluation_metrics.accuracy_metrics import SPAN_MEASURE
@@ -90,7 +92,7 @@ def test_a_committed_spec_names_known_statistics_datasets_and_techniques(name: s
     for entry in spec.techniques:
         if spec.task == "entity_type":
             LLM(**entry.config).prompt("entity_type")  # a known provider, model family and prompt; nothing is loaded
-        else:
+        elif entry.registered != LEFT_ALONE:
             discover().get(entry.registered)
         assert spec.task != "store_requests" or entry.registered in STORES
 
@@ -210,7 +212,7 @@ def test_a_run_scores_every_item_counts_failures_and_records_everything(tiny_roo
     assert items[0]["techniques"]["partial"]["row"] == [0, 1, 1, 1]
     assert items[0]["techniques"]["crashes"]["row"] == [0, 0, 0, 1]
 
-    _record, (group,) = read_results(out)
+    (group,) = read_results(out)[1]
     assert group["decision"]["named"] == "right" and group["items"] == 10
     assert all(technique["cost"] >= 0 for technique in group["techniques"])
     assert "| `right` |" in (out / "report.md").read_text()
@@ -224,6 +226,23 @@ def test_a_spec_whose_dataset_holds_another_kind_of_item_is_refused_before_anyth
     path.write_text(yaml.safe_dump(cards), encoding="utf-8")
     with pytest.raises(RunRefused, match="holds record_to_graph items"):
         run(_spec(["partial", "right"]), "dev", tiny_root, iterations=500, task=EntitySpans(_predictor))
+
+
+def test_a_run_is_compared_with_an_earlier_one_item_by_item(tiny_root: Path):
+    better = {"partial": "right", "right": "right"}
+    spec = _spec(["partial", "right"], limit={"statistic": "span_precision", "below": 0.9})
+    before = run(spec, "dev", tiny_root, iterations=500, task=EntitySpans(_predictor))
+    after = run(spec, "dev", tiny_root, iterations=500, task=EntitySpans(lambda name, config: _predictor(better[name], config)))
+    text = write_comparison(before, after, spec, EntitySpans.measure, iterations=500).read_text(encoding="utf-8")
+    changed, same = (line.split(" | ") for line in text.splitlines() if line.startswith(("| `partial`", "| `right`")))
+    assert changed[1:4] == ["0.0", "100.0", "100.0"] and float(changed[5]) < 0.05 and changed[6].startswith("0.0 → 100.0")
+    assert same[1:6] == ["100.0", "100.0", "0.0", "[0.0, 0.0]", "1.0000"]
+    write_indexes(tiny_root)
+    assert "[changes](" in (tiny_root / "reports" / "benchmarks" / "tiny" / "README.md").read_text()
+
+    other_items = run(spec.model_copy(update={"items": {"dev": 4}}), "dev", tiny_root, iterations=500, task=EntitySpans(_predictor))
+    with pytest.raises(NotComparable, match="did not ask partial about the same"):
+        write_comparison(before, other_items, spec, EntitySpans.measure, iterations=500)
 
 
 def test_the_test_split_is_used_once_per_spec_version(tiny_root: Path):
@@ -286,6 +305,21 @@ def test_a_test_run_waits_for_its_spec_to_be_committed(tiny_root: Path):
     assert (run(spec, "test", tiny_root, iterations=500, task=EntitySpans(_predictor)) / "conclusion.md").exists()
 
 
+def test_a_note_written_after_a_run_stands_beside_its_decision(tmp_path: Path):
+    folder = tmp_path / "reports" / "benchmarks" / "x1" / "2026-12-23_test"
+    folder.mkdir(parents=True)
+    decision = {"outcome": "best", "named": "a", "statement": "a is ahead"}
+    (folder / "run.json").write_text(json.dumps({"split": "test", "spec_version": "1", "techniques": {},
+                                                 "groups": [{"name": "g", "items": 3, "source": "g v1"}]}))
+    (folder / "results.json").write_text(json.dumps({"groups": [{"group": "g", "techniques": [], "decision": decision}]}))
+    pages = [folder.parents[1] / "README.md", folder.parent / "README.md"]
+    write_indexes(tmp_path)
+    assert all("a is ahead |" in page.read_text() for page in pages) and read_note(folder) == ""
+    (folder / "note.txt").write_text("It won only\nbecause nobody else ran.\n")
+    write_indexes(tmp_path)
+    assert all("a is ahead<br>⚠️ It won only because nobody else ran. |" in page.read_text() for page in pages)
+
+
 def test_results_from_before_benchmarks_had_groups_still_read(tmp_path: Path):
     old = tmp_path / "reports" / "benchmarks" / "old" / "2026-12-17_test"
     old.mkdir(parents=True)
@@ -295,7 +329,7 @@ def test_results_from_before_benchmarks_had_groups_still_read(tmp_path: Path):
     (old / "results.json").write_text(json.dumps({
         "metric": "strict_span_f1", "techniques": [{"name": "a", "estimate": 0.5}],
         "decision": {"outcome": "best", "named": "a", "statement": "a is ahead"}}), encoding="utf-8")
-    _record, (group,) = read_results(old)
+    (group,) = read_results(old)[1]
     assert (group["group"], group["items"], group["source"], group["techniques"][0]["cost"]) == ("d", 5, "d v1", 0.5)
     write_indexes(tmp_path)
     assert "v1: a is ahead" in (tmp_path / "reports" / "benchmarks" / "README.md").read_text()

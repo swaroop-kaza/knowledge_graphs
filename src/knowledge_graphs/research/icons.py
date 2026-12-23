@@ -70,6 +70,7 @@ HEADING = {
     "finding": "📌",
     "measured": "📏",
     "decision": "🛠️",
+    "caution": "⚠️",
     "core_ideas": "🌱",
     "layers": "🗂️",
     "why": "🎯",

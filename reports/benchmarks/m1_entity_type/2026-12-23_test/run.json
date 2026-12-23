@@ -1,0 +1,323 @@
+{
+  "benchmark": "m1_entity_type",
+  "spec_version": "1",
+  "spec_sha256": "abba832558b905a8a66e38ddc11e3c17c8c7e99dbf2ad1f29d3e97653b6c85e2",
+  "spec_path": "benchmarks/m1_entity_type/spec.yaml",
+  "split": "test",
+  "datasets": [
+    {
+      "id": "wikiann_en",
+      "version": "2",
+      "files": {
+        "rows": {
+          "path": "data/external/experiment_datasets/wikiann/wikiann_en_train.parquet",
+          "sha256": "ea0f7f3ca6e740b2a74159204debd74696447de0d55cb3f4134167cbb75922fd",
+          "bytes": 1495103
+        }
+      },
+      "split": {
+        "seed": 20261217,
+        "dev": 500,
+        "test": 2000,
+        "distinct": true
+      }
+    }
+  ],
+  "groups": [
+    {
+      "name": "type_listed",
+      "items": 400,
+      "source": "wikiann_en v2"
+    },
+    {
+      "name": "type_not_listed",
+      "items": 400,
+      "source": "wikiann_en v2"
+    }
+  ],
+  "models": {
+    "qwen3_1.7b": {
+      "ollama/qwen3:1.7b-q4_K_M": "8f68893c685c3ddff2aa3fffce2aa60a30bb2da65ca488b61fff134a4d1730e7"
+    },
+    "qwen3_1.7b_default_prompt": {
+      "ollama/qwen3:1.7b-q4_K_M": "8f68893c685c3ddff2aa3fffce2aa60a30bb2da65ca488b61fff134a4d1730e7"
+    },
+    "qwen3_1.7b_mlx": {
+      "mlx/mlx-community/Qwen3-1.7B-4bit": "3b1b1768f8f8cf8351c712464f906e86c2b8269e"
+    },
+    "qwen3_1.7b_transformers": {
+      "transformers/Qwen/Qwen3-1.7B": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e"
+    },
+    "llama3.2_3b": {
+      "ollama/llama3.2:3b": "a80c4f17acd55265feec403c7aef86be0c25983ab279d83f3bcd3abbcb5b8b72"
+    },
+    "llama3.2_3b_mlx": {
+      "mlx/mlx-community/Llama-3.2-3B-Instruct-4bit": "7f0dc925e0d0afb0322d96f9255cfddf2ba5636e"
+    },
+    "qwen3_4b_mlx": {
+      "mlx/mlx-community/Qwen3-4B-Instruct-2507-4bit": "50d427756c6b1b2fe0c0a10f67fbda1fc8e82c1b"
+    },
+    "qwen3_8b": {
+      "ollama/qwen3:8b": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41"
+    },
+    "llama3.1_8b": {
+      "ollama/llama3.1:8b": "46e0c10c039e019119339687c3c1757cc81b9da49709a3b3924863ba87ca666e"
+    }
+  },
+  "techniques": {
+    "qwen3_1.7b": {
+      "variant": "qwen3_1.7b",
+      "config": {
+        "provider": "ollama",
+        "model": "qwen3:1.7b-q4_K_M",
+        "sampling": {
+          "temperature": 0,
+          "seed": 13
+        }
+      },
+      "labels": {},
+      "load_seconds": 1.43,
+      "groups": {
+        "type_listed": {
+          "seconds": 27.237,
+          "cost": 0.0681,
+          "failures": 1
+        },
+        "type_not_listed": {
+          "seconds": 32.337,
+          "cost": 0.0808,
+          "failures": 73
+        }
+      }
+    },
+    "qwen3_1.7b_default_prompt": {
+      "variant": "qwen3_1.7b_default_prompt",
+      "config": {
+        "provider": "ollama",
+        "model": "qwen3:1.7b-q4_K_M",
+        "prompt_family": "default",
+        "sampling": {
+          "temperature": 0,
+          "seed": 13
+        }
+      },
+      "labels": {},
+      "load_seconds": 0.06,
+      "groups": {
+        "type_listed": {
+          "seconds": 26.282,
+          "cost": 0.0657,
+          "failures": 0
+        },
+        "type_not_listed": {
+          "seconds": 23.61,
+          "cost": 0.059,
+          "failures": 0
+        }
+      }
+    },
+    "qwen3_1.7b_mlx": {
+      "variant": "qwen3_1.7b_mlx",
+      "config": {
+        "provider": "mlx",
+        "model": "mlx-community/Qwen3-1.7B-4bit",
+        "sampling": {
+          "temperature": 0,
+          "seed": 13
+        }
+      },
+      "labels": {},
+      "load_seconds": 2.89,
+      "groups": {
+        "type_listed": {
+          "seconds": 81.438,
+          "cost": 0.2036,
+          "failures": 2
+        },
+        "type_not_listed": {
+          "seconds": 102.12,
+          "cost": 0.2553,
+          "failures": 56
+        }
+      }
+    },
+    "qwen3_1.7b_transformers": {
+      "variant": "qwen3_1.7b_transformers",
+      "config": {
+        "provider": "transformers",
+        "model": "Qwen/Qwen3-1.7B",
+        "sampling": {
+          "temperature": 0,
+          "seed": 13
+        }
+      },
+      "labels": {},
+      "load_seconds": 5.476,
+      "groups": {
+        "type_listed": {
+          "seconds": 75.934,
+          "cost": 0.1898,
+          "failures": 0
+        },
+        "type_not_listed": {
+          "seconds": 87.561,
+          "cost": 0.2189,
+          "failures": 66
+        }
+      }
+    },
+    "llama3.2_3b": {
+      "variant": "llama3.2_3b",
+      "config": {
+        "provider": "ollama",
+        "model": "llama3.2:3b",
+        "sampling": {
+          "temperature": 0,
+          "seed": 13
+        }
+      },
+      "labels": {},
+      "load_seconds": 2.431,
+      "groups": {
+        "type_listed": {
+          "seconds": 39.411,
+          "cost": 0.0985,
+          "failures": 0
+        },
+        "type_not_listed": {
+          "seconds": 37.289,
+          "cost": 0.0932,
+          "failures": 5
+        }
+      }
+    },
+    "llama3.2_3b_mlx": {
+      "variant": "llama3.2_3b_mlx",
+      "config": {
+        "provider": "mlx",
+        "model": "mlx-community/Llama-3.2-3B-Instruct-4bit",
+        "sampling": {
+          "temperature": 0,
+          "seed": 13
+        }
+      },
+      "labels": {},
+      "load_seconds": 3.068,
+      "groups": {
+        "type_listed": {
+          "seconds": 84.172,
+          "cost": 0.2104,
+          "failures": 0
+        },
+        "type_not_listed": {
+          "seconds": 89.317,
+          "cost": 0.2233,
+          "failures": 5
+        }
+      }
+    },
+    "qwen3_4b_mlx": {
+      "variant": "qwen3_4b_mlx",
+      "config": {
+        "provider": "mlx",
+        "model": "mlx-community/Qwen3-4B-Instruct-2507-4bit",
+        "sampling": {
+          "temperature": 0,
+          "seed": 13
+        }
+      },
+      "labels": {},
+      "load_seconds": 2.454,
+      "groups": {
+        "type_listed": {
+          "seconds": 169.392,
+          "cost": 0.4235,
+          "failures": 1
+        },
+        "type_not_listed": {
+          "seconds": 252.57,
+          "cost": 0.6314,
+          "failures": 93
+        }
+      }
+    },
+    "qwen3_8b": {
+      "variant": "qwen3_8b",
+      "config": {
+        "provider": "ollama",
+        "model": "qwen3:8b",
+        "sampling": {
+          "temperature": 0,
+          "seed": 13
+        }
+      },
+      "labels": {},
+      "load_seconds": 3.5,
+      "groups": {
+        "type_listed": {
+          "seconds": 107.546,
+          "cost": 0.2689,
+          "failures": 2
+        },
+        "type_not_listed": {
+          "seconds": 128.106,
+          "cost": 0.3203,
+          "failures": 10
+        }
+      }
+    },
+    "llama3.1_8b": {
+      "variant": "llama3.1_8b",
+      "config": {
+        "provider": "ollama",
+        "model": "llama3.1:8b",
+        "sampling": {
+          "temperature": 0,
+          "seed": 13
+        }
+      },
+      "labels": {},
+      "load_seconds": 4.167,
+      "groups": {
+        "type_listed": {
+          "seconds": 84.374,
+          "cost": 0.2109,
+          "failures": 0
+        },
+        "type_not_listed": {
+          "seconds": 81.524,
+          "cost": 0.2038,
+          "failures": 71
+        }
+      }
+    }
+  },
+  "cost_label": "s per question",
+  "seeds": {
+    "bootstrap": 13
+  },
+  "bootstrap_iterations": 10000,
+  "git": {
+    "commit": "f4f747f92c8352d12c1bb40d11d3d6ef3bda46cc",
+    "dirty": false
+  },
+  "machine": {
+    "chip": "Apple M4 Pro",
+    "memory_gb": 48.0,
+    "os": "macOS-26.7.3-arm64-arm-64bit",
+    "python": "3.12.9"
+  },
+  "packages": {
+    "knowledge-graphs": "0.2.0",
+    "numpy": "2.5.1",
+    "pandas": "3.0.5",
+    "torch": "2.13.0",
+    "transformers": "5.22.2",
+    "spacy": "3.8.14",
+    "gliner": "0.2.30",
+    "huggingface-hub": "1.33.0"
+  },
+  "wall_seconds": 1556.476,
+  "peak_memory_mb": 2949.6,
+  "run_date": "2026-12-23"
+}

@@ -2,8 +2,6 @@
 
 from __future__ import annotations
 
-from itertools import combinations
-
 from pydantic import BaseModel, ConfigDict, Field
 
 from knowledge_graphs.capabilities.entity_resolution.common import (
@@ -12,8 +10,12 @@ from knowledge_graphs.capabilities.entity_resolution.common import (
     compact_resolution_key,
     current_canonical_name,
     decisions_from_groups,
-    decisions_from_pair_scores,
     resolution_key,
+)
+from knowledge_graphs.capabilities.entity_resolution.pairs import (
+    JoiningRules,
+    Pair,
+    decisions_from_pair_scores,
 )
 from knowledge_graphs.core.errors import AdapterNotConfigured
 from knowledge_graphs.core.registry import variant
@@ -149,10 +151,8 @@ class AliasTableResolver:
         return index
 
 
-class RapidFuzzResolverConfig(BaseModel):
+class RapidFuzzResolverConfig(JoiningRules):
     """Config for RapidFuzz fuzzy entity resolution."""
-
-    model_config = ConfigDict(extra="forbid")
 
     threshold: float = Field(default=90.0, ge=0.0, le=100.0)
     review_threshold: float = Field(default=96.0, ge=0.0, le=100.0)
@@ -179,31 +179,20 @@ class RapidFuzzResolver:
         self.config = config or RapidFuzzResolverConfig()
 
     def resolve(self, batch: ConstructionBatch) -> ConstructionBatch:
-        scorer = self._scorer()
         decisions: dict[str, MergeDecision] = {}
         entities_by_type: dict[str, list[EntityCandidate]] = {}
         for entity in batch.entities:
             entities_by_type.setdefault(entity.entity_type, []).append(entity)
 
         for entities in entities_by_type.values():
-            # RapidFuzz scores run 0-100; the shared clustering works in [0, 1].
-            pair_scores = {
-                (left.candidate_id, right.candidate_id): float(
-                    scorer(
-                        resolution_key(current_canonical_name(left)),
-                        resolution_key(current_canonical_name(right)),
-                    )
-                )
-                / 100.0
-                for left, right in combinations(entities, 2)
-            }
             decisions.update(
                 decisions_from_pair_scores(
                     entities,
-                    pair_scores,
+                    self._pair_scores(entities),
                     threshold=self.config.threshold / 100.0,
                     review_threshold=self.config.review_threshold / 100.0,
                     reason="rapidfuzz_similarity",
+                    rules=self.config,
                     include_singletons=True,
                 )
             )
@@ -215,10 +204,25 @@ class RapidFuzzResolver:
             resolver_technique=self.technique,
         )
 
+    def _pair_scores(self, entities: list[EntityCandidate], *, at_once: int = 1024) -> dict[Pair, float]:
+        """Every pair at or above the threshold, scored in RapidFuzz's own code on all processors."""
 
-    def _scorer(self):
+        process, scorer = self._rapidfuzz()
+        names = [resolution_key(current_canonical_name(entity)) for entity in entities]
+        found: dict[Pair, float] = {}
+        for start in range(0, len(names), at_once):
+            scores = process.cdist(names[start:start + at_once], names[start:], scorer=scorer, workers=-1,
+                                   score_cutoff=self.config.threshold)
+            rows, columns = (scores >= max(self.config.threshold, 1e-6)).nonzero()
+            for row, column in zip(rows.tolist(), columns.tolist(), strict=True):
+                if column > row:  # RapidFuzz scores run 0-100; the shared grouping works in [0, 1].
+                    pair = entities[start + row].candidate_id, entities[start + column].candidate_id
+                    found[pair] = float(scores[row, column]) / 100.0
+        return found
+
+    def _rapidfuzz(self):
         try:
-            from rapidfuzz import fuzz
+            from rapidfuzz import fuzz, process
         except ImportError as exc:
             raise AdapterNotConfigured(
                 "RapidFuzz is not installed. Install the dedup extra or rapidfuzz>=3.9."
@@ -230,7 +234,7 @@ class RapidFuzzResolver:
             "token_set_ratio": fuzz.token_set_ratio,
             "token_sort_ratio": fuzz.token_sort_ratio,
         }
-        return scorers.get(self.config.scorer, fuzz.WRatio)
+        return process, scorers.get(self.config.scorer, fuzz.WRatio)
 
 
 __all__ = [

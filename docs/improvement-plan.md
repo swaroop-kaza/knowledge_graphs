@@ -8,12 +8,12 @@
 
 The plan for the next stage of the library, written on 2026-12-16 after the earlier benchmarks were removed. Every item says why (the evidence), what changes, and how we will know it is done.
 
-| Phase | Goal | State on 2026-12-22 |
+| Phase | Goal | State on 2026-12-23 |
 |---|---|---|
 | [0](#-phase-0-remove-duplicated-code) | remove the duplicated code, so every later change has one place to go | done: all 14 items, and `make quality` now fails on a new copy |
-| [1](#-phase-1-improve-what-is-implemented) | improve each implemented capability, each change judged by a benchmark | under way: the harness and the dataset cards are done; the improvements follow in Phase 3, starting with the faults it found |
+| [1](#-phase-1-improve-what-is-implemented) | improve each implemented capability, each change judged by a benchmark | under way: the harness and the dataset cards are done. Entity resolution is improved, and so are the faults that [Phase 3](#what-the-fixes-changed-2026-12-23) found; the other rows wait for their benchmark |
 | [2](#️-phase-2-build-next) | build new capabilities, in the catalog's order | done: [all ten](#phase-2-progress-2026-12-22) are built, and none is measured against an alternative yet |
-| [3](#-phase-3-measure-what-is-built) | measure what is built, then make the improvements of Phase 1 and keep only those that score better | under way: [four baselines](#the-baselines-on-development-data-2026-12-22) have run on development data and found [eleven faults](#what-the-baselines-found); the test runs and the fixes are next |
+| [3](#-phase-3-measure-what-is-built) | measure what is built, then make the improvements of Phase 1 and keep only those that score better | under way: [four baselines](#the-test-runs-of-version-1-2026-12-23) have run on their test splits, and [all eleven faults](#what-the-baselines-found) they found are fixed; the test runs of version 2 are next |
 
 - **Measuring:** [benchmarks.md](benchmarks.md) is the matching plan for measuring the results.
 - **Not a result:** nothing on this page is a measured conclusion about this repository.
@@ -119,8 +119,8 @@ Tests changed only where an interface moved:
 | The measurement every improvement is judged by: the paired comparison, Holm's correction and the equivalence check in `statistics.py`, dataset cards with pinned digests, and the harness behind `make bench` ([benchmarks.md](benchmarks.md#-the-harness)) | done |
 | The first baseline, `c2_entities` | done; its result is in [`reports/benchmarks/`](../reports/benchmarks/README.md) |
 | Dataset cards for the other data on disk (Loghub, the W3C case, the SEC, PubMed and NYC 311 samples) | done, with the first item of [Phase 2](#phase-2-progress-2026-12-22) |
-| The C1, E1, M1 and S1 baselines | run on development data in [Phase 3](#the-baselines-on-development-data-2026-12-22); their test runs are next |
-| The improvements below, each measured against its baseline | next, in the order of [what the baselines found](#what-the-baselines-found) |
+| The C1, E1, M1 and S1 baselines | done; [version 1 has run on the test splits](#the-test-runs-of-version-1-2026-12-23) |
+| The improvements below, each measured against its baseline | under way: [what the fixes changed](#what-the-fixes-changed-2026-12-23) |
 
 How to read the tables below:
 
@@ -145,7 +145,7 @@ How to read the tables below:
 
 | Capability | Today | What the research points to | Improvement | Judged by |
 |---|---|---|---|---|
-| Entity resolution (351 sources) | exact key, normalised string, alias table, RapidFuzz, embedding and cross-encoder resolvers. Candidate pairs are every pair of the same entity type, so the work grows with the square of the entities. Matches become clusters through union-find | the catalog lists blocking, probabilistic matching, KG canonicalisation and coreference as missing, and warns about transitive over-merging (A≈B and B≈C making A=C), which is exactly what union-find does. OpenSanctions Pairs (2026) reports that better pairwise matchers have stopped paying off and points at blocking, clustering and uncertainty. Splink implements the Fellegi–Sunter probabilistic model and is installed in the environment but not declared or used | (1) a blocking technique (token and embedding nearest-neighbour blocking) in front of every resolver; (2) a probabilistic-matching variant on Splink (declare it as a dependency); (3) clustering that refuses a merge when it would join two records that conflict on a trusted identifier, instead of plain union-find; (4) send only uncertain pairs to the cross-encoder or an LLM; (5) D1 above | E1 |
+| Entity resolution (351 sources) | exact key, normalised string, alias table, RapidFuzz, embedding and cross-encoder resolvers. Candidate pairs are every pair of the same entity type, so the work grows with the square of the entities. Matches become clusters through union-find | the catalog lists blocking, probabilistic matching, KG canonicalisation and coreference as missing, and warns about transitive over-merging (A≈B and B≈C making A=C), which is exactly what union-find does. OpenSanctions Pairs (2026) reports that better pairwise matchers have stopped paying off and points at blocking, clustering and uncertainty. Splink implements the Fellegi–Sunter probabilistic model and is installed in the environment but not declared or used | done in [Phase 3](#what-the-fixes-changed-2026-12-23): (1) blocking by rare shared words, for the resolvers that need it; (2) `probabilistic_resolver`, written here because Splink would be a new dependency; (3) clustering that keeps contradicting records apart and does not chain; (5) D1 above. Next: (4) send only uncertain pairs to the cross-encoder or an LLM | E1 |
 | Coreference (part of entity resolution) | a conservative rule: exact names and unique full-person surnames only | Maverick (ACL 2024) reports state-of-the-art CoNLL-2012 results with 170 times faster inference than the previous best system | a model-backed coreference variant (Maverick), measured against the conservative rule | C2 |
 | Entity linking (323 sources) | Wikidata and DBpedia lookups and OpenRefine reconciliation, against live endpoints | the catalog lists neural disambiguation as missing and warns about forcing a link when the entity is not in the knowledge base and about popularity bias. ReFinED links in one pass; ARTER (2025) sends only the ambiguous mentions to an LLM; several 2025 systems let an LLM decide "not in the knowledge base". NIL scores understate quality when the gold labelled a now-existing entity as NIL | (1) a calibrated NIL threshold, refusing to link below it; (2) an LLM step only for ambiguous mentions, one yes/no question per candidate; (3) cached knowledge-base slices for offline, reproducible runs (from `open_knowledge_graphs`, Phase 2); (4) D5 and D10 above | E1 |
 | Ontology matching (77 sources) | lexical and structural matching | the catalog lists LLM-assisted matching as missing and warns about string matching that ignores the hierarchy | an LLM-assisted variant that confirms each candidate pair with one yes/no question, with the hierarchy checked before acceptance | C1 |
@@ -232,9 +232,9 @@ Phases 1 and 2 left many ways to do each job and almost no evidence about which 
 |---|---|---|
 | 1 | the harness learns four more kinds of task, several groups in one run, and a limit that comes before the ranking ([benchmarks.md](benchmarks.md#-the-harness)) | done |
 | 2 | the four baselines run on development data, with every technique as it is today | done, see below |
-| 3 | the specs are committed, then each runs once on its test split. Only these runs give conclusions | next |
-| 4 | the faults are fixed one at a time. Each fix is measured on development data and kept only if the number it should move does move | after step 3 |
-| 5 | a new spec version, with its own test run, says whether the improved technique beats the old one | after step 4 |
+| 3 | the specs are committed, then each runs once on its test split. Only these runs give conclusions | done, see [the test runs](#the-test-runs-of-version-1-2026-12-23) |
+| 4 | the faults are fixed one at a time. Each fix is measured on development data and kept only if the number it should move does move | done, see [what the fixes changed](#what-the-fixes-changed-2026-12-23) |
+| 5 | a new spec version, with its own test run, says whether the improved technique beats the old one | next: version 2 of the four specs is written, and is committed before it runs |
 
 ### The baselines on development data (2026-12-22)
 
@@ -247,6 +247,18 @@ Phases 1 and 2 left many ways to do each job and almost no evidence about which 
 | [`e1_matching`](../reports/benchmarks/e1_matching/README.md) | five resolvers on four pairs of sources, 250 real things each, with default settings | `rapidfuzz_resolver` has the highest B³ F1 on all four, from 73.3 on Abt-Buy to 99.2 on DBLP-ACM, but it joins 4% to 15% of the things to another one. The limit is 1% |
 | [`m1_entity_type`](../reports/benchmarks/m1_entity_type/README.md) | nine combinations of model, provider and prompt, each asked 200 times what type a name has | with the right type among the choices, all nine are right 61% to 74% of the time. Without it, the default model with its own prompt says "none" 5% of the time, and the same model with the plain prompt 81% |
 | [`s1_stores`](../reports/benchmarks/s1_stores/README.md) | NetworkX, rdflib, Neo4j and Ladybug (loaded in three ways) on a generated graph of 10,000 and of 100,000 edges, with every answer checked | plain dictionaries (NetworkX) answer look-ups and paths in under 0.02 milliseconds and the databases in 0.3 to 6. Only finding the most linked nodes is faster in a database: 6 milliseconds in Ladybug against 23 at 100,000 edges. Loading those takes 0.7 seconds with Ladybug's bulk import and 5 seconds with Neo4j's adapter |
+
+### The test runs of version 1 (2026-12-23)
+
+- **These are the conclusions.** Each spec was committed first and used its test split once. They are about the techniques as they were before the fixes below.
+- **They agree with the development runs.** No fault turned out to be an accident of the development data.
+
+| Benchmark | Conclusion |
+|---|---|
+| [`c1_records`](../reports/benchmarks/c1_records/README.md) | `semantic_table_mapper` is the most faithful on the CSV file (value F1 94.4), the SEC facts (96.3) and the log (13.7). On PubMed's XML it ties with `direct_table_mapper` (97.2 and 97.1), which is named because it is simpler. The log result is a win over nothing: every mapper lost 81% of its values |
+| [`s1_stores`](../reports/benchmarks/s1_stores/README.md) | NetworkX is fastest at loading, look-ups, two steps and shortest paths, at both sizes. Ladybug, loaded in bulk, is fastest at finding the most linked nodes: 6.3 milliseconds at 100,000 edges, against 28 in NetworkX and 33 in Neo4j. Its row-by-row adapter took 24 seconds for 10,000 edges, and its bulk import failed all 20 repeated loads |
+| [`m1_entity_type`](../reports/benchmarks/m1_entity_type/README.md) | With the right type among the choices, no difference was detected between the nine combinations, which are right 68% to 80% of the time. Without it, `qwen3:1.7b` with the plain prompt is best, with 81% against 74% for the next one. The same model with its own prompt is right 7% of the time |
+| [`e1_matching`](../reports/benchmarks/e1_matching/README.md) | `cross_encoder_resolver` is named on all four datasets, but only because it joined almost nothing: it found 0.1% of the true pairs at most. Every other resolver joined more than 1% of the things to another one, so the limit ruled it out. The honest reading is that no resolver was usable with its default settings |
 
 ### What the baselines found
 
@@ -265,6 +277,31 @@ Each row is a fault in the library that a number above points to, the most harmf
 | 9 | The Transformers provider stays on the processor unless told otherwise, although every other model of the library uses the graphics processor | more than a second per question in a trial, against 0.19 seconds | use the same choice of device | M1 |
 | 10 | Ladybug's adapter sends one statement per node and per edge | 20 seconds for 10,000 edges, against 0.14 seconds with its bulk import | write in batches, or through the bulk path | S1 |
 | 11 | Ladybug's bulk import cannot load a graph a second time: it stops at the first key it already has | every repeated load failed | make a repeated load leave one copy, as the other adapters do | S1 |
+
+### What the fixes changed (2026-12-23)
+
+- **Measured on development data,** each technique against its earlier self on the same items (`make bench-compare`). The intervals and p-values are in the `changes.md` of each run in [`reports/benchmarks/`](../reports/benchmarks/README.md).
+- **Whether they hold on new data** is what the test runs of version 2 will say.
+
+| # | What was done | Before → after |
+|---|---|---|
+| 1 | Qwen3's own prompt was removed, so every model gets the plain one. Fourteen versions were tried; none kept both abilities, and the plain prompt was the best on average | no type fits: 5% → 81% right with `qwen3:1.7b`, 70% → 82% with `qwen3:8b`. A type fits: 73% → 61% and 73% → 67%, the price of it. `qwen3_4b_mlx` went from 51% to 38% when none fits, on too few questions to be sure |
+| 2 | Names with contradicting numbers stay apart, and two groups join only when half of their pairs match (`entity_resolution/pairs.py`) | products of Abt-Buy joined to another one: `rapidfuzz_resolver` 14.8% → 3.2%, `embedding_resolver` 36.4% → 6.8%, with no loss of B³ F1 |
+| 3 | The log loader reads the HDFS layout | values kept: 20% → 100%. Value F1 of `direct_table_mapper`: 10.9 → 62.7; the rest are values the loader adds on purpose, such as the message's template |
+| 4 | The cross-encoder scores only pairs that share rare words, reads names only, and warns when pairs are left out | B³ F1: Abt-Buy 67.8 → 78.5, Amazon-Google 79.5 → 82.9, DBLP-ACM 69.5 → 98.6, DBLP-Scholar 74.9 → 91.5 |
+| 5 | The view hides the rest of the pipeline's own fields | value F1 on CSV: `direct_table_mapper` 77.0 → 94.4. On SEC facts: `jsonpath_mapper` 61.9 → 96.3 |
+| 6 | A new resolver, `probabilistic_resolver`, compares every field and learns without labels how much each one counts | best of all on both sets of papers: B³ F1 99.8 and 97.2, with no paper joined to another one. On products, which share only a price and a maker, it joins little (68.6 and 84.2) |
+| 7 | A column with leading zeros stays text | value F1 of `semantic_table_mapper` on PubMed: 97.1 → 100.0 |
+| 8 | Similarities are computed as one matrix instead of pair by pair | `embedding_resolver` on 488 records: 9 seconds → 0.5 |
+| 9 | The Transformers provider uses the graphics processor by itself | the setting that version 1 of M1 needed is gone |
+| 10 | Ladybug's adapter writes in batches, in a form its planner handles well | 10,000 edges: 20 seconds → 0.23. 100,000 edges, which was not tried before: 2.6 seconds |
+| 11 | Ladybug's bulk import merges when the store already holds something | repeated loads that work: 0 of 6 → 6 of 6. A graph loaded twice is laid out differently: at 100,000 edges, finding the most linked nodes went from 6 to 12 milliseconds and two steps from 5.8 to 2.2 |
+
+Three things came up on the way:
+
+- **A rule that rewarded doing nothing.** Version 1 of E1 could name a resolver that joined almost nothing, and it did. In version 2, leaving the records alone is the control, so a resolver has to beat it.
+- **No resolver is safe on products yet.** On Abt-Buy and Amazon-Google the ones that find many matches still join 1% to 7% of the products to another one. Sending the uncertain pairs to a model or a person is the next thing to try.
+- **One prompt may have the same fault as number 1.** The `relation_type` prompt for Qwen3 also dropped the reminder that nothing may fit. It keeps an example of it, and no gold answers are on disk to measure it with, so it is unchanged.
 
 ### What is left out, and why
 

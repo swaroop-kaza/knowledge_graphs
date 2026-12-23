@@ -1,0 +1,1 @@
+On the log every mapper lost 81% of the values, because the log loader misread the HDFS layout, so the best one there is only the best of poor results. The loader is fixed for version 2.

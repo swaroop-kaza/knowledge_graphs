@@ -119,6 +119,7 @@ main:focus { outline: none; }
 .chip-stat b { font-variant-numeric: tabular-nums; font-size: .98rem; margin-right: 4px; color: var(--text-primary); }
 .chip-stat span { color: var(--text-secondary); }
 .implication { border-left: 3px solid var(--series-1); padding: 4px 0 4px 12px; color: var(--text-primary); }
+.caution { border-left: 3px solid var(--warning); padding: 4px 0 4px 12px; color: var(--text-primary); }
 .implication strong { display: block; font-size: .72rem; text-transform: uppercase; letter-spacing: .06em; color: var(--text-secondary); }
 .flagships { font-size: .86rem; color: var(--text-secondary); }
 .flagships a { margin-right: 4px; }

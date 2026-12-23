@@ -1,4 +1,4 @@
-"""``python -m knowledge_graphs.benchmarks run <id> [--dry-run] [--split dev|test]``."""
+"""``python -m knowledge_graphs.benchmarks run <id> [--dry-run] [--split dev|test]``, or ``compare <id> <before> <after>``."""
 
 from __future__ import annotations
 
@@ -6,8 +6,11 @@ import argparse
 import sys
 from pathlib import Path
 
+from knowledge_graphs.benchmarks.compare import NotComparable, write_comparison
+from knowledge_graphs.benchmarks.report import RESULTS, write_indexes
 from knowledge_graphs.benchmarks.runner import RunRefused, dry_run, run
 from knowledge_graphs.benchmarks.spec import BENCHMARKS, load_spec
+from knowledge_graphs.benchmarks.tasks import task_for
 from knowledge_graphs.capabilities.benchmark_datasets import load_cards
 from knowledge_graphs.capabilities.evaluation_metrics.statistics import BOOTSTRAP_RESAMPLES
 from knowledge_graphs.runtime.logs import add_logging_arguments, configure_logging_from_args
@@ -25,6 +28,10 @@ def build_parser() -> argparse.ArgumentParser:
     runner.add_argument("--iterations", type=int, default=BOOTSTRAP_RESAMPLES,
                         help=f"bootstrap and permutation resamples (default: {BOOTSTRAP_RESAMPLES:,})")
     add_logging_arguments(runner)
+    comparer = commands.add_parser("compare", help="compare each technique with itself in an earlier run on the same items")
+    comparer.add_argument("benchmark", help="the spec's id")
+    comparer.add_argument("before", help="folder name of the earlier run, such as 2026-12-22_dev")
+    comparer.add_argument("after", help="folder name of the later run; changes.md is written there")
     return parser
 
 
@@ -36,8 +43,18 @@ def main(argv: list[str] | None = None) -> int:
             spec = load_spec(root, path.parent.name)
             print(f"{spec.id} v{spec.version}: {spec.question}")
         return 0
-    configure_logging_from_args(args)
     spec = load_spec(root, args.benchmark)
+    if args.command == "compare":
+        before, after = (root / RESULTS / spec.id / name for name in (args.before, args.after))
+        try:
+            out = write_comparison(before, after, spec, task_for(spec.task).measure)
+        except (NotComparable, OSError) as exc:
+            print(f"not compared: {exc}", file=sys.stderr)
+            return 1
+        write_indexes(root)
+        print(out.read_text(encoding="utf-8"))
+        return 0
+    configure_logging_from_args(args)
     if args.dry_run:
         check = dry_run(spec, root)
         for technique in check.techniques:

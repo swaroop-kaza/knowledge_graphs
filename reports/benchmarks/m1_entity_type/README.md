@@ -11,6 +11,8 @@ Written by `make bench BENCH=m1_entity_type`, one row per run, by date. The spec
 | Run | Spec | Split | Items | Decision | Files |
 |---|---|---|---|---|---|
 | 2026-12-22_dev | v1 | dev | 200 | **type_listed**: nothing named (no difference detected)<br>**type_not_listed**: nothing named (no difference detected) | [report](2026-12-22_dev/report.md) |
+| 2026-12-23_dev | v2 | dev | 200 | **type_listed**: nothing named (no difference detected)<br>**type_not_listed**: qwen3_1.7b_mlx (best) | [report](2026-12-23_dev/report.md) · [changes](2026-12-23_dev/changes.md) |
+| 2026-12-23_test | v1 | test | 800 | **type_listed**: nothing named (no difference detected)<br>**type_not_listed**: qwen3_1.7b_default_prompt (best) | [report](2026-12-23_test/report.md) · [conclusion](2026-12-23_test/conclusion.md) |
 
 <!-- pager -->
 

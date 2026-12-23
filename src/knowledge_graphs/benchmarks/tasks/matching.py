@@ -15,6 +15,7 @@ from knowledge_graphs.benchmarks.tasks.base import (
     CardTask,
     Group,
     Scored,
+    TechniqueCheck,
     construct,
     ready,
     variant_for,
@@ -32,6 +33,8 @@ from knowledge_graphs.domain.models import (
 )
 
 SOURCE = ("entity_resolution", ("resolver",))
+LEFT_ALONE = "records_left_alone"
+"""The technique that joins nothing. Joining nothing is never wrong, so a resolver has to be shown to beat it."""
 
 
 def as_batch(items: list[MatchedEntity]) -> ConstructionBatch:
@@ -54,6 +57,10 @@ def as_batch(items: list[MatchedEntity]) -> ConstructionBatch:
     return ConstructionBatch(source_records=list(sources.values()), entities=entities)
 
 
+def _unchanged(batch: ConstructionBatch) -> ConstructionBatch:
+    return batch
+
+
 class EntityMatching(CardTask):
     techniques = SOURCE
     name = "entity_matching"
@@ -61,15 +68,20 @@ class EntityMatching(CardTask):
     shown = ("b3_precision", "b3_recall", "pairwise_f1", "pairwise_precision", "pairwise_recall", "over_merge_rate")
     cost_label = "s in all"
 
+    def check(self, entry: TechniqueEntry) -> TechniqueCheck:
+        return TechniqueCheck(entry.name) if entry.registered == LEFT_ALONE else super().check(entry)
+
     def open(self, entry: TechniqueEntry, spec: BenchmarkSpec) -> AbstractContextManager[Answer]:
-        resolver = construct(variant_for(entry.registered, *SOURCE).factory, entry.config)
-        resolver.resolve(as_batch([]))  # nothing to resolve, but a wrong setting shows here
+        resolve = _unchanged
+        if entry.registered != LEFT_ALONE:
+            resolve = construct(variant_for(entry.registered, *SOURCE).factory, entry.config).resolve
+        resolve(as_batch([]))  # nothing to resolve, but a wrong setting shows here
 
         def run(group: Group) -> list[Scored]:
             gold = {record.record_id: item.item_id for item in group.items for record in item.records}
             error = None
             try:
-                resolved = resolver.resolve(as_batch(list(group.items)))
+                resolved = resolve(as_batch(list(group.items)))
                 clusters = {entity.candidate_id: str(entity.properties.get("canonical_entity_id", entity.candidate_id))
                             for entity in resolved.entities}
             except Exception as exc:  # noqa: BLE001 - nothing was resolved, so every record stands alone
@@ -86,4 +98,4 @@ class EntityMatching(CardTask):
         return {"item_id": item.item_id, "records": len(item.records)}
 
 
-__all__ = ["EntityMatching", "as_batch"]
+__all__ = ["LEFT_ALONE", "EntityMatching", "as_batch"]

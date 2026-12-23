@@ -93,7 +93,7 @@ Then:
 
 | family | what is different |
 |---|---|
-| `qwen3` | thinking off: `/no_think` suffix, Ollama `think: false`, `enable_thinking: false` in the MLX/Transformers chat template; Qwen's non-thinking sampling; few-shot prompt files |
+| `qwen3` | thinking off: `/no_think` suffix, Ollama `think: false`, `enable_thinking: false` in the MLX/Transformers chat template; Qwen's non-thinking sampling; worked examples in the prompts of three tasks |
 | `deepseek_r1` | no system role; reasoning stripped; answer read from the last line; `max_tokens` forced to 2048 |
 | `openai_reasoning` (o1/o3/o4/GPT-5) | rejects temperature, top_p, penalties and stop; `max_tokens` forced to 4096 |
 | `claude` | temperature and top_p are mutually exclusive; XML-tagged prompt files |
@@ -186,6 +186,7 @@ What follows from it:
 - **A provider with its own API:** subclass `ProviderImplementation`, register it with `@provider_implementation("<name>")`, or expose it from a package in the `knowledge_graphs.llm_providers` entry-point group. Then add a provider YAML that names it.
 - **A model family:** add `models/<family>.yaml` with `match` patterns and a `priority` above any family it overlaps, such as R1-Distill-Qwen over `qwen3`.
 - **A prompt for a family:** add `prompts/<task>/<family>.yaml` with `extends: default`, and give only what differs (usually `messages`).
+- **Measure it first:** worked examples can move a model's bias instead of its skill. Those that `entity_type` had for Qwen3 made it right 9 points more often when a type fits, and 74 points less often when none does, so they were [removed](improvement-plan.md#what-the-baselines-found).
 - **A new task:** add `prompts/<task>/default.yaml` with `inputs`, one `output`, `sampling` and `messages`. `tests/test_llm_providers.py` renders every prompt for every family and fails on unfilled placeholders or on requests for JSON. Add sample inputs for the new task there.
 
 ## 🧪 Testing without a model

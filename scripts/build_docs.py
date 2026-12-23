@@ -353,7 +353,7 @@ def render_page(source: Path, text: str, sections: dict[Path, str]) -> dict[str,
 def measured_results(sections: dict[Path, str]) -> list[dict[str, Any]]:
     """The latest test run of every benchmark, for the Findings page: one entry each, one decision per group."""
 
-    from knowledge_graphs.benchmarks.report import RESULTS, read_results
+    from knowledge_graphs.benchmarks.report import RESULTS, read_note, read_results
 
     found = []
     for benchmark in sorted(path for path in (ROOT / RESULTS).glob("*") if path.is_dir()):
@@ -377,6 +377,7 @@ def measured_results(sections: dict[Path, str]) -> list[dict[str, Any]]:
             "margin": spec["margin"],
             "control": spec["control"],
             "cost": record["cost_label"],
+            "note": read_note(folder),
             "groups": [
                 {**{key: group[key] for key in kept},
                  "techniques": [{key: technique[key] for key in ("name", "estimate", "ci95", "cost")}

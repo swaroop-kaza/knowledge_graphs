@@ -3,7 +3,7 @@ implementation: transformers
 description: In-process Hugging Face Transformers (AutoModelForCausalLM.generate). temperature 0 = greedy.
 connection:
   local_files_only: true
-  device: null                   # cpu | cuda | mps; null keeps the model where it loads
+  device: null                   # cpu | cuda | mps; null takes the graphics processor when there is one
 parameters:
   temperature: temperature
   top_p: top_p

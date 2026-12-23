@@ -181,7 +181,7 @@ class Neo4jStore(_Asked):
 
 
 class LadybugStore(_Asked):
-    """An embedded database on disk, written by its adapter: row by row, or with ``bulk`` from files."""
+    """An embedded database on disk, written by its adapter: in batches, or with ``bulk`` from files."""
 
     queries = _cypher("KGNode", ":KGEdge", "id", "n",
                       f"MATCH (a:KGNode {{id: $source_id}})-[e:KGEdge* SHORTEST 1..{MOST_HOPS}]->(b:KGNode {{id: $target_id}}) "
