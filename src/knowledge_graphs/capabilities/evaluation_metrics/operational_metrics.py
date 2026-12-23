@@ -8,6 +8,26 @@ from types import TracebackType
 
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 
+from knowledge_graphs.capabilities.evaluation_metrics.statistics import (
+    Measure,
+    column_mean,
+    column_quantile,
+)
+
+LATENCY_MEASURE = Measure(
+    columns=("log10_ms", "ms", "failed"),
+    statistics={
+        "typical_ms": column_mean(0),
+        "median_ms": column_quantile(1, 0.5),
+        "p95_ms": column_quantile(1, 0.95),
+        "failed": column_mean(2),
+    },
+    proportions={"failed": "failed"},
+    lower_is_better=frozenset({"typical_ms", "median_ms", "p95_ms", "failed"}),
+    units={"typical_ms": "log10 ms", "median_ms": "ms", "p95_ms": "ms"},
+)
+"""Times of the same requests. ``typical_ms`` is their geometric mean, so a difference is a ratio and one slow request does not decide."""
+
 
 class RetryObservation(BaseModel):
     """Observed attempts for one retry-protected operation.
@@ -137,6 +157,7 @@ class OperationalMetrics:
 
 
 __all__ = [
+    "LATENCY_MEASURE",
     "OperationalMetrics",
     "OperationalMetricsRecorder",
     "RetryObservation",

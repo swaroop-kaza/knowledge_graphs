@@ -33,22 +33,20 @@ class Memory(Protocol):
     """Remembers across conversations. A fact that changes is ended, not overwritten, so the past can still be asked about."""
 
     @property
-    def name(self) -> str: ...
+    def name(self) -> str:
+        """The name it is registered under."""
 
     def add_episode(self, text: str, *, time: Time | None = None, actor: str = "user") -> Remembered:
         """Remember what was said. ``time`` is when, now unless given."""
-        ...
 
     def search(self, query: str, *, as_of: Time | None = None) -> Context:
         """The facts that held at ``as_of``, now unless given, and the episodes that bear on ``query``."""
-        ...
 
     def forget(self, *, about: str = "", before: Time | None = None) -> int:
         """Erase episodes that name ``about`` or are older than ``before``, and every fact that rests on them alone.
 
         Returns how many episodes went. Unlike a fact that ends, what is forgotten cannot be asked for again.
         """
-        ...
 
 
 __all__ = ["Episode", "Memory", "Remembered"]

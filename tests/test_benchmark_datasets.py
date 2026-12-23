@@ -19,6 +19,7 @@ from knowledge_graphs.capabilities.benchmark_datasets import (
     split_leaks,
 )
 from knowledge_graphs.capabilities.benchmark_datasets.cards import DATASET_CARDS, DatasetCard
+from knowledge_graphs.capabilities.benchmark_datasets.construction import CONSTRUCTION_TASKS
 from knowledge_graphs.capabilities.benchmark_datasets.readers import READERS
 from knowledge_graphs.common.files import file_digest
 
@@ -204,6 +205,31 @@ def test_the_company_facts_reader_puts_each_fact_with_its_concept_and_unit(tmp_p
                                "unit": "USD", "end": "2026-12-31", "val": "7"}
 
 
+def test_the_log_fields_reader_keeps_only_what_the_line_says(tmp_path: Path):
+    (tmp_path / "x.log").write_text("081109 203615 148 INFO dfs.DataNode: Block blk_1 done\n", encoding="utf-8")
+    (tmp_path / "x.csv").write_text(
+        "LineId,Date,Time,Pid,Level,Component,Content,EventId,EventTemplate\n"
+        "1,81109,203615,148,INFO,dfs.DataNode,Block blk_1 done,E1,Block <*> done\n", encoding="utf-8")
+    (item,) = READERS["loghub_fields"].read({"raw": tmp_path / "x.log", "structured": tmp_path / "x.csv"})
+    assert item.values == {"Timestamp": "2008-11-09T20:36:15", "Pid": "148", "Level": "INFO",
+                           "Component": "dfs.DataNode", "Content": "Block blk_1 done"}
+
+
+def test_matched_tables_join_rows_through_each_other_and_leave_out_rows_nobody_looked_at(tmp_path: Path):
+    files = {
+        "left": "id,name,price\n0,alpha,1\n1,beta,\n2,unseen,3\n",
+        "right": "id,name,price\n0,Alpha,1\n1,alpha!,2\n2,gamma,3\n",
+        "train": "ltable_id,rtable_id,label\n0,0,1\n1,2,0\n",
+        "test": "ltable_id,rtable_id,label\n0,1,1\n",
+    }
+    for name, text in files.items():
+        (tmp_path / f"{name}.csv").write_text(text, encoding="utf-8")
+    items = READERS["matched_tables"].read({name: tmp_path / f"{name}.csv" for name in files})
+    assert [[record.record_id for record in item.records] for item in items] == [
+        ["left:0", "right:0", "right:1"], ["left:1"], ["right:2"]]
+    assert items[1].records[0].fields == {}  # an empty field is not a fact
+
+
 # The first WikiANN card leaks, which is why version 2 exists; it stays for the runs that used it.
 KNOWN_LEAKS = {("wikiann_en", "1"): 16}
 
@@ -216,12 +242,15 @@ def test_every_dataset_on_disk_matches_its_card_and_its_splits_do_not_leak(key):
     if not all((ROOT / file.path).exists() for file in card.files.values()):
         pytest.skip(f"{card.id} is not on disk; fetch it with `{card.fetch}`")
     loader = ConstructionBenchmarkLoader(ROOT)
-    assert key in loader.datasets()
-    protocol = loader.protocol(*key)
-    assert (protocol.task, protocol.unit) == (card.task, card.unit)
-    test = loader.load(*key, "test")
-    dev = loader.load(*key, "dev") if card.split.dev else []
-    assert (len(dev), len(test)) == (protocol.dev, protocol.test)
+    assert (key in loader.datasets()) == (card.task in CONSTRUCTION_TASKS)
+    if key in loader.datasets():
+        protocol = loader.protocol(*key)
+        assert (protocol.task, protocol.unit, protocol.dev, protocol.test) == (
+            card.task, card.unit, card.split.dev, card.split.test)
+        assert loader.load(*key, "test") == load_split(card, "test", ROOT)
+    test = load_split(card, "test", ROOT)
+    dev = load_split(card, "dev", ROOT) if card.split.dev else []
+    assert (len(dev), len(test)) == (card.split.dev, card.split.test)
     ids = [item.item_id for item in (*dev, *test)]
     assert len(ids) == len(set(ids))
     assert len(split_leaks(card, ROOT)) == KNOWN_LEAKS.get(key, 0)
@@ -237,5 +266,6 @@ def test_no_new_spec_uses_a_dataset_version_known_to_leak():
 
     using = {(spec["id"], spec["version"]) for path in sorted((ROOT / "benchmarks").glob("*/spec.yaml"))
              for spec in [yaml.safe_load(path.read_text(encoding="utf-8"))]
-             if (spec["dataset"]["id"], spec["dataset"]["version"]) in KNOWN_LEAKS}
+             for dataset in ([spec["dataset"]] if "dataset" in spec else spec.get("datasets", ()))
+             if (dataset["id"], dataset["version"]) in KNOWN_LEAKS}
     assert using <= {("c2_entities", "1")}

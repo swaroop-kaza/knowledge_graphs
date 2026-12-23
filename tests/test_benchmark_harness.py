@@ -11,10 +11,18 @@ import pytest
 import yaml
 
 from knowledge_graphs.benchmarks.analysis import analyse
+from knowledge_graphs.benchmarks.report import read_results, write_indexes
 from knowledge_graphs.benchmarks.runner import RunRefused, dry_run, run
-from knowledge_graphs.benchmarks.spec import BenchmarkSpec, load_spec
-from knowledge_graphs.benchmarks.tasks import TechniqueCheck, check_technique, variant_for
+from knowledge_graphs.benchmarks.spec import BenchmarkSpec, TechniqueEntry, load_spec
+from knowledge_graphs.benchmarks.tasks import TASKS, TechniqueCheck
+from knowledge_graphs.benchmarks.tasks.spans import EntitySpans
+from knowledge_graphs.benchmarks.tasks.stores import STORES
+from knowledge_graphs.capabilities.evaluation_metrics.accuracy_metrics import SPAN_MEASURE
+from knowledge_graphs.capabilities.evaluation_metrics.entity_resolution_metrics import MATCH_MEASURE
+from knowledge_graphs.capabilities.evaluation_metrics.operational_metrics import LATENCY_MEASURE
 from knowledge_graphs.common.files import file_digest
+from knowledge_graphs.core import discover
+from knowledge_graphs.llm import LLM
 
 ROOT = Path(__file__).resolve().parents[1]
 HARNESS = ROOT / "src" / "knowledge_graphs" / "benchmarks"
@@ -26,7 +34,7 @@ SCORING_NAME = re.compile(r"f1|precision|recall|accuracy|score|bootstrap|permuta
 
 
 def test_the_harness_imports_no_model_library_and_defines_no_scoring_function():
-    for path in sorted(HARNESS.glob("*.py")):
+    for path in sorted(HARNESS.rglob("*.py")):
         tree = ast.parse(path.read_text(encoding="utf-8"))
         for node in ast.walk(tree):
             if isinstance(node, ast.Import):
@@ -68,16 +76,39 @@ def test_a_spec_needs_its_control_among_its_techniques_and_each_technique_once()
         _spec(["a", "a"])
 
 
-def test_every_committed_spec_loads_and_names_registered_techniques_for_its_task():
-    for path in sorted((ROOT / "benchmarks").glob("*/spec.yaml")):
-        spec = load_spec(ROOT, path.parent.name)
-        for entry in spec.techniques:
-            variant_for(entry.name, spec.task)  # raises for an unknown or unsuitable technique
+COMMITTED = sorted(path.parent.name for path in (ROOT / "benchmarks").glob("*/spec.yaml"))
+
+
+@pytest.mark.parametrize("name", COMMITTED)
+def test_a_committed_spec_names_known_statistics_datasets_and_techniques(name: str):
+    spec = load_spec(ROOT, name)
+    task = TASKS[spec.task]()
+    assert spec.metric in task.measure.statistics and set(task.shown) <= set(task.measure.statistics)
+    assert spec.limit is None or spec.limit.statistic in task.measure.statistics
+    missing = [problem for problem in task.problems(spec, ROOT) if "is missing" not in problem]  # not downloaded here
+    assert missing == []
+    for entry in spec.techniques:
+        if spec.task == "entity_type":
+            LLM(**entry.config).prompt("entity_type")  # a known provider, model family and prompt; nothing is loaded
+        else:
+            discover().get(entry.registered)
+        assert spec.task != "store_requests" or entry.registered in STORES
+
+
+def test_the_spec_of_a_published_run_keeps_the_hash_it_was_run_with():
+    """New spec fields must not change it, or the record of an earlier run could no longer be checked."""
+
+    for path in sorted((ROOT / "reports" / "benchmarks").glob("*/*_test*/run.json")):
+        record = json.loads(path.read_text(encoding="utf-8"))
+        spec = load_spec(ROOT, record["benchmark"])
+        if spec.version == record["spec_version"]:
+            assert spec.sha256 == record["spec_sha256"], path
 
 
 def test_a_dry_run_names_unregistered_and_unsuitable_techniques():
-    assert "no variant named" in check_technique("no_such_technique", "entity_spans").problems[0]
-    assert "needs an entity_extraction" in check_technique("direct_table_mapper", "entity_spans").problems[0]
+    check = EntitySpans().check
+    assert "no variant named" in check(TechniqueEntry(name="no_such_technique")).problems[0]
+    assert "needs one of entity_extraction with role" in check(TechniqueEntry(name="direct_table_mapper")).problems[0]
 
 
 def _rows(tp: list[int]) -> list[list[int]]:
@@ -90,23 +121,43 @@ def test_a_technique_ahead_of_every_other_after_holm_is_named_best():
     n = 200
     spec = _spec(["c", "b", "a"])
     rows = {"a": _rows([1] * n), "b": _rows([1, 0] * (n // 2)), "c": _rows([0] * n)}
-    analysis = analyse(spec, rows, iterations=2000)
+    analysis = analyse(spec, SPAN_MEASURE, rows, iterations=2000)
     assert (analysis.decision.outcome, analysis.decision.named) == ("best", "a")
     assert all(comparison.significant for comparison in analysis.comparisons)
 
 
 def test_equivalent_leaders_name_the_simplest():
     rows = _rows([1, 0, 1, 1] * 50)
-    analysis = analyse(_spec(["simple", "complex"]), {"simple": rows, "complex": rows}, iterations=2000)
+    analysis = analyse(_spec(["simple", "complex"]), SPAN_MEASURE, {"simple": rows, "complex": rows}, iterations=2000)
     assert (analysis.decision.outcome, analysis.decision.named) == ("equivalent", "simple")
 
 
 def test_a_small_unclear_difference_is_reported_as_no_difference_detected():
     spec = _spec(["a", "b"])
     rows = {"a": _rows([1] * 6 + [0] * 4), "b": _rows([1] * 4 + [0] * 6)}
-    decision = analyse(spec, rows, iterations=2000).decision
+    decision = analyse(spec, SPAN_MEASURE, rows, iterations=2000).decision
     assert (decision.outcome, decision.named) == ("no_difference_detected", None)
     assert "no difference detected at this sample size" in decision.statement
+
+
+def test_the_lower_value_leads_when_lower_is_better():
+    spec = _spec(["slow", "fast"], metric="typical_ms", margin=0.1)
+    rows = {"slow": [[2.0 + n / 100, 100.0, 0.0] for n in range(40)], "fast": [[1.0 + n / 100, 10.0, 0.0] for n in range(40)]}
+    decision = analyse(spec, LATENCY_MEASURE, rows, iterations=2000).decision
+    assert (decision.outcome, decision.named) == ("best", "fast")
+
+
+def test_a_technique_outside_the_limit_is_not_named_however_well_it_does():
+    limit = {"statistic": "over_merge_rate", "below": 0.05}
+    spec = _spec(["careful", "careless"], metric="b3_f1", limit=limit)
+    careful, careless = [1.0, 0.6, 1.0, 0.0, 0.0, 0.0, 0.0], [1.0, 1.0, 1.0, 0.0, 0.0, 0.0, 0.0]
+    rows = {"careful": [careful] * 200, "careless": [careless] * 170 + [[0.9, 1.0, 1.0, 1.0, 0.0, 0.0, 0.0]] * 30}
+    analysis = analyse(spec, MATCH_MEASURE, rows, iterations=500)
+    assert [result.within_limit for result in analysis.techniques] == [True, False]
+    assert (analysis.decision.outcome, analysis.decision.named) == ("only_one", "careful")
+    assert "careless could not be named" in analysis.decision.statement
+    neither = analyse(spec, MATCH_MEASURE, {name: rows["careless"] for name in rows}, iterations=500).decision
+    assert (neither.outcome, neither.named) == ("none_within_limit", None)
 
 
 @pytest.fixture
@@ -129,8 +180,7 @@ def tiny_root(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> Path:
     (tmp_path / "benchmarks").mkdir()
     (tmp_path / "benchmarks" / "datasets.yaml").write_text(yaml.safe_dump({"datasets": [card]}), encoding="utf-8")
     monkeypatch.setattr(
-        "knowledge_graphs.benchmarks.runner.check_technique",
-        lambda name, task: TechniqueCheck(name, {"stand-in/model": "0123456789abcdef"}),
+        EntitySpans, "check", lambda self, entry: TechniqueCheck(entry.name, {"stand-in/model": "0123456789abcdef"})
     )
     return tmp_path
 
@@ -146,22 +196,23 @@ def _predictor(name: str, config: object):
 
 def test_a_run_scores_every_item_counts_failures_and_records_everything(tiny_root: Path):
     spec = _spec(["crashes", "partial", "right"])
-    out = run(spec, "dev", tiny_root, iterations=500, predictor_factory=_predictor)
+    out = run(spec, "dev", tiny_root, iterations=500, task=EntitySpans(_predictor))
 
     record = json.loads((out / "run.json").read_text())
-    assert record["dataset"]["items"] == 10 and record["split"] == "dev"
-    assert record["techniques"]["crashes"]["failures"] == 10
+    assert record["groups"] == [{"name": "tiny", "items": 10, "source": "tiny v1"}] and record["split"] == "dev"
+    assert record["techniques"]["crashes"]["groups"]["tiny"]["failures"] == 10
     assert record["models"]["right"] == {"stand-in/model": "0123456789abcdef"}
     assert {"commit", "dirty"} <= set(record["git"]) and record["machine"]["chip"]
 
     items = [json.loads(line) for line in (out / "items.jsonl").read_text().splitlines()]
     assert len(items) == 10 and "text" not in items[0]
-    assert items[0]["techniques"]["right"]["counts"] == [1, 1, 1, 1]  # the unmapped "Verb" is not scored
-    assert items[0]["techniques"]["partial"]["counts"] == [0, 1, 1, 1]
-    assert items[0]["techniques"]["crashes"]["counts"] == [0, 0, 0, 1]
+    assert items[0]["techniques"]["right"]["row"] == [1, 1, 1, 1]  # the unmapped "Verb" is not scored
+    assert items[0]["techniques"]["partial"]["row"] == [0, 1, 1, 1]
+    assert items[0]["techniques"]["crashes"]["row"] == [0, 0, 0, 1]
 
-    results = json.loads((out / "results.json").read_text())
-    assert results["decision"]["named"] == "right"
+    _record, (group,) = read_results(out)
+    assert group["decision"]["named"] == "right" and group["items"] == 10
+    assert all(technique["cost"] >= 0 for technique in group["techniques"])
     assert "| `right` |" in (out / "report.md").read_text()
     assert not (out / "conclusion.md").exists()
 
@@ -172,17 +223,17 @@ def test_a_spec_whose_dataset_holds_another_kind_of_item_is_refused_before_anyth
     cards["datasets"][0]["reader"] = "csv_rows"
     path.write_text(yaml.safe_dump(cards), encoding="utf-8")
     with pytest.raises(RunRefused, match="holds record_to_graph items"):
-        run(_spec(["partial", "right"]), "dev", tiny_root, iterations=500, predictor_factory=_predictor)
+        run(_spec(["partial", "right"]), "dev", tiny_root, iterations=500, task=EntitySpans(_predictor))
 
 
 def test_the_test_split_is_used_once_per_spec_version(tiny_root: Path):
     spec = _spec(["partial", "right"])
-    out = run(spec, "test", tiny_root, iterations=500, predictor_factory=_predictor)
+    out = run(spec, "test", tiny_root, iterations=500, task=EntitySpans(_predictor))
     assert (out / "conclusion.md").exists()
     with pytest.raises(RunRefused, match="already used its test split"):
-        run(spec, "test", tiny_root, iterations=500, predictor_factory=_predictor)
+        run(spec, "test", tiny_root, iterations=500, task=EntitySpans(_predictor))
     assert run(_spec(["partial", "right"], version="2"), "test", tiny_root, iterations=500,
-               predictor_factory=_predictor).exists()
+               task=EntitySpans(_predictor)).exists()
     index = (tiny_root / "reports" / "benchmarks" / "tiny" / "README.md").read_text()
     assert index.count("| test |") == 2 and "[conclusion](" in index
     assert "| [tiny](tiny/README.md) | 2 | v2: " in (tiny_root / "reports" / "benchmarks" / "README.md").read_text()
@@ -193,4 +244,58 @@ def test_a_run_refuses_to_start_when_a_check_fails(tiny_root: Path):
     spec = _spec(["partial", "right"])
     assert not dry_run(spec, tiny_root).ok
     with pytest.raises(RunRefused, match="rebuild the fixture"):
-        run(spec, "dev", tiny_root, iterations=500, predictor_factory=_predictor)
+        run(spec, "dev", tiny_root, iterations=500, task=EntitySpans(_predictor))
+
+
+def test_a_technique_runs_only_on_the_groups_it_names_and_each_group_gets_its_own_decision(tiny_root: Path):
+    path = tiny_root / "benchmarks" / "datasets.yaml"
+    cards = yaml.safe_load(path.read_text(encoding="utf-8"))
+    cards["datasets"].append({**cards["datasets"][0], "id": "other"})
+    path.write_text(yaml.safe_dump(cards), encoding="utf-8")
+    datasets = [{"id": "tiny", "version": "1"}, {"id": "other", "version": "1"}]
+    techniques = [{"name": "partial", "labels": {"Person": "PER"}},
+                  {"name": "right", "labels": {"Person": "PER"}, "groups": ["other"]}]
+    spec = _spec(["partial", "right"], dataset=None, datasets=datasets, items={"dev": 6}, techniques=techniques)
+    out = run(spec, "dev", tiny_root, iterations=500, task=EntitySpans(_predictor))
+    _record, groups = read_results(out)
+    assert [(group["group"], group["items"], group["decision"]["outcome"], group["decision"]["named"]) for group in groups] == [
+        ("tiny", 6, "only_one", "partial"), ("other", 6, "best", "right")]
+    assert "**other**: right (best)" in (tiny_root / "reports" / "benchmarks" / "tiny" / "README.md").read_text()
+
+    techniques[1]["groups"] = ["elsewhere"]
+    with pytest.raises(RunRefused, match="no group called elsewhere"):
+        run(_spec(["partial", "right"], techniques=techniques), "dev", tiny_root, iterations=500, task=EntitySpans(_predictor))
+
+
+def test_a_test_run_waits_for_its_spec_to_be_committed(tiny_root: Path):
+    import subprocess
+
+    def git(*arguments: str) -> None:
+        subprocess.run(["git", "-c", "user.name=t", "-c", "user.email=t@example.org", *arguments],
+                       cwd=tiny_root, check=True, capture_output=True)
+
+    spec = _spec(["partial", "right"])
+    path = tiny_root / "benchmarks" / "tiny" / "spec.yaml"
+    path.parent.mkdir()
+    path.write_text(yaml.safe_dump(spec.model_dump(mode="json", exclude_none=True)), encoding="utf-8")
+    git("init", "-q")
+    with pytest.raises(RunRefused, match="is not committed as it stands"):
+        run(spec, "test", tiny_root, iterations=500, task=EntitySpans(_predictor))
+    git("add", "benchmarks/tiny/spec.yaml")
+    git("commit", "-q", "-m", "spec")
+    assert (run(spec, "test", tiny_root, iterations=500, task=EntitySpans(_predictor)) / "conclusion.md").exists()
+
+
+def test_results_from_before_benchmarks_had_groups_still_read(tmp_path: Path):
+    old = tmp_path / "reports" / "benchmarks" / "old" / "2026-12-17_test"
+    old.mkdir(parents=True)
+    (old / "run.json").write_text(json.dumps({
+        "split": "test", "spec_version": "1", "dataset": {"id": "d", "version": "1", "items": 5},
+        "techniques": {"a": {"seconds_per_1k_tokens": 0.5}}}), encoding="utf-8")
+    (old / "results.json").write_text(json.dumps({
+        "metric": "strict_span_f1", "techniques": [{"name": "a", "estimate": 0.5}],
+        "decision": {"outcome": "best", "named": "a", "statement": "a is ahead"}}), encoding="utf-8")
+    _record, (group,) = read_results(old)
+    assert (group["group"], group["items"], group["source"], group["techniques"][0]["cost"]) == ("d", 5, "d v1", 0.5)
+    write_indexes(tmp_path)
+    assert "v1: a is ahead" in (tmp_path / "reports" / "benchmarks" / "README.md").read_text()

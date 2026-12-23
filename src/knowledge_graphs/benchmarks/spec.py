@@ -15,7 +15,7 @@ from knowledge_graphs.common.files import load_mapping
 from knowledge_graphs.domain.models import canonical_sha256
 
 BENCHMARKS = Path("benchmarks")
-Task = Literal["entity_spans"]
+Task = Literal["entity_spans", "record_to_graph", "entity_matching", "entity_type", "store_requests"]
 
 
 class Hypothesis(BaseModel):
@@ -26,16 +26,36 @@ class Hypothesis(BaseModel):
 
 
 class TechniqueEntry(BaseModel):
-    """One registered technique, the settings it runs with, and how its output types map to the gold types."""
+    """One technique, the settings it runs with, and how its output types map to the gold types.
+
+    ``variant`` is the registered name when ``name`` is not: the same variant may be entered
+    twice with other settings. ``groups`` limits a technique to some of the benchmark's groups.
+    """
 
     model_config = ConfigDict(extra="forbid", frozen=True)
 
     name: str = Field(min_length=1)
+    variant: str | None = None
+    groups: list[str] | None = None
     config: dict[str, Any] = Field(default_factory=dict)
     labels: dict[str, str] = Field(
         default_factory=dict,
         description="output type -> gold type, compared case-insensitively; an unlisted type is not scored",
     )
+
+
+    @property
+    def registered(self) -> str:
+        return self.variant or self.name
+
+
+class Limit(BaseModel):
+    """A technique can only be named when the whole interval of ``statistic`` lies below ``below``."""
+
+    model_config = ConfigDict(extra="forbid", frozen=True)
+
+    statistic: str = Field(min_length=1)
+    below: float
 
 
 class DatasetRef(BaseModel):
@@ -46,7 +66,11 @@ class DatasetRef(BaseModel):
 
 
 class BenchmarkSpec(BaseModel):
-    """Everything a run needs to be repeatable and its decision to be fixed in advance."""
+    """Everything a run needs to be repeatable and its decision to be fixed in advance.
+
+    The results come in groups, each with its own decision: one per dataset, or what the
+    task divides its items into, such as the kinds of request to a store.
+    """
 
     model_config = ConfigDict(extra="forbid", frozen=True)
 
@@ -55,7 +79,10 @@ class BenchmarkSpec(BaseModel):
     question: str = Field(min_length=1)
     hypotheses: list[Hypothesis] = Field(min_length=1)
     task: Task
-    dataset: DatasetRef
+    dataset: DatasetRef | None = None
+    datasets: list[DatasetRef] | None = Field(default=None, description="more than one: each is a group of its own")
+    items: dict[Literal["dev", "test"], int] | None = Field(default=None, description="use only the first items of a split")
+    settings: dict[str, Any] | None = Field(default=None, description="what the task itself needs, such as graph sizes")
     unit: str = Field(min_length=1, description="the independent item that is resampled")
     techniques: list[TechniqueEntry] = Field(
         min_length=2, description="simplest first: the order breaks ties between equivalent techniques"
@@ -63,6 +90,7 @@ class BenchmarkSpec(BaseModel):
     control: str
     metric: str = Field(min_length=1, description="the statistic techniques are compared on")
     margin: float = Field(gt=0, description="differences inside this margin are treated as no real difference")
+    limit: Limit | None = None
     alpha: float = Field(default=0.05, gt=0, lt=1)
     comparisons: Literal["all_pairs"] = "all_pairs"
     decision_rule: str = Field(min_length=1)
@@ -75,14 +103,22 @@ class BenchmarkSpec(BaseModel):
             raise ValueError(f"{self.id}: each technique appears once")
         if self.control not in names:
             raise ValueError(f"{self.id}: the control {self.control!r} must be one of the techniques")
+        if self.dataset and self.datasets:
+            raise ValueError(f"{self.id}: give either dataset or datasets")
         return self
 
     def technique(self, name: str) -> TechniqueEntry:
         return next(entry for entry in self.techniques if entry.name == name)
 
     @property
+    def data(self) -> list[DatasetRef]:
+        return [self.dataset] if self.dataset else list(self.datasets or [])
+
+    @property
     def sha256(self) -> str:
-        return canonical_sha256(self.model_dump(mode="json"))
+        """The hash of what the spec says; a field it leaves out does not change it, so old specs keep theirs."""
+
+        return canonical_sha256(self.model_dump(mode="json", exclude_none=True))
 
 
 def spec_path(root: Path, benchmark_id: str) -> Path:
@@ -98,4 +134,4 @@ def load_spec(root: Path, benchmark_id: str) -> BenchmarkSpec:
     return spec
 
 
-__all__ = ["BENCHMARKS", "BenchmarkSpec", "DatasetRef", "Hypothesis", "TechniqueEntry", "load_spec", "spec_path"]
+__all__ = ["BENCHMARKS", "BenchmarkSpec", "DatasetRef", "Hypothesis", "Limit", "TechniqueEntry", "load_spec", "spec_path"]

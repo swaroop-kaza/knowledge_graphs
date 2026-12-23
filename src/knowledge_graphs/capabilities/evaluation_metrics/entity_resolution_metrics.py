@@ -2,12 +2,65 @@
 
 from __future__ import annotations
 
+from collections import Counter
+from collections.abc import Mapping
 from itertools import combinations
 
 from knowledge_graphs.capabilities.evaluation_metrics.construction_metrics import (
     precision_recall_f1,
 )
+from knowledge_graphs.capabilities.evaluation_metrics.statistics import (
+    Measure,
+    column_mean,
+    harmonic_mean,
+    share_of_sums,
+)
 from knowledge_graphs.domain.models import ConstructionBatch, EntityCandidate
+
+MATCH_COLUMNS = ("precision_sum", "recall_sum", "records", "joined_to_another", "true_pairs", "predicted_pairs", "gold_pairs")
+
+
+def entity_match_rows(predicted: Mapping[str, str], gold: Mapping[str, str]) -> dict[str, tuple[float, ...]]:
+    """One row per true entity, in :data:`MATCH_COLUMNS` order, from ``record -> cluster`` and ``record -> true entity``.
+
+    ``precision_sum`` and ``recall_sum`` add up the B³ scores of the entity's records.
+    ``joined_to_another`` is 1 when any of its records shares a cluster with a record of
+    another entity. A wrong pair has two sides, so each entity carries half of it, and
+    the pair counts add up to the usual pairwise ones.
+    """
+
+    if predicted.keys() != gold.keys():
+        raise ValueError("every record needs one predicted cluster and one true entity")
+    cluster_size, entity_size = Counter(predicted.values()), Counter(gold.values())
+    shared = Counter((predicted[record], gold[record]) for record in gold)
+    rows = {entity: [0.0, 0.0, float(size), 0.0, 0.0, 0.0, size * (size - 1) / 2] for entity, size in entity_size.items()}
+    for (cluster, entity), together in shared.items():
+        row = rows[entity]
+        row[0] += together * together / cluster_size[cluster]
+        row[1] += together * together / entity_size[entity]
+        row[3] = max(row[3], float(cluster_size[cluster] > together))
+        row[4] += together * (together - 1) / 2
+        row[5] += together * (cluster_size[cluster] - 1) / 2
+    return {entity: tuple(row) for entity, row in rows.items()}
+
+
+_b3_precision, _b3_recall = share_of_sums(0, 2), share_of_sums(1, 2)
+_pair_precision, _pair_recall = share_of_sums(4, 5), share_of_sums(4, 6)
+MATCH_MEASURE = Measure(
+    columns=MATCH_COLUMNS,
+    statistics={
+        "b3_f1": harmonic_mean(_b3_precision, _b3_recall),
+        "b3_precision": _b3_precision,
+        "b3_recall": _b3_recall,
+        "pairwise_f1": harmonic_mean(_pair_precision, _pair_recall),
+        "pairwise_precision": _pair_precision,
+        "pairwise_recall": _pair_recall,
+        "over_merge_rate": column_mean(3),
+    },
+    proportions={"over_merge_rate": "joined_to_another"},
+    lower_is_better=frozenset({"over_merge_rate"}),
+)
+"""B³ weighs every record the same; the pairwise scores look only at records that have, or were given, a partner."""
 
 
 def evaluation_record_id(
@@ -180,7 +233,10 @@ class EntityResolutionMetrics:
 
 
 __all__ = [
+    "MATCH_COLUMNS",
+    "MATCH_MEASURE",
     "EntityResolutionMetrics",
+    "entity_match_rows",
     "evaluation_record_id",
     "evaluation_record_id_map",
     "predicted_merge_pairs",

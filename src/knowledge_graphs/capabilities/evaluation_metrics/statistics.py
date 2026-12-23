@@ -15,7 +15,7 @@ from __future__ import annotations
 
 import math
 from collections.abc import Callable, Mapping, Sequence
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from typing import Any
 
 import numpy as np
@@ -219,6 +219,69 @@ def holm_adjust(p_values: Mapping[str, float]) -> dict[str, float]:
     return {key: adjusted[key] for key in p_values}
 
 
+@dataclass(frozen=True)
+class Measure:
+    """What the row of numbers scored for one item means, and the statistics a benchmark may take of such rows.
+
+    ``proportions`` names the statistics that are the share of items whose column is 1; they
+    get a Wilson interval, which stays honest at 0% and 100%, and every other statistic a
+    bootstrap. ``units`` says how a statistic is written: ``points`` (a share, times 100),
+    ``ms`` or ``log10 ms`` (a mean of logarithms, so that a difference is a ratio).
+    """
+
+    columns: tuple[str, ...]
+    statistics: Mapping[str, Statistic]
+    proportions: Mapping[str, str] = field(default_factory=dict)
+    lower_is_better: frozenset[str] = frozenset()
+    units: Mapping[str, str] = field(default_factory=dict)
+
+    def estimates(self, rows: Any) -> dict[str, float]:
+        table = _rows(rows)
+        return {name: statistic(table) for name, statistic in self.statistics.items()}
+
+    def interval(self, name: str, rows: Any, *, iterations: int = BOOTSTRAP_RESAMPLES, seed: int = 13) -> tuple[float, float]:
+        table = _rows(rows)
+        if name in self.proportions:
+            hits = table[:, self.columns.index(self.proportions[name])]
+            return wilson_score_interval(int(hits.sum()), len(hits))
+        return bootstrap_interval(table, self.statistics[name], iterations=iterations, seed=seed)
+
+    def unit(self, name: str) -> str:
+        return self.units.get(name, "points")
+
+
+def column_mean(index: int) -> Statistic:
+    """The mean of one column of the rows."""
+
+    return lambda rows: float(rows[:, index].mean())
+
+
+def column_quantile(index: int, share: float) -> Statistic:
+    """A quantile of one column of the rows: 0.5 is the median."""
+
+    return lambda rows: float(np.quantile(rows[:, index], share))
+
+
+def share_of_sums(part: int, whole: int) -> Statistic:
+    """The sum of one column divided by the sum of another; 0 when the second is 0."""
+
+    def share(rows: np.ndarray) -> float:
+        total = float(rows[:, whole].sum())
+        return float(rows[:, part].sum()) / total if total else 0.0
+
+    return share
+
+
+def harmonic_mean(first: Statistic, second: Statistic) -> Statistic:
+    """F1 of two statistics, such as a precision and a recall."""
+
+    def mean(rows: np.ndarray) -> float:
+        a, b = first(rows), second(rows)
+        return 2 * a * b / (a + b) if a + b else 0.0
+
+    return mean
+
+
 def equivalent(interval: tuple[float, float], margin: float) -> bool:
     """True when the whole interval of a difference lies inside ``(-margin, margin)``."""
 
@@ -230,14 +293,19 @@ def equivalent(interval: tuple[float, float], margin: float) -> bool:
 
 __all__ = [
     "BOOTSTRAP_RESAMPLES",
+    "Measure",
     "PairedComparison",
     "Statistic",
     "bootstrap_interval",
     "bootstrap_mean_interval",
+    "column_mean",
+    "column_quantile",
     "equivalent",
+    "harmonic_mean",
     "holm_adjust",
     "mean_statistic",
     "mean_with_ci",
     "paired_comparison",
+    "share_of_sums",
     "wilson_score_interval",
 ]

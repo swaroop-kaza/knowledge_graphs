@@ -567,26 +567,44 @@
     });
   }
 
-  const metricName = (m) => sentence(m.replace(/_/g, " ").replace(/\bf1\b/, "F1"));
+  const metricName = (m) => sentence(m.replace(/_/g, " ").replace(/\bf1\b/, "F1").replace(/\bb3\b/, "B³").replace(/ ms$/, " time, ms"));
+  const plural = (word) => (word.endsWith("y") ? `${word.slice(0, -1)}ies` : `${word}s`);
+  // How a result is written and drawn: a share as points from 0, a time as milliseconds on a log scale.
+  function measuredScale(g) {
+    const ends = g.techniques.flatMap((t) => t.ci95);
+    if (g.unit === "points") {
+      const top = Math.min(1, Math.ceil(Math.max(...ends) * 10) / 10) || 1;
+      return { show: (v) => (100 * v).toFixed(1), at: (v) => (100 * v) / top, title: `On a scale of 0 to ${Math.round(100 * top)}` };
+    }
+    const log = (v) => (g.unit === "log10 ms" ? v : Math.log10(v));
+    const show = (v) => { const ms = 10 ** log(v); return ms < 100 ? String(Number(ms.toPrecision(3))) : fmtInt(Math.round(ms)); };
+    const low = Math.floor(Math.min(...ends.map(log))), high = Math.max(low + 1, Math.ceil(Math.max(...ends.map(log))));
+    const power = (n) => (n < 0 ? String(10 ** n) : fmtInt(10 ** n));
+    return { show, at: (v) => (100 * (log(v) - low)) / (high - low), title: `On a log scale, ${power(low)} to ${power(high)} ms` };
+  }
+  function measuredGroup(m, g) {
+    const { show, at, title } = measuredScale(g);
+    const names = g.techniques.map((t) => t.name.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"));
+    const statement = esc(g.decision.statement).replace(new RegExp(`(?<![\\w.])(${names.join("|")})(?![\\w.]*\\w)`, "g"), "<code>$1</code>");
+    const rows = g.techniques.map((t) => `<tr class="${t.name === g.decision.named ? "named" : ""}">
+        <td><code>${esc(t.name)}</code>${t.name === m.control ? ' <span class="small muted">control</span>' : ""}</td>
+        <td class="num">${show(t.estimate)}</td><td class="num">${show(t.ci95[0])}–${show(t.ci95[1])}</td>
+        <td><div class="interval" title="Estimate and 95% interval. ${title}"><span class="ci" style="left:${at(t.ci95[0]).toFixed(2)}%;width:${(at(t.ci95[1]) - at(t.ci95[0])).toFixed(2)}%"></span><span class="pt" style="left:${at(t.estimate).toFixed(2)}%"></span></div></td>
+        <td class="num">${esc(String(Number(Number(t.cost).toPrecision(3))))}</td></tr>`).join("");
+    return `${m.groups.length > 1 ? `<h4>${esc(sentence(g.group.replace(/_/g, " ")))}</h4>` : ""}
+      <p><b>Decision:</b> ${statement}.</p>
+      <div style="overflow-x:auto"><table class="data"><thead><tr><th>Technique</th><th class="num">${esc(metricName(g.metric))}</th><th class="num">95% interval</th><th>${title}</th><th class="num">${esc(sentence(m.cost))}</th></tr></thead><tbody>${rows}</tbody></table></div>
+      <p class="small muted">${fmtInt(g.items)} ${esc(plural(m.item))} of ${esc(g.source)}, test split${g.lower_is_better ? "; lower is better" : ""}.</p>`;
+  }
   function measuredCards(list) {
     if (!list.length) return `<p class="muted">No benchmark has run on its test split yet.</p>`;
     return list.map((m) => {
-      const top = Math.min(1, Math.ceil(Math.max(...m.techniques.map((t) => t.ci95[1])) * 10) / 10) || 1;
-      const pos = (v) => `${((100 * v) / top).toFixed(2)}%`;
-      const pts = (v) => (100 * v).toFixed(1);
-      const names = m.techniques.map((t) => t.name);
-      const statement = esc(m.decision.statement).replace(new RegExp(`\\b(${names.join("|")})\\b`, "g"), "<code>$1</code>");
-      const rows = m.techniques.map((t) => `<tr class="${t.name === m.decision.named ? "named" : ""}">
-          <td><code>${esc(t.name)}</code>${t.name === m.control ? ' <span class="small muted">control</span>' : ""}</td>
-          <td class="num">${pts(t.estimate)}</td><td class="num">${pts(t.ci95[0])}–${pts(t.ci95[1])}</td>
-          <td><div class="interval" title="Estimate and 95% interval, on a scale of 0 to ${Math.round(100 * top)}"><span class="ci" style="left:${pos(t.ci95[0])};width:${pos(t.ci95[1] - t.ci95[0])}"></span><span class="pt" style="left:${pos(t.estimate)}"></span></div></td>
-          <td class="num">${esc(Number(t.seconds_per_1k_tokens).toPrecision(3))}</td></tr>`).join("");
+      const margin = m.groups[0].unit === "log10 ms" ? `Times closer than a factor of ${(10 ** m.margin).toFixed(2)}` : `Differences inside ±${(100 * m.margin).toFixed(1)} points`;
       return `<article class="card conclusion measured" id="measured-${esc(m.benchmark)}">
         <div class="num">${esc(m.benchmark)} v${esc(m.version)} · measured ${esc(m.date)}</div>
         <h3>${esc(m.question)}</h3>
-        <p><b>Decision:</b> ${statement}.</p>
-        <div style="overflow-x:auto"><table class="data"><thead><tr><th>Technique</th><th class="num">${esc(metricName(m.metric))}</th><th class="num">95% interval</th><th>On a scale of 0 to ${Math.round(100 * top)}</th><th class="num">Seconds per 1,000 tokens</th></tr></thead><tbody>${rows}</tbody></table></div>
-        <p class="small muted">${fmtInt(m.items)} ${esc(m.unit)}s of ${esc(m.dataset)}, test split. Differences inside ±${pts(m.margin)} points count as no difference.</p>
+        ${m.groups.map((g) => measuredGroup(m, g)).join("")}
+        <p class="small muted">${margin} count as no difference.</p>
         <div class="links"><a class="btn" href="${esc(m.report)}">Report</a><a class="btn" href="${esc(m.conclusion)}">Conclusion and limits</a><a class="btn" href="${esc(m.runs)}">Every run</a></div>
       </article>`;
     }).join("");

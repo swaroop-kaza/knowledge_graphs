@@ -151,7 +151,7 @@ def test_the_compiled_documentation_is_complete_and_every_route_resolves():
             section, _, linked = path[2:].partition("/")
             assert linked in pages and pages[linked]["section"] == section, f"{identifier} links to {target}"
     for result in data["measured"]:
-        assert result["decision"]["outcome"] and result["techniques"]
+        assert result["groups"] and all(group["decision"]["outcome"] and group["techniques"] for group in result["groups"])
         assert result["report"].split("/", 2)[-1] in pages
 
 

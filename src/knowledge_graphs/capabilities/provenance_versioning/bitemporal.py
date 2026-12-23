@@ -214,9 +214,15 @@ class BitemporalFactStore:
 
 
 @overload
-def as_time(value: Time) -> datetime: ...
+def as_time(value: Time) -> datetime:
+    """A time given is a moment."""
+
+
 @overload
-def as_time(value: None) -> None: ...
+def as_time(value: None) -> None:
+    """No time given is none."""
+
+
 def as_time(value: Time | None) -> datetime | None:
     """A moment, in UTC unless it says otherwise. ``2021`` and ``2021-05`` are where that year and month begin."""
 

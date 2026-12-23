@@ -8,12 +8,13 @@
 
 [Project overview](../../README.md) · [Benchmarks](../../docs/benchmarks.md) · [Reports](../../reports/README.md)
 
-This directory is the local workspace for downloaded public datasets. The `experiment_datasets/` subtree is ignored by Git. The benchmarks that used these datasets were removed on 2026-12-16; [benchmarks.md](../../docs/benchmarks.md) says which datasets the new benchmarks will use.
+This directory is the local workspace for downloaded public datasets. The `experiment_datasets/` subtree is ignored by Git. [benchmarks.md](../../docs/benchmarks.md#️-the-datasets) says which benchmark uses which dataset, and [`benchmarks/datasets.yaml`](../../benchmarks/datasets.yaml) records the exact files.
 
 Do not commit downloaded datasets, archives, warehouse exports, vendor data, private data, or raw enterprise data. Use the reproducible dataset scripts from the repository root:
 
 ```bash
-python scripts/download_experiment_datasets.py
+python scripts/download_experiment_datasets.py                          # everything
+python scripts/download_experiment_datasets.py --only entity_matching    # one source; an unknown name lists them all
 ```
 
 | Script | Role |

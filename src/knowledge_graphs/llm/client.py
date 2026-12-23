@@ -35,6 +35,7 @@ class LLMConfig(BaseModel):
     model: str = DEFAULT_OLLAMA_MODEL
     base_url: str | None = None
     family: str | None = Field(default=None, description="force a model family instead of matching the model id")
+    prompt_family: str | None = Field(default=None, description="use this family's prompts, keeping the model's own settings")
     sampling: dict[str, Any] = Field(default_factory=dict)
     connection: dict[str, Any] = Field(default_factory=dict)
     config_dirs: list[str] = Field(default_factory=list)
@@ -66,6 +67,7 @@ class LLM:
         *,
         base_url: str | None = None,
         family: str | None = None,
+        prompt_family: str | None = None,
         sampling: Mapping[str, Any] | None = None,
         connection: Mapping[str, Any] | None = None,
         config_dirs: Sequence[str | Path] = (),
@@ -87,6 +89,7 @@ class LLM:
         if not self.model:
             raise ConfigError(f"{provider}: pass a model (the provider YAML has no default_model)")
         self.profile: ModelProfile = profile_for(self.model, self.roots, family=family)
+        self.prompt_family = prompt_family or self.profile.family
         self.sampling = check_params("LLM(sampling=...)", sampling)
         self.strict_params = strict_params
         self.implementation = implementation or get_implementation(self.spec.implementation)(
@@ -107,6 +110,7 @@ class LLM:
             config.model,
             base_url=config.base_url,
             family=config.family,
+            prompt_family=config.prompt_family,
             sampling=config.sampling,
             connection=config.connection,
             config_dirs=config.config_dirs,
@@ -194,7 +198,7 @@ class LLM:
         return self._complete(list(messages), native, emulated)
 
     def prompt(self, task: str) -> PromptSpec:
-        return load_prompt(task, [self.profile.family], self.roots)
+        return load_prompt(task, [self.prompt_family], self.roots)
 
     # ------------------------------------------------------------------ internals
     def _complete(self, conversation: list[Message], native: dict[str, Any], emulated: dict[str, Any]) -> str:

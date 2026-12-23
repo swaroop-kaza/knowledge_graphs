@@ -11,8 +11,9 @@ The plan for the next stage of the library, written on 2026-12-16 after the earl
 | Phase | Goal | State on 2026-12-22 |
 |---|---|---|
 | [0](#-phase-0-remove-duplicated-code) | remove the duplicated code, so every later change has one place to go | done: all 14 items, and `make quality` now fails on a new copy |
-| [1](#-phase-1-improve-what-is-implemented) | improve each implemented capability, each change judged by a benchmark | under way: the harness, the first baseline (`c2_entities`) and the dataset cards are done |
+| [1](#-phase-1-improve-what-is-implemented) | improve each implemented capability, each change judged by a benchmark | under way: the harness and the dataset cards are done; the improvements follow in Phase 3, starting with the faults it found |
 | [2](#️-phase-2-build-next) | build new capabilities, in the catalog's order | done: [all ten](#phase-2-progress-2026-12-22) are built, and none is measured against an alternative yet |
+| [3](#-phase-3-measure-what-is-built) | measure what is built, then make the improvements of Phase 1 and keep only those that score better | under way: [four baselines](#the-baselines-on-development-data-2026-12-22) have run on development data and found [eleven faults](#what-the-baselines-found); the test runs and the fixes are next |
 
 - **Measuring:** [benchmarks.md](benchmarks.md) is the matching plan for measuring the results.
 - **Not a result:** nothing on this page is a measured conclusion about this repository.
@@ -21,6 +22,7 @@ The plan for the next stage of the library, written on 2026-12-16 after the earl
 - [Phase 0: remove duplicated code](#-phase-0-remove-duplicated-code)
 - [Phase 1: improve what is implemented](#-phase-1-improve-what-is-implemented)
 - [Phase 2: build next](#️-phase-2-build-next)
+- [Phase 3: measure what is built](#-phase-3-measure-what-is-built)
 - [Decisions for you](#-decisions-for-you)
 - [Sources](#-sources)
 
@@ -117,8 +119,8 @@ Tests changed only where an interface moved:
 | The measurement every improvement is judged by: the paired comparison, Holm's correction and the equivalence check in `statistics.py`, dataset cards with pinned digests, and the harness behind `make bench` ([benchmarks.md](benchmarks.md#-the-harness)) | done |
 | The first baseline, `c2_entities` | done; its result is in [`reports/benchmarks/`](../reports/benchmarks/README.md) |
 | Dataset cards for the other data on disk (Loghub, the W3C case, the SEC, PubMed and NYC 311 samples) | done, with the first item of [Phase 2](#phase-2-progress-2026-12-22) |
-| The C1, E1, M1 and S1 baselines | next |
-| The improvements below, each measured against its baseline | after the baselines |
+| The C1, E1, M1 and S1 baselines | run on development data in [Phase 3](#the-baselines-on-development-data-2026-12-22); their test runs are next |
+| The improvements below, each measured against its baseline | next, in the order of [what the baselines found](#what-the-baselines-found) |
 
 How to read the tables below:
 
@@ -222,6 +224,58 @@ These tests also found faults in code that was already there. Each is fixed:
 
 One fault is known and open: `materialize_structured_rdf` builds a node's IRI from letters and digits only, so the values `C` and `C++` become one node. `skos_vocabulary_projection` refuses such a vocabulary. The fix would change published IRIs.
 
+## 🔬 Phase 3: measure what is built
+
+Phases 1 and 2 left many ways to do each job and almost no evidence about which one to use. This phase gets that evidence first and changes code second.
+
+| Step | What happens | State |
+|---|---|---|
+| 1 | the harness learns four more kinds of task, several groups in one run, and a limit that comes before the ranking ([benchmarks.md](benchmarks.md#-the-harness)) | done |
+| 2 | the four baselines run on development data, with every technique as it is today | done, see below |
+| 3 | the specs are committed, then each runs once on its test split. Only these runs give conclusions | next |
+| 4 | the faults are fixed one at a time. Each fix is measured on development data and kept only if the number it should move does move | after step 3 |
+| 5 | a new spec version, with its own test run, says whether the improved technique beats the old one | after step 4 |
+
+### The baselines on development data (2026-12-22)
+
+- **These are not conclusions.** Development runs find faults and choose settings. The published answer to each question comes from its test run.
+- **Every number** has its interval and its paired tests in [`reports/benchmarks/`](../reports/benchmarks/README.md).
+
+| Baseline | What ran | What it showed |
+|---|---|---|
+| [`c1_records`](../reports/benchmarks/c1_records/README.md) | seven mappers on a CSV file, SEC facts in JSON, PubMed articles in XML and a server log, 10 to 400 records each | on CSV, JSON and XML every mapper keeps at least 97% of the values. On the log every mapper loses 80% of them. Much of what the graphs state is bookkeeping: 37% of the distinct values for `direct_table_mapper` on CSV, 55% for `jsonpath_mapper` on JSON |
+| [`e1_matching`](../reports/benchmarks/e1_matching/README.md) | five resolvers on four pairs of sources, 250 real things each, with default settings | `rapidfuzz_resolver` has the highest B³ F1 on all four, from 73.3 on Abt-Buy to 99.2 on DBLP-ACM, but it joins 4% to 15% of the things to another one. The limit is 1% |
+| [`m1_entity_type`](../reports/benchmarks/m1_entity_type/README.md) | nine combinations of model, provider and prompt, each asked 200 times what type a name has | with the right type among the choices, all nine are right 61% to 74% of the time. Without it, the default model with its own prompt says "none" 5% of the time, and the same model with the plain prompt 81% |
+| [`s1_stores`](../reports/benchmarks/s1_stores/README.md) | NetworkX, rdflib, Neo4j and Ladybug (loaded in three ways) on a generated graph of 10,000 and of 100,000 edges, with every answer checked | plain dictionaries (NetworkX) answer look-ups and paths in under 0.02 milliseconds and the databases in 0.3 to 6. Only finding the most linked nodes is faster in a database: 6 milliseconds in Ladybug against 23 at 100,000 edges. Loading those takes 0.7 seconds with Ladybug's bulk import and 5 seconds with Neo4j's adapter |
+
+### What the baselines found
+
+Each row is a fault in the library that a number above points to, the most harmful first.
+
+| # | Fault | Evidence | Improvement | Judged by |
+|---|---|---|---|---|
+| 1 | The worked-example prompt for Qwen3 has no example where no type fits, and drops the reminder about it that the plain prompt ends with. The library's default model then nearly always picks a wrong type | right 5% of the time instead of 81%. The same prompt is 12 points better when a type does fit | put the reminder back, add an example whose answer is `NONE`, and keep the gain on the other question | M1 |
+| 2 | `embedding_resolver` and `rapidfuzz_resolver` join different products whose names look alike, and joined pairs chain into larger wrong groups | on Abt-Buy, 36% and 15% of the products were joined to another one | thresholds chosen on development data; clustering that does not chain; the other fields as evidence against a match | E1 |
+| 3 | The log reader does not know the HDFS layout. It takes the date for the logger's name and leaves the time, process and component inside the message | 20% of the values kept, by every mapper | a pattern for this layout in the log loader | C1 |
+| 4 | `cross_encoder_resolver` stops after 5,000 pairs and does not say so | it looked at 4% to 7% of the pairs and found almost no match | blocking, so that only likely pairs are scored, and a warning whenever pairs are left out | E1 |
+| 5 | `knowledge_view`, which hides the pipeline's records from questions, lets some through: `_row_index`, `_source_table`, `identity_key_status`, `mapping_id`, `standard` and others | with a made-up `name` and the IRIs, they are all of the added values on CSV and JSON | leave them out of the view, so questions and agents do not see them either | C1 |
+| 6 | Every resolver compares names only, or a name with one description | on DBLP-ACM even the exact control joins 3% of the papers to another one, because different papers share a title, such as "Book review column" | compare the fields that both sources have, such as the year and the authors | E1 |
+| 7 | `semantic_table_mapper` turns identifiers and months with leading zeros into numbers | on PubMed, `NlmUniqueID` lost its zeros in all ten articles | keep such a value as text | C1 |
+| 8 | Every resolver compares every pair of records, in Python | 9 seconds for 488 records with `embedding_resolver`; the time grows with the square of the records | the same blocking step as in 4 | E1 |
+| 9 | The Transformers provider stays on the processor unless told otherwise, although every other model of the library uses the graphics processor | more than a second per question in a trial, against 0.19 seconds | use the same choice of device | M1 |
+| 10 | Ladybug's adapter sends one statement per node and per edge | 20 seconds for 10,000 edges, against 0.14 seconds with its bulk import | write in batches, or through the bulk path | S1 |
+| 11 | Ladybug's bulk import cannot load a graph a second time: it stops at the first key it already has | every repeated load failed | make a repeated load leave one copy, as the other adapters do | S1 |
+
+### What is left out, and why
+
+| Left out | Why |
+|---|---|
+| Four of the five prompt tasks in M1 | their gold answers would come from Text2KGBench and WebNLG, which are not downloaded |
+| Relational databases in C1 | the W3C mapping tests, their gold standard, are not downloaded beyond one case |
+| `alias_table_resolver`, and linking to Wikidata or DBpedia, in E1 | the four datasets have no aliases, and linking needs a dataset of its own |
+| `deepseek-r1:8b` in M1 | about 5 seconds per question, which would make the test run take over an hour |
+| A graph of 1,000,000 edges, memory and disk use in S1 | to be added once loading is fast enough |
+
 ## 🙋 Decisions for you
 
 | Decision | Options | Recommendation |
@@ -229,7 +283,7 @@ One fault is known and open: `materialize_structured_rdf` builds a node's IRI fr
 | Which public name stays (D12) | `construct_kg` or `convert` | `construct_kg`: it is the name in the README, the CLI and every guide. Done in Phase 0 as recommended; restoring `convert` would be a one-line alias |
 | New dependencies | Docling (MIT), GLiNER2, GLiREL, Maverick, Oxigraph, Splink (installed but undeclared) | add each with the change that uses it, after checking its licence; none is added in Phase 0 |
 | Downloads | models for the new variants and datasets for the benchmarks | each is asked for separately, with its name, source and size, before it is fetched |
-| Order of work | Phase 0, then Phase 1 by benchmark, then Phase 2 | Phase 0 first, because every Phase 1 item touches the duplicated code |
+| Order of work | Phase 0, then Phase 1 by benchmark, then Phase 2 | Phase 0 first, because every Phase 1 item touches the duplicated code. Phase 3 was added on 2026-12-22: measure first, then improve |
 
 ## 📚 Sources
 

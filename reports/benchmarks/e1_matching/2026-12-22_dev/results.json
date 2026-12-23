@@ -1,0 +1,1212 @@
+{
+  "groups": [
+    {
+      "group": "abt_buy",
+      "metric": "b3_f1",
+      "unit": "points",
+      "lower_is_better": false,
+      "iterations": 10000,
+      "seed": 13,
+      "techniques": [
+        {
+          "name": "exact_key_entity_resolver",
+          "estimate": 0.6810810810810811,
+          "ci95": [
+            0.6719999999999999,
+            0.6911564625850339
+          ],
+          "scores": {
+            "b3_f1": 0.6810810810810811,
+            "b3_precision": 1.0,
+            "b3_recall": 0.5163934426229508,
+            "pairwise_f1": 0.0163265306122449,
+            "pairwise_precision": 1.0,
+            "pairwise_recall": 0.00823045267489712,
+            "over_merge_rate": 0.0
+          },
+          "n": 250,
+          "limit_ci95": [
+            0.0,
+            0.015133847249623387
+          ],
+          "within_limit": false
+        },
+        {
+          "name": "normalized_string_resolver",
+          "estimate": 0.6810810810810811,
+          "ci95": [
+            0.6719999999999999,
+            0.6911564625850339
+          ],
+          "scores": {
+            "b3_f1": 0.6810810810810811,
+            "b3_precision": 1.0,
+            "b3_recall": 0.5163934426229508,
+            "pairwise_f1": 0.0163265306122449,
+            "pairwise_precision": 1.0,
+            "pairwise_recall": 0.00823045267489712,
+            "over_merge_rate": 0.0
+          },
+          "n": 250,
+          "limit_ci95": [
+            0.0,
+            0.015133847249623387
+          ],
+          "within_limit": false
+        },
+        {
+          "name": "rapidfuzz_resolver",
+          "estimate": 0.7326236541927097,
+          "ci95": [
+            0.7135069976590805,
+            0.7520308829523032
+          ],
+          "scores": {
+            "b3_f1": 0.7326236541927097,
+            "b3_precision": 0.9378415300546449,
+            "b3_recall": 0.6010928961748634,
+            "pairwise_f1": 0.2694610778443114,
+            "pairwise_precision": 0.4945054945054945,
+            "pairwise_recall": 0.18518518518518517,
+            "over_merge_rate": 0.148
+          },
+          "n": 250,
+          "limit_ci95": [
+            0.10931920870538417,
+            0.1973350197583507
+          ],
+          "within_limit": false
+        },
+        {
+          "name": "embedding_resolver",
+          "estimate": 0.6731804105876336,
+          "ci95": [
+            0.658351636686265,
+            0.6883352278686115
+          ],
+          "scores": {
+            "b3_f1": 0.6731804105876336,
+            "b3_precision": 0.828420554854981,
+            "b3_recall": 0.5669398907103824,
+            "pairwise_f1": 0.12227074235807861,
+            "pairwise_precision": 0.13023255813953488,
+            "pairwise_recall": 0.11522633744855967,
+            "over_merge_rate": 0.364
+          },
+          "n": 250,
+          "limit_ci95": [
+            0.30683166884990987,
+            0.4252847376019877
+          ],
+          "within_limit": false
+        },
+        {
+          "name": "cross_encoder_resolver",
+          "estimate": 0.6775067750677507,
+          "ci95": [
+            0.6693440428380187,
+            0.6858710562414266
+          ],
+          "scores": {
+            "b3_f1": 0.6775067750677507,
+            "b3_precision": 1.0,
+            "b3_recall": 0.5122950819672131,
+            "pairwise_f1": 0.0,
+            "pairwise_precision": 0.0,
+            "pairwise_recall": 0.0,
+            "over_merge_rate": 0.0
+          },
+          "n": 250,
+          "limit_ci95": [
+            0.0,
+            0.015133847249623387
+          ],
+          "within_limit": false
+        }
+      ],
+      "comparisons": [
+        {
+          "a": "exact_key_entity_resolver",
+          "b": "normalized_string_resolver",
+          "estimate_a": 0.6810810810810811,
+          "estimate_b": 0.6810810810810811,
+          "difference": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "p_value": 1.0,
+          "n": 250,
+          "iterations": 10000,
+          "p_holm": 1.0,
+          "significant": false,
+          "equivalent": true
+        },
+        {
+          "a": "exact_key_entity_resolver",
+          "b": "rapidfuzz_resolver",
+          "estimate_a": 0.6810810810810811,
+          "estimate_b": 0.7326236541927097,
+          "difference": -0.051542573111628576,
+          "ci95": [
+            -0.07025260483114668,
+            -0.03303314591547548
+          ],
+          "p_value": 9.999000099990002e-05,
+          "n": 250,
+          "iterations": 10000,
+          "p_holm": 0.000999900009999,
+          "significant": true,
+          "equivalent": false
+        },
+        {
+          "a": "exact_key_entity_resolver",
+          "b": "embedding_resolver",
+          "estimate_a": 0.6810810810810811,
+          "estimate_b": 0.6731804105876336,
+          "difference": 0.007900670493447559,
+          "ci95": [
+            -0.007091931701952984,
+            0.023522357333714636
+          ],
+          "p_value": 0.31656834316568344,
+          "n": 250,
+          "iterations": 10000,
+          "p_holm": 1.0,
+          "significant": false,
+          "equivalent": false
+        },
+        {
+          "a": "exact_key_entity_resolver",
+          "b": "cross_encoder_resolver",
+          "estimate_a": 0.6810810810810811,
+          "estimate_b": 0.6775067750677507,
+          "difference": 0.0035743060133304194,
+          "ci95": [
+            0.0,
+            0.008917080345651862
+          ],
+          "p_value": 0.5037496250374962,
+          "n": 250,
+          "iterations": 10000,
+          "p_holm": 1.0,
+          "significant": false,
+          "equivalent": true
+        },
+        {
+          "a": "normalized_string_resolver",
+          "b": "rapidfuzz_resolver",
+          "estimate_a": 0.6810810810810811,
+          "estimate_b": 0.7326236541927097,
+          "difference": -0.051542573111628576,
+          "ci95": [
+            -0.07025260483114668,
+            -0.03303314591547548
+          ],
+          "p_value": 9.999000099990002e-05,
+          "n": 250,
+          "iterations": 10000,
+          "p_holm": 0.000999900009999,
+          "significant": true,
+          "equivalent": false
+        },
+        {
+          "a": "normalized_string_resolver",
+          "b": "embedding_resolver",
+          "estimate_a": 0.6810810810810811,
+          "estimate_b": 0.6731804105876336,
+          "difference": 0.007900670493447559,
+          "ci95": [
+            -0.007091931701952984,
+            0.023522357333714636
+          ],
+          "p_value": 0.31656834316568344,
+          "n": 250,
+          "iterations": 10000,
+          "p_holm": 1.0,
+          "significant": false,
+          "equivalent": false
+        },
+        {
+          "a": "normalized_string_resolver",
+          "b": "cross_encoder_resolver",
+          "estimate_a": 0.6810810810810811,
+          "estimate_b": 0.6775067750677507,
+          "difference": 0.0035743060133304194,
+          "ci95": [
+            0.0,
+            0.008917080345651862
+          ],
+          "p_value": 0.5037496250374962,
+          "n": 250,
+          "iterations": 10000,
+          "p_holm": 1.0,
+          "significant": false,
+          "equivalent": true
+        },
+        {
+          "a": "rapidfuzz_resolver",
+          "b": "embedding_resolver",
+          "estimate_a": 0.7326236541927097,
+          "estimate_b": 0.6731804105876336,
+          "difference": 0.059443243605076135,
+          "ci95": [
+            0.03813977528965411,
+            0.08167975639530115
+          ],
+          "p_value": 9.999000099990002e-05,
+          "n": 250,
+          "iterations": 10000,
+          "p_holm": 0.000999900009999,
+          "significant": true,
+          "equivalent": false
+        },
+        {
+          "a": "rapidfuzz_resolver",
+          "b": "cross_encoder_resolver",
+          "estimate_a": 0.7326236541927097,
+          "estimate_b": 0.6775067750677507,
+          "difference": 0.055116879124958995,
+          "ci95": [
+            0.036117760187795,
+            0.07408668741604948
+          ],
+          "p_value": 9.999000099990002e-05,
+          "n": 250,
+          "iterations": 10000,
+          "p_holm": 0.000999900009999,
+          "significant": true,
+          "equivalent": false
+        },
+        {
+          "a": "embedding_resolver",
+          "b": "cross_encoder_resolver",
+          "estimate_a": 0.6731804105876336,
+          "estimate_b": 0.6775067750677507,
+          "difference": -0.00432636448011714,
+          "ci95": [
+            -0.01928667885705222,
+            0.010514211180092567
+          ],
+          "p_value": 0.5844415558444156,
+          "n": 250,
+          "iterations": 10000,
+          "p_holm": 1.0,
+          "significant": false,
+          "equivalent": true
+        }
+      ],
+      "decision": {
+        "outcome": "none_within_limit",
+        "named": null,
+        "statement": "no technique may be named; exact_key_entity_resolver, normalized_string_resolver, rapidfuzz_resolver, embedding_resolver, cross_encoder_resolver could not be named, because over_merge_rate is not surely below 0.01"
+      }
+    },
+    {
+      "group": "amazon_google",
+      "metric": "b3_f1",
+      "unit": "points",
+      "lower_is_better": false,
+      "iterations": 10000,
+      "seed": 13,
+      "techniques": [
+        {
+          "name": "exact_key_entity_resolver",
+          "estimate": 0.8061738765224695,
+          "ci95": [
+            0.7819128136290806,
+            0.8316346765745614
+          ],
+          "scores": {
+            "b3_f1": 0.8061738765224695,
+            "b3_precision": 1.0,
+            "b3_recall": 0.6752858399296393,
+            "pairwise_f1": 0.1183431952662722,
+            "pairwise_precision": 1.0,
+            "pairwise_recall": 0.06289308176100629,
+            "over_merge_rate": 0.0
+          },
+          "n": 250,
+          "limit_ci95": [
+            0.0,
+            0.015133847249623387
+          ],
+          "within_limit": false
+        },
+        {
+          "name": "normalized_string_resolver",
+          "estimate": 0.8092994030788563,
+          "ci95": [
+            0.7848781417313182,
+            0.8345333161667958
+          ],
+          "scores": {
+            "b3_f1": 0.8092994030788563,
+            "b3_precision": 1.0,
+            "b3_recall": 0.679683377308707,
+            "pairwise_f1": 0.14035087719298245,
+            "pairwise_precision": 1.0,
+            "pairwise_recall": 0.07547169811320754,
+            "over_merge_rate": 0.0
+          },
+          "n": 250,
+          "limit_ci95": [
+            0.0,
+            0.015133847249623387
+          ],
+          "within_limit": false
+        },
+        {
+          "name": "rapidfuzz_resolver",
+          "estimate": 0.8808797495700542,
+          "ci95": [
+            0.8583170766384784,
+            0.9030594466453924
+          ],
+          "scores": {
+            "b3_f1": 0.8808797495700542,
+            "b3_precision": 0.9692172383465261,
+            "b3_recall": 0.8072999120492523,
+            "pairwise_f1": 0.5622489959839357,
+            "pairwise_precision": 0.7777777777777778,
+            "pairwise_recall": 0.44025157232704404,
+            "over_merge_rate": 0.052
+          },
+          "n": 250,
+          "limit_ci95": [
+            0.03063736169809375,
+            0.0869225654375688
+          ],
+          "within_limit": false
+        },
+        {
+          "name": "embedding_resolver",
+          "estimate": 0.8727533911267669,
+          "ci95": [
+            0.8490355555987151,
+            0.8955284371159421
+          ],
+          "scores": {
+            "b3_f1": 0.8727533911267669,
+            "b3_precision": 0.9382145998240985,
+            "b3_recall": 0.8158311345646437,
+            "pairwise_f1": 0.5244755244755244,
+            "pairwise_precision": 0.5905511811023622,
+            "pairwise_recall": 0.4716981132075472,
+            "over_merge_rate": 0.112
+          },
+          "n": 250,
+          "limit_ci95": [
+            0.07863379432036412,
+            0.15711007114534364
+          ],
+          "within_limit": false
+        },
+        {
+          "name": "cross_encoder_resolver",
+          "estimate": 0.794912559618442,
+          "ci95": [
+            0.7680491551459293,
+            0.8223684210526315
+          ],
+          "scores": {
+            "b3_f1": 0.794912559618442,
+            "b3_precision": 1.0,
+            "b3_recall": 0.6596306068601583,
+            "pairwise_f1": 0.0,
+            "pairwise_precision": 0.0,
+            "pairwise_recall": 0.0,
+            "over_merge_rate": 0.0
+          },
+          "n": 250,
+          "limit_ci95": [
+            0.0,
+            0.015133847249623387
+          ],
+          "within_limit": false
+        }
+      ],
+      "comparisons": [
+        {
+          "a": "exact_key_entity_resolver",
+          "b": "normalized_string_resolver",
+          "estimate_a": 0.8061738765224695,
+          "estimate_b": 0.8092994030788563,
+          "difference": -0.0031255265563867596,
+          "ci95": [
+            -0.008158771972102862,
+            0.0
+          ],
+          "p_value": 0.49445055494450557,
+          "n": 250,
+          "iterations": 10000,
+          "p_holm": 0.8603139686031397,
+          "significant": false,
+          "equivalent": true
+        },
+        {
+          "a": "exact_key_entity_resolver",
+          "b": "rapidfuzz_resolver",
+          "estimate_a": 0.8061738765224695,
+          "estimate_b": 0.8808797495700542,
+          "difference": -0.07470587304758469,
+          "ci95": [
+            -0.09527137810624475,
+            -0.053615283786951094
+          ],
+          "p_value": 9.999000099990002e-05,
+          "n": 250,
+          "iterations": 10000,
+          "p_holm": 0.000999900009999,
+          "significant": true,
+          "equivalent": false
+        },
+        {
+          "a": "exact_key_entity_resolver",
+          "b": "embedding_resolver",
+          "estimate_a": 0.8061738765224695,
+          "estimate_b": 0.8727533911267669,
+          "difference": -0.06657951460429734,
+          "ci95": [
+            -0.08881876123923507,
+            -0.04441282841807739
+          ],
+          "p_value": 9.999000099990002e-05,
+          "n": 250,
+          "iterations": 10000,
+          "p_holm": 0.000999900009999,
+          "significant": true,
+          "equivalent": false
+        },
+        {
+          "a": "exact_key_entity_resolver",
+          "b": "cross_encoder_resolver",
+          "estimate_a": 0.8061738765224695,
+          "estimate_b": 0.794912559618442,
+          "difference": 0.01126131690402754,
+          "ci95": [
+            0.0038610871440898364,
+            0.019611450802060792
+          ],
+          "p_value": 0.007399260073992601,
+          "n": 250,
+          "iterations": 10000,
+          "p_holm": 0.0221977802219778,
+          "significant": true,
+          "equivalent": true
+        },
+        {
+          "a": "normalized_string_resolver",
+          "b": "rapidfuzz_resolver",
+          "estimate_a": 0.8092994030788563,
+          "estimate_b": 0.8808797495700542,
+          "difference": -0.07158034649119793,
+          "ci95": [
+            -0.09204134925883908,
+            -0.05082603321475498
+          ],
+          "p_value": 9.999000099990002e-05,
+          "n": 250,
+          "iterations": 10000,
+          "p_holm": 0.000999900009999,
+          "significant": true,
+          "equivalent": false
+        },
+        {
+          "a": "normalized_string_resolver",
+          "b": "embedding_resolver",
+          "estimate_a": 0.8092994030788563,
+          "estimate_b": 0.8727533911267669,
+          "difference": -0.06345398804791058,
+          "ci95": [
+            -0.08581060654131248,
+            -0.04104954487753498
+          ],
+          "p_value": 9.999000099990002e-05,
+          "n": 250,
+          "iterations": 10000,
+          "p_holm": 0.000999900009999,
+          "significant": true,
+          "equivalent": false
+        },
+        {
+          "a": "normalized_string_resolver",
+          "b": "cross_encoder_resolver",
+          "estimate_a": 0.8092994030788563,
+          "estimate_b": 0.794912559618442,
+          "difference": 0.0143868434604143,
+          "ci95": [
+            0.006245755144687002,
+            0.02378902490765955
+          ],
+          "p_value": 0.0014998500149985001,
+          "n": 250,
+          "iterations": 10000,
+          "p_holm": 0.0059994000599940004,
+          "significant": true,
+          "equivalent": false
+        },
+        {
+          "a": "rapidfuzz_resolver",
+          "b": "embedding_resolver",
+          "estimate_a": 0.8808797495700542,
+          "estimate_b": 0.8727533911267669,
+          "difference": 0.008126358443287351,
+          "ci95": [
+            -0.011541162756345848,
+            0.027842412000993248
+          ],
+          "p_value": 0.43015698430156984,
+          "n": 250,
+          "iterations": 10000,
+          "p_holm": 0.8603139686031397,
+          "significant": false,
+          "equivalent": false
+        },
+        {
+          "a": "rapidfuzz_resolver",
+          "b": "cross_encoder_resolver",
+          "estimate_a": 0.8808797495700542,
+          "estimate_b": 0.794912559618442,
+          "difference": 0.08596718995161223,
+          "ci95": [
+            0.06326759718714774,
+            0.10843925884352852
+          ],
+          "p_value": 9.999000099990002e-05,
+          "n": 250,
+          "iterations": 10000,
+          "p_holm": 0.000999900009999,
+          "significant": true,
+          "equivalent": false
+        },
+        {
+          "a": "embedding_resolver",
+          "b": "cross_encoder_resolver",
+          "estimate_a": 0.8727533911267669,
+          "estimate_b": 0.794912559618442,
+          "difference": 0.07784083150832488,
+          "ci95": [
+            0.0527418485962895,
+            0.10292902804704716
+          ],
+          "p_value": 9.999000099990002e-05,
+          "n": 250,
+          "iterations": 10000,
+          "p_holm": 0.000999900009999,
+          "significant": true,
+          "equivalent": false
+        }
+      ],
+      "decision": {
+        "outcome": "none_within_limit",
+        "named": null,
+        "statement": "no technique may be named; exact_key_entity_resolver, normalized_string_resolver, rapidfuzz_resolver, embedding_resolver, cross_encoder_resolver could not be named, because over_merge_rate is not surely below 0.01"
+      }
+    },
+    {
+      "group": "dblp_acm",
+      "metric": "b3_f1",
+      "unit": "points",
+      "lower_is_better": false,
+      "iterations": 10000,
+      "seed": 13,
+      "techniques": [
+        {
+          "name": "exact_key_entity_resolver",
+          "estimate": 0.9667209648909993,
+          "ci95": [
+            0.9552081612406337,
+            0.9773256720913309
+          ],
+          "scores": {
+            "b3_f1": 0.9667209648909993,
+            "b3_precision": 0.9894291754756871,
+            "b3_recall": 0.945031712473573,
+            "pairwise_f1": 0.9205607476635513,
+            "pairwise_precision": 0.9609756097560975,
+            "pairwise_recall": 0.8834080717488789,
+            "over_merge_rate": 0.028
+          },
+          "n": 250,
+          "limit_ci95": [
+            0.013627884857773491,
+            0.056658466945870976
+          ],
+          "within_limit": false
+        },
+        {
+          "name": "normalized_string_resolver",
+          "estimate": 0.9776629906862465,
+          "ci95": [
+            0.9682304104030335,
+            0.9863169150279076
+          ],
+          "scores": {
+            "b3_f1": 0.9776629906862465,
+            "b3_precision": 0.9894291754756871,
+            "b3_recall": 0.9661733615221987,
+            "pairwise_f1": 0.9452054794520549,
+            "pairwise_precision": 0.9627906976744186,
+            "pairwise_recall": 0.9282511210762332,
+            "over_merge_rate": 0.028
+          },
+          "n": 250,
+          "limit_ci95": [
+            0.013627884857773491,
+            0.056658466945870976
+          ],
+          "within_limit": false
+        },
+        {
+          "name": "rapidfuzz_resolver",
+          "estimate": 0.9915253091233653,
+          "ci95": [
+            0.9859864266564503,
+            0.9962786597454348
+          ],
+          "scores": {
+            "b3_f1": 0.9915253091233653,
+            "b3_precision": 0.9873150105708245,
+            "b3_recall": 0.9957716701902748,
+            "pairwise_f1": 0.9757174392935982,
+            "pairwise_precision": 0.9608695652173913,
+            "pairwise_recall": 0.9910313901345291,
+            "over_merge_rate": 0.036
+          },
+          "n": 250,
+          "limit_ci95": [
+            0.019053062687361854,
+            0.06699114756028864
+          ],
+          "within_limit": false
+        },
+        {
+          "name": "embedding_resolver",
+          "estimate": 0.9667659193289398,
+          "ci95": [
+            0.9554493217401019,
+            0.9771762484983414
+          ],
+          "scores": {
+            "b3_f1": 0.9667659193289398,
+            "b3_precision": 0.9826638477801268,
+            "b3_recall": 0.9513742071881607,
+            "pairwise_f1": 0.9090909090909091,
+            "pairwise_precision": 0.9216589861751152,
+            "pairwise_recall": 0.8968609865470852,
+            "over_merge_rate": 0.036
+          },
+          "n": 250,
+          "limit_ci95": [
+            0.019053062687361854,
+            0.06699114756028864
+          ],
+          "within_limit": false
+        },
+        {
+          "name": "cross_encoder_resolver",
+          "estimate": 0.6951724137931035,
+          "ci95": [
+            0.6857142857142856,
+            0.7060478199718705
+          ],
+          "scores": {
+            "b3_f1": 0.6951724137931035,
+            "b3_precision": 1.0,
+            "b3_recall": 0.53276955602537,
+            "pairwise_f1": 0.017777777777777778,
+            "pairwise_precision": 1.0,
+            "pairwise_recall": 0.008968609865470852,
+            "over_merge_rate": 0.0
+          },
+          "n": 250,
+          "limit_ci95": [
+            0.0,
+            0.015133847249623387
+          ],
+          "within_limit": false
+        }
+      ],
+      "comparisons": [
+        {
+          "a": "exact_key_entity_resolver",
+          "b": "normalized_string_resolver",
+          "estimate_a": 0.9667209648909993,
+          "estimate_b": 0.9776629906862465,
+          "difference": -0.010942025795247168,
+          "ci95": [
+            -0.017836939524123664,
+            -0.004429200798898082
+          ],
+          "p_value": 0.0027997200279972004,
+          "n": 250,
+          "iterations": 10000,
+          "p_holm": 0.008399160083991601,
+          "significant": true,
+          "equivalent": true
+        },
+        {
+          "a": "exact_key_entity_resolver",
+          "b": "rapidfuzz_resolver",
+          "estimate_a": 0.9667209648909993,
+          "estimate_b": 0.9915253091233653,
+          "difference": -0.024804344232365994,
+          "ci95": [
+            -0.035212604906798915,
+            -0.015101965195558816
+          ],
+          "p_value": 9.999000099990002e-05,
+          "n": 250,
+          "iterations": 10000,
+          "p_holm": 0.000999900009999,
+          "significant": true,
+          "equivalent": false
+        },
+        {
+          "a": "exact_key_entity_resolver",
+          "b": "embedding_resolver",
+          "estimate_a": 0.9667209648909993,
+          "estimate_b": 0.9667659193289398,
+          "difference": -4.4954437940503134e-05,
+          "ci95": [
+            -0.01412287615505936,
+            0.013786105783800682
+          ],
+          "p_value": 0.9971002899710029,
+          "n": 250,
+          "iterations": 10000,
+          "p_holm": 0.9971002899710029,
+          "significant": false,
+          "equivalent": true
+        },
+        {
+          "a": "exact_key_entity_resolver",
+          "b": "cross_encoder_resolver",
+          "estimate_a": 0.9667209648909993,
+          "estimate_b": 0.6951724137931035,
+          "difference": 0.2715485510978959,
+          "ci95": [
+            0.2561831028709093,
+            0.28637219057458235
+          ],
+          "p_value": 9.999000099990002e-05,
+          "n": 250,
+          "iterations": 10000,
+          "p_holm": 0.000999900009999,
+          "significant": true,
+          "equivalent": false
+        },
+        {
+          "a": "normalized_string_resolver",
+          "b": "rapidfuzz_resolver",
+          "estimate_a": 0.9776629906862465,
+          "estimate_b": 0.9915253091233653,
+          "difference": -0.013862318437118826,
+          "ci95": [
+            -0.022029567702094247,
+            -0.006378403908869244
+          ],
+          "p_value": 0.00019998000199980003,
+          "n": 250,
+          "iterations": 10000,
+          "p_holm": 0.000999900009999,
+          "significant": true,
+          "equivalent": false
+        },
+        {
+          "a": "normalized_string_resolver",
+          "b": "embedding_resolver",
+          "estimate_a": 0.9776629906862465,
+          "estimate_b": 0.9667659193289398,
+          "difference": 0.010897071357306665,
+          "ci95": [
+            -0.0010256948585243854,
+            0.022968205572671423
+          ],
+          "p_value": 0.0765923407659234,
+          "n": 250,
+          "iterations": 10000,
+          "p_holm": 0.1531846815318468,
+          "significant": false,
+          "equivalent": false
+        },
+        {
+          "a": "normalized_string_resolver",
+          "b": "cross_encoder_resolver",
+          "estimate_a": 0.9776629906862465,
+          "estimate_b": 0.6951724137931035,
+          "difference": 0.28249057689314305,
+          "ci95": [
+            0.2677164596557815,
+            0.296259517764753
+          ],
+          "p_value": 9.999000099990002e-05,
+          "n": 250,
+          "iterations": 10000,
+          "p_holm": 0.000999900009999,
+          "significant": true,
+          "equivalent": false
+        },
+        {
+          "a": "rapidfuzz_resolver",
+          "b": "embedding_resolver",
+          "estimate_a": 0.9915253091233653,
+          "estimate_b": 0.9667659193289398,
+          "difference": 0.02475938979442549,
+          "ci95": [
+            0.014183220186744411,
+            0.03588506190589385
+          ],
+          "p_value": 0.00019998000199980003,
+          "n": 250,
+          "iterations": 10000,
+          "p_holm": 0.000999900009999,
+          "significant": true,
+          "equivalent": false
+        },
+        {
+          "a": "rapidfuzz_resolver",
+          "b": "cross_encoder_resolver",
+          "estimate_a": 0.9915253091233653,
+          "estimate_b": 0.6951724137931035,
+          "difference": 0.2963528953302619,
+          "ci95": [
+            0.2832759942624792,
+            0.3083241212206242
+          ],
+          "p_value": 9.999000099990002e-05,
+          "n": 250,
+          "iterations": 10000,
+          "p_holm": 0.000999900009999,
+          "significant": true,
+          "equivalent": false
+        },
+        {
+          "a": "embedding_resolver",
+          "b": "cross_encoder_resolver",
+          "estimate_a": 0.9667659193289398,
+          "estimate_b": 0.6951724137931035,
+          "difference": 0.2715935055358364,
+          "ci95": [
+            0.25637840791024885,
+            0.28621270119067416
+          ],
+          "p_value": 9.999000099990002e-05,
+          "n": 250,
+          "iterations": 10000,
+          "p_holm": 0.000999900009999,
+          "significant": true,
+          "equivalent": false
+        }
+      ],
+      "decision": {
+        "outcome": "none_within_limit",
+        "named": null,
+        "statement": "no technique may be named; exact_key_entity_resolver, normalized_string_resolver, rapidfuzz_resolver, embedding_resolver, cross_encoder_resolver could not be named, because over_merge_rate is not surely below 0.01"
+      }
+    },
+    {
+      "group": "dblp_scholar",
+      "metric": "b3_f1",
+      "unit": "points",
+      "lower_is_better": false,
+      "iterations": 10000,
+      "seed": 13,
+      "techniques": [
+        {
+          "name": "exact_key_entity_resolver",
+          "estimate": 0.8416392714950729,
+          "ci95": [
+            0.7950302627470374,
+            0.8852111578213689
+          ],
+          "scores": {
+            "b3_f1": 0.8416392714950729,
+            "b3_precision": 0.995249406175772,
+            "b3_recall": 0.729106522930751,
+            "pairwise_f1": 0.3525046382189239,
+            "pairwise_precision": 0.979381443298969,
+            "pairwise_recall": 0.2149321266968326,
+            "over_merge_rate": 0.016
+          },
+          "n": 250,
+          "limit_ci95": [
+            0.006239123654412256,
+            0.04041044048322319
+          ],
+          "within_limit": false
+        },
+        {
+          "name": "normalized_string_resolver",
+          "estimate": 0.8526113358729264,
+          "ci95": [
+            0.8056793735507053,
+            0.8964773805466364
+          ],
+          "scores": {
+            "b3_f1": 0.8526113358729264,
+            "b3_precision": 0.995249406175772,
+            "b3_recall": 0.745733601315549,
+            "pairwise_f1": 0.3854545454545455,
+            "pairwise_precision": 0.9814814814814815,
+            "pairwise_recall": 0.2398190045248869,
+            "over_merge_rate": 0.016
+          },
+          "n": 250,
+          "limit_ci95": [
+            0.006239123654412256,
+            0.04041044048322319
+          ],
+          "within_limit": false
+        },
+        {
+          "name": "rapidfuzz_resolver",
+          "estimate": 0.9694894415035488,
+          "ci95": [
+            0.9560660532566643,
+            0.9815272637141644
+          ],
+          "scores": {
+            "b3_f1": 0.9694894415035488,
+            "b3_precision": 0.9794140934283453,
+            "b3_recall": 0.9597639098826746,
+            "pairwise_f1": 0.9267139479905437,
+            "pairwise_precision": 0.9702970297029703,
+            "pairwise_recall": 0.8868778280542986,
+            "over_merge_rate": 0.056
+          },
+          "n": 250,
+          "limit_ci95": [
+            0.03364733819454402,
+            0.09179151816312153
+          ],
+          "within_limit": false
+        },
+        {
+          "name": "embedding_resolver",
+          "estimate": 0.94669524428498,
+          "ci95": [
+            0.9210033821133723,
+            0.9687351052377563
+          ],
+          "scores": {
+            "b3_f1": 0.94669524428498,
+            "b3_precision": 0.995249406175772,
+            "b3_recall": 0.9026582285489649,
+            "pairwise_f1": 0.8331143232588699,
+            "pairwise_precision": 0.9937304075235109,
+            "pairwise_recall": 0.7171945701357466,
+            "over_merge_rate": 0.016
+          },
+          "n": 250,
+          "limit_ci95": [
+            0.006239123654412256,
+            0.04041044048322319
+          ],
+          "within_limit": false
+        },
+        {
+          "name": "cross_encoder_resolver",
+          "estimate": 0.7494811401587997,
+          "ci95": [
+            0.6974354257962616,
+            0.802547770700637
+          ],
+          "scores": {
+            "b3_f1": 0.7494811401587997,
+            "b3_precision": 1.0,
+            "b3_recall": 0.5993361349655887,
+            "pairwise_f1": 0.02237136465324385,
+            "pairwise_precision": 1.0,
+            "pairwise_recall": 0.011312217194570135,
+            "over_merge_rate": 0.0
+          },
+          "n": 250,
+          "limit_ci95": [
+            0.0,
+            0.015133847249623387
+          ],
+          "within_limit": false
+        }
+      ],
+      "comparisons": [
+        {
+          "a": "exact_key_entity_resolver",
+          "b": "normalized_string_resolver",
+          "estimate_a": 0.8416392714950729,
+          "estimate_b": 0.8526113358729264,
+          "difference": -0.010972064377853474,
+          "ci95": [
+            -0.019730834462625493,
+            -0.0036281534058652033
+          ],
+          "p_value": 0.0170982901709829,
+          "n": 250,
+          "iterations": 10000,
+          "p_holm": 0.0341965803419658,
+          "significant": true,
+          "equivalent": true
+        },
+        {
+          "a": "exact_key_entity_resolver",
+          "b": "rapidfuzz_resolver",
+          "estimate_a": 0.8416392714950729,
+          "estimate_b": 0.9694894415035488,
+          "difference": -0.12785017000847587,
+          "ci95": [
+            -0.17223598992239889,
+            -0.08527111494104023
+          ],
+          "p_value": 9.999000099990002e-05,
+          "n": 250,
+          "iterations": 10000,
+          "p_holm": 0.000999900009999,
+          "significant": true,
+          "equivalent": false
+        },
+        {
+          "a": "exact_key_entity_resolver",
+          "b": "embedding_resolver",
+          "estimate_a": 0.8416392714950729,
+          "estimate_b": 0.94669524428498,
+          "difference": -0.10505597278990708,
+          "ci95": [
+            -0.14324623932459854,
+            -0.06795839695429161
+          ],
+          "p_value": 9.999000099990002e-05,
+          "n": 250,
+          "iterations": 10000,
+          "p_holm": 0.000999900009999,
+          "significant": true,
+          "equivalent": false
+        },
+        {
+          "a": "exact_key_entity_resolver",
+          "b": "cross_encoder_resolver",
+          "estimate_a": 0.8416392714950729,
+          "estimate_b": 0.7494811401587997,
+          "difference": 0.09215813133627315,
+          "ci95": [
+            0.07203188086868367,
+            0.11177230246520643
+          ],
+          "p_value": 9.999000099990002e-05,
+          "n": 250,
+          "iterations": 10000,
+          "p_holm": 0.000999900009999,
+          "significant": true,
+          "equivalent": false
+        },
+        {
+          "a": "normalized_string_resolver",
+          "b": "rapidfuzz_resolver",
+          "estimate_a": 0.8526113358729264,
+          "estimate_b": 0.9694894415035488,
+          "difference": -0.1168781056306224,
+          "ci95": [
+            -0.16136592828243948,
+            -0.074952408715605
+          ],
+          "p_value": 9.999000099990002e-05,
+          "n": 250,
+          "iterations": 10000,
+          "p_holm": 0.000999900009999,
+          "significant": true,
+          "equivalent": false
+        },
+        {
+          "a": "normalized_string_resolver",
+          "b": "embedding_resolver",
+          "estimate_a": 0.8526113358729264,
+          "estimate_b": 0.94669524428498,
+          "difference": -0.09408390841205361,
+          "ci95": [
+            -0.13226443927523,
+            -0.0572207319501013
+          ],
+          "p_value": 9.999000099990002e-05,
+          "n": 250,
+          "iterations": 10000,
+          "p_holm": 0.000999900009999,
+          "significant": true,
+          "equivalent": false
+        },
+        {
+          "a": "normalized_string_resolver",
+          "b": "cross_encoder_resolver",
+          "estimate_a": 0.8526113358729264,
+          "estimate_b": 0.7494811401587997,
+          "difference": 0.10313019571412663,
+          "ci95": [
+            0.08152929090850633,
+            0.1238371080185089
+          ],
+          "p_value": 9.999000099990002e-05,
+          "n": 250,
+          "iterations": 10000,
+          "p_holm": 0.000999900009999,
+          "significant": true,
+          "equivalent": false
+        },
+        {
+          "a": "rapidfuzz_resolver",
+          "b": "embedding_resolver",
+          "estimate_a": 0.9694894415035488,
+          "estimate_b": 0.94669524428498,
+          "difference": 0.02279419721856879,
+          "ci95": [
+            -0.0006861859602751558,
+            0.049817018067048156
+          ],
+          "p_value": 0.07929207079292071,
+          "n": 250,
+          "iterations": 10000,
+          "p_holm": 0.07929207079292071,
+          "significant": false,
+          "equivalent": false
+        },
+        {
+          "a": "rapidfuzz_resolver",
+          "b": "cross_encoder_resolver",
+          "estimate_a": 0.9694894415035488,
+          "estimate_b": 0.7494811401587997,
+          "difference": 0.22000830134474902,
+          "ci95": [
+            0.167897794053709,
+            0.27111158942610225
+          ],
+          "p_value": 9.999000099990002e-05,
+          "n": 250,
+          "iterations": 10000,
+          "p_holm": 0.000999900009999,
+          "significant": true,
+          "equivalent": false
+        },
+        {
+          "a": "embedding_resolver",
+          "b": "cross_encoder_resolver",
+          "estimate_a": 0.94669524428498,
+          "estimate_b": 0.7494811401587997,
+          "difference": 0.19721410412618023,
+          "ci95": [
+            0.15128325477162133,
+            0.24219945801802764
+          ],
+          "p_value": 9.999000099990002e-05,
+          "n": 250,
+          "iterations": 10000,
+          "p_holm": 0.000999900009999,
+          "significant": true,
+          "equivalent": false
+        }
+      ],
+      "decision": {
+        "outcome": "none_within_limit",
+        "named": null,
+        "statement": "no technique may be named; exact_key_entity_resolver, normalized_string_resolver, rapidfuzz_resolver, embedding_resolver, cross_encoder_resolver could not be named, because over_merge_rate is not surely below 0.01"
+      }
+    }
+  ]
+}

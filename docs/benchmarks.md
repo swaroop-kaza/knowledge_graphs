@@ -12,7 +12,8 @@ The plan for measuring the library and drawing conclusions about knowledge-graph
 |---|---|
 | Starting point | nothing: on 2026-12-16 every earlier benchmark, result and conclusion was removed, and none of them counts |
 | A conclusion is published | only after a benchmark written down on this page has run and its decision rule has been met |
-| Run so far | `c2_entities`, the entity layer of [C2](#c2-text-to-graph); its result is in [`reports/benchmarks/`](../reports/benchmarks/README.md) |
+| Run on its test split | `c2_entities`, the entity layer of [C2](#c2-text-to-graph); its result is in [`reports/benchmarks/`](../reports/benchmarks/README.md) |
+| Run on development data only | the first parts of [C1](#c1-structured-and-semi-structured-data-to-graph), [E1](#e1-the-same-entity-across-sources), [M1](#m1-best-local-model-and-provider) and [S1](#s1-graph-stores), as baselines. They found faults to fix ([Phase 3](improvement-plan.md#-phase-3-measure-what-is-built)) and are not conclusions |
 
 - [The questions](#-the-questions)
 - [From a question to a conclusion](#-from-a-question-to-a-conclusion)
@@ -82,7 +83,7 @@ All of it lives in one module, `capabilities/evaluation_metrics/statistics.py`, 
 | Unit of resampling | the independent item: a document for extraction (mentions in one document are not independent), a question for question answering, a gold entity for resolution, a test triple for link prediction |
 | Confidence intervals | 95% bootstrap intervals with 10,000 resamples over the unit; Wilson intervals for simple proportions |
 | Comparing two techniques | the paired difference on the same items, with its bootstrap interval and a paired sign-flip permutation test. The difference and its interval are reported, not only a p-value |
-| Comparing many techniques | the planned comparisons listed in the spec are corrected together with Holm's method. Any comparison not in the spec is labelled exploratory |
+| Comparing many techniques | the planned comparisons listed in the spec are corrected together with Holm's method, separately for each group that gets a decision of its own (a dataset, or a kind of request). Any comparison not in the spec is labelled exploratory |
 | "No real difference" | each spec sets an equivalence margin (for example 2 F1 points). Two techniques are called equivalent when the whole interval of their difference lies inside the margin; then the cheaper or simpler one is preferred |
 | Sample size | chosen from a pilot on development data so that the interval is narrow enough to decide. As a guide, a proportion near 50% needs about 400 items for ±5 points and about 1,000 for ±3 points; paired comparisons usually need fewer |
 | Seeds | at least 3 seeds for anything random and 5 for training (embeddings, GNNs). The spread across seeds is reported beside the interval; a difference smaller than that spread is not treated as a difference |
@@ -99,15 +100,27 @@ make bench BENCH=c2_entities                      # the development split (the d
 make bench BENCH=c2_entities ARGS="--split test"  # the test split, once per spec version
 ```
 
+A spec names its **kind of task**, and the task says what one item is, how a technique is called and which numbers are kept for each item:
+
+| Task | Benchmark | One item | What is compared |
+|---|---|---|---|
+| `entity_spans` | C2 | a sentence | strict span F1 |
+| `record_to_graph` | C1 | a record of a file | value F1: were the record's values kept, and nothing else stated |
+| `entity_matching` | E1 | a real thing with all its records | B³ F1, under a limit on wrong merges |
+| `entity_type` | M1 | a question to a model | accuracy, with the time per answer beside it |
+| `store_requests` | S1 | a request to a store | the typical time of a right answer |
+
 | Part | Where it lives | What it reuses |
 |---|---|---|
 | Spec | `benchmarks/<id>/spec.yaml`: id and version, question, hypotheses, dataset (id and version), techniques (registry names, configs and how their output types map to the gold types), control, metric, unit, margin, planned comparisons, decision rule and limits. `knowledge_graphs/benchmarks/spec.py` validates it | the registry's variant names, so a spec can only name techniques that exist |
 | Datasets | `benchmarks/datasets.yaml` has one card per dataset: its files with SHA-256 and size, the split seed and sizes, and the command that fetches it. `construction_benchmark_loader` reads a card, refuses a missing or changed file, and returns the fixed development or test split | `common/files.py` for digests, `data/external/` for storage and `scripts/download_experiment_datasets.py` for the download |
-| Runner | `python -m knowledge_graphs.benchmarks run <id>` and `make bench BENCH=<id>`, with `--dry-run` and `--split dev` (the default) or `--split test` | it only orchestrates: techniques come from the registry and run through their role's own interface (`benchmarks/tasks.py`), metrics from `evaluation_metrics`, statistics from `statistics.py`, model calls from `knowledge_graphs.llm` |
-| Results | `reports/benchmarks/<id>/<date>_<split>/`: `run.json` (the run record), `items.jsonl` (every item's predictions and counts, so any statistic can be recomputed), `results.json` (estimates, intervals, comparisons and the decision), `report.md` and, for a test run, `conclusion.md`. Item text is not stored, so results never redistribute a dataset | the run logs from `runtime/logs.py` |
+| Runner | `python -m knowledge_graphs.benchmarks run <id>` and `make bench BENCH=<id>`, with `--dry-run` and `--split dev` (the default) or `--split test` | it only orchestrates: techniques come from the registry and run through their role's own interface (one module per kind of task in `benchmarks/tasks/`), metrics from `evaluation_metrics`, statistics from `statistics.py`, model calls from `knowledge_graphs.llm` |
+| Results | `reports/benchmarks/<id>/<date>_<split>/`: `run.json` (the run record), `items.jsonl` (every item's numbers and output, so any statistic can be recomputed), `results.json` (estimates, intervals, comparisons and the decision of each group), `report.md` and, for a test run, `conclusion.md`. Item text is not stored, so results never redistribute a dataset | the run logs from `runtime/logs.py` |
 
 - **No metric or model code in the runner:** a test fails if any module of the harness imports a model library or defines a scoring function.
-- **One test run per spec version:** the runner refuses a second one.
+- **One decision per group:** a spec may name several datasets, or a task may divide its items (S1 by kind of request). Each group is analysed and decided on its own.
+- **A limit comes before the ranking:** a spec may say that a technique can only be named if another number stays below a bound, as E1 does with wrong merges.
+- **One test run per spec version:** the runner refuses a second one, and refuses a test run whose spec is not committed.
 
 ## 🏁 The benchmarks
 
@@ -124,6 +137,7 @@ make bench BENCH=c2_entities ARGS="--split test"  # the test split, once per spe
 | Data | the W3C RDB2RDF test suite (an expected graph per case); SemTab tables (column types and cell links against Wikidata); Loghub HDFS, whose structured CSV is the gold parse of the raw log; SEC companyfacts, PubMed and NYC 311 samples for round-trip checks |
 | Metrics | triple precision, recall and F1 against the expected graph; pass rate on the W3C cases; column-type and cell-link F1 (SemTab); round-trip fidelity (every source value appears in the graph exactly once, and nothing appears that is not in the source); SHACL conformance; orphan and duplicate-node rates (`schema_quality.py`); time per 1,000 records |
 | Decision rule | per data type, the technique with the highest F1 (or fidelity where there is no gold graph) whose paired difference to every other is significant after Holm; if the leaders are equivalent, the simplest one is named |
+| So far | `c1_records`: fidelity on NYC 311 (CSV), SEC facts (JSON), PubMed (XML) and HDFS (log). Not yet: databases and the W3C cases, SemTab, SHACL conformance |
 
 ### C2 Text to graph
 
@@ -142,8 +156,9 @@ make bench BENCH=c2_entities ARGS="--split test"  # the test split, once per spe
 | Techniques | resolution: `exact_key_entity_resolver`, `normalized_string_resolver`, `alias_table_resolver`, `rapidfuzz_resolver`, `embedding_resolver`, `cross_encoder_resolver`; linking: `wikidata_linker`, `dbpedia_linker`, `openrefine_reconciler`. To build: blocking, Splink probabilistic matching, conflict-aware clustering, an LLM step for uncertain pairs only, a calibrated "not in the knowledge base" threshold |
 | Control | `exact_key_entity_resolver` |
 | Data | the Leipzig entity-resolution benchmarks (Abt-Buy, Amazon-Google, DBLP-ACM, DBLP-Scholar), which give the true matching pairs; an entity-linking test set that includes mentions with no knowledge-base entry |
-| Metrics | pairwise precision, recall and F1; B³ F1 over clusters; the over-merge rate (share of predicted clusters that join two different true entities); for blocking, the reduction ratio and the share of true pairs kept; linking accuracy split into in-knowledge-base and not-in-knowledge-base mentions; time (`entity_resolution_metrics.py`) |
+| Metrics | pairwise precision, recall and F1; B³ F1 over clusters; the over-merge rate (share of true entities with a record that was joined to another entity's); for blocking, the reduction ratio and the share of true pairs kept; linking accuracy split into in-knowledge-base and not-in-knowledge-base mentions; time (`entity_resolution_metrics.py`) |
 | Decision rule | the resolver with the highest B³ F1 among those whose over-merge rate has an upper interval bound below 1%; for linking, the highest accuracy among linkers whose not-in-knowledge-base accuracy is at least 90% |
+| So far | `e1_matching`: five resolvers with default settings on all four datasets, on samples of the real things. Not yet: `alias_table_resolver` (these datasets have no aliases), blocking and linking |
 
 ### M1 Best local model and provider
 
@@ -155,6 +170,7 @@ make bench BENCH=c2_entities ARGS="--split test"  # the test split, once per spe
 | Data | gold answers per task drawn from Text2KGBench, WebNLG and WikiANN development and test splits |
 | Metrics | task accuracy after normalisation; invalid-answer rate (more than one answer, or none); latency median and 95th percentile; tokens per second; peak memory |
 | Decision rule | for each task, the accuracy-against-latency front; the recommendation is the fastest model whose accuracy is equivalent to the best; a family prompt is kept only where it beats `default` significantly |
+| So far | `m1_entity_type`: one task, `entity_type`, asked with and without the right type among the choices, because a model that always picks something would pass the first and fail the second. On a tie the smallest model is named, and the time is shown beside it. Not yet: the four tasks whose gold answers are not on disk, `deepseek-r1:8b`, tokens per second and memory |
 
 ### Q1 Does a knowledge graph help an LLM answer?
 
@@ -210,6 +226,7 @@ make bench BENCH=c2_entities ARGS="--split test"  # the test split, once per spe
 | Workloads | bulk load; re-load of the same data; point lookup; two-hop expansion; shortest path; aggregation |
 | Metrics | throughput; latency median and 95th percentile; peak memory; disk use; cold and warm cache reported separately |
 | Decision rule | results per workload; a store is named best overall only if it is best or equivalent on every workload |
+| So far | `s1_stores`: 10,000 and 100,000 edges of a generated graph, every answer checked against one worked out from the graph itself. Not yet: 1,000,000 edges, the Chinook graph, memory, disk use and the cold cache |
 
 ### L1 Learning on the graph
 
@@ -232,7 +249,7 @@ make bench BENCH=c2_entities ARGS="--split test"  # the test split, once per spe
 |---|---|---|---|
 | W3C RDB2RDF test suite | C1 | an expected graph per test case | one case (D001): `w3c_rdb2rdf` |
 | SemTab (2023 to 2025 rounds) | C1 | column types, cell links and column relations against Wikidata | no |
-| Loghub HDFS 2k | C1 | the structured CSV is the gold parse of the raw log | `loghub_hdfs` |
+| Loghub HDFS 2k | C1 | the structured CSV is the gold parse of the raw log | `loghub_hdfs`, version 2 |
 | SEC companyfacts, PubMed, NYC 311 samples | C1 | round-trip checks; PubMed abstracts also get hand labels for C2 | `sec_apple_facts`, `pubmed_articles`, `nyc_311` |
 | Chinook | Q2, S1 | none; the questions and gold results are written by hand. [62 development questions](questions.md#-how-well-it-works) exist; Q2 needs its own | yes; its card comes with the Q2 questions |
 | WikiANN English | C2, M1 | person, organisation and location spans | `wikiann_en`, version 2 |
@@ -241,7 +258,7 @@ make bench BENCH=c2_entities ARGS="--split test"  # the test split, once per spe
 | Re-DocRED | C2 | document-level relation triples | no |
 | Text2KGBench | C2, M1 | triples and an ontology per sentence | no |
 | WebNLG 2020 | C2, M1 | triples per text | no |
-| Leipzig entity-resolution benchmarks (Abt-Buy, Amazon-Google, DBLP-ACM, DBLP-Scholar) | E1 | true matching pairs | no |
+| Leipzig entity-resolution benchmarks (Abt-Buy, Amazon-Google, DBLP-ACM, DBLP-Scholar) | E1 | true matching pairs, in the DeepMatcher copies: only the pairs its authors labelled | `abt_buy`, `amazon_google`, `dblp_acm`, `dblp_scholar` |
 | An entity-linking set with not-in-knowledge-base mentions | E1 | links, including "no entry"; chosen with you before download | no |
 | GraphRAG-Bench | Q1, T1 | questions with answers, labelled by type and difficulty | no |
 | 2WikiMultiHopQA | Q1, T1 | answers and evidence triples | no |

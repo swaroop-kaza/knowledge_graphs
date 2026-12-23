@@ -11,6 +11,12 @@ import numpy as np
 from knowledge_graphs.capabilities.evaluation_metrics.construction_metrics import (
     precision_recall_f1,
 )
+from knowledge_graphs.capabilities.evaluation_metrics.statistics import (
+    Measure,
+    column_mean,
+    column_quantile,
+    share_of_sums,
+)
 from knowledge_graphs.domain.models import (
     ConstructionBatch,
     EntityCandidate,
@@ -431,13 +437,36 @@ def partial_span_f1(rows: Any) -> float:
     return span_scores(rows)["partial_span_f1"]
 
 
-SPAN_STATISTICS = {"strict_span_f1": strict_span_f1, "partial_span_f1": partial_span_f1}
-"""The span statistics a benchmark spec may compare techniques on, by name."""
+SPAN_MEASURE = Measure(
+    columns=SPAN_COUNT_COLUMNS,
+    statistics={
+        "strict_span_f1": strict_span_f1,
+        "span_precision": share_of_sums(0, 2),
+        "span_recall": share_of_sums(0, 3),
+        "partial_span_f1": partial_span_f1,
+    },
+)
+"""What a benchmark of typed text spans may compare techniques on."""
+
+ANSWER_MEASURE = Measure(
+    columns=("correct", "unusable", "ms"),
+    statistics={
+        "accuracy": column_mean(0),
+        "unusable_answers": column_mean(1),
+        "median_ms": column_quantile(2, 0.5),
+        "p95_ms": column_quantile(2, 0.95),
+    },
+    proportions={"accuracy": "correct", "unusable_answers": "unusable"},
+    lower_is_better=frozenset({"unusable_answers", "median_ms", "p95_ms"}),
+    units={"median_ms": "ms", "p95_ms": "ms"},
+)
+"""Questions with one right answer: how often a model gives it, how often its reply is no answer at all, how long it takes."""
 
 
 __all__ = [
+    "ANSWER_MEASURE",
     "SPAN_COUNT_COLUMNS",
-    "SPAN_STATISTICS",
+    "SPAN_MEASURE",
     "AccuracyMetrics",
     "TypedSpan",
     "entity_key",

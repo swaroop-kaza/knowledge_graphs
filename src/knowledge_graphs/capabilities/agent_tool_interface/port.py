@@ -37,13 +37,14 @@ class GraphTools(Protocol):
     """Tools over one graph for one agent. A call never raises for what an agent sends."""
 
     @property
-    def name(self) -> str: ...
+    def name(self) -> str:
+        """The name it is registered under."""
 
     def describe(self) -> tuple[ToolDescription, ...]:
         """The tools this agent may use."""
-        ...
 
-    def call(self, tool: str, arguments: Mapping[str, Any] | None = None) -> ToolResult: ...
+    def call(self, tool: str, arguments: Mapping[str, Any] | None = None) -> ToolResult:
+        """Run one tool. What went wrong is in the result's ``error``."""
 
 
 __all__ = ["GraphTools", "ToolDescription", "ToolResult"]

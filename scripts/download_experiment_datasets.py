@@ -23,7 +23,7 @@ import urllib.error
 import urllib.request
 import xml.etree.ElementTree as ET
 import zipfile
-from collections.abc import Iterable, Mapping
+from collections.abc import Callable, Iterable, Mapping
 from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
@@ -738,8 +738,36 @@ def download_enron_sample(records: list[dict[str, Any]], *, force: bool, per_cat
     )
 
 
+#: The DeepMatcher copies of the Leipzig entity-matching sets, each at the revision its dataset card records.
+ENTITY_MATCHING = {
+    "Abt-Buy": "8f51065538e38726defa76a2350d6a2cb6c10934",
+    "Amazon-Google": "bd88495897fa06e833a747885524cfa926df409b",
+    "DBLP-ACM": "646c8d6f66895369f813d66b6999caeaf764d522",
+    "DBLP-Scholar": "873d156d2a56dfb8553ba32691d12b89806d8f48",
+}
+
+
+def download_entity_matching(records: list[dict[str, Any]], *, force: bool) -> None:
+    """Two tables per set, and which pairs of their records are the same thing, in three parts."""
+
+    for name, revision in ENTITY_MATCHING.items():
+        for part in ("tableA", "tableB", "train", "valid", "test"):
+            download_file(
+                dataset_id="entity_matching",
+                source_name=f"{name} {part}",
+                source_url=f"https://huggingface.co/datasets/matchbench/{name}/resolve/{revision}/{part}.csv",
+                destination=DATA_DIR / "entity_matching" / name.lower() / f"{part}.csv",
+                records=records,
+                force=force,
+            )
+
+
 def write_manifest(records: list[dict[str, Any]]) -> None:
     REPORT_DIR.mkdir(parents=True, exist_ok=True)
+    if MANIFEST_PATH.exists():  # a run with --only keeps what earlier runs recorded about the other datasets
+        fetched = {record["dataset_id"] for record in records}
+        earlier = json.loads(MANIFEST_PATH.read_text(encoding="utf-8"))["records"]
+        records = [record for record in earlier if record["dataset_id"] not in fetched] + records
     dataset_ids = sorted({str(record["dataset_id"]) for record in records})
     manifest = {
         "generated_at": now_iso(),
@@ -755,6 +783,7 @@ def write_manifest(records: list[dict[str, Any]]) -> None:
 def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--force", action="store_true", help="Refresh existing downloaded/generated artifacts.")
+    parser.add_argument("--only", nargs="+", default=[], metavar="NAME", help="Fetch only these datasets.")
     parser.add_argument("--wikiann-rows", type=int, default=250, help="Rows to keep from WikiANN parquet.")
     parser.add_argument("--pubmed-articles", type=int, default=50, help="PubMed articles to sample from baseline XML.")
     parser.add_argument("--enron-per-category", type=int, default=8, help="Emails to keep per Enron text category.")
@@ -768,15 +797,23 @@ def main() -> int:
     records: list[dict[str, Any]] = []
     started = time.perf_counter()
 
-    download_chinook(records, force=args.force)
-    download_w3c_rdb2rdf(records, force=args.force)
-    download_nyc_311(records, force=args.force)
-    download_sec_companyfacts(records, force=args.force)
-    sample_pubmed(records, force=args.force, max_articles=args.pubmed_articles)
-    download_dblp(records, force=args.force)
-    download_loghub(records, force=args.force)
-    download_wikiann(records, force=args.force, max_rows=args.wikiann_rows)
-    download_enron_sample(records, force=args.force, per_category=args.enron_per_category)
+    sources: dict[str, Callable[[], None]] = {
+        "chinook": lambda: download_chinook(records, force=args.force),
+        "w3c_rdb2rdf": lambda: download_w3c_rdb2rdf(records, force=args.force),
+        "nyc_311": lambda: download_nyc_311(records, force=args.force),
+        "sec": lambda: download_sec_companyfacts(records, force=args.force),
+        "pubmed": lambda: sample_pubmed(records, force=args.force, max_articles=args.pubmed_articles),
+        "dblp": lambda: download_dblp(records, force=args.force),
+        "loghub": lambda: download_loghub(records, force=args.force),
+        "wikiann": lambda: download_wikiann(records, force=args.force, max_rows=args.wikiann_rows),
+        "enron": lambda: download_enron_sample(records, force=args.force, per_category=args.enron_per_category),
+        "entity_matching": lambda: download_entity_matching(records, force=args.force),
+    }
+    if unknown := set(args.only) - set(sources):
+        raise SystemExit(f"unknown dataset {', '.join(sorted(unknown))}; there are: {', '.join(sources)}")
+    for name, fetch in sources.items():
+        if not args.only or name in args.only:
+            fetch()
 
     records.append(
         {

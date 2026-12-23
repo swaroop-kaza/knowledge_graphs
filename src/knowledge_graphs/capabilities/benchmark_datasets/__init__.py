@@ -27,6 +27,7 @@ from knowledge_graphs.capabilities.benchmark_datasets.port import (
 )
 from knowledge_graphs.capabilities.benchmark_datasets.readers import (
     MappingCase,
+    MatchedEntity,
     RecordItem,
     SpanItem,
     iob_spans,
@@ -40,6 +41,7 @@ __all__ = [
     "DatasetProblem",
     "EvaluationProtocol",
     "MappingCase",
+    "MatchedEntity",
     "RecordItem",
     "SpanItem",
     "SplitRule",

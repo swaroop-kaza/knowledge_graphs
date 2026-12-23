@@ -42,9 +42,11 @@ class FactVerifier(Protocol):
     """Checks claims against a graph. A claim it cannot read or settle is ``unknown``, never an error."""
 
     @property
-    def name(self) -> str: ...
+    def name(self) -> str:
+        """The name it is registered under."""
 
-    def verify(self, claim: Claim) -> Verdict: ...
+    def verify(self, claim: Claim) -> Verdict:
+        """What the graph says about ``claim``, and the facts it says it with."""
 
 
 __all__ = ["Claim", "FactVerifier", "Outcome", "Verdict"]

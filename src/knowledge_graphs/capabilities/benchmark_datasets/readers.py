@@ -12,12 +12,14 @@ import io
 import json
 from collections.abc import Callable, Collection, Iterator, Mapping, Sequence
 from dataclasses import dataclass
+from datetime import datetime
 from pathlib import Path
 from typing import Any, Protocol
 
 from lxml import etree
 
 from knowledge_graphs.capabilities.evaluation_metrics.accuracy_metrics import TypedSpan
+from knowledge_graphs.common.union_find import find, union
 
 
 class BenchmarkItem(Protocol):
@@ -75,6 +77,28 @@ class MappingCase:
     @property
     def content(self) -> str:
         return self.sql
+
+
+@dataclass(frozen=True)
+class SourceRow:
+    """One record of one source: its name, and its other fields as they stand."""
+
+    record_id: str
+    source: str
+    name: str
+    fields: Mapping[str, str]
+
+
+@dataclass(frozen=True)
+class MatchedEntity:
+    """One real thing and every record of it, across the sources and within them."""
+
+    item_id: str
+    records: tuple[SourceRow, ...]
+
+    @property
+    def content(self) -> str:
+        return "\n".join(f"{record.name} {' '.join(record.fields.values())}" for record in self.records)
 
 
 def iob_spans(
@@ -154,6 +178,26 @@ def read_loghub(files: Mapping[str, Path]) -> list[RecordItem]:
     return items
 
 
+HDFS_FIELDS = ("Date", "Time", "Pid", "Level", "Component", "Content")
+
+
+def read_loghub_fields(files: Mapping[str, Path]) -> list[RecordItem]:
+    """Loghub HDFS: each raw log line with what is written in it.
+
+    The published parse also has ``EventId`` and ``EventTemplate``, which its authors
+    added, so no graph of the line could hold them. The day and the time of day are one
+    moment, as every parser of this format reads them.
+    """
+
+    items = []
+    for item in read_loghub(files):
+        values = {name: item.values[name] for name in HDFS_FIELDS if name in item.values}
+        day, clock = values.pop("Date").zfill(6), values.pop("Time").zfill(6)
+        moment = datetime.strptime(f"{day} {clock}", "%y%m%d %H%M%S").isoformat()
+        items.append(RecordItem(item.item_id, item.source_type, item.source, {"Timestamp": moment, **values}))
+    return items
+
+
 def read_csv_rows(files: Mapping[str, Path]) -> list[RecordItem]:
     """A CSV file: one item per row, each a complete one-row CSV with the header."""
 
@@ -217,6 +261,39 @@ def read_pubmed_articles(files: Mapping[str, Path]) -> list[RecordItem]:
     return items
 
 
+def read_matched_tables(files: Mapping[str, Path]) -> list[MatchedEntity]:
+    """Two tables and labelled pairs of their rows: one item per real thing.
+
+    The files ``left`` and ``right`` have an ``id``, a name in the second column and any
+    other fields; every other file lists pairs as ``ltable_id,rtable_id,label``. Rows joined by
+    a pair labelled 1, directly or through another row, are one thing. A row that is in
+    no pair is left out: nobody looked at it, so nothing is known about its matches.
+    """
+
+    records: dict[str, SourceRow] = {}
+    for source in ("left", "right"):
+        with files[source].open(encoding="utf-8", newline="") as handle:
+            for row in csv.DictReader(handle):
+                number = row.pop("id")
+                name = next(iter(row))
+                key = f"{source}:{number}"
+                records[key] = SourceRow(key, source, " ".join(row.pop(name).split()), _present(row))
+    parent: dict[str, str] = {}
+    for table in sorted(files.keys() - {"left", "right"}):
+        with files[table].open(encoding="utf-8", newline="") as handle:
+            for pair in csv.DictReader(handle):
+                left, right = f"left:{pair['ltable_id']}", f"right:{pair['rtable_id']}"
+                parent.setdefault(left, left)
+                parent.setdefault(right, right)
+                if pair["label"] == "1":
+                    union(parent, left, right)
+    together: dict[str, list[SourceRow]] = {}
+    for key, record in records.items():
+        if key in parent:
+            together.setdefault(find(parent, key), []).append(record)
+    return [MatchedEntity(group[0].record_id, tuple(group)) for group in together.values()]
+
+
 def read_rdb2rdf_cases(files: Mapping[str, Path]) -> list[MappingCase]:
     """W3C RDB2RDF direct mapping: ``<case>.sql`` creates a database, ``<case>.graph`` is its expected graph."""
 
@@ -237,6 +314,8 @@ class Reader:
 READERS: dict[str, Reader] = {
     "wikiann_parquet": Reader(read_wikiann_parquet, "entity_spans", "sentence"),
     "loghub": Reader(read_loghub, "record_to_graph", "log line"),
+    "loghub_fields": Reader(read_loghub_fields, "record_to_graph", "log line"),
+    "matched_tables": Reader(read_matched_tables, "entity_matching", "entity"),
     "csv_rows": Reader(read_csv_rows, "record_to_graph", "row"),
     "sec_companyfacts": Reader(read_sec_companyfacts, "record_to_graph", "reported fact"),
     "pubmed_articles": Reader(read_pubmed_articles, "record_to_graph", "article"),
@@ -251,8 +330,10 @@ __all__ = [
     "WIKIANN_LABELS",
     "BenchmarkItem",
     "MappingCase",
+    "MatchedEntity",
     "Reader",
     "RecordItem",
+    "SourceRow",
     "SpanItem",
     "iob_spans",
 ]

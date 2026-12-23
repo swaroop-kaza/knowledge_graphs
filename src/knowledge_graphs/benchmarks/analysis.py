@@ -1,32 +1,30 @@
-"""From per-item counts to estimates, intervals, paired comparisons and the spec's decision.
+"""From per-item rows to estimates, intervals, paired comparisons and the spec's decision.
 
-Every number comes from ``evaluation_metrics``: the statistic by the name the
-spec gives, the intervals and tests from ``statistics``. This module decides
-which comparisons to make and applies the decision rule as written.
+Every number comes from ``evaluation_metrics``: the task's :class:`Measure` has the
+statistic by the name the spec gives, and ``statistics`` the intervals and tests. This
+module decides which comparisons to make and applies the decision rule as written. Each
+group of items is analysed on its own, with its own correction and its own decision.
 """
 
 from __future__ import annotations
 
+from collections.abc import Mapping, Sequence
 from dataclasses import asdict, dataclass
 from itertools import combinations
 from typing import Any, Literal
 
 from knowledge_graphs.benchmarks.spec import BenchmarkSpec
-from knowledge_graphs.capabilities.evaluation_metrics.accuracy_metrics import (
-    SPAN_STATISTICS,
-    span_scores,
-)
 from knowledge_graphs.capabilities.evaluation_metrics.statistics import (
     BOOTSTRAP_RESAMPLES,
+    Measure,
     PairedComparison,
-    bootstrap_interval,
     equivalent,
     holm_adjust,
     paired_comparison,
 )
 
 SEED = 13
-Outcome = Literal["best", "equivalent", "no_difference_detected"]
+Outcome = Literal["best", "equivalent", "no_difference_detected", "only_one", "none_within_limit"]
 
 
 @dataclass(frozen=True)
@@ -36,6 +34,8 @@ class TechniqueResult:
     ci95: tuple[float, float]
     scores: dict[str, float]
     n: int
+    limit_ci95: tuple[float, float] | None = None
+    within_limit: bool = True
 
 
 @dataclass(frozen=True)
@@ -61,7 +61,10 @@ class Decision:
 
 @dataclass(frozen=True)
 class Analysis:
+    group: str
     metric: str
+    unit: str
+    lower_is_better: bool
     techniques: list[TechniqueResult]
     comparisons: list[Comparison]
     decision: Decision
@@ -70,7 +73,10 @@ class Analysis:
 
     def as_dict(self) -> dict[str, Any]:
         return {
+            "group": self.group,
             "metric": self.metric,
+            "unit": self.unit,
+            "lower_is_better": self.lower_is_better,
             "iterations": self.iterations,
             "seed": self.seed,
             "techniques": [asdict(result) for result in self.techniques],
@@ -79,23 +85,30 @@ class Analysis:
         }
 
 
-def analyse(spec: BenchmarkSpec, rows: dict[str, Any], *, iterations: int = BOOTSTRAP_RESAMPLES) -> Analysis:
-    """Analyse per-item count rows, one array per technique in spec order, all on the same items."""
+def analyse(
+    spec: BenchmarkSpec,
+    measure: Measure,
+    rows: Mapping[str, Any],
+    *,
+    group: str = "",
+    iterations: int = BOOTSTRAP_RESAMPLES,
+) -> Analysis:
+    """Analyse one group's per-item rows: one array per technique that ran on it, all on the same items."""
 
-    if spec.metric not in SPAN_STATISTICS:
-        raise ValueError(f"{spec.id}: unknown metric {spec.metric!r}; one of {sorted(SPAN_STATISTICS)}")
-    statistic = SPAN_STATISTICS[spec.metric]
-    names = [entry.name for entry in spec.techniques]
-    techniques = [
-        TechniqueResult(
+    statistic = measure.statistics[spec.metric]
+    names = [entry.name for entry in spec.techniques if entry.name in rows]
+    techniques = []
+    for name in names:
+        limit_ci95 = measure.interval(spec.limit.statistic, rows[name], iterations=iterations, seed=SEED) if spec.limit else None
+        techniques.append(TechniqueResult(
             name=name,
-            estimate=statistic(rows[name]),
-            ci95=bootstrap_interval(rows[name], statistic, iterations=iterations, seed=SEED),
-            scores=span_scores(rows[name]),
+            estimate=measure.estimates(rows[name])[spec.metric],
+            ci95=measure.interval(spec.metric, rows[name], iterations=iterations, seed=SEED),
+            scores=measure.estimates(rows[name]),
             n=len(rows[name]),
-        )
-        for name in names
-    ]
+            limit_ci95=limit_ci95,
+            within_limit=spec.limit is None or limit_ci95 is None or limit_ci95[1] < spec.limit.below,
+        ))
     paired = {
         f"{a} vs {b}": paired_comparison(
             rows[a], rows[b], statistic, names=(a, b), iterations=iterations, seed=SEED
@@ -112,43 +125,65 @@ def analyse(spec: BenchmarkSpec, rows: dict[str, Any], *, iterations: int = BOOT
         )
         for key, result in paired.items()
     ]
-    return Analysis(spec.metric, techniques, comparisons, decide(spec, techniques, comparisons), iterations, SEED)
+    lower_is_better = spec.metric in measure.lower_is_better
+    decision = decide(spec, techniques, comparisons, lower_is_better=lower_is_better)
+    return Analysis(group, spec.metric, measure.unit(spec.metric), lower_is_better, techniques, comparisons, decision,
+                    iterations, SEED)
 
 
-def decide(spec: BenchmarkSpec, techniques: list[TechniqueResult], comparisons: list[Comparison]) -> Decision:
-    """The rule shared by the C benchmarks, applied as written.
+def decide(
+    spec: BenchmarkSpec,
+    techniques: Sequence[TechniqueResult],
+    comparisons: Sequence[Comparison],
+    *,
+    lower_is_better: bool = False,
+) -> Decision:
+    """The rule shared by the benchmarks, applied as written.
 
-    The leader is named best if its difference to every other technique is
-    significant after Holm. If every technique it does not beat is equivalent
-    to it, the simplest of those (first in the spec) is named. Otherwise no
-    difference was detected at this sample size, and nothing is named.
+    Techniques outside the spec's limit cannot be named and are left out. Of the others,
+    the leader is named best if its difference to every other one is significant after
+    Holm. If every technique it does not beat is equivalent to it, the simplest of those
+    (first in the spec) is named. Otherwise no difference was detected at this sample
+    size, and nothing is named.
     """
 
-    leader = max(techniques, key=lambda result: result.estimate)
     order = [entry.name for entry in spec.techniques]
-    against = [c for c in comparisons if leader.name in (c.paired.a, c.paired.b)]
-    unbeaten = [c for c in against if not (c.significant and _leader_ahead(c, leader.name))]
+    allowed = [result for result in techniques if result.within_limit]
+    left_out = [result.name for result in techniques if not result.within_limit]
+    outside = (f"; {', '.join(left_out)} could not be named, because {spec.limit.statistic} is not surely "
+               f"below {spec.limit.below:g}") if left_out and spec.limit else ""
+    if not allowed:
+        return Decision("none_within_limit", None, "no technique may be named" + outside)
+    leader = (min if lower_is_better else max)(allowed, key=lambda result: result.estimate)
+    others = {result.name for result in allowed} - {leader.name}
+    if not others:
+        return Decision("only_one", leader.name, f"{leader.name} is the only technique that can be named{outside}")
+    unbeaten = [c for c in comparisons if {c.paired.a, c.paired.b} <= {leader.name, *others}
+                and leader.name in (c.paired.a, c.paired.b)
+                and not (c.significant and _leader_ahead(c, leader.name, lower_is_better))]
     rival = {c.paired.b if c.paired.a == leader.name else c.paired.a for c in unbeaten}
     if not unbeaten:
-        return Decision("best", leader.name, f"{leader.name} is ahead of every other technique after Holm correction")
+        every = "every other technique" + (" within the limit" if outside else "")
+        return Decision("best", leader.name, f"{leader.name} is ahead of {every} after Holm correction{outside}")
     if all(c.equivalent for c in unbeaten):
         simplest = min({leader.name, *rival}, key=order.index)
         tied = ", ".join(sorted({leader.name, *rival}, key=order.index))
         return Decision(
             "equivalent",
             simplest,
-            f"{tied} are equivalent within ±{spec.margin:g}; the simplest, {simplest}, is named",
+            f"{tied} are equivalent within ±{spec.margin:g}; the simplest, {simplest}, is named{outside}",
         )
     return Decision(
         "no_difference_detected",
         None,
         f"{leader.name} leads, but its difference to {', '.join(sorted(rival, key=order.index))} is neither "
-        f"significant nor inside ±{spec.margin:g}: no difference detected at this sample size",
+        f"significant nor inside ±{spec.margin:g}: no difference detected at this sample size{outside}",
     )
 
 
-def _leader_ahead(comparison: Comparison, leader: str) -> bool:
-    return (comparison.paired.difference > 0) == (comparison.paired.a == leader)
+def _leader_ahead(comparison: Comparison, leader: str, lower_is_better: bool) -> bool:
+    ahead = comparison.paired.difference < 0 if lower_is_better else comparison.paired.difference > 0
+    return ahead == (comparison.paired.a == leader)
 
 
 __all__ = ["Analysis", "Comparison", "Decision", "TechniqueResult", "analyse", "decide"]

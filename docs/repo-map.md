@@ -49,7 +49,7 @@ Every folder, what is in it, and whether you edit it by hand or a command writes
 | [`runtime/`](../src/knowledge_graphs/runtime/) | what talks to the machine: logging, loading models from the local cache only, the default model choices, and the store connections and service addresses (Neo4j, Ladybug, Ollama) | `logs.py`, `model_contracts.py`, `model_factory.py`, `neo4j.py`, `ladybug.py`, `services.py` |
 | [`cli/`](../src/knowledge_graphs/cli/) | the command-line tools `kg-construct`, `kg-mcp`, `kg-doctor` and `kg-replay-deadletters` | one module per tool |
 | [`research/`](../src/knowledge_graphs/research/) | the catalog builder behind `make research`, `make check` and `make next` | `docx_index.py`, `classify.py`, `insights.py`, `catalog.py`, and `pages.py`, `capability_pages.py`, `markdown.py` and `charts.py` for the Markdown copies of the atlas's views |
-| [`benchmarks/`](../src/knowledge_graphs/benchmarks/) | the one benchmark harness behind `make bench`: it validates a spec, checks the data and models, runs every technique on the same items and writes the results. It holds no model or scoring code | `spec.py`, `runner.py`, `tasks.py`, `analysis.py`, `record.py` |
+| [`benchmarks/`](../src/knowledge_graphs/benchmarks/) | the one benchmark harness behind `make bench`: it validates a spec, checks the data and models, runs every technique on the same items and writes the results. It holds no model or scoring code | `spec.py`, `runner.py`, `analysis.py`, `report.py`, and one module per kind of task in `tasks/` |
 | [`common/`](../src/knowledge_graphs/common/) | small shared helpers: batching, files, HTTP, text, vectors | |
 
 ## 🧪 Tests

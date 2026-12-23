@@ -1,0 +1,73 @@
+id: e1_matching
+version: '1'
+question: Which resolver finds the records of two sources that are the same product
+  or paper, without joining different ones, as the resolvers exist today with their
+  default settings?
+hypotheses:
+- id: H1
+  statement: "rapidfuzz_resolver has a higher B\xB3 F1 than the exact-key control\
+    \ on all four datasets."
+- id: H2
+  statement: "embedding_resolver has a higher B\xB3 F1 than rapidfuzz_resolver where\
+    \ names are rephrased (Abt-Buy, Amazon-Google)."
+- id: H3
+  statement: No resolver keeps the over-merge rate surely below 1% on Amazon-Google,
+    whose products differ only in an edition or a licence.
+task: entity_matching
+datasets:
+- id: abt_buy
+  version: '1'
+- id: amazon_google
+  version: '1'
+- id: dblp_acm
+  version: '1'
+- id: dblp_scholar
+  version: '1'
+unit: entity
+techniques:
+- name: exact_key_entity_resolver
+  config:
+    allow_cross_source_name_fallback: true
+  labels: {}
+- name: normalized_string_resolver
+  config: {}
+  labels: {}
+- name: rapidfuzz_resolver
+  config: {}
+  labels: {}
+- name: embedding_resolver
+  config: {}
+  labels: {}
+- name: cross_encoder_resolver
+  config: {}
+  labels: {}
+control: exact_key_entity_resolver
+metric: b3_f1
+margin: 0.02
+limit:
+  statistic: over_merge_rate
+  below: 0.01
+alpha: 0.05
+comparisons: all_pairs
+decision_rule: "For each dataset, only resolvers whose over-merge rate (the share\
+  \ of true entities with a record that was joined to another entity's) has an upper\
+  \ 95% bound below 1% can be named. Of those, the one with the highest B\xB3 F1 is\
+  \ named if its paired difference to every other is significant after Holm correction.\
+  \ If every one it does not beat is equivalent to it (the whole 95% interval of the\
+  \ difference inside \xB12 points), the simplest of those, first in the list, is\
+  \ named. Otherwise the result is \"no difference detected at this sample size\"."
+limits:
+- A sample of each dataset is resolved, not the whole. With fewer records there are
+  fewer look-alikes, so every over-merge rate here is lower than it would be on all
+  of them.
+- The true matches are the labelled candidate pairs of the DeepMatcher copies. Two
+  records of one thing that nobody paired count as different.
+- Joined entities are not independent, because one wrong merge involves at least two
+  of them. The intervals treat each entity as independent, so they are somewhat too
+  narrow.
+- Default settings; nothing was tuned, so a tuned resolver may rank differently.
+- alias_table_resolver is left out, because these datasets come with no aliases. The
+  linkers to Wikidata and DBpedia are another question.
+- With the 250 entities of the development split no resolver can meet the 1% limit,
+  even one that never joins two entities (its upper bound is 1.5%). The test split
+  is large enough.

@@ -8,6 +8,7 @@ from pathlib import Path
 
 from knowledge_graphs.benchmarks.runner import RunRefused, dry_run, run
 from knowledge_graphs.benchmarks.spec import BENCHMARKS, load_spec
+from knowledge_graphs.capabilities.benchmark_datasets import load_cards
 from knowledge_graphs.capabilities.evaluation_metrics.statistics import BOOTSTRAP_RESAMPLES
 from knowledge_graphs.runtime.logs import add_logging_arguments, configure_logging_from_args
 
@@ -42,8 +43,10 @@ def main(argv: list[str] | None = None) -> int:
         for technique in check.techniques:
             models = ", ".join(f"{repo}@{revision[:10]}" for repo, revision in technique.models.items()) or "no model"
             print(f"{'ok  ' if not technique.problems else 'FAIL'} {technique.name}: {models}")
-        if check.card is not None:
-            print(f"data {check.card.id} v{check.card.version}: dev {check.card.split.dev}, test {check.card.split.test}")
+        for wanted in spec.data:
+            card = load_cards(root).get((wanted.id, wanted.version))
+            if card is not None:
+                print(f"data {card.id} v{card.version}: dev {card.split.dev}, test {card.split.test}")
         for problem in check.all_problems():
             print(f"problem: {problem}", file=sys.stderr)
         print(f"dry-run-{'ok' if check.ok else 'failed'}: {spec.id} v{spec.version}")

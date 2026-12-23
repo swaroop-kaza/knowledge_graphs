@@ -58,7 +58,6 @@ TAXONOMY = Path("catalog/taxonomy.yaml")
 CAPABILITIES = Path("src/knowledge_graphs/capabilities")
 ATLAS = Path("atlas/index.html")
 INDEX = Path("docs/README.md")
-RESULTS = Path("reports/benchmarks")
 # The atlas route for each section of docs/README.md; "Folders" pages sit in the Guide.
 SECTIONS = {"Guide": "guide", "Plan": "plan", "Concepts": "concepts", "Folders": "guide"}
 # Pages that are an index of other pages: the atlas shows the menu instead.
@@ -352,7 +351,9 @@ def render_page(source: Path, text: str, sections: dict[Path, str]) -> dict[str,
 
 
 def measured_results(sections: dict[Path, str]) -> list[dict[str, Any]]:
-    """The latest test run of every benchmark, for the Findings page."""
+    """The latest test run of every benchmark, for the Findings page: one entry each, one decision per group."""
+
+    from knowledge_graphs.benchmarks.report import RESULTS, read_results
 
     found = []
     for benchmark in sorted(path for path in (ROOT / RESULTS).glob("*") if path.is_dir()):
@@ -363,30 +364,24 @@ def measured_results(sections: dict[Path, str]) -> list[dict[str, Any]]:
         if not tests:
             continue
         folder = tests[-1]
-        record = json.loads((folder / "run.json").read_text(encoding="utf-8"))
-        results = json.loads((folder / "results.json").read_text(encoding="utf-8"))
+        record, groups = read_results(folder)
         spec = yaml.safe_load((folder / "spec.yaml").read_text(encoding="utf-8"))
         relative = folder.relative_to(ROOT)
+        kept = ("group", "items", "source", "metric", "unit", "lower_is_better", "decision")
         found.append({
             "benchmark": spec["id"],
             "version": spec["version"],
             "question": spec["question"],
             "date": record["run_date"],
-            "items": record["dataset"]["items"],
-            "unit": spec["unit"],
-            "dataset": f"{record['dataset']['id']} v{record['dataset']['version']}",
-            "metric": results["metric"],
+            "item": spec["unit"],
             "margin": spec["margin"],
             "control": spec["control"],
-            "decision": results["decision"],
-            "techniques": [
-                {
-                    "name": technique["name"],
-                    "estimate": technique["estimate"],
-                    "ci95": technique["ci95"],
-                    "seconds_per_1k_tokens": record["techniques"][technique["name"]]["seconds_per_1k_tokens"],
-                }
-                for technique in results["techniques"]
+            "cost": record["cost_label"],
+            "groups": [
+                {**{key: group[key] for key in kept},
+                 "techniques": [{key: technique[key] for key in ("name", "estimate", "ci95", "cost")}
+                                for technique in group["techniques"]]}
+                for group in groups
             ],
             "report": route(relative / "report.md", sections),
             "conclusion": route(relative / "conclusion.md", sections),

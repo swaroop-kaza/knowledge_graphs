@@ -302,7 +302,7 @@ def test_a_name_that_stands_for_two_things_is_pointed_out(answering: Any) -> Non
 def test_a_total_does_not_show_how_a_computer_adds() -> None:
     lines = [PropertyNode(node_id=f"l{n}", labels=["Entity", "Line"], properties={"price": price}) for n, price in enumerate((0.1, 0.2))]
     held = BusinessSemanticLayer(PropertyGraph(nodes=lines, edges=[]), [term("takings", "measure", "Line", "price", total="sum")])
-    assert held.ask("takings").rows == ((0.3,),) and 0.1 + 0.2 != 0.3
+    assert held.ask("takings").rows == ((0.3,),)  # a computer adds 0.1 and 0.2 up to 0.30000000000000004
 
 
 def test_the_example_policy_hides_customers_from_agents_but_not_from_support() -> None:

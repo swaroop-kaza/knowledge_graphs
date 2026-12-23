@@ -17,11 +17,17 @@ from knowledge_graphs.capabilities.evaluation_metrics.accuracy_metrics import (
     strict_span_f1,
 )
 from knowledge_graphs.capabilities.evaluation_metrics.statistics import (
+    Measure,
     bootstrap_interval,
     bootstrap_mean_interval,
+    column_mean,
+    column_quantile,
     equivalent,
+    harmonic_mean,
     holm_adjust,
     paired_comparison,
+    share_of_sums,
+    wilson_score_interval,
 )
 
 
@@ -121,3 +127,20 @@ def test_span_scores_are_micro_averaged_over_items():
     assert scores["partial_span_f1"] == pytest.approx(2 * (2 / 3) * (2 / 5) / (2 / 3 + 2 / 5))
     assert strict_span_f1(np.array(rows)) == scores["span_f1"]
     assert span_scores([(0, 0, 0, 0)])["span_f1"] == 0.0
+
+
+def test_a_measure_gives_a_share_a_wilson_interval_and_every_other_statistic_a_bootstrap():
+    measure = Measure(columns=("right", "ms"), statistics={"accuracy": column_mean(0), "median_ms": column_quantile(1, 0.5)},
+                      proportions={"accuracy": "right"}, units={"median_ms": "ms"})
+    rows = [[1.0, 5.0]] * 50
+    assert measure.estimates(rows) == {"accuracy": 1.0, "median_ms": 5.0}
+    assert measure.interval("accuracy", rows) == wilson_score_interval(50, 50)  # not the bootstrap's [1, 1]
+    assert measure.interval("median_ms", rows, iterations=50) == (5.0, 5.0)
+    assert (measure.unit("accuracy"), measure.unit("median_ms")) == ("points", "ms")
+
+
+def test_a_share_of_nothing_is_zero_and_f1_is_the_harmonic_mean():
+    rows = np.array([[1.0, 0.0, 4.0]])
+    assert share_of_sums(0, 1)(rows) == 0.0
+    assert harmonic_mean(share_of_sums(0, 2), column_mean(0))(rows) == pytest.approx(0.4)
+    assert harmonic_mean(share_of_sums(0, 1), share_of_sums(0, 1))(rows) == 0.0

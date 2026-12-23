@@ -1,0 +1,115 @@
+# C1, records layer (docs/benchmarks.md, "C1 Structured and semi-structured data to graph"). Written before
+# any run; a change after a run is a new version. Run: make bench BENCH=c1_records [ARGS=--dry-run | ARGS='--split test']
+id: c1_records
+version: "1"
+question: >-
+  Which mapper turns a file of records (CSV, JSON, XML, a log) into a graph that keeps every value of every
+  record and states nothing else?
+hypotheses:
+  - id: H1
+    statement: On CSV and JSON, a mapping written by hand (CSVW, RML) is more faithful than the mappers that need none.
+  - id: H2
+    statement: On XML, whose records are nested, the JSONPath mapper is more faithful than direct_table_mapper.
+  - id: H3
+    statement: On HDFS logs, log_event_mapper is more faithful than direct_table_mapper.
+task: record_to_graph
+datasets:
+  - {id: nyc_311, version: "1"}
+  - {id: sec_apple_facts, version: "1"}
+  - {id: pubmed_articles, version: "1"}
+  - {id: loghub_hdfs, version: "2"}
+unit: record
+# Simplest first: on a tie the first is named. ``groups`` are the datasets a mapper can read, and ``config``
+# holds its settings per dataset; a mapper without any runs as it comes.
+techniques:
+  - name: direct_table_mapper
+    groups: [nyc_311, sec_apple_facts, pubmed_articles, loghub_hdfs]
+  - name: dotted_path_json_mapper
+    groups: [sec_apple_facts, pubmed_articles]
+  - name: jsonpath_mapper
+    groups: [sec_apple_facts, pubmed_articles]
+  - name: log_event_mapper
+    groups: [loghub_hdfs]
+  - name: semantic_table_mapper
+    groups: [nyc_311, sec_apple_facts, pubmed_articles, loghub_hdfs]
+  - name: csvw_mapper
+    groups: [nyc_311]
+    config:
+      nyc_311:
+        metadata:
+          tables:
+            - url: records.csv
+              aboutUrl: urn:request:{unique_key}
+              tableSchema:
+                primaryKey: unique_key
+                columns:
+                  - {name: unique_key, titles: unique_key}
+                  - {name: created_date, titles: created_date}
+                  - {name: closed_date, titles: closed_date}
+                  - {name: agency, titles: agency}
+                  - {name: complaint_type, titles: complaint_type}
+                  - {name: descriptor, titles: descriptor}
+                  - {name: incident_zip, titles: incident_zip}
+                  - {name: borough, titles: borough}
+                  - {name: status, titles: status}
+                  - {name: resolution_description, titles: resolution_description}
+  - name: rml_mapper
+    groups: [nyc_311, sec_apple_facts]
+    config:
+      nyc_311:
+        triples_maps:
+          - mapping_id: request
+            subject_map: {template: 'urn:request:{unique_key}'}
+            class_iris: ['urn:class:Request']
+            reference_formulation: csv
+            predicate_object_maps:
+              - {predicate_map: {constant: 'urn:field:unique_key'}, object_map: {reference: unique_key}}
+              - {predicate_map: {constant: 'urn:field:created_date'}, object_map: {reference: created_date}}
+              - {predicate_map: {constant: 'urn:field:closed_date'}, object_map: {reference: closed_date}}
+              - {predicate_map: {constant: 'urn:field:agency'}, object_map: {reference: agency}}
+              - {predicate_map: {constant: 'urn:field:complaint_type'}, object_map: {reference: complaint_type}}
+              - {predicate_map: {constant: 'urn:field:descriptor'}, object_map: {reference: descriptor}}
+              - {predicate_map: {constant: 'urn:field:incident_zip'}, object_map: {reference: incident_zip}}
+              - {predicate_map: {constant: 'urn:field:borough'}, object_map: {reference: borough}}
+              - {predicate_map: {constant: 'urn:field:status'}, object_map: {reference: status}}
+              - {predicate_map: {constant: 'urn:field:resolution_description'}, object_map: {reference: resolution_description}}
+      sec_apple_facts:
+        triples_maps:
+          - mapping_id: fact
+            subject_map: {template: 'urn:fact:{taxonomy}:{concept}:{unit}:{accn}:{end}'}
+            class_iris: ['urn:class:Fact']
+            reference_formulation: jsonpath
+            iterator: $[*]
+            predicate_object_maps:
+              - {predicate_map: {constant: 'urn:field:cik'}, object_map: {reference: cik}}
+              - {predicate_map: {constant: 'urn:field:entityName'}, object_map: {reference: entityName}}
+              - {predicate_map: {constant: 'urn:field:taxonomy'}, object_map: {reference: taxonomy}}
+              - {predicate_map: {constant: 'urn:field:concept'}, object_map: {reference: concept}}
+              - {predicate_map: {constant: 'urn:field:unit'}, object_map: {reference: unit}}
+              - {predicate_map: {constant: 'urn:field:start'}, object_map: {reference: start}}
+              - {predicate_map: {constant: 'urn:field:end'}, object_map: {reference: end}}
+              - {predicate_map: {constant: 'urn:field:val'}, object_map: {reference: val}}
+              - {predicate_map: {constant: 'urn:field:accn'}, object_map: {reference: accn}}
+              - {predicate_map: {constant: 'urn:field:fy'}, object_map: {reference: fy}}
+              - {predicate_map: {constant: 'urn:field:fp'}, object_map: {reference: fp}}
+              - {predicate_map: {constant: 'urn:field:form'}, object_map: {reference: form}}
+              - {predicate_map: {constant: 'urn:field:filed'}, object_map: {reference: filed}}
+              - {predicate_map: {constant: 'urn:field:frame'}, object_map: {reference: frame}}
+control: direct_table_mapper
+metric: value_f1
+margin: 0.02
+alpha: 0.05
+comparisons: all_pairs
+decision_rule: >-
+  For each dataset, the mapper with the highest value F1 is named if its paired difference to every other
+  mapper that reads the dataset is significant after Holm correction. If every mapper it does not beat is
+  equivalent to it (the whole 95% interval of the difference inside ±2 points), the simplest of those, first
+  in the list, is named. Otherwise the result is "no difference detected at this sample size".
+limits:
+  - One dataset per format, so a result is about that file and not about every CSV, JSON, XML or log.
+  - What is compared are values, not the shape of the graph. A mapper that makes useful nodes and links out of columns gains nothing here, and one that puts a value under the wrong field name loses nothing.
+  - A value counts as the same when only its notation changed (10040 and "10040", a time with and without its zone). Field names that a graph adds, types and links are not values.
+  - The graph is read as a question sees it, through knowledge_view, so a bookkeeping value that this view lets through counts against every mapper that writes one.
+  - Relational databases are left out. The W3C mapping tests, the gold standard for R2RML and direct mappings, are not on disk.
+  - The mappings for CSVW and RML were written for these files by hand; the other mappers got none, which is how they are meant to be used.
+  - PubMed has 40 test articles, so only large differences can show there.
