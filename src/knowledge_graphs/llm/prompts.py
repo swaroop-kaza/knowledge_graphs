@@ -20,20 +20,25 @@ Output kinds:
 
 Any kind may also be answered with the ``none`` token (default ``NONE``), which
 becomes ``Answer.value is None``.
+
+A label prompt with ``unlisted: none`` reads the name of something that is not among
+the choices, still given after the last attempt, as "none of them fits": a model that says
+"Person" when it may only choose between places and organisations has understood the
+question. Leave it out where such a reply may be a choice in other words, as with a sentence.
 """
 
 from __future__ import annotations
 
 import re
 import string
-from collections.abc import Mapping, Sequence
+from collections.abc import Iterable, Mapping, Sequence
 from dataclasses import dataclass, field
 from importlib.resources.abc import Traversable
 from pathlib import Path
 from typing import Any
 
 from .config import check_params, deep_merge, find_file, iter_dirs, iter_files, load_yaml
-from .types import ConfigError, Message, OutputError
+from .types import ConfigError, Message, OutputError, UnlistedLabel
 
 OUTPUT_KINDS = ("label", "span", "text", "boolean", "number", "query")
 _TRUE = {"yes", "true", "y"}
@@ -41,6 +46,8 @@ _FALSE = {"no", "false", "n"}
 _PREFIX_RE = re.compile(r"^(?:final answer|answer|label|type|output|result)\s*[:\-]\s*", re.IGNORECASE)
 _BULLET_RE = re.compile(r"^(?:[-*•]\s+|\d+[.)]\s+)")
 _QUOTES = "\"'`“”‘’"
+_LONGEST_LABEL = 4
+"""A reply of more words than this is a remark, not the name of a kind of thing."""
 
 
 @dataclass(frozen=True)
@@ -55,6 +62,7 @@ class OutputSpec:
     pattern: str | None = None
     minimum: float | None = None
     maximum: float | None = None
+    unlisted: str = "error"
 
     @classmethod
     def from_mapping(cls, payload: Mapping[str, Any], *, where: str) -> OutputSpec:
@@ -66,7 +74,11 @@ class OutputSpec:
             raise ConfigError(f"{where}: a label output needs 'choices'")
         if kind == "span" and not payload.get("within"):
             raise ConfigError(f"{where}: a span output needs 'within' (the input it is copied from)")
+        unlisted = str(payload.get("unlisted", "error"))
+        if unlisted not in ("error", "none") or (unlisted == "none" and kind != "label"):
+            raise ConfigError(f"{where}: output.unlisted is 'error' or 'none', and 'none' needs a label output")
         return cls(
+            unlisted=unlisted,
             kind=kind,
             none=str(payload.get("none", "NONE")),
             choices=tuple(str(c) for c in choices) if isinstance(choices, list) else choices,
@@ -185,7 +197,10 @@ class PromptSpec:
             by_norm = {_norm(choice): choice for choice in allowed}
             if _norm(answer) in by_norm:
                 return by_norm[_norm(answer)]
-            raise OutputError(f"{answer!r} is not one of {list(allowed)} or {out.none}")
+            problem = f"{answer!r} is not one of {list(allowed)} or {out.none}"
+            if _names_something_else(_norm(answer), by_norm, variables):
+                raise UnlistedLabel(answer, problem)
+            raise OutputError(problem)
         if out.kind == "span":
             source = str(variables.get(str(out.within), ""))
             if answer and answer in source:
@@ -251,6 +266,14 @@ def _clean(line: str) -> str:
     line = _PREFIX_RE.sub("", line).strip()
     line = line.strip(_QUOTES).strip()
     return line.rstrip(".").strip().strip(_QUOTES).strip()
+
+
+def _names_something_else(said: str, choices: Iterable[str], variables: Mapping[str, Any]) -> bool:
+    """Whether a reply is a short name, neither one of the choices with words around it nor a copy of what was asked about."""
+
+    return (0 < len(said.split()) <= _LONGEST_LABEL
+            and not any(re.search(rf"\b{re.escape(choice)}\b", said) for choice in choices)
+            and said not in {_norm(value) for value in variables.values() if isinstance(value, str)})
 
 
 def _norm(value: str) -> str:

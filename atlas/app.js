@@ -386,6 +386,8 @@
       <section class="hero"><div class="eyebrow">Plan</div><h1>${ico(I().view.Plan)}How every source becomes implementation — once</h1>
         <p class="lede">The research describes thousands of methods, but most are variations of the same ${a.capabilities.length} jobs. These pages say how a method becomes code exactly once, how new research turns into work, and what is built and measured next. The build order below is computed from the catalog.</p></section>
       <div id="plan-pages"><p class="muted">Loading the plan pages…</p></div>
+      <h2>${ico(I().heading.progress)}Progress</h2>
+      <div id="plan-progress"><p class="muted">Loading the progress…</p></div>
       <h2>${ico(I().heading.build_order)}Build order</h2>
       <p class="section-intro">Dependencies first (a capability is <span class="pill ready">${ico(I().status.ready)}ready</span> once everything it builds on is implemented), then priority = √evidence × momentum. ${ready.length} capabilities are ready to start now; <code>make next</code> prints the same list.</p>
       <div class="card" style="overflow-x:auto"><table class="data backlog"><thead><tr><th class="num">#</th><th>Capability</th><th>Layer</th><th>Status</th><th>Builds on</th><th class="num">Evidence</th><th class="num">Momentum</th><th class="num">Priority</th></tr></thead><tbody>
@@ -400,8 +402,32 @@
         <p class="small muted">Candidates for new taxonomy techniques — reviewed by a person, never auto-added.</p>
         <div class="term-cloud">${ins().unmatched_terms.slice(0, 30).map(([term, n]) => `<span>${esc(term)} <b>${n}</b></span>`).join("")}</div>
       </div>`;
-    loadDocs().then((d) => { const box = document.getElementById("plan-pages"); if (box) box.innerHTML = menuTiles(d.menus, "plan"); });
+    loadDocs().then((d) => {
+      const pages = document.getElementById("plan-pages"), progress = document.getElementById("plan-progress");
+      if (pages) pages.innerHTML = menuTiles(d.menus, "plan");
+      if (progress) { progress.innerHTML = progressCards(d.progress); bindTips(progress); }
+    });
     bindTips(main);
+  }
+
+  // How far the plan and the implementations are: the numbers of docs/progress.md, drawn as bars.
+  function progressBar(name, parts, total, value) {
+    const said = parts.map(([, n, label]) => `${fmtInt(n)} ${label}`).join(", ");
+    return `<div class="hbar"><div>${name}</div><div class="track stacked" role="img" aria-label="${esc(`${said}, of ${total}`)}" ${tipAttr(`<b>${esc(said)}</b><br>of ${fmtInt(total)}`)}>
+        ${parts.map(([kind, n]) => (n ? `<span class="${kind}" style="width:${((100 * n) / total).toFixed(2)}%"></span>` : "")).join("")}</div><div class="v">${value}</div></div>`;
+  }
+  function progressCards(p) {
+    const t = p.totals;
+    const phases = p.phases.map((f) => progressBar(`<a href="${esc(f.link)}">${f.id}. ${esc(f.name)}</a>`, [["measured", f.done, "done"]], f.total, `${f.done} of ${f.total}`));
+    const layers = p.layers.map((l) => progressBar(`${ico(l.icon)}${esc(l.name)}`, [["measured", l.measured, "measured"], ["built", l.built - l.measured, "built, not measured"]], l.techniques, `${l.built} of ${l.techniques}`));
+    const current = p.current.map((c) => `<li><span class="pill">${ico(c.icon)}${esc(c.state)}</span> ${c.link ? `<a href="${esc(c.link)}">${esc(c.what)}</a>` : esc(c.what)}${c.note ? ` <span class="small muted">${esc(sentence(c.note))}.</span>` : ""}</li>`);
+    return `<p class="section-intro"><b>${t.built} of ${t.techniques} techniques are built, ${t.measured} of them measured</b> on test data, and <b>${p.answered} of ${p.questions} questions</b> have a first answer.</p>
+      <div class="card progress"><h3>Now and next</h3><ul class="current">${current.join("")}</ul></div>
+      <div class="grid grid-2">
+        <div class="card progress"><h3>The plan, by phase</h3><p class="small muted">Pieces of work that are done.</p><div class="hbars">${phases.join("")}</div></div>
+        <div class="card progress"><h3>The techniques, by layer</h3><p class="small muted legend"><span class="key measured"></span>measured <span class="key built"></span>built, not measured yet <span class="key"></span>not there yet</p><div class="hbars">${layers.join("")}</div></div>
+      </div>
+      <p><a class="btn" href="${esc(p.page)}">Every piece and every capability →</a></p>`;
   }
 
   // ───────────────────────── sources explorer ─────────────────────────

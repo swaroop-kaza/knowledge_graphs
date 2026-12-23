@@ -123,7 +123,7 @@ def test_a_menu_summary_becomes_tile_text_without_links():
 def test_the_technique_list_is_a_markdown_page_generated_from_the_registry():
     from knowledge_graphs.core.registry import discover
 
-    text = build_docs.techniques_markdown()
+    text = build_docs.techniques_markdown({})
     names = {variant.name for variant in discover().variants()}
     assert names and all(f"[`{name}`](" in text for name in names)
     rows = [line for line in text.splitlines() if line.startswith("| ") and "`](../src/" in line]

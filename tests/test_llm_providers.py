@@ -28,7 +28,7 @@ from knowledge_graphs.llm import (
 )
 from knowledge_graphs.llm.__main__ import main as llm_cli
 from knowledge_graphs.llm.config import search_path
-from knowledge_graphs.llm.prompts import OUTPUT_KINDS, prompt_families
+from knowledge_graphs.llm.prompts import OUTPUT_KINDS, OutputSpec, prompt_families
 from knowledge_graphs.llm.providers.base import ProviderImplementation
 from knowledge_graphs.llm.testing import ScriptedProvider, scripted_llm, sequence_reply
 
@@ -305,6 +305,30 @@ class SingleAnswerParsingTests(unittest.TestCase):
         self.assertIn("Reply with exactly one of: AFFECTED, OWNS, or NONE", retry_turn.content)
         with self.assertRaises(OutputError):
             scripted_llm(lambda _m: "maybe").ask("relation_type", **RELATION)
+
+    def test_the_name_of_an_unlisted_type_means_that_none_fits(self) -> None:
+        for replies, value, unlisted, attempts in (
+            (["Event", "Event"], None, "Event", 2),
+            (["Work of Art.", "I cannot choose one of these types here"], None, "Work of Art", 2),
+            (["Event", "System"], "System", None, 2),  # the second question still comes first
+            (["NONE"], None, None, 1),
+        ):
+            with self.subTest(replies=replies):
+                answer = scripted_llm(sequence_reply(replies)).ask("entity_type", **SAMPLE_INPUTS["entity_type"])
+                self.assertEqual((answer.value, answer.unlisted, answer.attempts), (value, unlisted, attempts))
+
+    def test_a_reply_that_names_no_other_type_is_still_no_answer(self) -> None:
+        asked = SAMPLE_INPUTS["entity_type"]
+        for reply in (str(asked["mention"]), "a System, probably", "it does not say what this is", ""):
+            with self.subTest(reply=reply), self.assertRaises(OutputError):
+                scripted_llm(lambda _m, r=reply: r).ask("entity_type", **asked)
+
+    def test_only_a_prompt_that_says_so_reads_an_unlisted_label_as_none(self) -> None:
+        with self.assertRaises(OutputError) as raised:
+            scripted_llm(lambda _m: "MANAGES").ask("relation_type", **RELATION)
+        self.assertIn("MANAGES", str(raised.exception))
+        with self.assertRaises(ConfigError):
+            OutputSpec.from_mapping({"kind": "boolean", "unlisted": "none"}, where="here")
 
     def test_text_answers_are_bounded(self) -> None:
         self.assertEqual(scripted_llm(lambda _m: "Error Code").ask("entity_label", **SAMPLE_INPUTS["entity_label"]).value, "Error Code")

@@ -146,11 +146,17 @@ How a reply becomes one value:
 3. **Corrected:** a reply that is still not one valid value gets a corrective turn ("Reply with exactly one of: …"), up to the prompt's `attempts`.
 4. **Refused:** after the last attempt, the call raises `OutputError`.
 
+One prompt, `entity_type`, makes an exception to step 4 with `unlisted: none` in its `output` block:
+
+- **What it does:** if the model still names a type that is not among the choices, such as "Person" when it may only choose between places and organisations, that is read as "none of these". `Answer.value` is `None`, and `Answer.unlisted` keeps the name.
+- **What it leaves alone:** a remark, a choice with words around it, and a copy of the mention still raise `OutputError`.
+- **Why only there:** a statement or a relation that is not on the list may be a listed one in other words. [What was measured](improvement-plan.md#a-type-that-is-not-on-the-list-2026-12-23) covers types only.
+
 A technique that needs several values asks several questions:
 
 | technique | questions |
 |---|---|
-| `LLMGraphExtractor` | `next_entity` per sentence until NONE (or mentions from any entity extractor passed as `mention_extractor`) → `entity_type` per mention → `relation_statement` per pair of mentions sharing a sentence |
+| `LLMGraphExtractor` | `next_entity` per sentence until NONE (or mentions from any entity extractor passed as `mention_extractor`) → `entity_type` per mention (types it named that are not allowed are counted in the batch's `types_not_allowed`) → `relation_statement` per pair of mentions sharing a sentence |
 | `GlinerLLMRelationTypingExtractor` | GLiNER finds mentions → `relation_statement` per pair sharing a sentence |
 | `LLMLabelProposalExtractor` | `entity_label` repeatedly, each time told which labels are already chosen, until NONE |
 

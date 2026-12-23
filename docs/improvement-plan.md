@@ -8,13 +8,14 @@
 
 The plan for the next stage of the library, written on 2026-12-16 after the earlier benchmarks were removed. Every item says why (the evidence), what changes, and how we will know it is done.
 
-| Phase | Goal | State on 2026-12-23 |
+| Phase | Goal | What came of it |
 |---|---|---|
-| [0](#-phase-0-remove-duplicated-code) | remove the duplicated code, so every later change has one place to go | done: all 14 items, and `make quality` now fails on a new copy |
-| [1](#-phase-1-improve-what-is-implemented) | improve each implemented capability, each change judged by a benchmark | under way: the harness and the dataset cards are done. Entity resolution is improved, and so are the faults that [Phase 3](#what-the-fixes-changed-2026-12-23) found; the other rows wait for their benchmark |
-| [2](#️-phase-2-build-next) | build new capabilities, in the catalog's order | done: [all ten](#phase-2-progress-2026-12-22) are built, and none is measured against an alternative yet |
-| [3](#-phase-3-measure-what-is-built) | measure what is built, then make the improvements of Phase 1 and keep only those that score better | first round done: four baselines found [eleven faults](#what-the-baselines-found), all are fixed, and [the test runs of version 2](#the-test-runs-of-version-2-2026-12-23) say which fixes hold on new data. Resolvers have since learned to ask [what the source of a record says](#what-the-source-of-a-record-says-2026-12-23), and [the test run of E1 version 3](#the-test-run-of-e1-version-3-2026-12-23) confirms it. They also list [the pairs they left open](#the-pairs-left-open-2026-12-23) and follow the answers, and [the test run of E1 version 4](#the-test-run-of-e1-version-4-2026-12-23) says what that is worth. [What comes next](#what-comes-next) starts from there |
+| [0](#-phase-0-remove-duplicated-code) | remove the duplicated code, so every later change has one place to go | [where the one copy of each thing now lives](#phase-0-result-2026-12-17) |
+| [1](#-phase-1-improve-what-is-implemented) | improve each implemented capability, each change judged by a benchmark | [what the fixes changed](#what-the-fixes-changed-2026-12-23), measured in Phase 3 |
+| [2](#️-phase-2-build-next) | build new capabilities, in the catalog's order | [the ten that were built](#phase-2-progress-2026-12-22) |
+| [3](#-phase-3-measure-what-is-built) | measure what is built, then make the improvements of Phase 1 and keep only those that score better | [eleven faults, all fixed](#what-the-baselines-found), [what the source of a record says](#what-the-source-of-a-record-says-2026-12-23), [the pairs left open](#the-pairs-left-open-2026-12-23) and [a type that is not on the list](#a-type-that-is-not-on-the-list-2026-12-23) |
 
+- **Where each piece stands:** [progress.md](progress.md) shows what is done, what comes next and what waits for something.
 - **Measuring:** [benchmarks.md](benchmarks.md) is the matching plan for measuring the results.
 - **Not a result:** nothing on this page is a measured conclusion about this repository.
 
@@ -145,7 +146,7 @@ How to read the tables below:
 
 | Capability | Today | What the research points to | Improvement | Judged by |
 |---|---|---|---|---|
-| Entity resolution (351 sources) | exact key, normalised string, alias table, RapidFuzz, embedding and cross-encoder resolvers. Candidate pairs are every pair of the same entity type, so the work grows with the square of the entities. Matches become clusters through union-find | the catalog lists blocking, probabilistic matching, KG canonicalisation and coreference as missing, and warns about transitive over-merging (A≈B and B≈C making A=C), which is exactly what union-find does. OpenSanctions Pairs (2026) reports that better pairwise matchers have stopped paying off and points at blocking, clustering and uncertainty. Splink implements the Fellegi–Sunter probabilistic model and is installed in the environment but not declared or used | done in [Phase 3](#what-the-fixes-changed-2026-12-23): (1) blocking by rare shared words, for the resolvers that need it; (2) `probabilistic_resolver`, written here because Splink would be a new dependency; (3) clustering that keeps contradicting records apart and does not chain; (5) D1 above. Next: (4) send only uncertain pairs to the cross-encoder or an LLM | E1 |
+| Entity resolution (351 sources) | exact key, normalised string, alias table, RapidFuzz, embedding and cross-encoder resolvers. Candidate pairs are every pair of the same entity type, so the work grows with the square of the entities. Matches become clusters through union-find | the catalog lists blocking, probabilistic matching, KG canonicalisation and coreference as missing, and warns about transitive over-merging (A≈B and B≈C making A=C), which is exactly what union-find does. OpenSanctions Pairs (2026) reports that better pairwise matchers have stopped paying off and points at blocking, clustering and uncertainty. Splink implements the Fellegi–Sunter probabilistic model and is installed in the environment but not declared or used | done in [Phase 3](#what-the-fixes-changed-2026-12-23): (1) blocking by rare shared words, for the resolvers that need it; (2) `probabilistic_resolver`, written here because Splink would be a new dependency; (3) clustering that keeps contradicting records apart and does not chain; (5) D1 above. (4) was tried and did not help: local models judged the doubtful pairs no better than a lower threshold, so a resolver now [lists them for a person](#the-pairs-left-open-2026-12-23) | E1 |
 | Coreference (part of entity resolution) | a conservative rule: exact names and unique full-person surnames only | Maverick (ACL 2024) reports state-of-the-art CoNLL-2012 results with 170 times faster inference than the previous best system | a model-backed coreference variant (Maverick), measured against the conservative rule | C2 |
 | Entity linking (323 sources) | Wikidata and DBpedia lookups and OpenRefine reconciliation, against live endpoints | the catalog lists neural disambiguation as missing and warns about forcing a link when the entity is not in the knowledge base and about popularity bias. ReFinED links in one pass; ARTER (2025) sends only the ambiguous mentions to an LLM; several 2025 systems let an LLM decide "not in the knowledge base". NIL scores understate quality when the gold labelled a now-existing entity as NIL | (1) a calibrated NIL threshold, refusing to link below it; (2) an LLM step only for ambiguous mentions, one yes/no question per candidate; (3) cached knowledge-base slices for offline, reproducible runs (from `open_knowledge_graphs`, Phase 2); (4) D5 and D10 above | E1 |
 | Ontology matching (77 sources) | lexical and structural matching | the catalog lists LLM-assisted matching as missing and warns about string matching that ignores the hierarchy | an LLM-assisted variant that confirms each candidate pair with one yes/no question, with the hierarchy checked before acceptance | C1 |
@@ -476,12 +477,52 @@ B³ F1 on the test data, with the share of things joined to another one in brack
 - **100 answers go less far with more records:** they added 11.8 points on the 250 products of the development split of Abt-Buy, and 4.8 on the 800 of the test split.
 - **The limit of 1% still names one resolver only on DBLP-ACM.** It names `probabilistic_resolver` there, because the two new entries are no more than equal to it.
 
+### A type that is not on the list (2026-12-23)
+
+When no type fits, a model may say so in its own way: it names the type that is missing, such as "Person", although it may only choose between places and organisations. Until now that counted as no answer.
+
+- **What changed:** if the model still names an unlisted type after it was asked a second time, the answer is read as "none of these", and the name is kept.
+- **What stays the same in a graph:** a mention without an allowed type was left out before, and it still is. New is `types_not_allowed` in the batch, which counts the types a model asked for: the first candidates when a schema is extended.
+- **What it means for the benchmark:** the score now says what the library does. A model that understood the question is no longer marked as if it had not answered.
+
+Right answers when no type fits, on 200 development sentences that no run had used:
+
+| Model | Before | Now | Read as "none of these" |
+|---|---:|---:|---:|
+| `qwen3_4b_mlx` | 30.5% | 75.0% | 89 |
+| `llama3.1_8b` | 36.0% | 50.0% | 28 |
+| `llama3.2_3b` | 39.0% | 41.5% | 5 |
+| `llama3.2_3b_mlx` | 44.5% | 46.5% | 4 |
+| `qwen3_8b` | 85.0% | 85.0% | 0 |
+| `qwen3_1.7b` | 82.0% | 82.0% | 0 |
+| `qwen3_1.7b_mlx` | 94.5% | 94.5% | 0 |
+
+- **The names are the right ones.** 115 of these 126 answers name exactly the type that had been taken off the list.
+- **When a type does fit, no score can fall,** because such an answer was already counted as wrong. It happened 7 times in 1,400, and none of the seven was another word for the right type: "Work of Art" for an organisation, or "Species" for a place. So a list of synonyms would have gained nothing here.
+- **The second question stays.** Reading the first off-list answer as "none" would have made 4 more of the 2,800 answers right and 1 more wrong, which is too little to tell the two apart.
+
+The benchmark's own development run, on the 100 sentences that version 2 was run on, says the same:
+
+| Model | Version 2 | Version 3 | Difference, with its 95% interval |
+|---|---:|---:|---|
+| `qwen3_4b_mlx` | 38.0% | 68.0% | 🟢 +30.0 [+21.0, +39.0] |
+| `llama3.1_8b` | 34.0% | 49.0% | 🟢 +15.0 [+9.0, +22.0] |
+| `llama3.2_3b` | 43.0% | 44.0% | 🟡 +1.0 [0.0, +3.0] |
+
+- **Nothing else moved:** the other five models scored the same when no type fits, and all eight did when one does. No answer that was right became wrong.
+- **Two replies are still no answer.** Both repeat the mention itself ("City", "Compilation"), which does not say whether a type was meant.
+- **`qwen3_4b_mlx` now does well at both kinds of question:** on the 200 sentences it is right 80.0% of the time when a type fits and 75.0% when none does. `qwen3_8b` has 73.5% and 85.0%, and every Llama model stays at 50.0% or less when no type fits.
+
+[Version 3 of `m1_entity_type`](../benchmarks/m1_entity_type/spec.yaml) judges this on 400 test sentences that no version has used. Its four hypotheses were written before any run of it.
+
 ### What comes next
 
 | Order | Next | Why | Judged by |
 |---|---|---|---|
-| 1 | Read an answer that is not on the list as "none of them fits" | when no type fitted, `qwen3_4b_mlx` gave no valid answer 170 times in 400, and in 142 of those it named the very type that had been taken off the list | M1, version 3, on sentences not used yet |
+| 1 | The test run of M1 version 3 | the numbers above come from development data, which the change was chosen on | M1, version 3, on sentences not used yet |
 | 2 | Measure whether a graph helps to answer questions, and what it costs in tokens | the retrievers that this needs were built in Phase 2, and no measurement says yet whether they help | [Q1 and T1](benchmarks.md#-build-and-run-order) |
+
+[The progress page](progress.md) follows every piece of work, this one included.
 
 ### What is left out, and why
 
@@ -528,6 +569,6 @@ The survey (2024–2026):
 
 ---
 
-← [📥 Adding new research](research-intake.md) · ↑ [🗺️ Plan](../catalog/generated/plan.md) · [📏 Benchmark plan](benchmarks.md) →
+← [🚀 Progress](progress.md) · ↑ [🗺️ Plan](../catalog/generated/plan.md) · [📏 Benchmark plan](benchmarks.md) →
 
 <!-- /pager -->

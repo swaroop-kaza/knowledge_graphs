@@ -131,7 +131,7 @@ def card_groups(spec: BenchmarkSpec, split: Split, root: Path) -> list[Group]:
     for wanted in spec.data:
         card: DatasetCard = cards[wanted.id, wanted.version]
         items = list(load_split(card, split, root))
-        groups.append(Group(card.id, items[: (spec.items or {}).get(split, len(items))], f"{card.id} v{card.version}"))
+        groups.append(Group(card.id, spec.chosen(items, split), f"{card.id} v{card.version}"))
     return groups
 
 

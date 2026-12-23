@@ -12,7 +12,7 @@ The plan for measuring the library and drawing conclusions about knowledge-graph
 |---|---|
 | Starting point | nothing: on 2026-12-16 every earlier benchmark, result and conclusion was removed, and none of them counts |
 | A conclusion is published | only after a benchmark written down on this page has run and its decision rule has been met |
-| Run on its test split | `c2_entities`, the entity layer of [C2](#c2-text-to-graph), and the first parts of [C1](#c1-structured-and-semi-structured-data-to-graph), [E1](#e1-the-same-entity-across-sources), [M1](#m1-best-local-model-and-provider) and [S1](#s1-graph-stores), each in two versions: before and after the faults were fixed that version 1 found ([Phase 3](improvement-plan.md#-phase-3-measure-what-is-built)). The results are in [`reports/benchmarks/`](../reports/benchmarks/README.md) |
+| Run on its test split | `c2_entities`, the entity layer of [C2](#c2-text-to-graph), and the first parts of [C1](#c1-structured-and-semi-structured-data-to-graph), [E1](#e1-the-same-entity-across-sources), [M1](#m1-best-local-model-and-provider) and [S1](#s1-graph-stores), each at least twice: before and after the faults were fixed that version 1 found ([Phase 3](improvement-plan.md#-phase-3-measure-what-is-built)). [The progress page](progress.md#-the-questions) has the latest run of each. The results are in [`reports/benchmarks/`](../reports/benchmarks/README.md) |
 
 - [The questions](#-the-questions)
 - [From a question to a conclusion](#-from-a-question-to-a-conclusion)
@@ -171,7 +171,7 @@ A spec names its **kind of task**, and the task says what one item is, how a tec
 | Data | gold answers per task drawn from Text2KGBench, WebNLG and WikiANN development and test splits |
 | Metrics | task accuracy after normalisation; invalid-answer rate (more than one answer, or none); latency median and 95th percentile; tokens per second; peak memory |
 | Decision rule | for each task, the accuracy-against-latency front; the recommendation is the fastest model whose accuracy is equivalent to the best; a family prompt is kept only where it beats `default` significantly |
-| So far | `m1_entity_type`: one task, `entity_type`, asked with and without the right type among the choices, because a model that always picks something would pass the first and fail the second. On a tie the smallest model is named, and the time is shown beside it. Not yet: the four tasks whose gold answers are not on disk, `deepseek-r1:8b`, tokens per second and memory |
+| So far | `m1_entity_type`: one task, `entity_type`, asked with and without the right type among the choices, because a model that always picks something would pass the first and fail the second. Version 3 counts [a type that is not on the list](improvement-plan.md#a-type-that-is-not-on-the-list-2026-12-23) as "none of these"; its test run is still to come. On a tie the smallest model is named, and the time is shown beside it. Not yet: the four tasks whose gold answers are not on disk, `deepseek-r1:8b`, tokens per second and memory |
 
 ### Q1 Does a knowledge graph help an LLM answer?
 

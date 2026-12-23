@@ -1,0 +1,107 @@
+# The pieces of work of the improvement plan and where each one stands.
+# `make docs` turns this file, the registry and the benchmark runs into docs/progress.md and the atlas's Plan page.
+#
+# Only what cannot be computed is written here. Which techniques exist, which of them a test run has measured and which
+# questions have an answer is read from the code and from reports/benchmarks/.
+#
+# state: done     needs `date` and `see` (a file, with an optional #heading, that shows it)
+#        now      being worked on; `note` says what is left
+#        next     what comes after that
+#        waiting  cannot start yet; `needs` says for what
+#        open     not started
+# area:  a capability id of catalog/taxonomy.yaml        count: when one line stands for several pieces
+
+phases:
+  - id: 0
+    name: Remove duplicated code
+    plan: docs/improvement-plan.md#-phase-0-remove-duplicated-code
+    pieces:
+      - what: The fourteen duplicates D1 to D14 each have one owner, and `make quality` fails on a new copy
+        count: 14
+        state: done
+        date: 2026-12-17
+        see: docs/improvement-plan.md#phase-0-result-2026-12-17
+
+  - id: 1
+    name: Improve what is implemented
+    plan: docs/improvement-plan.md#-phase-1-improve-what-is-implemented
+    pieces:
+      - {what: "One harness for every benchmark, with paired tests and a record of each run", area: evaluation_metrics, state: done, date: 2026-12-17, see: docs/benchmarks.md#-the-harness}
+      - {what: Cut text into passages at the ends of sentences and keep the offsets, area: document_ingestion, state: done, date: 2026-12-22, see: src/knowledge_graphs/capabilities/document_ingestion/chunking.py}
+      - {what: The same questions get the same answers from the virtual and the built graph, area: virtual_kg, state: done, date: 2026-12-22, see: tests/test_virtual_graph_equivalence.py}
+      - {what: Look only at record pairs that share rare words, area: entity_resolution, state: done, date: 2026-12-23, see: docs/improvement-plan.md#what-the-fixes-changed-2026-12-23}
+      - {what: A resolver that weighs the evidence of every field, area: entity_resolution, state: done, date: 2026-12-23, see: src/knowledge_graphs/capabilities/entity_resolution/probabilistic.py}
+      - {what: Groups that keep contradicting records apart and do not chain, area: entity_resolution, state: done, date: 2026-12-23, see: docs/improvement-plan.md#what-the-fixes-changed-2026-12-23}
+      - {what: "Two times on every fact: when it was true and when it was recorded", area: provenance_versioning, state: done, date: 2026-12-22, see: tests/capabilities/test_bitemporal_contract.py}
+      - {what: A graph cut down to what a role may read, area: privacy_federation, state: done, date: 2026-12-22, see: tests/capabilities/test_role_graph_view.py}
+      - {what: "Read a PDF with its layout: tables, columns and reading order", area: document_ingestion, state: waiting, needs: "a new dependency, Docling"}
+      - {what: GLiNER2 beside the other entity extractors, area: entity_extraction, state: waiting, needs: a model download}
+      - {what: Mentions inside other mentions, area: entity_extraction, state: open}
+      - {what: Map mentions onto the classes of the governed ontology, area: entity_extraction, state: open}
+      - {what: Every relation extractor records negation and hedging, area: relation_extraction, state: open, note: the evidence-first pipeline already does}
+      - {what: GLiREL as a classifier of relations between known mentions, area: relation_extraction, state: waiting, needs: a new dependency and a model download}
+      - {what: Relations across sentences, area: relation_extraction, state: waiting, needs: the coreference model (Maverick)}
+      - {what: Match each relation a model finds to the definitions of the schema, area: llm_kg_construction, state: open}
+      - {what: Show the model what validation found and let it correct itself once, area: llm_kg_construction, state: open}
+      - {what: Ask a language model for the role of a column, area: structured_mapping, state: open}
+      - {what: Find the keys that join tables of different sources, area: structured_mapping, state: open}
+      - {what: Join the patterns of a query instead of one SQL statement each, area: virtual_kg, state: open}
+      - {what: Take back every fact whose only source was deleted, area: incremental_construction, state: open}
+      - {what: Split the text pipeline into one module per stage, area: construction_pipeline, state: open}
+      - {what: "A model that finds which mentions mean the same thing (Maverick)", area: entity_resolution, state: waiting, needs: a new dependency and a model download}
+      - {what: "A calibrated limit below which nothing is linked", area: entity_linking, state: open}
+      - {what: Ask a language model only about ambiguous mentions, area: entity_linking, state: open}
+      - {what: Confirm each match between two ontologies with one yes/no question, area: ontology_matching, state: open}
+      - {what: Check a graph for contradictions with OWL RL, area: validation_constraints, state: open}
+      - {what: Propose one repair per violation for a person to review, area: validation_constraints, state: open}
+      - {what: A version of the graph per build, area: provenance_versioning, state: open}
+      - {what: Statements about statements in RDF 1.2, area: provenance_versioning, state: waiting, needs: support in rdflib}
+      - {what: Put the most uncertain decisions first in the review queue, area: human_review, state: open}
+      - {what: "Qualifiers on facts as a technique of their own", area: graph_data_model, state: open}
+      - {what: Register the JSON-LD support under the graph data model, area: graph_data_model, state: open}
+      - {what: One set of tests that every store passes, area: graph_storage, state: open, note: "the S1 benchmark covers loading and reading, not constraints"}
+      - {what: An embedded RDF store with SPARQL (Oxigraph), area: graph_query, state: waiting, needs: a new dependency}
+      - {what: Shortest paths for retrieval and explanations, area: graph_analytics, state: open}
+      - {what: "One way to train and score every embedding model, with more models on it", area: kg_embedding, state: open}
+      - {what: Filtered ranking and a leakage check for every link predictor, area: link_prediction, state: open}
+
+  - id: 2
+    name: Build what is missing
+    plan: docs/improvement-plan.md#️-phase-2-build-next
+    pieces:
+      - {what: Datasets with pinned checksums and fixed splits, area: benchmark_datasets, state: done, date: 2026-12-22, see: tests/test_benchmark_datasets.py}
+      - {what: SPARQL and Cypher engines that only read, area: graph_query, state: done, date: 2026-12-22, see: tests/capabilities/test_graph_query_contract.py}
+      - {what: RDFS and SKOS beside the OWL and SHACL outputs, area: ontology_schema, state: done, date: 2026-12-22, see: tests/test_ontology_projections.py}
+      - {what: A fixed copy of part of Wikidata to link against without a network, area: open_knowledge_graphs, state: done, date: 2026-12-22, see: tests/capabilities/test_open_knowledge_graphs_contract.py}
+      - {what: Five ways to retrieve context for a question, area: graphrag, state: done, date: 2026-12-22, see: tests/capabilities/test_graphrag_contract.py}
+      - {what: "Answer questions from a graph, or say that there is no answer", area: kgqa, state: done, date: 2026-12-22, see: tests/capabilities/test_kgqa_contract.py}
+      - {what: "Business terms, access rules with a sealed log, and a data catalogue", area: semantic_layer_governance, state: done, date: 2026-12-22, see: tests/capabilities/test_semantic_layer_contract.py}
+      - {what: Check what a text says against the graph, area: fact_verification, state: done, date: 2026-12-22, see: tests/capabilities/test_fact_verification_contract.py}
+      - {what: Read-only tools and an MCP server for agents, area: agent_tool_interface, state: done, date: 2026-12-22, see: tests/capabilities/test_agent_tools_contract.py}
+      - {what: A memory for agents that knows what was true when, area: agent_memory, state: done, date: 2026-12-22, see: tests/capabilities/test_agent_memory_contract.py}
+
+  - id: 3
+    name: Measure what is built
+    plan: docs/improvement-plan.md#-phase-3-measure-what-is-built
+    pieces:
+      - {what: "First measurements of files, matching, local models and stores", state: done, date: 2026-12-23, see: docs/improvement-plan.md#the-test-runs-of-version-1-2026-12-23}
+      - {what: The eleven faults they found are fixed, count: 11, state: done, date: 2026-12-23, see: docs/improvement-plan.md#what-the-fixes-changed-2026-12-23}
+      - {what: The fixes are measured again on test data, state: done, date: 2026-12-23, see: docs/improvement-plan.md#the-test-runs-of-version-2-2026-12-23}
+      - {what: A resolver asks whether a source lists each thing once, area: entity_resolution, state: done, date: 2026-12-23, see: docs/improvement-plan.md#the-test-run-of-e1-version-3-2026-12-23}
+      - {what: A resolver lists the pairs it left open and follows the answers, area: entity_resolution, state: done, date: 2026-12-23, see: docs/improvement-plan.md#the-test-run-of-e1-version-4-2026-12-23}
+      - {what: A type that is not on the list is read as none of these, area: llm_kg_construction, state: now, note: "built; the test run of M1 version 3 is still to come", see: docs/improvement-plan.md#a-type-that-is-not-on-the-list-2026-12-23}
+      - {what: "Measure whether a graph helps to answer questions, and what it costs in tokens (Q1 and T1)", area: graphrag, state: next, see: docs/benchmarks.md#q1-does-a-knowledge-graph-help-an-llm-answer}
+
+# The ten questions of docs/benchmarks.md. One with a benchmark is answered when that has a test run; the others say here
+# where they stand.
+questions:
+  C1: {benchmark: c1_records}
+  C2: {benchmark: c2_entities}
+  E1: {benchmark: e1_matching}
+  M1: {benchmark: m1_entity_type}
+  S1: {benchmark: s1_stores}
+  Q1: {state: next}
+  T1: {state: next}
+  Q2: {state: open}
+  G1: {state: open}
+  L1: {state: waiting, needs: datasets to download}

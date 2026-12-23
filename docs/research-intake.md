@@ -112,6 +112,6 @@ Follow [implementation-pattern.md](implementation-pattern.md). New research usua
 
 ---
 
-← [🧱 Adding a technique](implementation-pattern.md) · ↑ [🗺️ Plan](../catalog/generated/plan.md) · [🔧 Improvement plan](improvement-plan.md) →
+← [🧱 Adding a technique](implementation-pattern.md) · ↑ [🗺️ Plan](../catalog/generated/plan.md) · [🚀 Progress](progress.md) →
 
 <!-- /pager -->

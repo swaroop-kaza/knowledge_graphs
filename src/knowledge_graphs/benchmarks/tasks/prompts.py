@@ -78,8 +78,8 @@ class EntityType:
         return TechniqueCheck(entry.name, {f"{provider}/{model}": revision})
 
     def groups(self, spec: BenchmarkSpec, split: Split, root: Path) -> list[Group]:
-        (texts,) = card_groups(spec.model_copy(update={"items": None}), split, root)
-        asked = [_mention(item) for item in texts.items if item.gold][: (spec.items or {}).get(split)]
+        (texts,) = card_groups(spec.model_copy(update={"items": None, "skip": None}), split, root)
+        asked = spec.chosen([_mention(item) for item in texts.items if item.gold], split)
         return [Group(name, [TypeQuestion(f"{item.item_id}:{start}", item.text, item.text[start:end],
                                           _choices(kind, listed), TYPES[kind] if listed else None)
                              for item, (start, end, kind) in asked], texts.source)
@@ -97,13 +97,15 @@ class EntityType:
         ask(TypeQuestion("warm-up", "Ada Lovelace worked in London.", "London", ("Person", "Location"), "Location"))
 
         def answer(question: TypeQuestion) -> Scored:
-            started, error, said, usable = time.perf_counter(), None, None, True
+            started, error, said, unlisted, usable = time.perf_counter(), None, None, None, True
             try:
-                said = ask(question).value
+                reply = ask(question)
+                said, unlisted = reply.value, reply.unlisted
             except Exception as exc:  # noqa: BLE001 - no usable answer, whatever the reason
                 error, usable = f"{type(exc).__name__}: {exc}"[:300], False
             ms = 1000 * (time.perf_counter() - started)
-            return Scored((float(usable and said == question.right), float(not usable), ms), {"said": said}, error)
+            return Scored((float(usable and said == question.right), float(not usable), ms),
+                          {"said": said, **({"unlisted": unlisted} if unlisted else {})}, error)
 
         return ready(lambda group: [answer(question) for question in group.items])
 

@@ -83,6 +83,7 @@ HEADING = {
     "by_type": "🏷️",
     "first": "🏆",
     "build_order": "🔢",
+    "progress": "🚀",
     "intake": "📥",
     "table": "📋",
 }

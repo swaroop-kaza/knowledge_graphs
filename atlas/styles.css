@@ -269,6 +269,24 @@ td code { overflow-wrap: break-word; }
 .highlight :is(.m, .mi, .mf, .mh, .il) { color: var(--warning-text); }
 .highlight :is(.nf, .nc, .nb, .na, .bp, .nd) { color: var(--series-1); }
 
+/* progress: how much of the plan is done, and how many techniques are built and measured */
+.progress .hbars { gap: 9px; margin-top: 10px; }
+.progress .hbar { grid-template-columns: minmax(120px, 190px) minmax(0, 1fr) 66px; }
+.track.stacked { display: flex; gap: 2px; border-radius: 4px; overflow: hidden; }
+.track.stacked > span { height: 100%; min-width: 3px; }
+.progress .key { display: inline-block; width: 10px; height: 10px; margin: 0 5px 0 10px; border-radius: 3px; background: var(--surface-2); border: 1px solid var(--border); }
+.progress .key:first-child { margin-left: 0; }
+.progress .key.measured, .progress .key.built { border-color: transparent; }
+.track.stacked > .measured, .progress .key.measured { background: var(--good); }
+.track.stacked > .built, .progress .key.built { background: var(--series-1); }
+.progress { margin-bottom: 14px; }
+/* the squares of docs/progress.md: one per technique, or ten for a whole */
+.squares { display: inline-flex; gap: 2px; vertical-align: -1px; }
+.squares i { width: 12px; height: 12px; border-radius: 3px; background: var(--surface-2); border: 1px solid var(--border); }
+.squares .measured { background: var(--good); border-color: transparent; }
+.squares .built { background: var(--series-1); border-color: transparent; }
+.progress .current { list-style: none; margin: 10px 0 0; padding: 0; display: grid; gap: 8px; }
+
 /* measured results */
 .measured .interval { position: relative; height: 12px; background: var(--surface-2); border-radius: 4px; min-width: 140px; }
 .measured .interval .ci { position: absolute; top: 3px; height: 6px; background: var(--seq-250); border-radius: 3px; }
@@ -284,6 +302,7 @@ td code { overflow-wrap: break-word; }
   .doc-layout { display: block; }
   .doc-toc { display: none; }
   .hbar { grid-template-columns: 110px minmax(0,1fr) 44px; }
+  .progress .hbar { grid-template-columns: 108px minmax(0,1fr) 58px; }
   /* Keep the sticky header to two short rows: the nav scrolls sideways instead of wrapping. */
   .header-row { gap: 4px; padding-top: 6px; padding-bottom: 4px; }
   .header-row > nav { width: 100%; min-width: 0; overflow-x: auto; scrollbar-width: none; }
@@ -299,5 +318,5 @@ td code { overflow-wrap: break-word; }
   .site-header, .doc-toc, .pager, .site-footer { display: none; }
 }
 @media (forced-colors: active) {
-  .meter > span, .hbar .fill { background: CanvasText; }
+  .meter > span, .hbar .fill, .track.stacked > span { background: CanvasText; }
 }

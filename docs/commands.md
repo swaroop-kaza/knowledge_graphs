@@ -125,7 +125,7 @@ Read the documentation on GitHub or in the atlas (`make atlas`): both show the s
 
 | Script | What it does |
 |---|---|
-| [`build_docs.py`](../scripts/build_docs.py) | `make docs`: the generated technique list and the HTML site (`--check` only compares) |
+| [`build_docs.py`](../scripts/build_docs.py) | `make docs`: the generated pages (the technique list, the progress page) and the atlas's copy of every page (`--check` only compares) |
 | [`check_markdown_docs.py`](../scripts/check_markdown_docs.py) | links, anchors, reachability and one-line paragraphs in every Markdown file |
 | [`check_config_examples.py`](../scripts/check_config_examples.py) | loads every file in `configs/` |
 | [`check_duplication.py`](../scripts/check_duplication.py) | fails on a structural clone (a function of six or more statements with the same shape as another) or a six-line block copied between files, unless the script's `ALLOWED` list names it with a reason (`--report` prints every finding) |

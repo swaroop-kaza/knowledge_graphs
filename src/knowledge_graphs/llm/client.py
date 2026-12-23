@@ -18,7 +18,7 @@ from .prompts import PromptSpec, load_prompt
 from .providers.base import ProviderImplementation, Transport, set_path, stop_list
 from .registry import get_implementation
 from .specs import ModelProfile, ProviderSpec, load_provider_spec, profile_for
-from .types import Answer, CallPlan, ConfigError, Message, OutputError
+from .types import Answer, CallPlan, ConfigError, Message, OutputError, UnlistedLabel
 
 log = logging.getLogger(__name__)
 
@@ -151,7 +151,24 @@ class LLM:
         params, native, emulated, dropped = self._resolve(prompt, sampling)
         strip = (*ALWAYS_STRIP, *self.profile.strip)
         last_error: OutputError | None = None
+        unlisted: str | None = None
         raw = ""
+
+        def answer(value: str | float | bool | None, attempt: int) -> Answer:
+            return Answer(
+                value=value,
+                raw=raw,
+                task=task,
+                prompt=prompt.ref,
+                provider=self.provider,
+                model=self.model,
+                family=self.profile.family,
+                params=params,
+                dropped_params=dropped,
+                attempts=attempt,
+                unlisted=unlisted,
+            )
+
         for attempt in range(1, prompt.attempts + 1):
             started = time.perf_counter()
             raw = self._complete(conversation, native, emulated)
@@ -160,6 +177,10 @@ class LLM:
                 value = prompt.parse(raw, variables, strip=strip, answer_line=self.profile.answer_line)
             except OutputError as exc:
                 last_error = exc
+                if isinstance(exc, UnlistedLabel):
+                    unlisted = exc.name
+                if attempt == prompt.attempts and unlisted is not None and prompt.output.unlisted == "none":
+                    return answer(None, attempt)
                 log.debug(
                     "%s attempt %d unparseable after %.2fs: %r",
                     prompt.ref, attempt, seconds, raw[:120],
@@ -175,18 +196,8 @@ class LLM:
                     "attempt": attempt, "seconds": seconds,
                 },
             )
-            return Answer(
-                value=value,
-                raw=raw,
-                task=task,
-                prompt=prompt.ref,
-                provider=self.provider,
-                model=self.model,
-                family=self.profile.family,
-                params=params,
-                dropped_params=dropped,
-                attempts=attempt,
-            )
+            unlisted = None
+            return answer(value, attempt)
         raise OutputError(
             f"{prompt.ref} via {self.provider}/{self.model}: no single valid answer after "
             f"{prompt.attempts} attempt(s): {last_error}; last reply {raw[:200]!r}"

@@ -1,25 +1,27 @@
 # M1, the entity_type prompt (docs/benchmarks.md, "M1 Best local model and provider"). Written before any run;
 # a change after a run is a new version. Run: make bench BENCH=m1_entity_type [ARGS=--dry-run | ARGS='--split test']
 id: m1_entity_type
-# Version 2: every model gets the plain prompt. Version 1 showed that Qwen3's own worked-example prompt gained 9 points
-# when a type fits and lost 74 when none does, so that prompt was removed, and with it the technique that compared
-# the two. The questions and the measure are those of version 1.
-version: "2"
+# Version 3: a model that names a type which is not among the choices ("Person", with only places and organisations to
+# choose from) now counts as saying that none fits, as in the library, which drops such a mention either way. In
+# version 2 it counted as no answer: 170 of 400 for Qwen3-4B, where 142 named the very type that had been taken off the
+# list. The models and prompts are those of version 2; the test questions are 400 that no version has used.
+version: "3"
 question: >-
   Which local model and provider should say what type an entity has, both when the right type is
   among the choices and when none of the choices is right?
 hypotheses:
   - id: H1
-    statement: When none of the choices is right, Qwen3-8B is more accurate than every Llama model.
+    statement: When none of the choices is right, Qwen3-4B is more accurate than every Llama model. In version 2 it was the least accurate of all.
   - id: H2
-    statement: When the right type is among the choices, Llama-3.2-3B is as accurate as the best 8B model within the margin.
+    statement: When the right type is among the choices, no model is more accurate than Qwen3-4B after Holm correction.
   - id: H3
-    statement: The same Qwen3-1.7B is not equally accurate everywhere. In MLX it says "none" more often than in Ollama, so it is better when no type fits and worse when one does.
+    statement: Qwen3-1.7B in MLX stays the most accurate when none of the choices is right and the least accurate when one is.
   - id: H4
-    statement: The best model of 4B or less at one kind of question is not the best at the other, because a model that says "none" more often does so in both.
+    statement: Fewer than 1% of the replies of every model are no answer at all, at both kinds of question. What still goes wrong when no type fits is that a model picks one that does not.
 task: entity_type
 dataset: {id: wikiann_en, version: "2"}
 items: {dev: 100, test: 400}
+skip: {test: 400}  # versions 1 and 2 used the first 400
 unit: question
 # Smallest model first: on a tie the first is named.
 techniques:

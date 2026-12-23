@@ -140,7 +140,9 @@ class _Model:
     def ask(self, task: str, *, text: str, mention: str, entity_types: list[str]) -> SimpleNamespace:
         if mention == "Paris":
             raise OutputError("two answers")
-        return SimpleNamespace(value=entity_types[0])
+        if mention == "Oslo":
+            return SimpleNamespace(value=None, unlisted="City")
+        return SimpleNamespace(value=entity_types[0], unlisted=None)
 
 
 def test_a_mention_is_asked_about_with_and_without_its_type_among_the_choices(monkeypatch: pytest.MonkeyPatch):
@@ -166,6 +168,21 @@ def test_an_unusable_answer_is_never_right_even_when_none_fits():
     with task.open(TechniqueEntry(name="m", config={"provider": "ollama", "model": "m"}), _spec(task.name)) as answer:
         (scored,) = answer(Group("g", [question], "w v2"))
     assert scored.row[:2] == (0.0, 1.0)
+
+
+def test_a_type_that_is_not_on_the_list_counts_as_none_and_is_kept():
+    task = EntityType(_Model)
+    questions = [TypeQuestion("q", "Oslo grew", "Oslo", ("Person",), None), TypeQuestion("r", "Oslo grew", "Oslo", ("Location",), "Location")]
+    with task.open(TechniqueEntry(name="m", config={"provider": "ollama", "model": "m"}), _spec(task.name)) as answer:
+        fits_nothing, fits = answer(Group("g", questions, "w v2"))
+    assert fits_nothing.row[:2] == (1.0, 0.0) and fits.row[:2] == (0.0, 0.0)
+    assert fits_nothing.record == fits.record == {"said": None, "unlisted": "City"}
+
+
+def test_a_spec_can_leave_out_the_items_that_earlier_versions_used():
+    spec = _spec("entity_type", items={"dev": 2, "test": 3}, skip={"test": 4})
+    assert spec.chosen(range(10), "dev") == [0, 1] and spec.chosen(range(10), "test") == [4, 5, 6]
+    assert _spec("entity_type").chosen(range(3), "test") == [0, 1, 2]
 
 
 # ---------------------------------------------------------------- stores

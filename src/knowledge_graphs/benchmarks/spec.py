@@ -6,8 +6,9 @@ question to a conclusion"); changing it afterwards means a new ``version``.
 
 from __future__ import annotations
 
+from collections.abc import Sequence
 from pathlib import Path
-from typing import Any, Literal
+from typing import Any, Literal, TypeVar
 
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 
@@ -15,6 +16,7 @@ from knowledge_graphs.common.files import load_mapping
 from knowledge_graphs.domain.models import canonical_sha256
 
 BENCHMARKS = Path("benchmarks")
+T = TypeVar("T")
 Task = Literal["entity_spans", "record_to_graph", "entity_matching", "entity_type", "store_requests"]
 
 
@@ -82,6 +84,8 @@ class BenchmarkSpec(BaseModel):
     dataset: DatasetRef | None = None
     datasets: list[DatasetRef] | None = Field(default=None, description="more than one: each is a group of its own")
     items: dict[Literal["dev", "test"], int] | None = Field(default=None, description="use only the first items of a split")
+    skip: dict[Literal["dev", "test"], int] | None = Field(default=None, description="leave out as many items at the start of a split, "
+                                                           "because earlier versions used them")
     settings: dict[str, Any] | None = Field(default=None, description="what the task itself needs, such as graph sizes")
     unit: str = Field(min_length=1, description="the independent item that is resampled")
     techniques: list[TechniqueEntry] = Field(
@@ -109,6 +113,12 @@ class BenchmarkSpec(BaseModel):
 
     def technique(self, name: str) -> TechniqueEntry:
         return next(entry for entry in self.techniques if entry.name == name)
+
+    def chosen(self, items: Sequence[T], split: Literal["dev", "test"]) -> list[T]:
+        """The items of a split that this spec uses."""
+
+        first = (self.skip or {}).get(split, 0)
+        return list(items[first: first + (self.items or {}).get(split, len(items))])
 
     @property
     def data(self) -> list[DatasetRef]:

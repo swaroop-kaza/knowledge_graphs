@@ -1,0 +1,295 @@
+{
+  "benchmark": "m1_entity_type",
+  "spec_version": "3",
+  "spec_sha256": "586daabb408ee237fa0b1dccaf3932d0a6080020dd93603f82d36b5428e4bcfb",
+  "spec_path": "benchmarks/m1_entity_type/spec.yaml",
+  "split": "dev",
+  "datasets": [
+    {
+      "id": "wikiann_en",
+      "version": "2",
+      "files": {
+        "rows": {
+          "path": "data/external/experiment_datasets/wikiann/wikiann_en_train.parquet",
+          "sha256": "ea0f7f3ca6e740b2a74159204debd74696447de0d55cb3f4134167cbb75922fd",
+          "bytes": 1495103
+        }
+      },
+      "split": {
+        "seed": 20261217,
+        "dev": 500,
+        "test": 2000,
+        "distinct": true,
+        "more_dev": 0
+      }
+    }
+  ],
+  "groups": [
+    {
+      "name": "type_listed",
+      "items": 100,
+      "source": "wikiann_en v2"
+    },
+    {
+      "name": "type_not_listed",
+      "items": 100,
+      "source": "wikiann_en v2"
+    }
+  ],
+  "models": {
+    "qwen3_1.7b": {
+      "ollama/qwen3:1.7b-q4_K_M": "8f68893c685c3ddff2aa3fffce2aa60a30bb2da65ca488b61fff134a4d1730e7"
+    },
+    "qwen3_1.7b_mlx": {
+      "mlx/mlx-community/Qwen3-1.7B-4bit": "3b1b1768f8f8cf8351c712464f906e86c2b8269e"
+    },
+    "qwen3_1.7b_transformers": {
+      "transformers/Qwen/Qwen3-1.7B": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e"
+    },
+    "llama3.2_3b": {
+      "ollama/llama3.2:3b": "a80c4f17acd55265feec403c7aef86be0c25983ab279d83f3bcd3abbcb5b8b72"
+    },
+    "llama3.2_3b_mlx": {
+      "mlx/mlx-community/Llama-3.2-3B-Instruct-4bit": "7f0dc925e0d0afb0322d96f9255cfddf2ba5636e"
+    },
+    "qwen3_4b_mlx": {
+      "mlx/mlx-community/Qwen3-4B-Instruct-2507-4bit": "50d427756c6b1b2fe0c0a10f67fbda1fc8e82c1b"
+    },
+    "qwen3_8b": {
+      "ollama/qwen3:8b": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41"
+    },
+    "llama3.1_8b": {
+      "ollama/llama3.1:8b": "46e0c10c039e019119339687c3c1757cc81b9da49709a3b3924863ba87ca666e"
+    }
+  },
+  "techniques": {
+    "qwen3_1.7b": {
+      "variant": "qwen3_1.7b",
+      "config": {
+        "provider": "ollama",
+        "model": "qwen3:1.7b-q4_K_M",
+        "sampling": {
+          "temperature": 0,
+          "seed": 13
+        }
+      },
+      "labels": {},
+      "load_seconds": 0.087,
+      "groups": {
+        "type_listed": {
+          "seconds": 6.539,
+          "cost": 0.0654,
+          "failures": 0
+        },
+        "type_not_listed": {
+          "seconds": 5.431,
+          "cost": 0.0543,
+          "failures": 0
+        }
+      }
+    },
+    "qwen3_1.7b_mlx": {
+      "variant": "qwen3_1.7b_mlx",
+      "config": {
+        "provider": "mlx",
+        "model": "mlx-community/Qwen3-1.7B-4bit",
+        "sampling": {
+          "temperature": 0,
+          "seed": 13
+        }
+      },
+      "labels": {},
+      "load_seconds": 3.08,
+      "groups": {
+        "type_listed": {
+          "seconds": 15.328,
+          "cost": 0.1533,
+          "failures": 0
+        },
+        "type_not_listed": {
+          "seconds": 14.67,
+          "cost": 0.1467,
+          "failures": 0
+        }
+      }
+    },
+    "qwen3_1.7b_transformers": {
+      "variant": "qwen3_1.7b_transformers",
+      "config": {
+        "provider": "transformers",
+        "model": "Qwen/Qwen3-1.7B",
+        "sampling": {
+          "temperature": 0,
+          "seed": 13
+        }
+      },
+      "labels": {},
+      "load_seconds": 7.896,
+      "groups": {
+        "type_listed": {
+          "seconds": 12.82,
+          "cost": 0.1282,
+          "failures": 0
+        },
+        "type_not_listed": {
+          "seconds": 12.916,
+          "cost": 0.1292,
+          "failures": 2
+        }
+      }
+    },
+    "llama3.2_3b": {
+      "variant": "llama3.2_3b",
+      "config": {
+        "provider": "ollama",
+        "model": "llama3.2:3b",
+        "sampling": {
+          "temperature": 0,
+          "seed": 13
+        }
+      },
+      "labels": {},
+      "load_seconds": 0.185,
+      "groups": {
+        "type_listed": {
+          "seconds": 9.722,
+          "cost": 0.0972,
+          "failures": 0
+        },
+        "type_not_listed": {
+          "seconds": 9.266,
+          "cost": 0.0927,
+          "failures": 0
+        }
+      }
+    },
+    "llama3.2_3b_mlx": {
+      "variant": "llama3.2_3b_mlx",
+      "config": {
+        "provider": "mlx",
+        "model": "mlx-community/Llama-3.2-3B-Instruct-4bit",
+        "sampling": {
+          "temperature": 0,
+          "seed": 13
+        }
+      },
+      "labels": {},
+      "load_seconds": 2.071,
+      "groups": {
+        "type_listed": {
+          "seconds": 20.33,
+          "cost": 0.2033,
+          "failures": 0
+        },
+        "type_not_listed": {
+          "seconds": 21.17,
+          "cost": 0.2117,
+          "failures": 0
+        }
+      }
+    },
+    "qwen3_4b_mlx": {
+      "variant": "qwen3_4b_mlx",
+      "config": {
+        "provider": "mlx",
+        "model": "mlx-community/Qwen3-4B-Instruct-2507-4bit",
+        "sampling": {
+          "temperature": 0,
+          "seed": 13
+        }
+      },
+      "labels": {},
+      "load_seconds": 2.206,
+      "groups": {
+        "type_listed": {
+          "seconds": 26.321,
+          "cost": 0.2632,
+          "failures": 0
+        },
+        "type_not_listed": {
+          "seconds": 38.668,
+          "cost": 0.3867,
+          "failures": 0
+        }
+      }
+    },
+    "qwen3_8b": {
+      "variant": "qwen3_8b",
+      "config": {
+        "provider": "ollama",
+        "model": "qwen3:8b",
+        "sampling": {
+          "temperature": 0,
+          "seed": 13
+        }
+      },
+      "labels": {},
+      "load_seconds": 3.381,
+      "groups": {
+        "type_listed": {
+          "seconds": 27.118,
+          "cost": 0.2712,
+          "failures": 0
+        },
+        "type_not_listed": {
+          "seconds": 22.614,
+          "cost": 0.2261,
+          "failures": 0
+        }
+      }
+    },
+    "llama3.1_8b": {
+      "variant": "llama3.1_8b",
+      "config": {
+        "provider": "ollama",
+        "model": "llama3.1:8b",
+        "sampling": {
+          "temperature": 0,
+          "seed": 13
+        }
+      },
+      "labels": {},
+      "load_seconds": 3.917,
+      "groups": {
+        "type_listed": {
+          "seconds": 24.442,
+          "cost": 0.2444,
+          "failures": 0
+        },
+        "type_not_listed": {
+          "seconds": 20.609,
+          "cost": 0.2061,
+          "failures": 0
+        }
+      }
+    }
+  },
+  "cost_label": "s per question",
+  "seeds": {
+    "bootstrap": 13
+  },
+  "bootstrap_iterations": 10000,
+  "git": {
+    "commit": "f332085a9ae538c428e30c5b7f0ca486dbd573c9",
+    "dirty": true
+  },
+  "machine": {
+    "chip": "Apple M4 Pro",
+    "memory_gb": 48.0,
+    "os": "macOS-26.7.3-arm64-arm-64bit",
+    "python": "3.12.9"
+  },
+  "packages": {
+    "knowledge-graphs": "0.2.0",
+    "numpy": "2.5.1",
+    "pandas": "3.0.5",
+    "torch": "2.13.0",
+    "transformers": "5.22.2",
+    "spacy": "3.8.14",
+    "gliner": "0.2.30",
+    "huggingface-hub": "1.33.0"
+  },
+  "wall_seconds": 311.474,
+  "peak_memory_mb": 2437.1,
+  "run_date": "2026-12-23"
+}

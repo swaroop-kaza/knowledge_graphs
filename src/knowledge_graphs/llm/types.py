@@ -51,7 +51,9 @@ class Answer:
     """The single value a prompt asked for, plus how it was obtained.
 
     ``value`` is ``None`` when the model answered the prompt's "none" token
-    (for example ``NONE``: no entity, no relation).
+    (for example ``NONE``: no entity, no relation). It is also ``None`` when the
+    model named something that is not among the choices of a prompt that allows
+    this (``unlisted: none``); ``unlisted`` then holds that name.
     """
 
     value: str | float | bool | None
@@ -64,6 +66,7 @@ class Answer:
     params: dict[str, Any] = field(default_factory=dict)
     dropped_params: tuple[str, ...] = ()
     attempts: int = 1
+    unlisted: str | None = None
 
 
 class LLMError(RuntimeError):
@@ -82,6 +85,14 @@ class OutputError(LLMError):
     """The model did not answer with one valid value."""
 
 
+class UnlistedLabel(OutputError):
+    """The model named one thing, clearly, but not one of the choices it was given."""
+
+    def __init__(self, name: str, message: str) -> None:
+        super().__init__(message)
+        self.name = name
+
+
 __all__ = [
     "CANONICAL_PARAMS",
     "Answer",
@@ -92,4 +103,5 @@ __all__ = [
     "OutputError",
     "ProviderUnavailable",
     "Role",
+    "UnlistedLabel",
 ]

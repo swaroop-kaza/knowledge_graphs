@@ -19,11 +19,11 @@ Last brought up to date on 2026-12-23, on an Apple M4 Pro with 48 GB of memory.
 
 | Area | State |
 |---|---|
-| Techniques | 115 implementations in 32 of the 52 capabilities; [techniques.md](techniques.md) has the live list |
-| Fast tests (`make test`) | 1,789 pass, in under a minute; two of them need the Wikidata copy and are skipped without it |
+| Techniques | [progress.md](progress.md) counts what is built and what is measured; [techniques.md](techniques.md) lists every implementation |
+| Fast tests (`make test`) | 1,803 pass, in under a minute; two of them need the Wikidata copy and are skipped without it |
 | Real tests (`make test-real`) | 34 pass, in about 30 seconds, with Ollama, the Hugging Face cache and Neo4j |
 | Notebooks | 13, stored without outputs; together they use all 115 implementations (`make notebook-check`) |
-| Benchmarks | five have a conclusion: `c2_entities`, `c1_records`, `e1_matching`, `m1_entity_type` and `s1_stores`. The last four ran twice on test data, before and after eleven faults were fixed |
+| Benchmarks | [progress.md](progress.md#-the-questions) shows which of the ten questions have an answer, and from which run |
 
 ## 📏 Benchmarks
 

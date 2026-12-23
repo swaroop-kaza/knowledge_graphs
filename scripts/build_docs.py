@@ -3,8 +3,8 @@
 The Markdown files are the only source; GitHub shows them as they are, and the atlas
 shows them from ``atlas/data/docs.json``, which this script writes:
 
-1. ``docs/techniques.md``, the list of implemented techniques, is generated from the
-   registry first, so it is a Markdown page like the others;
+1. ``docs/techniques.md``, the list of implemented techniques, and ``docs/progress.md``, how far
+   the work is (``docs_progress.py``), are generated first, so they are Markdown pages like the others;
 2. the menus come from ``docs/README.md``: each ``##`` section there (Guide, Plan,
    Concepts, Folders) is one atlas menu, and its table lists the pages in order, so the
    GitHub index and the atlas cannot disagree;
@@ -41,6 +41,7 @@ from urllib.parse import quote, unquote
 
 import yaml
 from markdown_it import MarkdownIt
+from markdown_it.common.utils import escapeHtml
 from pygments import highlight
 from pygments.formatters import HtmlFormatter
 from pygments.lexers import get_lexer_by_name
@@ -49,12 +50,14 @@ from pygments.util import ClassNotFound
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 
+import docs_progress  # noqa: E402
 from check_markdown_docs import _documentation_files, _github_slug, _heading_text  # noqa: E402
 from docs_navigation import decorate, label_of, strip, view_copy_route  # noqa: E402
 
 OUTPUT = Path("atlas/data/docs.json")
 TECHNIQUES = Path("docs/techniques.md")
 FINDINGS = Path("catalog/generated/findings.md")
+PLAN = Path("catalog/generated/plan.md")
 TAXONOMY = Path("catalog/taxonomy.yaml")
 CAPABILITIES = Path("src/knowledge_graphs/capabilities")
 ATLAS = Path("atlas/index.html")
@@ -84,8 +87,17 @@ def _cell(text: str) -> str:
 # ---------------------------------------------------------------- the generated technique list
 
 
-def techniques_markdown() -> str:
-    """``docs/techniques.md``: every registered implementation, by layer and capability."""
+def progress() -> docs_progress.Progress:
+    """What is built, measured and planned, from the registry, the test runs and ``catalog/progress.yaml``."""
+
+    from knowledge_graphs.core.registry import discover
+
+    taxonomy = yaml.safe_load((ROOT / TAXONOMY).read_text(encoding="utf-8"))
+    return docs_progress.Progress(ROOT, taxonomy, list(discover().variants()))
+
+
+def techniques_markdown(measured: Mapping[str, Mapping[str, Path]]) -> str:
+    """``docs/techniques.md``: every registered implementation, by layer and capability, and where it was *measured*."""
 
     from knowledge_graphs.core.registry import discover
     from knowledge_graphs.research.icons import LAYER, with_icon
@@ -114,7 +126,8 @@ def techniques_markdown() -> str:
         f"In total: **{len(variants)} implementations** in **{len(by_capability)} of {len(capabilities)} capabilities**, "
         f"covering **{len(covered)} of the {len(technique_names)} techniques** in "
         f"[`catalog/taxonomy.yaml`](../{TAXONOMY.as_posix()}). *Kind* says how a technique works, *Reads* is the input "
-        "it accepts and *Needs* the models or services it loads (`hf:` is a model in the Hugging Face cache).",
+        "it accepts, *Needs* the models or services it loads (`hf:` is a model in the Hugging Face cache) and *Measured in* "
+        "the latest test run of each benchmark it took part in. [progress.md](progress.md) adds these up.",
     ]
     for layer in layers:
         members = [c for c in capabilities if c["layer"] == layer["id"]]
@@ -122,19 +135,21 @@ def techniques_markdown() -> str:
         if not implemented:
             continue
         lines += ["", f"## {with_icon(LAYER.get(layer['id'], ''), layer['name'])}", "",
-                  "| Implementation | Technique | Kind | Reads | Needs |",
-                  "|---|---|---|---|---|"]
+                  "| Implementation | Technique | Kind | Reads | Needs | Measured in |",
+                  "|---|---|---|---|---|---|"]
         for capability in implemented:
             # Each capability is a heading row, with its implementations under it.
             folder = (CAPABILITIES / capability["id"]).as_posix()
-            lines.append(f"| **[{_cell(capability['name'])}](../{folder}/)** | | | | |")
+            lines.append(f"| **[{_cell(capability['name'])}](../{folder}/)** | | | | | |")
             for variant in by_capability[capability["id"]]:
                 module = Path("src", *variant.module.split(".")).with_suffix(".py").as_posix()
                 technique = technique_names.get((variant.capability, variant.technique), variant.technique)
                 needs = ", ".join(f"`{item}`" for item in variant.requires) or "nothing"
+                runs = ", ".join(f"[{name}](../{run.as_posix()}/report.md)"
+                                 for name, run in sorted(measured.get(variant.name, {}).items())) or "not yet"
                 lines.append(
                     f"| [`{variant.name}`](../{module}) | {_cell(technique)} | {_cell(variant.kind)} "
-                    f"| {_cell(', '.join(variant.inputs) or 'any')} | {needs} |"
+                    f"| {_cell(', '.join(variant.inputs) or 'any')} | {needs} | {runs} |"
                 )
         waiting = [c["name"] for c in members if c["id"] not in by_capability]
         if waiting:
@@ -341,6 +356,7 @@ def render_page(source: Path, text: str, sections: dict[Path, str]) -> dict[str,
                 f"</{tokens[index].tag}>\n")
 
     rules["heading_close"] = heading_close
+    rules["text"] = lambda tokens, index, *_: docs_progress.drawn(escapeHtml(tokens[index].content))
     rules["code_inline"] = lambda tokens, index, *_: _inline_code(tokens[index].content)
     rules["table_open"] = lambda *_: '<div class="table-wrap"><table class="data">\n'
     rules["table_close"] = lambda *_: "</table></div>\n"
@@ -458,14 +474,15 @@ def _summary_html(text: str) -> str:
 
 
 def build() -> dict[Path, str]:
-    """Every Markdown page with its navigation, ``docs/techniques.md`` included, and ``atlas/data/docs.json``."""
+    """Every Markdown page with its navigation, the two generated ones included, and ``atlas/data/docs.json``."""
 
-    techniques = techniques_markdown()
+    state = progress()
+    written = {TECHNIQUES: techniques_markdown(state.measured), docs_progress.PAGE: state.markdown()}
     # .github/ holds GitHub's own forms (the pull-request template), not documentation.
     markdown = {
         path.relative_to(ROOT) for path in _documentation_files(ROOT) if path.relative_to(ROOT).parts[0] != ".github"
-    } | {TECHNIQUES}
-    texts = {path: techniques if path == TECHNIQUES else (ROOT / path).read_text(encoding="utf-8") for path in markdown}
+    } | written.keys()
+    texts = {path: written[path] if path in written else (ROOT / path).read_text(encoding="utf-8") for path in markdown}
     sources = {path for path in markdown if view_copy_route(path) is None}
     menus = read_menus((ROOT / INDEX).read_text(encoding="utf-8"))
     for menu in menus:
@@ -494,7 +511,13 @@ def build() -> dict[Path, str]:
     measured = measured_results(sections)
     decorated[FINDINGS] = _MEASURED.sub(
         lambda _: f"<!-- measured -->\n\n{measured_markdown(measured, FINDINGS)}\n\n<!-- /measured -->", decorated[FINDINGS])
-    data = {"menus": menus, "pages": pages, "measured": measured}
+    decorated[PLAN] = docs_progress.BLOCK.sub(
+        lambda _: f"<!-- progress -->\n\n{state.summary(PLAN)}\n\n<!-- /progress -->", decorated[PLAN])
+
+    def to_atlas(target: str) -> str:
+        return rewrite_target(quote(target, safe="/#"), source=Path("README.md"), sections=sections)
+
+    data = {"menus": menus, "pages": pages, "measured": measured, "progress": state.data(to_atlas)}
     return {**decorated, OUTPUT: json.dumps(data, ensure_ascii=False, indent=1) + "\n"}
 
 

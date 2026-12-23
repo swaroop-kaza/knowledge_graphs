@@ -7,7 +7,8 @@ whole graph as JSON" prompt:
    copied from the sentence, or NONE. Skipped when a ``mention_extractor``
    (regex, gazetteer, GLiNER, ... any entity extractor) supplies the mentions,
    which small local models need: they type and relate well but discover poorly;
-2. ``entity_type`` – per mention: one allowed type, or NONE (the mention is dropped);
+2. ``entity_type`` – per mention: one allowed type, or NONE (the mention is dropped; a type
+   the model named that is not allowed is counted in ``types_not_allowed``);
 3. ``relation_statement`` – per pair of typed mentions sharing a sentence: the one
    statement "<A> <TYPE> <B>" (any type, either direction) the text makes, or NONE.
 
@@ -18,6 +19,7 @@ smaller calls; ``max_entities`` and ``max_pairs`` bound it.
 
 from __future__ import annotations
 
+from collections import Counter
 from typing import Protocol
 
 from pydantic import Field
@@ -106,6 +108,7 @@ class LLMGraphExtractor:
         )
         mentions: list[MentionSpan] = []
         untyped = 0
+        unlisted: Counter[str] = Counter()
         for surface in surfaces:
             try:
                 answer = self.llm.ask(
@@ -116,6 +119,7 @@ class LLMGraphExtractor:
                 continue
             if answer.value is None:
                 untyped += 1
+                unlisted.update([answer.unlisted] if answer.unlisted else [])
                 continue
             entity = assembly.add_entity(
                 surface,
@@ -132,6 +136,7 @@ class LLMGraphExtractor:
                 "extractor": self.name,
                 "mentions_found": len(surfaces),
                 "mentions_untyped": untyped,
+                "types_not_allowed": dict(unlisted.most_common()),
                 "discovery_stop": stop_reason,
                 "relation_typing": stats.as_dict(),
                 **self.llm.describe(),
