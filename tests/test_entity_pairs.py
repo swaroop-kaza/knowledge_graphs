@@ -209,7 +209,8 @@ def test_the_cross_encoder_finds_a_match_far_down_the_list_and_says_when_it_leav
     model = _Counting()
     resolved = CrossEncoderResolver(model=model).resolve(batch(*others, *twins))
     ids = {item.candidate_id: item.properties.get("canonical_entity_id") for item in resolved.entities}
-    assert ids["x"] == ids["y"] is not None and len(model.asked) < 2000 < 152 * 151 / 2
+    assert ids["x"] is not None and ids["x"] == ids["y"]
+    assert len(model.asked) < 2000, "far fewer than the 11,476 pairs that 152 records make"
     assert not caplog.records
     with caplog.at_level(logging.WARNING):
         CrossEncoderResolver(CrossEncoderResolverConfig(max_pairs=3), model=(few := _Counting())).resolve(batch(*others, *twins))
