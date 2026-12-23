@@ -176,7 +176,7 @@ def test_results_on_github_name_the_same_winner_and_put_the_longer_side_down():
 def test_a_technique_over_the_limit_is_marked_however_high_it_scores():
     result = {**_result(["a", "b"], ["g"]), "limit": {"statistic": "over_merge_rate", "below": 0.01}}
     result["groups"][0]["decision"]["named"] = "a"
-    for technique, rate, within in zip(result["groups"][0]["techniques"], (0.0, 0.12), (True, False), strict=True):
+    for technique, rate, within in zip(result["groups"][0]["techniques"], ("0.0", "12.0"), (True, False), strict=True):
         technique.update(limited=rate, within_limit=within)
     text = build_docs.measured_markdown([result], Path("catalog/generated/findings.md"))
     assert "| Accuracy / over merge rate | `g` |" in text and "| **50.0** / 0.0 |" in text and "| `b` | 50.0 / 12.0 ✗ |" in text
@@ -189,6 +189,8 @@ def test_every_result_the_atlas_shows_is_on_the_github_findings_page_too():
     for result in data["measured"]:
         assert f"{result['benchmark']} v{result['version']}, measured {result['date']}" in page
         assert all(f"`{group['group']}`" in page for group in result["groups"])
+        for technique in (technique for group in result["groups"] for technique in group["techniques"]):
+            assert re.search(rf"[ *]{re.escape(technique['shown'][0])}[ *]", page), "both pages must round alike"
 
 
 def test_a_failed_check_says_where_the_file_on_disk_first_differs():

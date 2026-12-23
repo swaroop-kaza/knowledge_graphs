@@ -569,28 +569,27 @@
 
   const metricName = (m) => sentence(m.replace(/_/g, " ").replace(/\bf1\b/, "F1").replace(/\bb3\b/, "B³").replace(/ ms$/, " time, ms"));
   const plural = (word) => (word.endsWith("y") ? `${word.slice(0, -1)}ies` : `${word}s`);
-  // How a result is written and drawn: a share as points from 0, a time as milliseconds on a log scale.
+  // How a result is drawn: a share as points from 0, a time as milliseconds on a log scale. Its text comes with the data.
   function measuredScale(g) {
     const ends = g.techniques.flatMap((t) => t.ci95);
     if (g.unit === "points") {
       const top = Math.min(1, Math.ceil(Math.max(...ends) * 10) / 10) || 1;
-      return { show: (v) => (100 * v).toFixed(1), at: (v) => (100 * v) / top, title: `On a scale of 0 to ${Math.round(100 * top)}` };
+      return { at: (v) => (100 * v) / top, title: `On a scale of 0 to ${Math.round(100 * top)}` };
     }
     const log = (v) => (g.unit === "log10 ms" ? v : Math.log10(v));
-    const show = (v) => { const ms = 10 ** log(v); return ms < 100 ? String(Number(ms.toPrecision(3))) : fmtInt(Math.round(ms)); };
     const low = Math.floor(Math.min(...ends.map(log))), high = Math.max(low + 1, Math.ceil(Math.max(...ends.map(log))));
     const power = (n) => (n < 0 ? String(10 ** n) : fmtInt(10 ** n));
-    return { show, at: (v) => (100 * (log(v) - low)) / (high - low), title: `On a log scale, ${power(low)} to ${power(high)} ms` };
+    return { at: (v) => (100 * (log(v) - low)) / (high - low), title: `On a log scale, ${power(low)} to ${power(high)} ms` };
   }
   function measuredGroup(m, g) {
-    const { show, at, title } = measuredScale(g);
+    const { at, title } = measuredScale(g);
     const names = g.techniques.map((t) => t.name.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"));
     const statement = esc(g.decision.statement).replace(new RegExp(`(?<![\\w.])(${names.join("|")})(?![\\w.]*\\w)`, "g"), "<code>$1</code>");
     const rows = g.techniques.map((t) => `<tr class="${t.name === g.decision.named ? "named" : ""}">
         <td><code>${esc(t.name)}</code>${t.name === m.control ? ' <span class="small muted">control</span>' : ""}</td>
-        <td class="num">${show(t.estimate)}</td><td class="num">${show(t.ci95[0])}–${show(t.ci95[1])}</td>
+        <td class="num">${esc(t.shown[0])}</td><td class="num">${esc(t.shown[1])}–${esc(t.shown[2])}</td>
         <td><div class="interval" title="Estimate and 95% interval. ${title}"><span class="ci" style="left:${at(t.ci95[0]).toFixed(2)}%;width:${(at(t.ci95[1]) - at(t.ci95[0])).toFixed(2)}%"></span><span class="pt" style="left:${at(t.estimate).toFixed(2)}%"></span></div></td>
-        ${m.limit ? `<td class="num">${(100 * t.limited).toFixed(1)}${t.within_limit ? "" : ' <span class="small muted">over the limit</span>'}</td>` : ""}
+        ${m.limit ? `<td class="num">${esc(t.limited)}${t.within_limit ? "" : ' <span class="small muted">over the limit</span>'}</td>` : ""}
         <td class="num">${esc(String(Number(Number(t.cost).toPrecision(3))))}</td></tr>`).join("");
     return `${m.groups.length > 1 ? `<h4>${esc(sentence(g.group.replace(/_/g, " ")))}</h4>` : ""}
       <p><b>Decision:</b> ${statement}.</p>

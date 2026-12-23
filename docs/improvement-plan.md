@@ -234,7 +234,7 @@ Phases 1 and 2 left many ways to do each job and almost no evidence about which 
 | 2 | the four baselines run on development data, with every technique as it is today | done, see below |
 | 3 | the specs are committed, then each runs once on its test split. Only these runs give conclusions | done, see [the test runs](#the-test-runs-of-version-1-2026-12-23) |
 | 4 | the faults are fixed one at a time. Each fix is measured on development data and kept only if the number it should move does move | done, see [what the fixes changed](#what-the-fixes-changed-2026-12-23) |
-| 5 | a new spec version, with its own test run, says whether the improved technique beats the old one | done for C1, E1 and S1, running for M1, see [the test runs of version 2](#the-test-runs-of-version-2-2026-12-23) |
+| 5 | a new spec version, with its own test run, says whether the improved technique beats the old one | done, see [the test runs of version 2](#the-test-runs-of-version-2-2026-12-23) |
 
 ### The baselines on development data (2026-12-22)
 
@@ -305,7 +305,7 @@ Three things came up on the way:
 
 ### The test runs of version 2 (2026-12-23)
 
-- **These are the conclusions about today's code,** except for M1, whose run was still under way when this was written. The specs, with their hypotheses, were committed before the runs, and each used its test split once.
+- **These are the conclusions about today's code.** The specs, with their hypotheses, were committed before the runs, and each used its test split once.
 - **Before and after:** the `changes.md` of each run sets every technique against itself in version 1, on the same test items.
 
 | Benchmark | Conclusion |
@@ -313,7 +313,7 @@ Three things came up on the way:
 | [`c1_records`](../reports/benchmarks/c1_records/README.md) | Every mapper keeps all the values of all four files. On CSV, JSON and the log the simplest one, `direct_table_mapper`, is as faithful as any and is named (value F1 94.4, 96.3 and 62.8). On PubMed's XML `semantic_table_mapper` is best, with 100.0 against 99.4 |
 | [`e1_matching`](../reports/benchmarks/e1_matching/README.md) | `probabilistic_resolver` is best on DBLP-ACM: B³ F1 98.9, with 0.3% of the papers joined to another one. On the other three datasets no resolver stays surely below 1% and beats leaving the records alone. It comes closest on DBLP-Scholar: 90.7 against 76.1, with 1.2% wrongly joined |
 | [`s1_stores`](../reports/benchmarks/s1_stores/README.md) | NetworkX, plain dictionaries in the same process, is fastest at eleven of the twelve requests. The twelfth is finding the most linked nodes among 100,000 edges: 12.5 milliseconds in Ladybug, against 26.8 in NetworkX and 37.6 in Neo4j. Of the databases, Ladybug's bulk import loads that graph fastest: 0.7 seconds, against 2.7 with its adapter and 4.6 in Neo4j |
-| [`m1_entity_type`](../reports/benchmarks/m1_entity_type/README.md) | Still running on 2026-12-23. Until it ends, version 1 and the development run of version 2 are what there is |
+| [`m1_entity_type`](../reports/benchmarks/m1_entity_type/README.md) | When none of the types fits, `qwen3:1.7b` in MLX is best: right 93.2% of the time, against 81.2% to 86.0% for the same model elsewhere and for `qwen3:8b`, and 29.0% to 45.0% for the rest. When one fits, the same MLX model is the worst (50.2%), and no difference was detected between the four best, all at 76.5% to 78.8%: the three Llama entries and `qwen3_4b_mlx`. No model is good at both. `qwen3:8b` comes closest, with 72.5% and 83.5% |
 
 Did the fixes hold?
 
@@ -327,7 +327,7 @@ Did the fixes hold?
 | Comparing every field | `probabilistic_resolver` is under the limit on DBLP-ACM, and just over it on DBLP-Scholar | on one of two sets of papers |
 | Writing in batches | 10,000 edges with Ladybug's adapter: 24.0 seconds → 0.24 | yes |
 | Merging on a repeated bulk import | repeated loads that work: 0 of 20 → 20 of 20 | yes |
-| The plain prompt for Qwen3 | measured by M1, which is still running | not known yet |
+| The plain prompt for Qwen3 | right when no type fits: `qwen3:1.7b` 7.0% → 81.2% in Ollama and 30.8% → 93.2% in MLX, `qwen3:8b` 74.0% → 83.5%. When one fits: 77.5% → 68.2%, 76.5% → 50.2% and 77.5% → 72.5%. `qwen3_4b_mlx` lost when none fits, 51.0% → 29.0% | partly: a large gain on one question at a price on the other, and a loss for one model |
 
 How the fourteen hypotheses came out:
 
@@ -336,7 +336,7 @@ How the fourteen hypotheses came out:
 | C1 | all three | |
 | E1 | H2 (products are not solved) and H3 (fewer than half as many wrong merges as before) | H1: the new resolver stays below 1% on one set of papers, not on both |
 | S1 | all four | |
-| M1 | still running | |
+| M1 | all four: `qwen3:8b` beats every Llama model when none fits, the smallest Llama model is as good as the best 8B model when one does, the provider changes the answers, and the best small model differs by question | |
 
 **The main lesson is about size.** Those resolvers that find many matches joined 9% to 25% of the products to another one, against 1% to 7% on development data. The test split has 800 or 1,000 entities per dataset, the development split 250, and more records mean more look-alikes. Smaller samples of the development data point the same way: with 60, 125 and 250 entities of Amazon-Google, `rapidfuzz_resolver` joined 0.8%, 1.6% and 4.0% of them wrongly, and its share rose on the other three datasets too. `probabilistic_resolver` showed no steady rise. A threshold that is safe on a small sample may not be safe on a larger one.
 
@@ -346,7 +346,8 @@ How the fourteen hypotheses came out:
 |---|---|---|---|
 | 1 | Choose the thresholds of the resolvers for the number of records, not once for all | the wrong merges grew with the number of records, and the thresholds were chosen on small samples | E1, version 3 |
 | 2 | Send the uncertain pairs, and only those, to a language model or a person | on development data no threshold of any score kept look-alike products apart without losing most of the matches | E1, version 3 |
-| 3 | Measure whether a graph helps to answer questions, and what it costs in tokens | the retrievers that this needs were built in Phase 2, and no measurement says yet whether they help | [Q1 and T1](benchmarks.md#-build-and-run-order) |
+| 3 | Read an answer that is not on the list as "none of them fits" | when no type fitted, `qwen3_4b_mlx` gave no valid answer 170 times in 400, and in 142 of those it named the very type that had been taken off the list | M1, version 3, on sentences not used yet |
+| 4 | Measure whether a graph helps to answer questions, and what it costs in tokens | the retrievers that this needs were built in Phase 2, and no measurement says yet whether they help | [Q1 and T1](benchmarks.md#-build-and-run-order) |
 
 ### What is left out, and why
 

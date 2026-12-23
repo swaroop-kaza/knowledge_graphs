@@ -355,7 +355,7 @@ def render_page(source: Path, text: str, sections: dict[Path, str]) -> dict[str,
 def measured_results(sections: dict[Path, str]) -> list[dict[str, Any]]:
     """The latest test run of every benchmark, for the Findings page: one entry each, one decision per group."""
 
-    from knowledge_graphs.benchmarks.report import RESULTS, read_note, read_results
+    from knowledge_graphs.benchmarks.report import RESULTS, read_note, read_results, shown
 
     found = []
     for benchmark in sorted(path for path in (ROOT / RESULTS).glob("*") if path.is_dir()):
@@ -386,8 +386,10 @@ def measured_results(sections: dict[Path, str]) -> list[dict[str, Any]]:
             "groups": [
                 {**{key: group[key] for key in kept},
                  "techniques": [{**{key: technique[key] for key in ("name", "estimate", "ci95", "cost")},
-                                 **({"limited": technique["scores"][limit["statistic"]], "within_limit": technique["within_limit"]}
-                                    if limit else {})}
+                                 # As text too: a browser rounds 68.25 up where Python does not, and both pages must agree.
+                                 "shown": [shown(value, group["unit"]) for value in (technique["estimate"], *technique["ci95"])],
+                                 **({"limited": shown(technique["scores"][limit["statistic"]], "points"),
+                                     "within_limit": technique["within_limit"]} if limit else {})}
                                 for technique in group["techniques"]]}
                 for group in groups
             ],
@@ -414,7 +416,7 @@ def measured_markdown(results: Sequence[Mapping[str, Any]], page: Path) -> str:
                 if technique["name"] == group["decision"]["named"]:
                     value = f"**{value}**"
                 if limit:
-                    value += f" / {shown(technique['limited'], 'points')}{'' if technique['within_limit'] else ' ✗'}"
+                    value += f" / {technique['limited']}{'' if technique['within_limit'] else ' ✗'}"
                 cells[technique["name"], group["group"]] = value
         down, across = names, [group["group"] for group in groups]
         labels = {**{name: f"`{name}`" + (" (control)" if name == control else "") for name in names},
