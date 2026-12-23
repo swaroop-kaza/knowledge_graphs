@@ -30,6 +30,7 @@ from .icons import FIGURE, HEADING, LAYER, STATUS, VIEW, kind_label, status_labe
 from .markdown import (
     GENERATED_NOTE,
     KIND_LABEL,
+    MEASURED,
     folded,
     folded_table,
     md,
@@ -203,9 +204,10 @@ def render_findings(atlas: dict[str, Any]) -> dict[str, str]:
         "The findings above come from the research. Measured results come from benchmarks run here by `make bench`, "
         + "each decided by a rule written before it ran; one is never presented as the other.",
         "",
-        f"- **The results:** [`reports/benchmarks/`]({REPO}/reports/benchmarks/README.md), one folder per run, with "
-        "each benchmark's latest decision.",
+        f"- **Every run:** [`reports/benchmarks/`]({REPO}/reports/benchmarks/README.md), one folder per run.",
         f"- **How they are measured:** [the benchmark plan]({REPO}/docs/benchmarks.md).",
+        "",
+        MEASURED,
         "",
     ]
     return {"findings.md": "\n".join(lines), **files}

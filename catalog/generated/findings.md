@@ -432,5 +432,96 @@ One vendor benchmark article was mass-posted hundreds of times, hundreds of pape
 
 The findings above come from the research. Measured results come from benchmarks run here by `make bench`, each decided by a rule written before it ran; one is never presented as the other.
 
-- **The results:** [`reports/benchmarks/`](../../reports/benchmarks/README.md), one folder per run, with each benchmark's latest decision.
+- **Every run:** [`reports/benchmarks/`](../../reports/benchmarks/README.md), one folder per run.
 - **How they are measured:** [the benchmark plan](../../docs/benchmarks.md).
+
+<!-- measured -->
+
+A technique in **bold** is the one that the benchmark's rule names; where none is bold, the rule names none.
+
+### 🏁 c1_records v2, measured 2026-12-23
+
+Which mapper turns a file of records (CSV, JSON, XML, a log) into a graph that keeps every value of every record and states nothing else?
+
+| Value F1 | `nyc_311` | `sec_apple_facts` | `pubmed_articles` | `loghub_hdfs` |
+|---|---:|---:|---:|---:|
+| `direct_table_mapper` (control) | **94.4** | **96.3** | 99.4 | **62.8** |
+| `semantic_table_mapper` | 94.4 | 96.3 | **100.0** | 62.8 |
+| `csvw_mapper` | 94.4 | – | – | – |
+| `rml_mapper` | 94.4 | 96.3 | – | – |
+| `dotted_path_json_mapper` | – | 96.3 | 99.4 | – |
+| `jsonpath_mapper` | – | 96.3 | 99.4 | – |
+| `log_event_mapper` | – | – | – | 57.2 |
+
+Higher is better. [Report](../../reports/benchmarks/c1_records/2026-12-23_test_2/report.md) · [Conclusion and limits](../../reports/benchmarks/c1_records/2026-12-23_test_2/conclusion.md) · [Every run](../../reports/benchmarks/c1_records/README.md)
+
+### 🏁 c2_entities v1, measured 2026-12-17
+
+Which entity technique finds people, organisations and places in English Wikipedia sentences most accurately, as the techniques exist today with their default settings?
+
+| Strict span F1 | `wikiann_en` |
+|---|---:|
+| `spacy_ner_extractor` (control) | 36.7 |
+| `transformer_ner_extractor` | 49.3 |
+| `gliner_entity_extractor` | **56.0** |
+
+Higher is better. [Report](../../reports/benchmarks/c2_entities/2026-12-17_test/report.md) · [Conclusion and limits](../../reports/benchmarks/c2_entities/2026-12-17_test/conclusion.md) · [Every run](../../reports/benchmarks/c2_entities/README.md)
+
+### 🏁 e1_matching v2, measured 2026-12-23
+
+Which resolver finds the records of two sources that are the same product or paper, without joining different ones, with its default settings?
+
+| B³ F1 / over merge rate | `abt_buy` | `amazon_google` | `dblp_acm` | `dblp_scholar` |
+|---|---:|---:|---:|---:|
+| `records_left_alone` (control) | **67.9** / 0.0 | **79.3** / 0.0 | 68.8 / 0.0 | **76.1** / 0.0 |
+| `exact_key_entity_resolver` | 68.2 / 1.4 ✗ | 79.8 / 6.8 ✗ | 96.7 / 2.9 ✗ | 86.7 / 3.4 ✗ |
+| `normalized_string_resolver` | 68.2 / 1.4 ✗ | 79.8 / 7.0 ✗ | 97.1 / 3.1 ✗ | 88.0 / 3.8 ✗ |
+| `rapidfuzz_resolver` | 71.6 / 12.0 ✗ | 85.0 / 23.1 ✗ | 98.5 / 5.0 ✗ | 95.5 / 10.5 ✗ |
+| `embedding_resolver` | 68.3 / 19.8 ✗ | 83.6 / 24.8 ✗ | 96.6 / 5.3 ✗ | 93.4 / 6.4 ✗ |
+| `cross_encoder_resolver` | 77.6 / 9.4 ✗ | 81.3 / 19.0 ✗ | 98.2 / 5.1 ✗ | 91.5 / 9.2 ✗ |
+| `probabilistic_resolver` | 67.9 / 0.0 | 82.4 / 7.1 ✗ | **98.9** / 0.3 | 90.7 / 1.2 ✗ |
+
+✗: the over merge rate is not surely below 1.0, so the technique cannot be named, however high it scores.
+
+Higher is better. [Report](../../reports/benchmarks/e1_matching/2026-12-23_test_2/report.md) · [Conclusion and limits](../../reports/benchmarks/e1_matching/2026-12-23_test_2/conclusion.md) · [Every run](../../reports/benchmarks/e1_matching/README.md)
+
+### 🏁 m1_entity_type v1, measured 2026-12-23
+
+Which local model, provider and prompt should say what type an entity has, both when the right type is among the choices and when none of the choices is right?
+
+| Accuracy | `type_listed` | `type_not_listed` |
+|---|---:|---:|
+| `qwen3_1.7b` (control) | 77.5 | 7.0 |
+| `qwen3_1.7b_default_prompt` | 68.2 | **81.2** |
+| `qwen3_1.7b_mlx` | 76.5 | 30.8 |
+| `qwen3_1.7b_transformers` | 73.5 | 30.8 |
+| `llama3.2_3b` | 78.8 | 36.8 |
+| `llama3.2_3b_mlx` | 76.5 | 45.0 |
+| `qwen3_4b_mlx` | 80.0 | 51.0 |
+| `qwen3_8b` | 77.5 | 74.0 |
+| `llama3.1_8b` | 78.8 | 33.5 |
+
+Higher is better. [Report](../../reports/benchmarks/m1_entity_type/2026-12-23_test/report.md) · [Conclusion and limits](../../reports/benchmarks/m1_entity_type/2026-12-23_test/conclusion.md) · [Every run](../../reports/benchmarks/m1_entity_type/README.md)
+
+### 🏁 s1_stores v2, measured 2026-12-23
+
+Which graph store answers which kind of request fastest on one machine, at 10,000 and 100,000 edges, when each is written and asked the way this library does it?
+
+| Typical time, ms | `networkx` (control) | `rdflib` | `ladybug_view` | `ladybug` | `ladybug_bulk` | `neo4j` |
+|---|---:|---:|---:|---:|---:|---:|
+| `load_10k` | **23.2** | 439 | 116 | 244 | 137 | 549 |
+| `load_again_10k` | **18.7** | 388 | 125 | 284 | 202 | 378 |
+| `look_up_10k` | **0.001** | 0.548 | 0.325 | 0.369 | 0.385 | 3.3 |
+| `two_steps_10k` | **0.00139** | 0.788 | 1.59 | 1.6 | 1.67 | 4.67 |
+| `shortest_path_10k` | **0.00884** | – | 1.4 | 1.45 | 1.44 | 4.28 |
+| `most_linked_10k` | **1.47** | 136 | 2.01 | 2 | 2.03 | 7.82 |
+| `load_100k` | **445** | 3,987 | 1,297 | 2,657 | 745 | 4,574 |
+| `load_again_100k` | **358** | 3,354 | 1,272 | 3,190 | 1,960 | 3,752 |
+| `look_up_100k` | **0.00135** | 0.583 | 0.317 | 0.403 | 0.364 | 1.86 |
+| `two_steps_100k` | **0.00255** | 0.822 | 2.2 | 2.44 | 2.24 | 2.07 |
+| `shortest_path_100k` | **0.0157** | – | 1.79 | 1.95 | 1.85 | 3.38 |
+| `most_linked_100k` | 26.8 | 1,388 | 12.7 | 12.7 | **12.5** | 37.6 |
+
+Lower is better. [Report](../../reports/benchmarks/s1_stores/2026-12-23_test_2/report.md) · [Conclusion and limits](../../reports/benchmarks/s1_stores/2026-12-23_test_2/conclusion.md) · [Every run](../../reports/benchmarks/s1_stores/README.md)
+
+<!-- /measured -->

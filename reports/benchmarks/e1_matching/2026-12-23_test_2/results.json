@@ -1,0 +1,2144 @@
+{
+  "groups": [
+    {
+      "group": "abt_buy",
+      "metric": "b3_f1",
+      "unit": "points",
+      "lower_is_better": false,
+      "iterations": 10000,
+      "seed": 13,
+      "techniques": [
+        {
+          "name": "records_left_alone",
+          "estimate": 0.6788290199406025,
+          "ci95": [
+            0.6745362563237773,
+            0.6834686031610423
+          ],
+          "scores": {
+            "b3_f1": 0.6788290199406025,
+            "b3_precision": 1.0,
+            "b3_recall": 0.5138086062941555,
+            "pairwise_f1": 0.0,
+            "pairwise_precision": 0.0,
+            "pairwise_recall": 0.0,
+            "over_merge_rate": 0.0
+          },
+          "n": 800,
+          "limit_ci95": [
+            0.0,
+            0.004779050997111869
+          ],
+          "within_limit": true
+        },
+        {
+          "name": "exact_key_entity_resolver",
+          "estimate": 0.6822454394855814,
+          "ci95": [
+            0.6769657420313699,
+            0.6877539935074365
+          ],
+          "scores": {
+            "b3_f1": 0.6822454394855814,
+            "b3_precision": 0.9955041746949261,
+            "b3_recall": 0.518946692357097,
+            "pairwise_f1": 0.02033036848792884,
+            "pairwise_precision": 0.42105263157894735,
+            "pairwise_recall": 0.010416666666666666,
+            "over_merge_rate": 0.01375
+          },
+          "n": 800,
+          "limit_ci95": [
+            0.007694761018331763,
+            0.024452866076359527
+          ],
+          "within_limit": false
+        },
+        {
+          "name": "normalized_string_resolver",
+          "estimate": 0.6822454394855814,
+          "ci95": [
+            0.6769657420313699,
+            0.6877539935074365
+          ],
+          "scores": {
+            "b3_f1": 0.6822454394855814,
+            "b3_precision": 0.9955041746949261,
+            "b3_recall": 0.518946692357097,
+            "pairwise_f1": 0.02033036848792884,
+            "pairwise_precision": 0.42105263157894735,
+            "pairwise_recall": 0.010416666666666666,
+            "over_merge_rate": 0.01375
+          },
+          "n": 800,
+          "limit_ci95": [
+            0.007694761018331763,
+            0.024452866076359527
+          ],
+          "within_limit": false
+        },
+        {
+          "name": "rapidfuzz_resolver",
+          "estimate": 0.7157803846284988,
+          "ci95": [
+            0.7060257507241782,
+            0.7257895034637598
+          ],
+          "scores": {
+            "b3_f1": 0.7157803846284988,
+            "b3_precision": 0.9506672375651181,
+            "b3_recall": 0.5739670306144294,
+            "pairwise_f1": 0.18867924528301888,
+            "pairwise_precision": 0.39748953974895396,
+            "pairwise_recall": 0.12369791666666667,
+            "over_merge_rate": 0.12
+          },
+          "n": 800,
+          "limit_ci95": [
+            0.09927794309015758,
+            0.14435413566764743
+          ],
+          "within_limit": false
+        },
+        {
+          "name": "embedding_resolver",
+          "estimate": 0.6831833169445131,
+          "ci95": [
+            0.6747896218778544,
+            0.691802829633687
+          ],
+          "scores": {
+            "b3_f1": 0.6831833169445131,
+            "b3_precision": 0.9126525369299936,
+            "b3_recall": 0.5459216441875402,
+            "pairwise_f1": 0.1001926782273603,
+            "pairwise_precision": 0.1925925925925926,
+            "pairwise_recall": 0.06770833333333333,
+            "over_merge_rate": 0.1975
+          },
+          "n": 800,
+          "limit_ci95": [
+            0.1713859159163412,
+            0.2265054099369115
+          ],
+          "within_limit": false
+        },
+        {
+          "name": "cross_encoder_resolver",
+          "estimate": 0.7762911545749022,
+          "ci95": [
+            0.7647943763078496,
+            0.7882229458054166
+          ],
+          "scores": {
+            "b3_f1": 0.7762911545749022,
+            "b3_precision": 0.9640333975594091,
+            "b3_recall": 0.6497538000428174,
+            "pairwise_f1": 0.39517625231910947,
+            "pairwise_precision": 0.6870967741935484,
+            "pairwise_recall": 0.27734375,
+            "over_merge_rate": 0.09375
+          },
+          "n": 800,
+          "limit_ci95": [
+            0.07544792173785955,
+            0.11593505719729386
+          ],
+          "within_limit": false
+        },
+        {
+          "name": "probabilistic_resolver",
+          "estimate": 0.6788290199406025,
+          "ci95": [
+            0.6745362563237773,
+            0.6834686031610423
+          ],
+          "scores": {
+            "b3_f1": 0.6788290199406025,
+            "b3_precision": 1.0,
+            "b3_recall": 0.5138086062941555,
+            "pairwise_f1": 0.0,
+            "pairwise_precision": 0.0,
+            "pairwise_recall": 0.0,
+            "over_merge_rate": 0.0
+          },
+          "n": 800,
+          "limit_ci95": [
+            0.0,
+            0.004779050997111869
+          ],
+          "within_limit": true
+        }
+      ],
+      "comparisons": [
+        {
+          "a": "records_left_alone",
+          "b": "exact_key_entity_resolver",
+          "estimate_a": 0.6788290199406025,
+          "estimate_b": 0.6822454394855814,
+          "difference": -0.0034164195449788437,
+          "ci95": [
+            -0.006763583706300888,
+            -0.0005462837320985432
+          ],
+          "p_value": 0.0352964703529647,
+          "n": 800,
+          "iterations": 10000,
+          "p_holm": 0.35296470352964704,
+          "significant": false,
+          "equivalent": true
+        },
+        {
+          "a": "records_left_alone",
+          "b": "normalized_string_resolver",
+          "estimate_a": 0.6788290199406025,
+          "estimate_b": 0.6822454394855814,
+          "difference": -0.0034164195449788437,
+          "ci95": [
+            -0.006763583706300888,
+            -0.0005462837320985432
+          ],
+          "p_value": 0.0352964703529647,
+          "n": 800,
+          "iterations": 10000,
+          "p_holm": 0.35296470352964704,
+          "significant": false,
+          "equivalent": true
+        },
+        {
+          "a": "records_left_alone",
+          "b": "rapidfuzz_resolver",
+          "estimate_a": 0.6788290199406025,
+          "estimate_b": 0.7157803846284988,
+          "difference": -0.03695136468789628,
+          "ci95": [
+            -0.0462296506832041,
+            -0.02789791262196843
+          ],
+          "p_value": 9.999000099990002e-05,
+          "n": 800,
+          "iterations": 10000,
+          "p_holm": 0.0020997900209979003,
+          "significant": true,
+          "equivalent": false
+        },
+        {
+          "a": "records_left_alone",
+          "b": "embedding_resolver",
+          "estimate_a": 0.6788290199406025,
+          "estimate_b": 0.6831833169445131,
+          "difference": -0.0043542970039105455,
+          "ci95": [
+            -0.012557371093296093,
+            0.003362101746738268
+          ],
+          "p_value": 0.2843715628437156,
+          "n": 800,
+          "iterations": 10000,
+          "p_holm": 1.0,
+          "significant": false,
+          "equivalent": true
+        },
+        {
+          "a": "records_left_alone",
+          "b": "cross_encoder_resolver",
+          "estimate_a": 0.6788290199406025,
+          "estimate_b": 0.7762911545749022,
+          "difference": -0.09746213463429965,
+          "ci95": [
+            -0.10906115268846046,
+            -0.0860600514691021
+          ],
+          "p_value": 9.999000099990002e-05,
+          "n": 800,
+          "iterations": 10000,
+          "p_holm": 0.0020997900209979003,
+          "significant": true,
+          "equivalent": false
+        },
+        {
+          "a": "records_left_alone",
+          "b": "probabilistic_resolver",
+          "estimate_a": 0.6788290199406025,
+          "estimate_b": 0.6788290199406025,
+          "difference": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "p_value": 1.0,
+          "n": 800,
+          "iterations": 10000,
+          "p_holm": 1.0,
+          "significant": false,
+          "equivalent": true
+        },
+        {
+          "a": "exact_key_entity_resolver",
+          "b": "normalized_string_resolver",
+          "estimate_a": 0.6822454394855814,
+          "estimate_b": 0.6822454394855814,
+          "difference": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "p_value": 1.0,
+          "n": 800,
+          "iterations": 10000,
+          "p_holm": 1.0,
+          "significant": false,
+          "equivalent": true
+        },
+        {
+          "a": "exact_key_entity_resolver",
+          "b": "rapidfuzz_resolver",
+          "estimate_a": 0.6822454394855814,
+          "estimate_b": 0.7157803846284988,
+          "difference": -0.03353494514291744,
+          "ci95": [
+            -0.04258077010017838,
+            -0.02492257065465607
+          ],
+          "p_value": 9.999000099990002e-05,
+          "n": 800,
+          "iterations": 10000,
+          "p_holm": 0.0020997900209979003,
+          "significant": true,
+          "equivalent": false
+        },
+        {
+          "a": "exact_key_entity_resolver",
+          "b": "embedding_resolver",
+          "estimate_a": 0.6822454394855814,
+          "estimate_b": 0.6831833169445131,
+          "difference": -0.0009378774589317018,
+          "ci95": [
+            -0.008854559838950383,
+            0.006641446523876432
+          ],
+          "p_value": 0.8093190680931907,
+          "n": 800,
+          "iterations": 10000,
+          "p_holm": 1.0,
+          "significant": false,
+          "equivalent": true
+        },
+        {
+          "a": "exact_key_entity_resolver",
+          "b": "cross_encoder_resolver",
+          "estimate_a": 0.6822454394855814,
+          "estimate_b": 0.7762911545749022,
+          "difference": -0.0940457150893208,
+          "ci95": [
+            -0.10537104503272604,
+            -0.08282562423321037
+          ],
+          "p_value": 9.999000099990002e-05,
+          "n": 800,
+          "iterations": 10000,
+          "p_holm": 0.0020997900209979003,
+          "significant": true,
+          "equivalent": false
+        },
+        {
+          "a": "exact_key_entity_resolver",
+          "b": "probabilistic_resolver",
+          "estimate_a": 0.6822454394855814,
+          "estimate_b": 0.6788290199406025,
+          "difference": 0.0034164195449788437,
+          "ci95": [
+            0.0005462837320985431,
+            0.006763583706300888
+          ],
+          "p_value": 0.0352964703529647,
+          "n": 800,
+          "iterations": 10000,
+          "p_holm": 0.35296470352964704,
+          "significant": false,
+          "equivalent": true
+        },
+        {
+          "a": "normalized_string_resolver",
+          "b": "rapidfuzz_resolver",
+          "estimate_a": 0.6822454394855814,
+          "estimate_b": 0.7157803846284988,
+          "difference": -0.03353494514291744,
+          "ci95": [
+            -0.04258077010017838,
+            -0.02492257065465607
+          ],
+          "p_value": 9.999000099990002e-05,
+          "n": 800,
+          "iterations": 10000,
+          "p_holm": 0.0020997900209979003,
+          "significant": true,
+          "equivalent": false
+        },
+        {
+          "a": "normalized_string_resolver",
+          "b": "embedding_resolver",
+          "estimate_a": 0.6822454394855814,
+          "estimate_b": 0.6831833169445131,
+          "difference": -0.0009378774589317018,
+          "ci95": [
+            -0.008854559838950383,
+            0.006641446523876432
+          ],
+          "p_value": 0.8093190680931907,
+          "n": 800,
+          "iterations": 10000,
+          "p_holm": 1.0,
+          "significant": false,
+          "equivalent": true
+        },
+        {
+          "a": "normalized_string_resolver",
+          "b": "cross_encoder_resolver",
+          "estimate_a": 0.6822454394855814,
+          "estimate_b": 0.7762911545749022,
+          "difference": -0.0940457150893208,
+          "ci95": [
+            -0.10537104503272604,
+            -0.08282562423321037
+          ],
+          "p_value": 9.999000099990002e-05,
+          "n": 800,
+          "iterations": 10000,
+          "p_holm": 0.0020997900209979003,
+          "significant": true,
+          "equivalent": false
+        },
+        {
+          "a": "normalized_string_resolver",
+          "b": "probabilistic_resolver",
+          "estimate_a": 0.6822454394855814,
+          "estimate_b": 0.6788290199406025,
+          "difference": 0.0034164195449788437,
+          "ci95": [
+            0.0005462837320985431,
+            0.006763583706300888
+          ],
+          "p_value": 0.0352964703529647,
+          "n": 800,
+          "iterations": 10000,
+          "p_holm": 0.35296470352964704,
+          "significant": false,
+          "equivalent": true
+        },
+        {
+          "a": "rapidfuzz_resolver",
+          "b": "embedding_resolver",
+          "estimate_a": 0.7157803846284988,
+          "estimate_b": 0.6831833169445131,
+          "difference": 0.032597067683985737,
+          "ci95": [
+            0.02154206764480316,
+            0.04359358206251379
+          ],
+          "p_value": 9.999000099990002e-05,
+          "n": 800,
+          "iterations": 10000,
+          "p_holm": 0.0020997900209979003,
+          "significant": true,
+          "equivalent": false
+        },
+        {
+          "a": "rapidfuzz_resolver",
+          "b": "cross_encoder_resolver",
+          "estimate_a": 0.7157803846284988,
+          "estimate_b": 0.7762911545749022,
+          "difference": -0.060510769946403364,
+          "ci95": [
+            -0.07249633345509948,
+            -0.048712170386099166
+          ],
+          "p_value": 9.999000099990002e-05,
+          "n": 800,
+          "iterations": 10000,
+          "p_holm": 0.0020997900209979003,
+          "significant": true,
+          "equivalent": false
+        },
+        {
+          "a": "rapidfuzz_resolver",
+          "b": "probabilistic_resolver",
+          "estimate_a": 0.7157803846284988,
+          "estimate_b": 0.6788290199406025,
+          "difference": 0.03695136468789628,
+          "ci95": [
+            0.02789791262196843,
+            0.046229650683204095
+          ],
+          "p_value": 9.999000099990002e-05,
+          "n": 800,
+          "iterations": 10000,
+          "p_holm": 0.0020997900209979003,
+          "significant": true,
+          "equivalent": false
+        },
+        {
+          "a": "embedding_resolver",
+          "b": "cross_encoder_resolver",
+          "estimate_a": 0.6831833169445131,
+          "estimate_b": 0.7762911545749022,
+          "difference": -0.0931078376303891,
+          "ci95": [
+            -0.10601599010255856,
+            -0.08043519262750475
+          ],
+          "p_value": 9.999000099990002e-05,
+          "n": 800,
+          "iterations": 10000,
+          "p_holm": 0.0020997900209979003,
+          "significant": true,
+          "equivalent": false
+        },
+        {
+          "a": "embedding_resolver",
+          "b": "probabilistic_resolver",
+          "estimate_a": 0.6831833169445131,
+          "estimate_b": 0.6788290199406025,
+          "difference": 0.0043542970039105455,
+          "ci95": [
+            -0.0033621017467382686,
+            0.012557371093296089
+          ],
+          "p_value": 0.2843715628437156,
+          "n": 800,
+          "iterations": 10000,
+          "p_holm": 1.0,
+          "significant": false,
+          "equivalent": true
+        },
+        {
+          "a": "cross_encoder_resolver",
+          "b": "probabilistic_resolver",
+          "estimate_a": 0.7762911545749022,
+          "estimate_b": 0.6788290199406025,
+          "difference": 0.09746213463429965,
+          "ci95": [
+            0.0860600514691021,
+            0.10906115268846046
+          ],
+          "p_value": 9.999000099990002e-05,
+          "n": 800,
+          "iterations": 10000,
+          "p_holm": 0.0020997900209979003,
+          "significant": true,
+          "equivalent": false
+        }
+      ],
+      "decision": {
+        "outcome": "equivalent",
+        "named": "records_left_alone",
+        "statement": "records_left_alone, probabilistic_resolver are equivalent within \u00b10.02; the simplest, records_left_alone, is named; exact_key_entity_resolver, normalized_string_resolver, rapidfuzz_resolver, embedding_resolver, cross_encoder_resolver could not be named, because over_merge_rate is not surely below 0.01"
+      }
+    },
+    {
+      "group": "amazon_google",
+      "metric": "b3_f1",
+      "unit": "points",
+      "lower_is_better": false,
+      "iterations": 10000,
+      "seed": 13,
+      "techniques": [
+        {
+          "name": "records_left_alone",
+          "estimate": 0.7927070947284979,
+          "ci95": [
+            0.7800312012480499,
+            0.8058017727639001
+          ],
+          "scores": {
+            "b3_f1": 0.7927070947284979,
+            "b3_precision": 1.0,
+            "b3_recall": 0.6565988181221274,
+            "pairwise_f1": 0.0,
+            "pairwise_precision": 0.0,
+            "pairwise_recall": 0.0,
+            "over_merge_rate": 0.0
+          },
+          "n": 1000,
+          "limit_ci95": [
+            0.0,
+            0.003826898586390522
+          ],
+          "within_limit": true
+        },
+        {
+          "name": "exact_key_entity_resolver",
+          "estimate": 0.7983244461328802,
+          "ci95": [
+            0.7866028942979584,
+            0.8103263163904421
+          ],
+          "scores": {
+            "b3_f1": 0.7983244461328802,
+            "b3_precision": 0.9763624425476034,
+            "b3_recall": 0.6752024513022544,
+            "pairwise_f1": 0.12181303116147309,
+            "pairwise_precision": 0.5,
+            "pairwise_recall": 0.06935483870967742,
+            "over_merge_rate": 0.068
+          },
+          "n": 1000,
+          "limit_ci95": [
+            0.05399222846448211,
+            0.08531421191415932
+          ],
+          "within_limit": false
+        },
+        {
+          "name": "normalized_string_resolver",
+          "estimate": 0.7983341736817666,
+          "ci95": [
+            0.7866396505651031,
+            0.8102550786245636
+          ],
+          "scores": {
+            "b3_f1": 0.7983341736817666,
+            "b3_precision": 0.9757058437294813,
+            "b3_recall": 0.6755307507113155,
+            "pairwise_f1": 0.12429378531073447,
+            "pairwise_precision": 0.5,
+            "pairwise_recall": 0.07096774193548387,
+            "over_merge_rate": 0.07
+          },
+          "n": 1000,
+          "limit_ci95": [
+            0.05577613077757771,
+            0.08751500200671816
+          ],
+          "within_limit": false
+        },
+        {
+          "name": "rapidfuzz_resolver",
+          "estimate": 0.8500309974018442,
+          "ci95": [
+            0.8388188421526954,
+            0.8613068931574772
+          ],
+          "scores": {
+            "b3_f1": 0.8500309974018442,
+            "b3_precision": 0.897579964356064,
+            "b3_recall": 0.8072663602538849,
+            "pairwise_f1": 0.4587935429056924,
+            "pairwise_precision": 0.48473967684021546,
+            "pairwise_recall": 0.43548387096774194,
+            "over_merge_rate": 0.231
+          },
+          "n": 1000,
+          "limit_ci95": [
+            0.20593602321985893,
+            0.2581228482196192
+          ],
+          "within_limit": false
+        },
+        {
+          "name": "embedding_resolver",
+          "estimate": 0.8363742897420907,
+          "ci95": [
+            0.824611452576077,
+            0.8481354708779616
+          ],
+          "scores": {
+            "b3_f1": 0.8363742897420907,
+            "b3_precision": 0.8764765656755151,
+            "b3_recall": 0.7997811337272925,
+            "pairwise_f1": 0.42834138486312395,
+            "pairwise_precision": 0.42765273311897106,
+            "pairwise_recall": 0.4290322580645161,
+            "over_merge_rate": 0.248
+          },
+          "n": 1000,
+          "limit_ci95": [
+            0.2222317896325405,
+            0.27569696725500037
+          ],
+          "within_limit": false
+        },
+        {
+          "name": "cross_encoder_resolver",
+          "estimate": 0.8133148405928633,
+          "ci95": [
+            0.8017780332538861,
+            0.825363891666304
+          ],
+          "scores": {
+            "b3_f1": 0.8133148405928633,
+            "b3_precision": 0.9165681768439484,
+            "b3_recall": 0.7309695775880937,
+            "pairwise_f1": 0.29698857736240913,
+            "pairwise_precision": 0.41690962099125367,
+            "pairwise_recall": 0.2306451612903226,
+            "over_merge_rate": 0.19
+          },
+          "n": 1000,
+          "limit_ci95": [
+            0.16688886767222819,
+            0.21548380945133397
+          ],
+          "within_limit": false
+        },
+        {
+          "name": "probabilistic_resolver",
+          "estimate": 0.8243915916625447,
+          "ci95": [
+            0.8126881989225531,
+            0.8358920266727216
+          ],
+          "scores": {
+            "b3_f1": 0.8243915916625447,
+            "b3_precision": 0.9649657630616263,
+            "b3_recall": 0.7195666447800393,
+            "pairwise_f1": 0.28938156359393236,
+            "pairwise_precision": 0.5232067510548524,
+            "pairwise_recall": 0.2,
+            "over_merge_rate": 0.071
+          },
+          "n": 1000,
+          "limit_ci95": [
+            0.05666945999361375,
+            0.08861401899350932
+          ],
+          "within_limit": false
+        }
+      ],
+      "comparisons": [
+        {
+          "a": "records_left_alone",
+          "b": "exact_key_entity_resolver",
+          "estimate_a": 0.7927070947284979,
+          "estimate_b": 0.7983244461328802,
+          "difference": -0.005617351404382354,
+          "ci95": [
+            -0.011324104378869609,
+            -0.00031501217102709666
+          ],
+          "p_value": 0.0423957604239576,
+          "n": 1000,
+          "iterations": 10000,
+          "p_holm": 0.18848115188481152,
+          "significant": false,
+          "equivalent": true
+        },
+        {
+          "a": "records_left_alone",
+          "b": "normalized_string_resolver",
+          "estimate_a": 0.7927070947284979,
+          "estimate_b": 0.7983341736817666,
+          "difference": -0.005627078953268749,
+          "ci95": [
+            -0.01134698679548884,
+            -0.000280487407944602
+          ],
+          "p_value": 0.042995700429957005,
+          "n": 1000,
+          "iterations": 10000,
+          "p_holm": 0.18848115188481152,
+          "significant": false,
+          "equivalent": true
+        },
+        {
+          "a": "records_left_alone",
+          "b": "rapidfuzz_resolver",
+          "estimate_a": 0.7927070947284979,
+          "estimate_b": 0.8500309974018442,
+          "difference": -0.057323902673346305,
+          "ci95": [
+            -0.06979899785707001,
+            -0.04487964526429195
+          ],
+          "p_value": 9.999000099990002e-05,
+          "n": 1000,
+          "iterations": 10000,
+          "p_holm": 0.0020997900209979003,
+          "significant": true,
+          "equivalent": false
+        },
+        {
+          "a": "records_left_alone",
+          "b": "embedding_resolver",
+          "estimate_a": 0.7927070947284979,
+          "estimate_b": 0.8363742897420907,
+          "difference": -0.04366719501359284,
+          "ci95": [
+            -0.056567905687557506,
+            -0.030761285126790334
+          ],
+          "p_value": 9.999000099990002e-05,
+          "n": 1000,
+          "iterations": 10000,
+          "p_holm": 0.0020997900209979003,
+          "significant": true,
+          "equivalent": false
+        },
+        {
+          "a": "records_left_alone",
+          "b": "cross_encoder_resolver",
+          "estimate_a": 0.7927070947284979,
+          "estimate_b": 0.8133148405928633,
+          "difference": -0.020607745864365423,
+          "ci95": [
+            -0.030808697235326137,
+            -0.01050916600237498
+          ],
+          "p_value": 9.999000099990002e-05,
+          "n": 1000,
+          "iterations": 10000,
+          "p_holm": 0.0020997900209979003,
+          "significant": true,
+          "equivalent": false
+        },
+        {
+          "a": "records_left_alone",
+          "b": "probabilistic_resolver",
+          "estimate_a": 0.7927070947284979,
+          "estimate_b": 0.8243915916625447,
+          "difference": -0.031684496934046846,
+          "ci95": [
+            -0.03975735971450263,
+            -0.023531968494837328
+          ],
+          "p_value": 9.999000099990002e-05,
+          "n": 1000,
+          "iterations": 10000,
+          "p_holm": 0.0020997900209979003,
+          "significant": true,
+          "equivalent": false
+        },
+        {
+          "a": "exact_key_entity_resolver",
+          "b": "normalized_string_resolver",
+          "estimate_a": 0.7983244461328802,
+          "estimate_b": 0.7983341736817666,
+          "difference": -9.72754888639571e-06,
+          "ci95": [
+            -0.0006019659402352603,
+            0.0004586816572662797
+          ],
+          "p_value": 1.0,
+          "n": 1000,
+          "iterations": 10000,
+          "p_holm": 1.0,
+          "significant": false,
+          "equivalent": true
+        },
+        {
+          "a": "exact_key_entity_resolver",
+          "b": "rapidfuzz_resolver",
+          "estimate_a": 0.7983244461328802,
+          "estimate_b": 0.8500309974018442,
+          "difference": -0.05170655126896395,
+          "ci95": [
+            -0.06278329595066942,
+            -0.04068936334606998
+          ],
+          "p_value": 9.999000099990002e-05,
+          "n": 1000,
+          "iterations": 10000,
+          "p_holm": 0.0020997900209979003,
+          "significant": true,
+          "equivalent": false
+        },
+        {
+          "a": "exact_key_entity_resolver",
+          "b": "embedding_resolver",
+          "estimate_a": 0.7983244461328802,
+          "estimate_b": 0.8363742897420907,
+          "difference": -0.03804984360921049,
+          "ci95": [
+            -0.05011159276164036,
+            -0.026235964828453067
+          ],
+          "p_value": 9.999000099990002e-05,
+          "n": 1000,
+          "iterations": 10000,
+          "p_holm": 0.0020997900209979003,
+          "significant": true,
+          "equivalent": false
+        },
+        {
+          "a": "exact_key_entity_resolver",
+          "b": "cross_encoder_resolver",
+          "estimate_a": 0.7983244461328802,
+          "estimate_b": 0.8133148405928633,
+          "difference": -0.01499039445998307,
+          "ci95": [
+            -0.023456463354741806,
+            -0.006546977233708035
+          ],
+          "p_value": 0.0006999300069993001,
+          "n": 1000,
+          "iterations": 10000,
+          "p_holm": 0.004899510048995101,
+          "significant": true,
+          "equivalent": false
+        },
+        {
+          "a": "exact_key_entity_resolver",
+          "b": "probabilistic_resolver",
+          "estimate_a": 0.7983244461328802,
+          "estimate_b": 0.8243915916625447,
+          "difference": -0.026067145529664493,
+          "ci95": [
+            -0.033767117089831135,
+            -0.018375335972136586
+          ],
+          "p_value": 9.999000099990002e-05,
+          "n": 1000,
+          "iterations": 10000,
+          "p_holm": 0.0020997900209979003,
+          "significant": true,
+          "equivalent": false
+        },
+        {
+          "a": "normalized_string_resolver",
+          "b": "rapidfuzz_resolver",
+          "estimate_a": 0.7983341736817666,
+          "estimate_b": 0.8500309974018442,
+          "difference": -0.051696823720077556,
+          "ci95": [
+            -0.06275903051262106,
+            -0.040643198487797655
+          ],
+          "p_value": 9.999000099990002e-05,
+          "n": 1000,
+          "iterations": 10000,
+          "p_holm": 0.0020997900209979003,
+          "significant": true,
+          "equivalent": false
+        },
+        {
+          "a": "normalized_string_resolver",
+          "b": "embedding_resolver",
+          "estimate_a": 0.7983341736817666,
+          "estimate_b": 0.8363742897420907,
+          "difference": -0.03804011606032409,
+          "ci95": [
+            -0.050059492625039385,
+            -0.026212705631964275
+          ],
+          "p_value": 9.999000099990002e-05,
+          "n": 1000,
+          "iterations": 10000,
+          "p_holm": 0.0020997900209979003,
+          "significant": true,
+          "equivalent": false
+        },
+        {
+          "a": "normalized_string_resolver",
+          "b": "cross_encoder_resolver",
+          "estimate_a": 0.7983341736817666,
+          "estimate_b": 0.8133148405928633,
+          "difference": -0.014980666911096674,
+          "ci95": [
+            -0.023326950901822116,
+            -0.006652893358052457
+          ],
+          "p_value": 0.0005999400059994001,
+          "n": 1000,
+          "iterations": 10000,
+          "p_holm": 0.0047995200479952005,
+          "significant": true,
+          "equivalent": false
+        },
+        {
+          "a": "normalized_string_resolver",
+          "b": "probabilistic_resolver",
+          "estimate_a": 0.7983341736817666,
+          "estimate_b": 0.8243915916625447,
+          "difference": -0.026057417980778097,
+          "ci95": [
+            -0.03366458980549584,
+            -0.018355592310966198
+          ],
+          "p_value": 9.999000099990002e-05,
+          "n": 1000,
+          "iterations": 10000,
+          "p_holm": 0.0020997900209979003,
+          "significant": true,
+          "equivalent": false
+        },
+        {
+          "a": "rapidfuzz_resolver",
+          "b": "embedding_resolver",
+          "estimate_a": 0.8500309974018442,
+          "estimate_b": 0.8363742897420907,
+          "difference": 0.013656707659753464,
+          "ci95": [
+            0.003430828512549762,
+            0.02380839377181699
+          ],
+          "p_value": 0.007499250074992501,
+          "n": 1000,
+          "iterations": 10000,
+          "p_holm": 0.044995500449955005,
+          "significant": true,
+          "equivalent": false
+        },
+        {
+          "a": "rapidfuzz_resolver",
+          "b": "cross_encoder_resolver",
+          "estimate_a": 0.8500309974018442,
+          "estimate_b": 0.8133148405928633,
+          "difference": 0.03671615680898088,
+          "ci95": [
+            0.02622460554483981,
+            0.04712255942073094
+          ],
+          "p_value": 9.999000099990002e-05,
+          "n": 1000,
+          "iterations": 10000,
+          "p_holm": 0.0020997900209979003,
+          "significant": true,
+          "equivalent": false
+        },
+        {
+          "a": "rapidfuzz_resolver",
+          "b": "probabilistic_resolver",
+          "estimate_a": 0.8500309974018442,
+          "estimate_b": 0.8243915916625447,
+          "difference": 0.02563940573929946,
+          "ci95": [
+            0.01466411066337138,
+            0.036624191315289066
+          ],
+          "p_value": 9.999000099990002e-05,
+          "n": 1000,
+          "iterations": 10000,
+          "p_holm": 0.0020997900209979003,
+          "significant": true,
+          "equivalent": false
+        },
+        {
+          "a": "embedding_resolver",
+          "b": "cross_encoder_resolver",
+          "estimate_a": 0.8363742897420907,
+          "estimate_b": 0.8133148405928633,
+          "difference": 0.023059449149227418,
+          "ci95": [
+            0.012239476196501245,
+            0.033900220924658046
+          ],
+          "p_value": 9.999000099990002e-05,
+          "n": 1000,
+          "iterations": 10000,
+          "p_holm": 0.0020997900209979003,
+          "significant": true,
+          "equivalent": false
+        },
+        {
+          "a": "embedding_resolver",
+          "b": "probabilistic_resolver",
+          "estimate_a": 0.8363742897420907,
+          "estimate_b": 0.8243915916625447,
+          "difference": 0.011982698079545995,
+          "ci95": [
+            -0.0002611338459134884,
+            0.024245463115886098
+          ],
+          "p_value": 0.043695630436956304,
+          "n": 1000,
+          "iterations": 10000,
+          "p_holm": 0.18848115188481152,
+          "significant": false,
+          "equivalent": false
+        },
+        {
+          "a": "cross_encoder_resolver",
+          "b": "probabilistic_resolver",
+          "estimate_a": 0.8133148405928633,
+          "estimate_b": 0.8243915916625447,
+          "difference": -0.011076751069681423,
+          "ci95": [
+            -0.02175872495232886,
+            -0.00022312714554300998
+          ],
+          "p_value": 0.037696230376962306,
+          "n": 1000,
+          "iterations": 10000,
+          "p_holm": 0.18848115188481152,
+          "significant": false,
+          "equivalent": false
+        }
+      ],
+      "decision": {
+        "outcome": "only_one",
+        "named": "records_left_alone",
+        "statement": "records_left_alone is the only technique that can be named; exact_key_entity_resolver, normalized_string_resolver, rapidfuzz_resolver, embedding_resolver, cross_encoder_resolver, probabilistic_resolver could not be named, because over_merge_rate is not surely below 0.01"
+      }
+    },
+    {
+      "group": "dblp_acm",
+      "metric": "b3_f1",
+      "unit": "points",
+      "lower_is_better": false,
+      "iterations": 10000,
+      "seed": 13,
+      "techniques": [
+        {
+          "name": "records_left_alone",
+          "estimate": 0.6884681583476764,
+          "ci95": [
+            0.6842285323297982,
+            0.693000693000693
+          ],
+          "scores": {
+            "b3_f1": 0.6884681583476764,
+            "b3_precision": 1.0,
+            "b3_recall": 0.5249343832020997,
+            "pairwise_f1": 0.0,
+            "pairwise_precision": 0.0,
+            "pairwise_recall": 0.0,
+            "over_merge_rate": 0.0
+          },
+          "n": 1000,
+          "limit_ci95": [
+            0.0,
+            0.003826898586390522
+          ],
+          "within_limit": true
+        },
+        {
+          "name": "exact_key_entity_resolver",
+          "estimate": 0.9668624700974572,
+          "ci95": [
+            0.9611175743016513,
+            0.9723227603013609
+          ],
+          "scores": {
+            "b3_f1": 0.9668624700974572,
+            "b3_precision": 0.9864566929133858,
+            "b3_recall": 0.9480314960629921,
+            "pairwise_f1": 0.896551724137931,
+            "pairwise_precision": 0.9025755879059351,
+            "pairwise_recall": 0.8906077348066298,
+            "over_merge_rate": 0.029
+          },
+          "n": 1000,
+          "limit_ci95": [
+            0.020266315636487786,
+            0.041338622831892095
+          ],
+          "within_limit": false
+        },
+        {
+          "name": "normalized_string_resolver",
+          "estimate": 0.9712428656890167,
+          "ci95": [
+            0.9658942767511517,
+            0.9763419962505401
+          ],
+          "scores": {
+            "b3_f1": 0.9712428656890167,
+            "b3_precision": 0.9854068241469816,
+            "b3_recall": 0.9574803149606299,
+            "pairwise_f1": 0.9054945054945055,
+            "pairwise_precision": 0.9005464480874317,
+            "pairwise_recall": 0.9104972375690608,
+            "over_merge_rate": 0.031
+          },
+          "n": 1000,
+          "limit_ci95": [
+            0.02192386473850233,
+            0.04366576613553198
+          ],
+          "within_limit": false
+        },
+        {
+          "name": "rapidfuzz_resolver",
+          "estimate": 0.9850916612050584,
+          "ci95": [
+            0.9810443741958147,
+            0.9887584366455165
+          ],
+          "scores": {
+            "b3_f1": 0.9850916612050584,
+            "b3_precision": 0.9746106736657917,
+            "b3_recall": 0.9958005249343832,
+            "pairwise_f1": 0.9143730886850152,
+            "pairwise_precision": 0.8486281929990539,
+            "pairwise_recall": 0.9911602209944751,
+            "over_merge_rate": 0.05
+          },
+          "n": 1000,
+          "limit_ci95": [
+            0.03813007264328189,
+            0.0653141360844696
+          ],
+          "within_limit": false
+        },
+        {
+          "name": "embedding_resolver",
+          "estimate": 0.9663212050514688,
+          "ci95": [
+            0.960551944084618,
+            0.9717762596877807
+          ],
+          "scores": {
+            "b3_f1": 0.9663212050514688,
+            "b3_precision": 0.9775153105861767,
+            "b3_recall": 0.9553805774278216,
+            "pairwise_f1": 0.9040793825799338,
+            "pairwise_precision": 0.9020902090209021,
+            "pairwise_recall": 0.9060773480662984,
+            "over_merge_rate": 0.053
+          },
+          "n": 1000,
+          "limit_ci95": [
+            0.040746308422339304,
+            0.06867493891389383
+          ],
+          "within_limit": false
+        },
+        {
+          "name": "cross_encoder_resolver",
+          "estimate": 0.9819377919056881,
+          "ci95": [
+            0.9776535978675294,
+            0.9859745138855398
+          ],
+          "scores": {
+            "b3_f1": 0.9819377919056881,
+            "b3_precision": 0.9755094249582438,
+            "b3_recall": 0.9884514435695538,
+            "pairwise_f1": 0.918834547346514,
+            "pairwise_precision": 0.8682399213372665,
+            "pairwise_recall": 0.9756906077348066,
+            "over_merge_rate": 0.051
+          },
+          "n": 1000,
+          "limit_ci95": [
+            0.03900075064262791,
+            0.06643580428795079
+          ],
+          "within_limit": false
+        },
+        {
+          "name": "probabilistic_resolver",
+          "estimate": 0.988875793392068,
+          "ci95": [
+            0.9853810506873251,
+            0.9921041671628194
+          ],
+          "scores": {
+            "b3_f1": 0.988875793392068,
+            "b3_precision": 0.9989501312335958,
+            "b3_recall": 0.979002624671916,
+            "pairwise_f1": 0.975747320924986,
+            "pairwise_precision": 0.9965437788018433,
+            "pairwise_recall": 0.9558011049723757,
+            "over_merge_rate": 0.003
+          },
+          "n": 1000,
+          "limit_ci95": [
+            0.0010207654054443255,
+            0.008783171789427854
+          ],
+          "within_limit": true
+        }
+      ],
+      "comparisons": [
+        {
+          "a": "records_left_alone",
+          "b": "exact_key_entity_resolver",
+          "estimate_a": 0.6884681583476764,
+          "estimate_b": 0.9668624700974572,
+          "difference": -0.2783943117497808,
+          "ci95": [
+            -0.28553965103610407,
+            -0.27093556691068865
+          ],
+          "p_value": 9.999000099990002e-05,
+          "n": 1000,
+          "iterations": 10000,
+          "p_holm": 0.0020997900209979003,
+          "significant": true,
+          "equivalent": false
+        },
+        {
+          "a": "records_left_alone",
+          "b": "normalized_string_resolver",
+          "estimate_a": 0.6884681583476764,
+          "estimate_b": 0.9712428656890167,
+          "difference": -0.28277470734134036,
+          "ci95": [
+            -0.2896195638313817,
+            -0.2755874891962845
+          ],
+          "p_value": 9.999000099990002e-05,
+          "n": 1000,
+          "iterations": 10000,
+          "p_holm": 0.0020997900209979003,
+          "significant": true,
+          "equivalent": false
+        },
+        {
+          "a": "records_left_alone",
+          "b": "rapidfuzz_resolver",
+          "estimate_a": 0.6884681583476764,
+          "estimate_b": 0.9850916612050584,
+          "difference": -0.29662350285738204,
+          "ci95": [
+            -0.30302918303837606,
+            -0.2899530205096825
+          ],
+          "p_value": 9.999000099990002e-05,
+          "n": 1000,
+          "iterations": 10000,
+          "p_holm": 0.0020997900209979003,
+          "significant": true,
+          "equivalent": false
+        },
+        {
+          "a": "records_left_alone",
+          "b": "embedding_resolver",
+          "estimate_a": 0.6884681583476764,
+          "estimate_b": 0.9663212050514688,
+          "difference": -0.2778530467037924,
+          "ci95": [
+            -0.2848948383007063,
+            -0.2704009143474241
+          ],
+          "p_value": 9.999000099990002e-05,
+          "n": 1000,
+          "iterations": 10000,
+          "p_holm": 0.0020997900209979003,
+          "significant": true,
+          "equivalent": false
+        },
+        {
+          "a": "records_left_alone",
+          "b": "cross_encoder_resolver",
+          "estimate_a": 0.6884681583476764,
+          "estimate_b": 0.9819377919056881,
+          "difference": -0.2934696335580117,
+          "ci95": [
+            -0.2998383570822324,
+            -0.2867117431949146
+          ],
+          "p_value": 9.999000099990002e-05,
+          "n": 1000,
+          "iterations": 10000,
+          "p_holm": 0.0020997900209979003,
+          "significant": true,
+          "equivalent": false
+        },
+        {
+          "a": "records_left_alone",
+          "b": "probabilistic_resolver",
+          "estimate_a": 0.6884681583476764,
+          "estimate_b": 0.988875793392068,
+          "difference": -0.3004076350443916,
+          "ci95": [
+            -0.30557998242712814,
+            -0.2949008757011188
+          ],
+          "p_value": 9.999000099990002e-05,
+          "n": 1000,
+          "iterations": 10000,
+          "p_holm": 0.0020997900209979003,
+          "significant": true,
+          "equivalent": false
+        },
+        {
+          "a": "exact_key_entity_resolver",
+          "b": "normalized_string_resolver",
+          "estimate_a": 0.9668624700974572,
+          "estimate_b": 0.9712428656890167,
+          "difference": -0.0043803955915595605,
+          "ci95": [
+            -0.006828469242301116,
+            -0.0021970939506148674
+          ],
+          "p_value": 9.999000099990002e-05,
+          "n": 1000,
+          "iterations": 10000,
+          "p_holm": 0.0020997900209979003,
+          "significant": true,
+          "equivalent": true
+        },
+        {
+          "a": "exact_key_entity_resolver",
+          "b": "rapidfuzz_resolver",
+          "estimate_a": 0.9668624700974572,
+          "estimate_b": 0.9850916612050584,
+          "difference": -0.01822919110760124,
+          "ci95": [
+            -0.02369784656974034,
+            -0.013134220359363949
+          ],
+          "p_value": 9.999000099990002e-05,
+          "n": 1000,
+          "iterations": 10000,
+          "p_holm": 0.0020997900209979003,
+          "significant": true,
+          "equivalent": false
+        },
+        {
+          "a": "exact_key_entity_resolver",
+          "b": "embedding_resolver",
+          "estimate_a": 0.9668624700974572,
+          "estimate_b": 0.9663212050514688,
+          "difference": 0.0005412650459883928,
+          "ci95": [
+            -0.006005217873166571,
+            0.006887532465228824
+          ],
+          "p_value": 0.8622137786221378,
+          "n": 1000,
+          "iterations": 10000,
+          "p_holm": 0.8622137786221378,
+          "significant": false,
+          "equivalent": true
+        },
+        {
+          "a": "exact_key_entity_resolver",
+          "b": "cross_encoder_resolver",
+          "estimate_a": 0.9668624700974572,
+          "estimate_b": 0.9819377919056881,
+          "difference": -0.015075321808230902,
+          "ci95": [
+            -0.02024208217910015,
+            -0.010153839027263831
+          ],
+          "p_value": 9.999000099990002e-05,
+          "n": 1000,
+          "iterations": 10000,
+          "p_holm": 0.0020997900209979003,
+          "significant": true,
+          "equivalent": false
+        },
+        {
+          "a": "exact_key_entity_resolver",
+          "b": "probabilistic_resolver",
+          "estimate_a": 0.9668624700974572,
+          "estimate_b": 0.988875793392068,
+          "difference": -0.02201332329461081,
+          "ci95": [
+            -0.02712722048061914,
+            -0.017023494111587757
+          ],
+          "p_value": 9.999000099990002e-05,
+          "n": 1000,
+          "iterations": 10000,
+          "p_holm": 0.0020997900209979003,
+          "significant": true,
+          "equivalent": false
+        },
+        {
+          "a": "normalized_string_resolver",
+          "b": "rapidfuzz_resolver",
+          "estimate_a": 0.9712428656890167,
+          "estimate_b": 0.9850916612050584,
+          "difference": -0.013848795516041679,
+          "ci95": [
+            -0.01871125403675978,
+            -0.009230123847192023
+          ],
+          "p_value": 9.999000099990002e-05,
+          "n": 1000,
+          "iterations": 10000,
+          "p_holm": 0.0020997900209979003,
+          "significant": true,
+          "equivalent": true
+        },
+        {
+          "a": "normalized_string_resolver",
+          "b": "embedding_resolver",
+          "estimate_a": 0.9712428656890167,
+          "estimate_b": 0.9663212050514688,
+          "difference": 0.004921660637547953,
+          "ci95": [
+            -0.001129780735922328,
+            0.010848574281375378
+          ],
+          "p_value": 0.1040895910408959,
+          "n": 1000,
+          "iterations": 10000,
+          "p_holm": 0.38676132386761325,
+          "significant": false,
+          "equivalent": true
+        },
+        {
+          "a": "normalized_string_resolver",
+          "b": "cross_encoder_resolver",
+          "estimate_a": 0.9712428656890167,
+          "estimate_b": 0.9819377919056881,
+          "difference": -0.010694926216671341,
+          "ci95": [
+            -0.015127349016914595,
+            -0.0063691957645101325
+          ],
+          "p_value": 9.999000099990002e-05,
+          "n": 1000,
+          "iterations": 10000,
+          "p_holm": 0.0020997900209979003,
+          "significant": true,
+          "equivalent": true
+        },
+        {
+          "a": "normalized_string_resolver",
+          "b": "probabilistic_resolver",
+          "estimate_a": 0.9712428656890167,
+          "estimate_b": 0.988875793392068,
+          "difference": -0.01763292770305125,
+          "ci95": [
+            -0.02238622260673942,
+            -0.0130421312082323
+          ],
+          "p_value": 9.999000099990002e-05,
+          "n": 1000,
+          "iterations": 10000,
+          "p_holm": 0.0020997900209979003,
+          "significant": true,
+          "equivalent": false
+        },
+        {
+          "a": "rapidfuzz_resolver",
+          "b": "embedding_resolver",
+          "estimate_a": 0.9850916612050584,
+          "estimate_b": 0.9663212050514688,
+          "difference": 0.018770456153589632,
+          "ci95": [
+            0.01343954474617236,
+            0.024338772666176695
+          ],
+          "p_value": 9.999000099990002e-05,
+          "n": 1000,
+          "iterations": 10000,
+          "p_holm": 0.0020997900209979003,
+          "significant": true,
+          "equivalent": false
+        },
+        {
+          "a": "rapidfuzz_resolver",
+          "b": "cross_encoder_resolver",
+          "estimate_a": 0.9850916612050584,
+          "estimate_b": 0.9819377919056881,
+          "difference": 0.0031538692993703377,
+          "ci95": [
+            -0.0005141717282541702,
+            0.006914859580637694
+          ],
+          "p_value": 0.09669033096690331,
+          "n": 1000,
+          "iterations": 10000,
+          "p_holm": 0.38676132386761325,
+          "significant": false,
+          "equivalent": true
+        },
+        {
+          "a": "rapidfuzz_resolver",
+          "b": "probabilistic_resolver",
+          "estimate_a": 0.9850916612050584,
+          "estimate_b": 0.988875793392068,
+          "difference": -0.00378413218700957,
+          "ci95": [
+            -0.008479392983112018,
+            0.0007362518809248786
+          ],
+          "p_value": 0.098990100989901,
+          "n": 1000,
+          "iterations": 10000,
+          "p_holm": 0.38676132386761325,
+          "significant": false,
+          "equivalent": true
+        },
+        {
+          "a": "embedding_resolver",
+          "b": "cross_encoder_resolver",
+          "estimate_a": 0.9663212050514688,
+          "estimate_b": 0.9819377919056881,
+          "difference": -0.015616586854219294,
+          "ci95": [
+            -0.0209248718048137,
+            -0.010517514739001812
+          ],
+          "p_value": 9.999000099990002e-05,
+          "n": 1000,
+          "iterations": 10000,
+          "p_holm": 0.0020997900209979003,
+          "significant": true,
+          "equivalent": false
+        },
+        {
+          "a": "embedding_resolver",
+          "b": "probabilistic_resolver",
+          "estimate_a": 0.9663212050514688,
+          "estimate_b": 0.988875793392068,
+          "difference": -0.022554588340599202,
+          "ci95": [
+            -0.028619171897995215,
+            -0.016445052681106253
+          ],
+          "p_value": 9.999000099990002e-05,
+          "n": 1000,
+          "iterations": 10000,
+          "p_holm": 0.0020997900209979003,
+          "significant": true,
+          "equivalent": false
+        },
+        {
+          "a": "cross_encoder_resolver",
+          "b": "probabilistic_resolver",
+          "estimate_a": 0.9819377919056881,
+          "estimate_b": 0.988875793392068,
+          "difference": -0.006938001486379908,
+          "ci95": [
+            -0.01170203702587168,
+            -0.002265708452119234
+          ],
+          "p_value": 0.0036996300369963003,
+          "n": 1000,
+          "iterations": 10000,
+          "p_holm": 0.0184981501849815,
+          "significant": true,
+          "equivalent": true
+        }
+      ],
+      "decision": {
+        "outcome": "best",
+        "named": "probabilistic_resolver",
+        "statement": "probabilistic_resolver is ahead of every other technique within the limit after Holm correction; exact_key_entity_resolver, normalized_string_resolver, rapidfuzz_resolver, embedding_resolver, cross_encoder_resolver could not be named, because over_merge_rate is not surely below 0.01"
+      }
+    },
+    {
+      "group": "dblp_scholar",
+      "metric": "b3_f1",
+      "unit": "points",
+      "lower_is_better": false,
+      "iterations": 10000,
+      "seed": 13,
+      "techniques": [
+        {
+          "name": "records_left_alone",
+          "estimate": 0.7613247049866768,
+          "ci95": [
+            0.7371913011426465,
+            0.7852452448562469
+          ],
+          "scores": {
+            "b3_f1": 0.7613247049866768,
+            "b3_precision": 1.0,
+            "b3_recall": 0.6146281499692686,
+            "pairwise_f1": 0.0,
+            "pairwise_precision": 0.0,
+            "pairwise_recall": 0.0,
+            "over_merge_rate": 0.0
+          },
+          "n": 1000,
+          "limit_ci95": [
+            0.0,
+            0.003826898586390522
+          ],
+          "within_limit": true
+        },
+        {
+          "name": "exact_key_entity_resolver",
+          "estimate": 0.8669543414614419,
+          "ci95": [
+            0.8460902871119859,
+            0.8870505226601823
+          ],
+          "scores": {
+            "b3_f1": 0.8669543414614419,
+            "b3_precision": 0.9862733046506862,
+            "b3_recall": 0.7733899270162332,
+            "pairwise_f1": 0.4225806451612903,
+            "pairwise_precision": 0.903448275862069,
+            "pairwise_recall": 0.27578947368421053,
+            "over_merge_rate": 0.034
+          },
+          "n": 1000,
+          "limit_ci95": [
+            0.024431201022401962,
+            0.04713546846011402
+          ],
+          "within_limit": false
+        },
+        {
+          "name": "normalized_string_resolver",
+          "estimate": 0.8797363651179665,
+          "ci95": [
+            0.8594760464153443,
+            0.8991529380471264
+          ],
+          "scores": {
+            "b3_f1": 0.8797363651179665,
+            "b3_precision": 0.9850440483507477,
+            "b3_recall": 0.7947702062330213,
+            "pairwise_f1": 0.47297297297297297,
+            "pairwise_precision": 0.9118236472945892,
+            "pairwise_recall": 0.3192982456140351,
+            "over_merge_rate": 0.038
+          },
+          "n": 1000,
+          "limit_ci95": [
+            0.027808845539615407,
+            0.05172720875420944
+          ],
+          "within_limit": false
+        },
+        {
+          "name": "rapidfuzz_resolver",
+          "estimate": 0.9553228283516719,
+          "ci95": [
+            0.9454257910977695,
+            0.964195307811082
+          ],
+          "scores": {
+            "b3_f1": 0.9553228283516719,
+            "b3_precision": 0.9570609067228613,
+            "b3_recall": 0.9535910514398529,
+            "pairwise_f1": 0.8470066518847006,
+            "pairwise_precision": 0.8946135831381733,
+            "pairwise_recall": 0.8042105263157895,
+            "over_merge_rate": 0.105
+          },
+          "n": 1000,
+          "limit_ci95": [
+            0.08748748752043772,
+            0.1255357623628108
+          ],
+          "within_limit": false
+        },
+        {
+          "name": "embedding_resolver",
+          "estimate": 0.9341226194628157,
+          "ci95": [
+            0.9221105549731929,
+            0.945415349124731
+          ],
+          "scores": {
+            "b3_f1": 0.9341226194628157,
+            "b3_precision": 0.9754521241921364,
+            "b3_recall": 0.8961529865340561,
+            "pairwise_f1": 0.769736842105263,
+            "pairwise_precision": 0.929493545183714,
+            "pairwise_recall": 0.6568421052631579,
+            "over_merge_rate": 0.064
+          },
+          "n": 1000,
+          "limit_ci95": [
+            0.05043597980625934,
+            0.08090107576107321
+          ],
+          "within_limit": false
+        },
+        {
+          "name": "cross_encoder_resolver",
+          "estimate": 0.9150625459414471,
+          "ci95": [
+            0.900044926635803,
+            0.9289454595735805
+          ],
+          "scores": {
+            "b3_f1": 0.9150625459414471,
+            "b3_precision": 0.9620481751397547,
+            "b3_recall": 0.872452685605728,
+            "pairwise_f1": 0.6666666666666666,
+            "pairwise_precision": 0.8718820861678005,
+            "pairwise_recall": 0.5396491228070175,
+            "over_merge_rate": 0.092
+          },
+          "n": 1000,
+          "limit_ci95": [
+            0.075613625710728,
+            0.1115091235357667
+          ],
+          "within_limit": false
+        },
+        {
+          "name": "probabilistic_resolver",
+          "estimate": 0.9074047263267726,
+          "ci95": [
+            0.8906899641288936,
+            0.9236747971728915
+          ],
+          "scores": {
+            "b3_f1": 0.9074047263267726,
+            "b3_precision": 0.9958732109930635,
+            "b3_recall": 0.8333720469245977,
+            "pairwise_f1": 0.6238620028749401,
+            "pairwise_precision": 0.9833836858006042,
+            "pairwise_recall": 0.4568421052631579,
+            "over_merge_rate": 0.012
+          },
+          "n": 1000,
+          "limit_ci95": [
+            0.006877579092159561,
+            0.020857473928157594
+          ],
+          "within_limit": false
+        }
+      ],
+      "comparisons": [
+        {
+          "a": "records_left_alone",
+          "b": "exact_key_entity_resolver",
+          "estimate_a": 0.7613247049866768,
+          "estimate_b": 0.8669543414614419,
+          "difference": -0.10562963647476509,
+          "ci95": [
+            -0.11693493775772323,
+            -0.094324854349805
+          ],
+          "p_value": 9.999000099990002e-05,
+          "n": 1000,
+          "iterations": 10000,
+          "p_holm": 0.0020997900209979003,
+          "significant": true,
+          "equivalent": false
+        },
+        {
+          "a": "records_left_alone",
+          "b": "normalized_string_resolver",
+          "estimate_a": 0.7613247049866768,
+          "estimate_b": 0.8797363651179665,
+          "difference": -0.11841166013128968,
+          "ci95": [
+            -0.13079642589103468,
+            -0.10642198271126506
+          ],
+          "p_value": 9.999000099990002e-05,
+          "n": 1000,
+          "iterations": 10000,
+          "p_holm": 0.0020997900209979003,
+          "significant": true,
+          "equivalent": false
+        },
+        {
+          "a": "records_left_alone",
+          "b": "rapidfuzz_resolver",
+          "estimate_a": 0.7613247049866768,
+          "estimate_b": 0.9553228283516719,
+          "difference": -0.1939981233649951,
+          "ci95": [
+            -0.21624020965355237,
+            -0.17124219046040284
+          ],
+          "p_value": 9.999000099990002e-05,
+          "n": 1000,
+          "iterations": 10000,
+          "p_holm": 0.0020997900209979003,
+          "significant": true,
+          "equivalent": false
+        },
+        {
+          "a": "records_left_alone",
+          "b": "embedding_resolver",
+          "estimate_a": 0.7613247049866768,
+          "estimate_b": 0.9341226194628157,
+          "difference": -0.1727979144761389,
+          "ci95": [
+            -0.19212461151331345,
+            -0.15335078725939397
+          ],
+          "p_value": 9.999000099990002e-05,
+          "n": 1000,
+          "iterations": 10000,
+          "p_holm": 0.0020997900209979003,
+          "significant": true,
+          "equivalent": false
+        },
+        {
+          "a": "records_left_alone",
+          "b": "cross_encoder_resolver",
+          "estimate_a": 0.7613247049866768,
+          "estimate_b": 0.9150625459414471,
+          "difference": -0.15373784095477028,
+          "ci95": [
+            -0.17048747933610128,
+            -0.13673217654170539
+          ],
+          "p_value": 9.999000099990002e-05,
+          "n": 1000,
+          "iterations": 10000,
+          "p_holm": 0.0020997900209979003,
+          "significant": true,
+          "equivalent": false
+        },
+        {
+          "a": "records_left_alone",
+          "b": "probabilistic_resolver",
+          "estimate_a": 0.7613247049866768,
+          "estimate_b": 0.9074047263267726,
+          "difference": -0.1460800213400958,
+          "ci95": [
+            -0.16071433486425588,
+            -0.1316110269783575
+          ],
+          "p_value": 9.999000099990002e-05,
+          "n": 1000,
+          "iterations": 10000,
+          "p_holm": 0.0020997900209979003,
+          "significant": true,
+          "equivalent": false
+        },
+        {
+          "a": "exact_key_entity_resolver",
+          "b": "normalized_string_resolver",
+          "estimate_a": 0.8669543414614419,
+          "estimate_b": 0.8797363651179665,
+          "difference": -0.012782023656524588,
+          "ci95": [
+            -0.01768689545611685,
+            -0.008480930394241679
+          ],
+          "p_value": 9.999000099990002e-05,
+          "n": 1000,
+          "iterations": 10000,
+          "p_holm": 0.0020997900209979003,
+          "significant": true,
+          "equivalent": true
+        },
+        {
+          "a": "exact_key_entity_resolver",
+          "b": "rapidfuzz_resolver",
+          "estimate_a": 0.8669543414614419,
+          "estimate_b": 0.9553228283516719,
+          "difference": -0.08836848689023002,
+          "ci95": [
+            -0.1056541781916147,
+            -0.07066454696352074
+          ],
+          "p_value": 9.999000099990002e-05,
+          "n": 1000,
+          "iterations": 10000,
+          "p_holm": 0.0020997900209979003,
+          "significant": true,
+          "equivalent": false
+        },
+        {
+          "a": "exact_key_entity_resolver",
+          "b": "embedding_resolver",
+          "estimate_a": 0.8669543414614419,
+          "estimate_b": 0.9341226194628157,
+          "difference": -0.06716827800137382,
+          "ci95": [
+            -0.08278777228045964,
+            -0.05212244836510537
+          ],
+          "p_value": 9.999000099990002e-05,
+          "n": 1000,
+          "iterations": 10000,
+          "p_holm": 0.0020997900209979003,
+          "significant": true,
+          "equivalent": false
+        },
+        {
+          "a": "exact_key_entity_resolver",
+          "b": "cross_encoder_resolver",
+          "estimate_a": 0.8669543414614419,
+          "estimate_b": 0.9150625459414471,
+          "difference": -0.04810820448000519,
+          "ci95": [
+            -0.05990232983376055,
+            -0.03646244396878337
+          ],
+          "p_value": 9.999000099990002e-05,
+          "n": 1000,
+          "iterations": 10000,
+          "p_holm": 0.0020997900209979003,
+          "significant": true,
+          "equivalent": false
+        },
+        {
+          "a": "exact_key_entity_resolver",
+          "b": "probabilistic_resolver",
+          "estimate_a": 0.8669543414614419,
+          "estimate_b": 0.9074047263267726,
+          "difference": -0.0404503848653307,
+          "ci95": [
+            -0.05111745600600186,
+            -0.030307007889913355
+          ],
+          "p_value": 9.999000099990002e-05,
+          "n": 1000,
+          "iterations": 10000,
+          "p_holm": 0.0020997900209979003,
+          "significant": true,
+          "equivalent": false
+        },
+        {
+          "a": "normalized_string_resolver",
+          "b": "rapidfuzz_resolver",
+          "estimate_a": 0.8797363651179665,
+          "estimate_b": 0.9553228283516719,
+          "difference": -0.07558646323370544,
+          "ci95": [
+            -0.09186029328222724,
+            -0.058912267865060805
+          ],
+          "p_value": 9.999000099990002e-05,
+          "n": 1000,
+          "iterations": 10000,
+          "p_holm": 0.0020997900209979003,
+          "significant": true,
+          "equivalent": false
+        },
+        {
+          "a": "normalized_string_resolver",
+          "b": "embedding_resolver",
+          "estimate_a": 0.8797363651179665,
+          "estimate_b": 0.9341226194628157,
+          "difference": -0.05438625434484923,
+          "ci95": [
+            -0.06891717646595091,
+            -0.04023039068428394
+          ],
+          "p_value": 9.999000099990002e-05,
+          "n": 1000,
+          "iterations": 10000,
+          "p_holm": 0.0020997900209979003,
+          "significant": true,
+          "equivalent": false
+        },
+        {
+          "a": "normalized_string_resolver",
+          "b": "cross_encoder_resolver",
+          "estimate_a": 0.8797363651179665,
+          "estimate_b": 0.9150625459414471,
+          "difference": -0.0353261808234806,
+          "ci95": [
+            -0.04608054671736392,
+            -0.024580896476728294
+          ],
+          "p_value": 9.999000099990002e-05,
+          "n": 1000,
+          "iterations": 10000,
+          "p_holm": 0.0020997900209979003,
+          "significant": true,
+          "equivalent": false
+        },
+        {
+          "a": "normalized_string_resolver",
+          "b": "probabilistic_resolver",
+          "estimate_a": 0.8797363651179665,
+          "estimate_b": 0.9074047263267726,
+          "difference": -0.027668361208806114,
+          "ci95": [
+            -0.037916208147668995,
+            -0.017822724658777617
+          ],
+          "p_value": 9.999000099990002e-05,
+          "n": 1000,
+          "iterations": 10000,
+          "p_holm": 0.0020997900209979003,
+          "significant": true,
+          "equivalent": false
+        },
+        {
+          "a": "rapidfuzz_resolver",
+          "b": "embedding_resolver",
+          "estimate_a": 0.9553228283516719,
+          "estimate_b": 0.9341226194628157,
+          "difference": 0.02120020888885621,
+          "ci95": [
+            0.009723555514458701,
+            0.03355663769686511
+          ],
+          "p_value": 0.0004999500049995,
+          "n": 1000,
+          "iterations": 10000,
+          "p_holm": 0.0020997900209979003,
+          "significant": true,
+          "equivalent": false
+        },
+        {
+          "a": "rapidfuzz_resolver",
+          "b": "cross_encoder_resolver",
+          "estimate_a": 0.9553228283516719,
+          "estimate_b": 0.9150625459414471,
+          "difference": 0.040260282410224835,
+          "ci95": [
+            0.028603689924858663,
+            0.05187877177381417
+          ],
+          "p_value": 9.999000099990002e-05,
+          "n": 1000,
+          "iterations": 10000,
+          "p_holm": 0.0020997900209979003,
+          "significant": true,
+          "equivalent": false
+        },
+        {
+          "a": "rapidfuzz_resolver",
+          "b": "probabilistic_resolver",
+          "estimate_a": 0.9553228283516719,
+          "estimate_b": 0.9074047263267726,
+          "difference": 0.04791810202489932,
+          "ci95": [
+            0.03406171190987619,
+            0.06133956077614816
+          ],
+          "p_value": 9.999000099990002e-05,
+          "n": 1000,
+          "iterations": 10000,
+          "p_holm": 0.0020997900209979003,
+          "significant": true,
+          "equivalent": false
+        },
+        {
+          "a": "embedding_resolver",
+          "b": "cross_encoder_resolver",
+          "estimate_a": 0.9341226194628157,
+          "estimate_b": 0.9150625459414471,
+          "difference": 0.019060073521368626,
+          "ci95": [
+            0.00865362389834725,
+            0.029869150341696817
+          ],
+          "p_value": 0.00029997000299970003,
+          "n": 1000,
+          "iterations": 10000,
+          "p_holm": 0.0020997900209979003,
+          "significant": true,
+          "equivalent": false
+        },
+        {
+          "a": "embedding_resolver",
+          "b": "probabilistic_resolver",
+          "estimate_a": 0.9341226194628157,
+          "estimate_b": 0.9074047263267726,
+          "difference": 0.026717893136043114,
+          "ci95": [
+            0.014285471109432138,
+            0.03924894630026302
+          ],
+          "p_value": 9.999000099990002e-05,
+          "n": 1000,
+          "iterations": 10000,
+          "p_holm": 0.0020997900209979003,
+          "significant": true,
+          "equivalent": false
+        },
+        {
+          "a": "cross_encoder_resolver",
+          "b": "probabilistic_resolver",
+          "estimate_a": 0.9150625459414471,
+          "estimate_b": 0.9074047263267726,
+          "difference": 0.007657819614674488,
+          "ci95": [
+            -0.0028861583630343237,
+            0.018237685479363903
+          ],
+          "p_value": 0.147985201479852,
+          "n": 1000,
+          "iterations": 10000,
+          "p_holm": 0.147985201479852,
+          "significant": false,
+          "equivalent": true
+        }
+      ],
+      "decision": {
+        "outcome": "only_one",
+        "named": "records_left_alone",
+        "statement": "records_left_alone is the only technique that can be named; exact_key_entity_resolver, normalized_string_resolver, rapidfuzz_resolver, embedding_resolver, cross_encoder_resolver, probabilistic_resolver could not be named, because over_merge_rate is not surely below 0.01"
+      }
+    }
+  ]
+}

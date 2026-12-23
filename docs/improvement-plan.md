@@ -13,7 +13,7 @@ The plan for the next stage of the library, written on 2026-12-16 after the earl
 | [0](#-phase-0-remove-duplicated-code) | remove the duplicated code, so every later change has one place to go | done: all 14 items, and `make quality` now fails on a new copy |
 | [1](#-phase-1-improve-what-is-implemented) | improve each implemented capability, each change judged by a benchmark | under way: the harness and the dataset cards are done. Entity resolution is improved, and so are the faults that [Phase 3](#what-the-fixes-changed-2026-12-23) found; the other rows wait for their benchmark |
 | [2](#️-phase-2-build-next) | build new capabilities, in the catalog's order | done: [all ten](#phase-2-progress-2026-12-22) are built, and none is measured against an alternative yet |
-| [3](#-phase-3-measure-what-is-built) | measure what is built, then make the improvements of Phase 1 and keep only those that score better | under way: [four baselines](#the-test-runs-of-version-1-2026-12-23) have run on their test splits, and [all eleven faults](#what-the-baselines-found) they found are fixed; the test runs of version 2 are next |
+| [3](#-phase-3-measure-what-is-built) | measure what is built, then make the improvements of Phase 1 and keep only those that score better | first round done: four baselines found [eleven faults](#what-the-baselines-found), all are fixed, and [the test runs of version 2](#the-test-runs-of-version-2-2026-12-23) say which fixes hold on new data. [What comes next](#what-comes-next) starts from there |
 
 - **Measuring:** [benchmarks.md](benchmarks.md) is the matching plan for measuring the results.
 - **Not a result:** nothing on this page is a measured conclusion about this repository.
@@ -234,7 +234,7 @@ Phases 1 and 2 left many ways to do each job and almost no evidence about which 
 | 2 | the four baselines run on development data, with every technique as it is today | done, see below |
 | 3 | the specs are committed, then each runs once on its test split. Only these runs give conclusions | done, see [the test runs](#the-test-runs-of-version-1-2026-12-23) |
 | 4 | the faults are fixed one at a time. Each fix is measured on development data and kept only if the number it should move does move | done, see [what the fixes changed](#what-the-fixes-changed-2026-12-23) |
-| 5 | a new spec version, with its own test run, says whether the improved technique beats the old one | next: version 2 of the four specs is written, and is committed before it runs |
+| 5 | a new spec version, with its own test run, says whether the improved technique beats the old one | done for C1, E1 and S1, running for M1, see [the test runs of version 2](#the-test-runs-of-version-2-2026-12-23) |
 
 ### The baselines on development data (2026-12-22)
 
@@ -281,7 +281,7 @@ Each row is a fault in the library that a number above points to, the most harmf
 ### What the fixes changed (2026-12-23)
 
 - **Measured on development data,** each technique against its earlier self on the same items (`make bench-compare`). The intervals and p-values are in the `changes.md` of each run in [`reports/benchmarks/`](../reports/benchmarks/README.md).
-- **Whether they hold on new data** is what the test runs of version 2 will say.
+- **Whether they hold on new data** is a different question, answered by [the test runs of version 2](#the-test-runs-of-version-2-2026-12-23).
 
 | # | What was done | Before → after |
 |---|---|---|
@@ -300,8 +300,53 @@ Each row is a fault in the library that a number above points to, the most harmf
 Three things came up on the way:
 
 - **A rule that rewarded doing nothing.** Version 1 of E1 could name a resolver that joined almost nothing, and it did. In version 2, leaving the records alone is the control, so a resolver has to beat it.
-- **No resolver is safe on products yet.** On Abt-Buy and Amazon-Google the ones that find many matches still join 1% to 7% of the products to another one. Sending the uncertain pairs to a model or a person is the next thing to try.
+- **No resolver is safe on products yet.** On Abt-Buy and Amazon-Google the ones that find many matches still joined 1% to 7% of the products to another one, and [more on the larger test data](#the-test-runs-of-version-2-2026-12-23).
 - **One prompt may have the same fault as number 1.** The `relation_type` prompt for Qwen3 also dropped the reminder that nothing may fit. It keeps an example of it, and no gold answers are on disk to measure it with, so it is unchanged.
+
+### The test runs of version 2 (2026-12-23)
+
+- **These are the conclusions about today's code,** except for M1, whose run was still under way when this was written. The specs, with their hypotheses, were committed before the runs, and each used its test split once.
+- **Before and after:** the `changes.md` of each run sets every technique against itself in version 1, on the same test items.
+
+| Benchmark | Conclusion |
+|---|---|
+| [`c1_records`](../reports/benchmarks/c1_records/README.md) | Every mapper keeps all the values of all four files. On CSV, JSON and the log the simplest one, `direct_table_mapper`, is as faithful as any and is named (value F1 94.4, 96.3 and 62.8). On PubMed's XML `semantic_table_mapper` is best, with 100.0 against 99.4 |
+| [`e1_matching`](../reports/benchmarks/e1_matching/README.md) | `probabilistic_resolver` is best on DBLP-ACM: B³ F1 98.9, with 0.3% of the papers joined to another one. On the other three datasets no resolver stays surely below 1% and beats leaving the records alone. It comes closest on DBLP-Scholar: 90.7 against 76.1, with 1.2% wrongly joined |
+| [`s1_stores`](../reports/benchmarks/s1_stores/README.md) | NetworkX, plain dictionaries in the same process, is fastest at eleven of the twelve requests. The twelfth is finding the most linked nodes among 100,000 edges: 12.5 milliseconds in Ladybug, against 26.8 in NetworkX and 37.6 in Neo4j. Of the databases, Ladybug's bulk import loads that graph fastest: 0.7 seconds, against 2.7 with its adapter and 4.6 in Neo4j |
+| [`m1_entity_type`](../reports/benchmarks/m1_entity_type/README.md) | Still running on 2026-12-23. Until it ends, version 1 and the development run of version 2 are what there is |
+
+Did the fixes hold?
+
+| Fix | On the test data, version 1 → version 2 | Holds |
+|---|---|---|
+| Reading the HDFS log | values kept: 19% → 100%, by every mapper | yes |
+| Hiding the pipeline's own fields | value F1 of `direct_table_mapper`: 77.2 → 94.4 on CSV, 84.0 → 96.3 on SEC facts | yes |
+| Keeping leading zeros | value F1 of `semantic_table_mapper` on PubMed: 97.2 → 100.0 | yes |
+| Rules against wrong merges | products joined to another one. Abt-Buy: `rapidfuzz_resolver` 38.0% → 12.0%, `embedding_resolver` 57.9% → 19.8%. Amazon-Google: 36.6% → 23.1% and 35.1% → 24.8%. `embedding_resolver` lost 1.2 points of B³ F1 on DBLP-Scholar | partly: a third of what it was on one set of products, two thirds on the other, and far above the limit on both |
+| Likely pairs for the cross-encoder | B³ F1: 67.9 → 77.6, 79.3 → 81.3, 68.9 → 98.2 and 76.2 → 91.5 on the four datasets. Joined to another one: 0% → 9.4%, 19.0%, 5.1% and 9.2% | partly: it now finds matches, and wrong ones with them |
+| Comparing every field | `probabilistic_resolver` is under the limit on DBLP-ACM, and just over it on DBLP-Scholar | on one of two sets of papers |
+| Writing in batches | 10,000 edges with Ladybug's adapter: 24.0 seconds → 0.24 | yes |
+| Merging on a repeated bulk import | repeated loads that work: 0 of 20 → 20 of 20 | yes |
+| The plain prompt for Qwen3 | measured by M1, which is still running | not known yet |
+
+How the fourteen hypotheses came out:
+
+| Benchmark | Held | Did not hold |
+|---|---|---|
+| C1 | all three | |
+| E1 | H2 (products are not solved) and H3 (fewer than half as many wrong merges as before) | H1: the new resolver stays below 1% on one set of papers, not on both |
+| S1 | all four | |
+| M1 | still running | |
+
+**The main lesson is about size.** Those resolvers that find many matches joined 9% to 25% of the products to another one, against 1% to 7% on development data. The test split has 800 or 1,000 entities per dataset, the development split 250, and more records mean more look-alikes. Smaller samples of the development data point the same way: with 60, 125 and 250 entities of Amazon-Google, `rapidfuzz_resolver` joined 0.8%, 1.6% and 4.0% of them wrongly, and its share rose on the other three datasets too. `probabilistic_resolver` showed no steady rise. A threshold that is safe on a small sample may not be safe on a larger one.
+
+### What comes next
+
+| Order | Next | Why | Judged by |
+|---|---|---|---|
+| 1 | Choose the thresholds of the resolvers for the number of records, not once for all | the wrong merges grew with the number of records, and the thresholds were chosen on small samples | E1, version 3 |
+| 2 | Send the uncertain pairs, and only those, to a language model or a person | on development data no threshold of any score kept look-alike products apart without losing most of the matches | E1, version 3 |
+| 3 | Measure whether a graph helps to answer questions, and what it costs in tokens | the retrievers that this needs were built in Phase 2, and no measurement says yet whether they help | [Q1 and T1](benchmarks.md#-build-and-run-order) |
 
 ### What is left out, and why
 

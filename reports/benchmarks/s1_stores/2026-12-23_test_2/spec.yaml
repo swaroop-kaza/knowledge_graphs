@@ -1,0 +1,96 @@
+id: s1_stores
+version: '2'
+question: Which graph store answers which kind of request fastest on one machine,
+  at 10,000 and 100,000 edges, when each is written and asked the way this library
+  does it?
+hypotheses:
+- id: H1
+  statement: Ladybug's adapter loads 10,000 edges at least ten times faster than in
+    version 1, where it sent one statement per node and edge.
+- id: H2
+  statement: Every store can load a graph again and holds one copy of it. In version
+    1 Ladybug's bulk import failed every time.
+- id: H3
+  statement: Into an empty store of 100,000 edges, Ladybug's bulk import is still
+    faster than its adapter.
+- id: H4
+  statement: NetworkX is the fastest at everything except finding the most linked
+    nodes among 100,000 edges, where Ladybug takes about half its time.
+task: store_requests
+settings:
+  edges:
+  - 10000
+  - 100000
+  requests:
+    dev: 30
+    test: 100
+  loads:
+    dev: 3
+    test: 10
+unit: request
+techniques:
+- name: networkx
+  variant: networkx_exporter
+  config: {}
+  labels: {}
+- name: rdflib
+  variant: rdflib_sparql_engine
+  groups:
+  - load_10k
+  - load_again_10k
+  - look_up_10k
+  - two_steps_10k
+  - most_linked_10k
+  - load_100k
+  - load_again_100k
+  - look_up_100k
+  - two_steps_100k
+  - most_linked_100k
+  config: {}
+  labels: {}
+- name: ladybug_view
+  variant: ladybug_cypher_engine
+  config: {}
+  labels: {}
+- name: ladybug
+  variant: ladybug_ingestion_adapter
+  config: {}
+  labels: {}
+- name: ladybug_bulk
+  variant: ladybug_ingestion_adapter
+  config:
+    bulk: true
+  labels: {}
+- name: neo4j
+  variant: neo4j_ingestion_adapter
+  config: {}
+  labels: {}
+control: networkx
+metric: typical_ms
+margin: 0.1
+alpha: 0.05
+comparisons: all_pairs
+decision_rule: For each size and kind of request, the store with the shortest typical
+  time (the geometric mean) is named if its paired difference to every other is significant
+  after Holm correction. If every store it does not beat is equivalent to it (the
+  whole 95% interval of the ratio between 0.79 and 1.26), the simplest of those, first
+  in the list, is named. Otherwise the result is "no difference detected at this sample
+  size". A wrong, refused or late answer counts as a failure and as the 30 second
+  limit.
+limits:
+- One generated graph with random links and one kind of node and link. Real graphs
+  have many kinds and other shapes.
+- One request at a time from one process. Neo4j is a server made for many users at
+  once, and that strength is not measured.
+- Neo4j runs in Docker with its default memory and is reached over the network interface;
+  the others run inside the Python process.
+- The adapters write what the pipeline writes, with evidence and constraints, so a
+  loading time is the adapter's and not the database's best.
+- Loading is repeated ten times per size on the test split, enough to show a difference
+  only when nearly every repetition agrees, and three times on the development split,
+  where none can be shown.
+- The questions are asked after the graph has been loaded a second time. Ladybug lays
+  out a merged graph differently from a freshly copied one, which made one question
+  faster and another slower in its bulk-loaded store.
+- NetworkX and rdflib keep everything in memory and lose it when the process ends,
+  unless the graph is saved.

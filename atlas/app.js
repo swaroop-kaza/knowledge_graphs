@@ -590,10 +590,11 @@
         <td><code>${esc(t.name)}</code>${t.name === m.control ? ' <span class="small muted">control</span>' : ""}</td>
         <td class="num">${show(t.estimate)}</td><td class="num">${show(t.ci95[0])}–${show(t.ci95[1])}</td>
         <td><div class="interval" title="Estimate and 95% interval. ${title}"><span class="ci" style="left:${at(t.ci95[0]).toFixed(2)}%;width:${(at(t.ci95[1]) - at(t.ci95[0])).toFixed(2)}%"></span><span class="pt" style="left:${at(t.estimate).toFixed(2)}%"></span></div></td>
+        ${m.limit ? `<td class="num">${(100 * t.limited).toFixed(1)}${t.within_limit ? "" : ' <span class="small muted">over the limit</span>'}</td>` : ""}
         <td class="num">${esc(String(Number(Number(t.cost).toPrecision(3))))}</td></tr>`).join("");
     return `${m.groups.length > 1 ? `<h4>${esc(sentence(g.group.replace(/_/g, " ")))}</h4>` : ""}
       <p><b>Decision:</b> ${statement}.</p>
-      <div style="overflow-x:auto"><table class="data"><thead><tr><th>Technique</th><th class="num">${esc(metricName(g.metric))}</th><th class="num">95% interval</th><th>${title}</th><th class="num">${esc(sentence(m.cost))}</th></tr></thead><tbody>${rows}</tbody></table></div>
+      <div style="overflow-x:auto"><table class="data"><thead><tr><th>Technique</th><th class="num">${esc(metricName(g.metric))}</th><th class="num">95% interval</th><th>${title}</th>${m.limit ? `<th class="num">${esc(metricName(m.limit.statistic))}</th>` : ""}<th class="num">${esc(sentence(m.cost))}</th></tr></thead><tbody>${rows}</tbody></table></div>
       <p class="small muted">${fmtInt(g.items)} ${esc(plural(m.item))} of ${esc(g.source)}, test split${g.lower_is_better ? "; lower is better" : ""}.</p>`;
   }
   function measuredCards(list) {
@@ -605,7 +606,7 @@
         <h3>${esc(m.question)}</h3>
         ${m.note ? `<p class="caution">${ico(I().heading.caution)}<b>Read with care:</b> ${esc(m.note)}</p>` : ""}
         ${m.groups.map((g) => measuredGroup(m, g)).join("")}
-        <p class="small muted">${margin} count as no difference.</p>
+        <p class="small muted">${margin} count as no difference.${m.limit ? ` A technique can only be named when its ${esc(metricName(m.limit.statistic).toLowerCase())} is surely below ${(100 * m.limit.below).toFixed(1)}, however high it scores.` : ""}</p>
         <div class="links"><a class="btn" href="${esc(m.report)}">Report</a><a class="btn" href="${esc(m.conclusion)}">Conclusion and limits</a><a class="btn" href="${esc(m.runs)}">Every run</a></div>
       </article>`;
     }).join("");

@@ -1,0 +1,561 @@
+{
+  "benchmark": "c1_records",
+  "spec_version": "2",
+  "spec_sha256": "12dabc01e5bac9f7649cff5a6219bb0876921ebfa2a1a0017ae593600df39115",
+  "spec_path": "benchmarks/c1_records/spec.yaml",
+  "split": "test",
+  "datasets": [
+    {
+      "id": "nyc_311",
+      "version": "1",
+      "files": {
+        "rows": {
+          "path": "data/external/experiment_datasets/nyc_311/nyc_311_service_requests_sample.csv",
+          "sha256": "129110f25d162d89c92bdf23b4460133f1f7c5737fc1aea538be0669c5b51d06",
+          "bytes": 234140
+        }
+      },
+      "split": {
+        "seed": 20261222,
+        "dev": 200,
+        "test": 800,
+        "distinct": false
+      }
+    },
+    {
+      "id": "sec_apple_facts",
+      "version": "1",
+      "files": {
+        "facts": {
+          "path": "data/external/experiment_datasets/sec/apple_companyfacts_sample.json",
+          "sha256": "c963dc6606bf09085fd4dae55f8c0d96e83e3d172f5df45461fdd2f372ad6868",
+          "bytes": 42942
+        }
+      },
+      "split": {
+        "seed": 20261222,
+        "dev": 31,
+        "test": 100,
+        "distinct": false
+      }
+    },
+    {
+      "id": "pubmed_articles",
+      "version": "1",
+      "files": {
+        "articles": {
+          "path": "data/external/experiment_datasets/pubmed/pubmed26n0001_sample.xml",
+          "sha256": "0503ad0c9a582a4764a4f182db8248a1bded8f90e0bc39308c67abc33a95b7d5",
+          "bytes": 343247
+        }
+      },
+      "split": {
+        "seed": 20261222,
+        "dev": 10,
+        "test": 40,
+        "distinct": false
+      }
+    },
+    {
+      "id": "loghub_hdfs",
+      "version": "2",
+      "files": {
+        "raw": {
+          "path": "data/external/experiment_datasets/loghub/HDFS_2k.log",
+          "sha256": "7c967000980c086ed55fa6544ba4f05fe66d44622795e890c68caf8bbb635035",
+          "bytes": 287848
+        },
+        "structured": {
+          "path": "data/external/experiment_datasets/loghub/HDFS_2k.log_structured.csv",
+          "sha256": "729df59774e3dde934044028546d2a55d5e3d4370b9d12fcebbe4c087b2bf7b4",
+          "bytes": 414635
+        }
+      },
+      "split": {
+        "seed": 20261222,
+        "dev": 400,
+        "test": 1600,
+        "distinct": false
+      }
+    }
+  ],
+  "groups": [
+    {
+      "name": "nyc_311",
+      "items": 800,
+      "source": "nyc_311 v1"
+    },
+    {
+      "name": "sec_apple_facts",
+      "items": 100,
+      "source": "sec_apple_facts v1"
+    },
+    {
+      "name": "pubmed_articles",
+      "items": 40,
+      "source": "pubmed_articles v1"
+    },
+    {
+      "name": "loghub_hdfs",
+      "items": 1600,
+      "source": "loghub_hdfs v2"
+    }
+  ],
+  "models": {
+    "direct_table_mapper": {},
+    "dotted_path_json_mapper": {},
+    "jsonpath_mapper": {},
+    "log_event_mapper": {},
+    "semantic_table_mapper": {},
+    "csvw_mapper": {},
+    "rml_mapper": {}
+  },
+  "techniques": {
+    "direct_table_mapper": {
+      "variant": "direct_table_mapper",
+      "config": {},
+      "labels": {},
+      "load_seconds": 0.002,
+      "groups": {
+        "nyc_311": {
+          "seconds": 0.117,
+          "cost": 0.1467,
+          "failures": 0
+        },
+        "sec_apple_facts": {
+          "seconds": 0.019,
+          "cost": 0.1881,
+          "failures": 0
+        },
+        "pubmed_articles": {
+          "seconds": 0.066,
+          "cost": 1.662,
+          "failures": 0
+        },
+        "loghub_hdfs": {
+          "seconds": 0.299,
+          "cost": 0.1867,
+          "failures": 0
+        }
+      }
+    },
+    "dotted_path_json_mapper": {
+      "variant": "dotted_path_json_mapper",
+      "config": {},
+      "labels": {},
+      "load_seconds": 0.002,
+      "groups": {
+        "sec_apple_facts": {
+          "seconds": 0.019,
+          "cost": 0.1933,
+          "failures": 0
+        },
+        "pubmed_articles": {
+          "seconds": 0.066,
+          "cost": 1.6484,
+          "failures": 0
+        }
+      }
+    },
+    "jsonpath_mapper": {
+      "variant": "jsonpath_mapper",
+      "config": {},
+      "labels": {},
+      "load_seconds": 0.002,
+      "groups": {
+        "sec_apple_facts": {
+          "seconds": 0.048,
+          "cost": 0.4778,
+          "failures": 0
+        },
+        "pubmed_articles": {
+          "seconds": 0.183,
+          "cost": 4.5707,
+          "failures": 0
+        }
+      }
+    },
+    "log_event_mapper": {
+      "variant": "log_event_mapper",
+      "config": {},
+      "labels": {},
+      "load_seconds": 0.002,
+      "groups": {
+        "loghub_hdfs": {
+          "seconds": 1.52,
+          "cost": 0.9499,
+          "failures": 0
+        }
+      }
+    },
+    "semantic_table_mapper": {
+      "variant": "semantic_table_mapper",
+      "config": {},
+      "labels": {},
+      "load_seconds": 0.002,
+      "groups": {
+        "nyc_311": {
+          "seconds": 0.114,
+          "cost": 0.1428,
+          "failures": 0
+        },
+        "sec_apple_facts": {
+          "seconds": 0.021,
+          "cost": 0.208,
+          "failures": 0
+        },
+        "pubmed_articles": {
+          "seconds": 0.091,
+          "cost": 2.2669,
+          "failures": 0
+        },
+        "loghub_hdfs": {
+          "seconds": 0.319,
+          "cost": 0.1993,
+          "failures": 0
+        }
+      }
+    },
+    "csvw_mapper": {
+      "variant": "csvw_mapper",
+      "config": {
+        "nyc_311": {
+          "metadata": {
+            "tables": [
+              {
+                "url": "records.csv",
+                "aboutUrl": "urn:request:{unique_key}",
+                "tableSchema": {
+                  "primaryKey": "unique_key",
+                  "columns": [
+                    {
+                      "name": "unique_key",
+                      "titles": "unique_key"
+                    },
+                    {
+                      "name": "created_date",
+                      "titles": "created_date"
+                    },
+                    {
+                      "name": "closed_date",
+                      "titles": "closed_date"
+                    },
+                    {
+                      "name": "agency",
+                      "titles": "agency"
+                    },
+                    {
+                      "name": "complaint_type",
+                      "titles": "complaint_type"
+                    },
+                    {
+                      "name": "descriptor",
+                      "titles": "descriptor"
+                    },
+                    {
+                      "name": "incident_zip",
+                      "titles": "incident_zip"
+                    },
+                    {
+                      "name": "borough",
+                      "titles": "borough"
+                    },
+                    {
+                      "name": "status",
+                      "titles": "status"
+                    },
+                    {
+                      "name": "resolution_description",
+                      "titles": "resolution_description"
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        }
+      },
+      "labels": {},
+      "load_seconds": 0.002,
+      "groups": {
+        "nyc_311": {
+          "seconds": 1.334,
+          "cost": 1.6676,
+          "failures": 0
+        }
+      }
+    },
+    "rml_mapper": {
+      "variant": "rml_mapper",
+      "config": {
+        "nyc_311": {
+          "triples_maps": [
+            {
+              "mapping_id": "request",
+              "subject_map": {
+                "template": "urn:request:{unique_key}"
+              },
+              "class_iris": [
+                "urn:class:Request"
+              ],
+              "reference_formulation": "csv",
+              "predicate_object_maps": [
+                {
+                  "predicate_map": {
+                    "constant": "urn:field:unique_key"
+                  },
+                  "object_map": {
+                    "reference": "unique_key"
+                  }
+                },
+                {
+                  "predicate_map": {
+                    "constant": "urn:field:created_date"
+                  },
+                  "object_map": {
+                    "reference": "created_date"
+                  }
+                },
+                {
+                  "predicate_map": {
+                    "constant": "urn:field:closed_date"
+                  },
+                  "object_map": {
+                    "reference": "closed_date"
+                  }
+                },
+                {
+                  "predicate_map": {
+                    "constant": "urn:field:agency"
+                  },
+                  "object_map": {
+                    "reference": "agency"
+                  }
+                },
+                {
+                  "predicate_map": {
+                    "constant": "urn:field:complaint_type"
+                  },
+                  "object_map": {
+                    "reference": "complaint_type"
+                  }
+                },
+                {
+                  "predicate_map": {
+                    "constant": "urn:field:descriptor"
+                  },
+                  "object_map": {
+                    "reference": "descriptor"
+                  }
+                },
+                {
+                  "predicate_map": {
+                    "constant": "urn:field:incident_zip"
+                  },
+                  "object_map": {
+                    "reference": "incident_zip"
+                  }
+                },
+                {
+                  "predicate_map": {
+                    "constant": "urn:field:borough"
+                  },
+                  "object_map": {
+                    "reference": "borough"
+                  }
+                },
+                {
+                  "predicate_map": {
+                    "constant": "urn:field:status"
+                  },
+                  "object_map": {
+                    "reference": "status"
+                  }
+                },
+                {
+                  "predicate_map": {
+                    "constant": "urn:field:resolution_description"
+                  },
+                  "object_map": {
+                    "reference": "resolution_description"
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        "sec_apple_facts": {
+          "triples_maps": [
+            {
+              "mapping_id": "fact",
+              "subject_map": {
+                "template": "urn:fact:{taxonomy}:{concept}:{unit}:{accn}:{end}"
+              },
+              "class_iris": [
+                "urn:class:Fact"
+              ],
+              "reference_formulation": "jsonpath",
+              "iterator": "$[*]",
+              "predicate_object_maps": [
+                {
+                  "predicate_map": {
+                    "constant": "urn:field:cik"
+                  },
+                  "object_map": {
+                    "reference": "cik"
+                  }
+                },
+                {
+                  "predicate_map": {
+                    "constant": "urn:field:entityName"
+                  },
+                  "object_map": {
+                    "reference": "entityName"
+                  }
+                },
+                {
+                  "predicate_map": {
+                    "constant": "urn:field:taxonomy"
+                  },
+                  "object_map": {
+                    "reference": "taxonomy"
+                  }
+                },
+                {
+                  "predicate_map": {
+                    "constant": "urn:field:concept"
+                  },
+                  "object_map": {
+                    "reference": "concept"
+                  }
+                },
+                {
+                  "predicate_map": {
+                    "constant": "urn:field:unit"
+                  },
+                  "object_map": {
+                    "reference": "unit"
+                  }
+                },
+                {
+                  "predicate_map": {
+                    "constant": "urn:field:start"
+                  },
+                  "object_map": {
+                    "reference": "start"
+                  }
+                },
+                {
+                  "predicate_map": {
+                    "constant": "urn:field:end"
+                  },
+                  "object_map": {
+                    "reference": "end"
+                  }
+                },
+                {
+                  "predicate_map": {
+                    "constant": "urn:field:val"
+                  },
+                  "object_map": {
+                    "reference": "val"
+                  }
+                },
+                {
+                  "predicate_map": {
+                    "constant": "urn:field:accn"
+                  },
+                  "object_map": {
+                    "reference": "accn"
+                  }
+                },
+                {
+                  "predicate_map": {
+                    "constant": "urn:field:fy"
+                  },
+                  "object_map": {
+                    "reference": "fy"
+                  }
+                },
+                {
+                  "predicate_map": {
+                    "constant": "urn:field:fp"
+                  },
+                  "object_map": {
+                    "reference": "fp"
+                  }
+                },
+                {
+                  "predicate_map": {
+                    "constant": "urn:field:form"
+                  },
+                  "object_map": {
+                    "reference": "form"
+                  }
+                },
+                {
+                  "predicate_map": {
+                    "constant": "urn:field:filed"
+                  },
+                  "object_map": {
+                    "reference": "filed"
+                  }
+                },
+                {
+                  "predicate_map": {
+                    "constant": "urn:field:frame"
+                  },
+                  "object_map": {
+                    "reference": "frame"
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "labels": {},
+      "load_seconds": 0.002,
+      "groups": {
+        "nyc_311": {
+          "seconds": 1.429,
+          "cost": 1.7861,
+          "failures": 0
+        },
+        "sec_apple_facts": {
+          "seconds": 0.215,
+          "cost": 2.1454,
+          "failures": 0
+        }
+      }
+    }
+  },
+  "cost_label": "ms per record",
+  "seeds": {
+    "bootstrap": 13
+  },
+  "bootstrap_iterations": 10000,
+  "git": {
+    "commit": "23bd1306378557f671d73b67067ef55402137d47",
+    "dirty": false
+  },
+  "machine": {
+    "chip": "Apple M4 Pro",
+    "memory_gb": 48.0,
+    "os": "macOS-26.7.3-arm64-arm-64bit",
+    "python": "3.12.9"
+  },
+  "packages": {
+    "knowledge-graphs": "0.2.0",
+    "numpy": "2.5.1",
+    "pandas": "3.0.5",
+    "torch": "2.13.0",
+    "transformers": "5.22.2",
+    "spacy": "3.8.14",
+    "gliner": "0.2.30",
+    "huggingface-hub": "1.33.0"
+  },
+  "wall_seconds": 6.011,
+  "peak_memory_mb": 268.5,
+  "run_date": "2026-12-23"
+}

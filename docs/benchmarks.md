@@ -12,8 +12,7 @@ The plan for measuring the library and drawing conclusions about knowledge-graph
 |---|---|
 | Starting point | nothing: on 2026-12-16 every earlier benchmark, result and conclusion was removed, and none of them counts |
 | A conclusion is published | only after a benchmark written down on this page has run and its decision rule has been met |
-| Run on its test split | `c2_entities`, the entity layer of [C2](#c2-text-to-graph), and version 1 of the first parts of [C1](#c1-structured-and-semi-structured-data-to-graph), [E1](#e1-the-same-entity-across-sources), [M1](#m1-best-local-model-and-provider) and [S1](#s1-graph-stores); the results are in [`reports/benchmarks/`](../reports/benchmarks/README.md) |
-| Run on development data only | version 2 of C1, E1, M1 and S1, with the faults fixed that version 1 found ([Phase 3](improvement-plan.md#-phase-3-measure-what-is-built)). Its test runs come next |
+| Run on its test split | `c2_entities`, the entity layer of [C2](#c2-text-to-graph), and the first parts of [C1](#c1-structured-and-semi-structured-data-to-graph), [E1](#e1-the-same-entity-across-sources), [M1](#m1-best-local-model-and-provider) and [S1](#s1-graph-stores), each in two versions: before and after the faults were fixed that version 1 found ([Phase 3](improvement-plan.md#-phase-3-measure-what-is-built)). The second run of M1 is still under way. The results are in [`reports/benchmarks/`](../reports/benchmarks/README.md) |
 
 - [The questions](#-the-questions)
 - [From a question to a conclusion](#-from-a-question-to-a-conclusion)

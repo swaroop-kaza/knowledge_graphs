@@ -13,7 +13,7 @@ shows them from ``atlas/data/docs.json``, which this script writes:
    (``#/guide/getting-started?at=-4-get-the-models``) or to the repository file; a link
    to a capability's folder opens that capability's atlas page;
 4. the latest test run of every benchmark in ``reports/benchmarks/`` is summarised for
-   the atlas's Findings page;
+   the Findings page: as cards in the atlas, as tables in its Markdown copy;
 5. every Markdown page gets the atlas's navigation written into it for GitHub (the header,
    a section's pages on its home, a pager; ``docs_navigation.py``), which the atlas itself
    leaves out. The Markdown copies of the atlas's own views (``catalog/generated/``) get the
@@ -34,7 +34,7 @@ import os
 import re
 import sys
 from collections import Counter
-from collections.abc import Callable, Sequence
+from collections.abc import Callable, Mapping, Sequence
 from pathlib import Path
 from typing import Any
 from urllib.parse import quote, unquote
@@ -54,6 +54,7 @@ from docs_navigation import decorate, label_of, strip, view_copy_route  # noqa: 
 
 OUTPUT = Path("atlas/data/docs.json")
 TECHNIQUES = Path("docs/techniques.md")
+FINDINGS = Path("catalog/generated/findings.md")
 TAXONOMY = Path("catalog/taxonomy.yaml")
 CAPABILITIES = Path("src/knowledge_graphs/capabilities")
 ATLAS = Path("atlas/index.html")
@@ -65,6 +66,7 @@ INDEX_PAGES = {Path("README.md"), INDEX}
 _EXTERNAL = ("http://", "https://", "mailto:", "tel:", "data:")
 _TABLE_LINK = re.compile(r"^\|\s*\[[^\]]+\]\(([^)]+)\)\s*\|\s*(.*?)\s*\|\s*$")
 _LINK = re.compile(r"\[([^\]]+)\]\([^)]+\)")
+_MEASURED = re.compile(r"<!-- measured -->\n.*?<!-- /measured -->", re.S)
 
 
 @functools.cache
@@ -367,6 +369,7 @@ def measured_results(sections: dict[Path, str]) -> list[dict[str, Any]]:
         record, groups = read_results(folder)
         spec = yaml.safe_load((folder / "spec.yaml").read_text(encoding="utf-8"))
         relative = folder.relative_to(ROOT)
+        limit = spec.get("limit")
         kept = ("group", "items", "source", "metric", "unit", "lower_is_better", "decision")
         found.append({
             "benchmark": spec["id"],
@@ -377,10 +380,14 @@ def measured_results(sections: dict[Path, str]) -> list[dict[str, Any]]:
             "margin": spec["margin"],
             "control": spec["control"],
             "cost": record["cost_label"],
+            "limit": limit,
             "note": read_note(folder),
+            "folder": relative.as_posix(),
             "groups": [
                 {**{key: group[key] for key in kept},
-                 "techniques": [{key: technique[key] for key in ("name", "estimate", "ci95", "cost")}
+                 "techniques": [{**{key: technique[key] for key in ("name", "estimate", "ci95", "cost")},
+                                 **({"limited": technique["scores"][limit["statistic"]], "within_limit": technique["within_limit"]}
+                                    if limit else {})}
                                 for technique in group["techniques"]]}
                 for group in groups
             ],
@@ -389,6 +396,48 @@ def measured_results(sections: dict[Path, str]) -> list[dict[str, Any]]:
             "runs": route(relative.parent / "README.md", sections),
         })
     return found
+
+
+def measured_markdown(results: Sequence[Mapping[str, Any]], page: Path) -> str:
+    """The same results for GitHub: one table per benchmark, its longer side down, the named technique in bold."""
+
+    from knowledge_graphs.benchmarks.report import shown, title
+
+    lines = ["A technique in **bold** is the one that the benchmark's rule names; where none is bold, the rule names none."]
+    for result in results:
+        groups, control, limit = result["groups"], result["control"], result["limit"]
+        names = list(dict.fromkeys(technique["name"] for group in groups for technique in group["techniques"]))
+        cells = {}
+        for group in groups:
+            for technique in group["techniques"]:
+                value = shown(technique["estimate"], group["unit"])
+                if technique["name"] == group["decision"]["named"]:
+                    value = f"**{value}**"
+                if limit:
+                    value += f" / {shown(technique['limited'], 'points')}{'' if technique['within_limit'] else ' ✗'}"
+                cells[technique["name"], group["group"]] = value
+        down, across = names, [group["group"] for group in groups]
+        labels = {**{name: f"`{name}`" + (" (control)" if name == control else "") for name in names},
+                  **{group["group"]: f"`{group['group']}`" for group in groups}}
+        if len(across) > len(down):
+            down, across = across, down
+        first = groups[0]
+        folder = Path(os.path.relpath(result["folder"], page.parent)).as_posix()
+        lines += [
+            "", f"### 🏁 {result['benchmark']} v{result['version']}, measured {result['date']}", "", result["question"].strip(), "",
+            *([f"> ⚠️ **Read with care:** {result['note']}", ""] if result["note"] else []),
+            "| " + " | ".join([title(first["metric"]) + (f" / {title(limit['statistic']).lower()}" if limit else ""),
+                               *(labels[name] for name in across)]) + " |",
+            "|---|" + "---:|" * len(across),
+            *("| " + " | ".join([labels[row], *(cells.get((row, column), cells.get((column, row), "–")) for column in across)]) + " |"
+              for row in down),
+            "",
+            *([f"✗: the {title(limit['statistic']).lower()} is not surely below {shown(limit['below'], 'points')}, so the "
+               "technique cannot be named, however high it scores.", ""] if limit else []),
+            f"{'Lower' if first['lower_is_better'] else 'Higher'} is better. [Report]({folder}/report.md) · "
+            f"[Conclusion and limits]({folder}/conclusion.md) · [Every run]({Path(folder).parent.as_posix()}/README.md)",
+        ]
+    return "\n".join(lines)
 
 
 # ---------------------------------------------------------------- build and check
@@ -435,7 +484,10 @@ def build() -> dict[Path, str]:
              "summary": _summary_html(entry["summary"])}
             for entry in menu["pages"]
         ]
-    data = {"menus": menus, "pages": pages, "measured": measured_results(sections)}
+    measured = measured_results(sections)
+    decorated[FINDINGS] = _MEASURED.sub(
+        lambda _: f"<!-- measured -->\n\n{measured_markdown(measured, FINDINGS)}\n\n<!-- /measured -->", decorated[FINDINGS])
+    data = {"menus": menus, "pages": pages, "measured": measured}
     return {**decorated, OUTPUT: json.dumps(data, ensure_ascii=False, indent=1) + "\n"}
 
 

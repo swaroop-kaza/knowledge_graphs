@@ -155,6 +155,42 @@ def test_the_compiled_documentation_is_complete_and_every_route_resolves():
         assert result["report"].split("/", 2)[-1] in pages
 
 
+def _result(names: list[str], groups: list[str], note: str = "") -> dict:
+    return {"benchmark": "x1", "version": "2", "date": "2026-12-23", "question": "Which?", "control": names[0], "note": note, "limit": None,
+            "folder": "reports/benchmarks/x1/run",
+            "groups": [{"group": group, "metric": "accuracy", "unit": "points", "lower_is_better": False,
+                        "decision": {"named": names[-1] if group == groups[0] else None},
+                        "techniques": [{"name": name, "estimate": 0.5} for name in names]} for group in groups]}
+
+
+def test_results_on_github_name_the_same_winner_and_put_the_longer_side_down():
+    page = Path("catalog/generated/findings.md")
+    text = build_docs.measured_markdown([_result(["a", "b", "c"], ["g", "h"], "It is odd.")], page)
+    assert "| Accuracy | `g` | `h` |" in text and "| `a` (control) | 50.0 | 50.0 |" in text and "| `c` | **50.0** | 50.0 |" in text
+    assert "> ⚠️ **Read with care:** It is odd." in text
+    assert "[Report](../../reports/benchmarks/x1/run/report.md)" in text and "[Every run](../../reports/benchmarks/x1/README.md)" in text
+    turned = build_docs.measured_markdown([_result(["a", "b"], ["g", "h", "i"])], page)
+    assert "| Accuracy | `a` (control) | `b` |" in turned and "| `g` | 50.0 | **50.0** |" in turned and "Read with care" not in turned
+
+
+def test_a_technique_over_the_limit_is_marked_however_high_it_scores():
+    result = {**_result(["a", "b"], ["g"]), "limit": {"statistic": "over_merge_rate", "below": 0.01}}
+    result["groups"][0]["decision"]["named"] = "a"
+    for technique, rate, within in zip(result["groups"][0]["techniques"], (0.0, 0.12), (True, False), strict=True):
+        technique.update(limited=rate, within_limit=within)
+    text = build_docs.measured_markdown([result], Path("catalog/generated/findings.md"))
+    assert "| Accuracy / over merge rate | `g` |" in text and "| **50.0** / 0.0 |" in text and "| `b` | 50.0 / 12.0 ✗ |" in text
+    assert "✗: the over merge rate is not surely below 1.0" in text
+
+
+def test_every_result_the_atlas_shows_is_on_the_github_findings_page_too():
+    data = json.loads((build_docs.ROOT / "atlas/data/docs.json").read_text(encoding="utf-8"))
+    page = (build_docs.ROOT / build_docs.FINDINGS).read_text(encoding="utf-8")
+    for result in data["measured"]:
+        assert f"{result['benchmark']} v{result['version']}, measured {result['date']}" in page
+        assert all(f"`{group['group']}`" in page for group in result["groups"])
+
+
 def test_a_failed_check_says_where_the_file_on_disk_first_differs():
     assert build_docs.first_difference(None, "x") == "missing"
     where = build_docs.first_difference('{"html": "<p>a</p>"}\n', '{"html": "<p>b</p>"}\n')
