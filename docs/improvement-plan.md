@@ -13,7 +13,7 @@ The plan for the next stage of the library, written on 2026-12-16 after the earl
 | [0](#-phase-0-remove-duplicated-code) | remove the duplicated code, so every later change has one place to go | done: all 14 items, and `make quality` now fails on a new copy |
 | [1](#-phase-1-improve-what-is-implemented) | improve each implemented capability, each change judged by a benchmark | under way: the harness and the dataset cards are done. Entity resolution is improved, and so are the faults that [Phase 3](#what-the-fixes-changed-2026-12-23) found; the other rows wait for their benchmark |
 | [2](#️-phase-2-build-next) | build new capabilities, in the catalog's order | done: [all ten](#phase-2-progress-2026-12-22) are built, and none is measured against an alternative yet |
-| [3](#-phase-3-measure-what-is-built) | measure what is built, then make the improvements of Phase 1 and keep only those that score better | first round done: four baselines found [eleven faults](#what-the-baselines-found), all are fixed, and [the test runs of version 2](#the-test-runs-of-version-2-2026-12-23) say which fixes hold on new data. Resolvers have since learned to ask [what the source of a record says](#what-the-source-of-a-record-says-2026-12-23), and [the test run of E1 version 3](#the-test-run-of-e1-version-3-2026-12-23) confirms it. [What comes next](#what-comes-next) starts from there |
+| [3](#-phase-3-measure-what-is-built) | measure what is built, then make the improvements of Phase 1 and keep only those that score better | first round done: four baselines found [eleven faults](#what-the-baselines-found), all are fixed, and [the test runs of version 2](#the-test-runs-of-version-2-2026-12-23) say which fixes hold on new data. Resolvers have since learned to ask [what the source of a record says](#what-the-source-of-a-record-says-2026-12-23), and [the test run of E1 version 3](#the-test-run-of-e1-version-3-2026-12-23) confirms it. They also list [the pairs they left open](#the-pairs-left-open-2026-12-23) and follow the answers, which waits for its test run. [What comes next](#what-comes-next) starts from there |
 
 - **Measuring:** [benchmarks.md](benchmarks.md) is the matching plan for measuring the results.
 - **Not a result:** nothing on this page is a measured conclusion about this repository.
@@ -416,11 +416,46 @@ How the four hypotheses came out:
 - **A price on Scholar:** the 6.2 points came with twice as many papers joined to another one, 2.4% instead of 1.2%.
 - **The wrong joins of the test data were not read,** so that the same items can judge the next version.
 
+### The pairs left open (2026-12-23)
+
+- **What is left open:** `probabilistic_resolver` joins a pair only when it is close to certain. On the 250 products of Abt-Buy, 124 more pairs could be the same thing, and 112 of them are.
+- **What was tried:** three ways to settle such pairs: ask a local language model, join them from a lower probability on, or let somebody who knows the records answer.
+- **What was kept:** the questions. A resolver now lists its open pairs, the likeliest first, and [follows the answers](construction.md#pairs-that-stay-open). Everything in this section was measured on development data.
+
+B³ F1, with the share of things joined to another one in brackets:
+
+| Dataset | As it is | Asking `qwen3_4b_mlx` | Joining from 0.5 on | 100 answers from the labels |
+|---|---|---|---|---|
+| Abt-Buy | 80.3 (0%) | 92.6 (0%) | 92.9 (0%) | 92.1 (0%) |
+| Amazon-Google | 82.7 (2.2%) | 90.3 (8.0%) | 90.2 (7.2%) | 85.8 (2.0%) |
+| DBLP-ACM | 99.7 (0.2%) | 99.8 (0.4%) | 99.7 (0.4%) | 99.9 (0.2%) |
+| DBLP-Scholar | 96.9 (2.5%) | 97.2 (4.1%) | 97.5 (4.6%) | 97.7 (2.5%) |
+
+Why no language model was built in:
+
+- **It adds nothing to the probability.** It scores like the lower threshold, which costs nothing, while the model takes a third of a second for each pair.
+- **Its noes about products are mostly wrong.** Of the best matches it turned down, all 16 on Abt-Buy and 77 of 107 on Amazon-Google were true. On DBLP-Scholar most of its noes were right, but there the probability already says so.
+- **A larger model did not help.** On the same 60 pairs of DBLP-Scholar, `qwen3:14b` found 5 of the 15 true ones and `qwen3_4b_mlx` found 8.
+
+The models on the same 60 open pairs of each dataset, with the wording that did best of three for `qwen3_4b_mlx`:
+
+| Model | Abt-Buy, 55 of 60 true: yeses that are right | Amazon-Google, 41 of 60 true: yeses that are right |
+|---|---|---|
+| `Qwen3-4B-Instruct-2507`, 4-bit | 45 of 46 | 29 of 33 |
+| `Qwen3-1.7B`, 4-bit | 50 of 52 | 35 of 47 |
+| `qwen3:8b` | 35 of 36 | 20 of 23 |
+| `qwen3:14b`, 16-bit | not run | 27 of 31 |
+| `llama3.1:8b` | 55 of 59 | 40 of 54 |
+| `Llama-3.2-3B`, 4-bit | 9 of 9 | 4 of 5 |
+
+- **The labels of Amazon-Google are part of the problem.** Of the 55 yeses of `qwen3_4b_mlx` that count as wrong, 40 were read. By that reading, well over half name the same product on both sides, such as "jeopardy! deluxe" by Encore.
+- **The threshold stays at 0.95.** Joining from 0.5 on finds far more products, but it joins about three times as many things wrongly on Amazon-Google, and almost twice as many on DBLP-Scholar. Whoever prefers that sets `listed_threshold`.
+
 ### What comes next
 
 | Order | Next | Why | Judged by |
 |---|---|---|---|
-| 1 | Send the uncertain pairs, and only those, to a language model or a person | on Amazon-Google the resolver that finds most finds 35% of the true pairs, and joins 9% of the products wrongly | E1, version 4 |
+| 1 | Run version 4 of E1 on the test split | what [the open pairs](#the-pairs-left-open-2026-12-23) are worth is measured on development data only | E1, version 4 |
 | 2 | Read an answer that is not on the list as "none of them fits" | when no type fitted, `qwen3_4b_mlx` gave no valid answer 170 times in 400, and in 142 of those it named the very type that had been taken off the list | M1, version 3, on sentences not used yet |
 | 3 | Measure whether a graph helps to answer questions, and what it costs in tokens | the retrievers that this needs were built in Phase 2, and no measurement says yet whether they help | [Q1 and T1](benchmarks.md#-build-and-run-order) |
 

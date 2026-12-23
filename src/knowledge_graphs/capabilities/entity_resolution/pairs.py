@@ -8,6 +8,7 @@ only when enough of their members match, so likeness is not passed on.
 
 from __future__ import annotations
 
+import logging
 import math
 import re
 from collections import Counter, defaultdict
@@ -22,6 +23,13 @@ from knowledge_graphs.capabilities.entity_resolution.common import (
     current_canonical_name,
     resolution_key,
 )
+from knowledge_graphs.capabilities.entity_resolution.questions import (
+    OpenQuestion,
+    PairAnswer,
+    answered,
+    in_order,
+    open_questions,
+)
 from knowledge_graphs.capabilities.entity_resolution.sources import (
     Listed,
     Pair,
@@ -31,7 +39,11 @@ from knowledge_graphs.capabilities.entity_resolution.sources import (
 )
 from knowledge_graphs.domain.models import EntityCandidate
 
+log = logging.getLogger(__name__)
+
 _DIGITS = re.compile(r"\d+")
+_ANSWERED = 2.0
+"""The score of a pair that was answered yes: above every rival, and enough for two groups of any size."""
 
 
 class JoiningRules(BaseModel):
@@ -58,6 +70,11 @@ class JoiningRules(BaseModel):
         default=0.02, ge=0.0, le=1.0,
         description="How much better than the next best a match with a source that lists each thing once must be, on a scale of 0 to 1. "
         "Two that are about equally good are both left alone.",
+    )
+    answers: list[PairAnswer] = Field(
+        default_factory=list,
+        description="What is known about single pairs. A yes joins two records whatever their score, a no keeps them apart; "
+        "see questions.py for how to ask.",
     )
 
 
@@ -97,6 +114,8 @@ def group_by_pairs(ids: Iterable[str], accepted: Mapping[Pair, float], *, share:
     Two groups become one when at least ``share`` of the pairs between their members were
     accepted. With 1, A≈B and B≈C do not make A the same as C; with 0, they do. No group
     gets two different records of a source in ``listed``, which lists each thing once.
+    A score above 1 is an answer: it joins two groups without a look at their other pairs, and
+    what is like one of them need not be like the other one too.
     """
 
     matches: dict[str, set[str]] = defaultdict(set)
@@ -104,13 +123,19 @@ def group_by_pairs(ids: Iterable[str], accepted: Mapping[Pair, float], *, share:
         matches[left].add(right)
         matches[right].add(left)
     group_of = {item: [item] for item in ids}
+    alike = {item: [item] for item in group_of}  # the part of its group that a record is in by likeness, not by an answer
     said = {item: dict(says) for item, says in (listed or {}).items()}  # a group is known by its first member, which stays
-    for (left, right), _score in sorted(accepted.items(), key=lambda item: (-item[1], item[0])):
+    for (left, right), score in sorted(accepted.items(), key=lambda item: (-item[1], item[0])):
         ours, theirs = group_of[left], group_of[right]
-        if ours is theirs or sum(len(matches[one].intersection(theirs)) for one in ours) < share * len(ours) * len(theirs):
+        if ours is theirs or known_different(ours[0], theirs[0], said):
             continue
-        if known_different(ours[0], theirs[0], said):
-            continue
+        if score <= 1:
+            part, other = alike[left], alike[right]
+            if sum(len(matches[one].intersection(other)) for one in part) < share * len(part) * len(other):
+                continue
+            part.extend(other)
+            for member in other:
+                alike[member] = part
         said[ours[0]] = {**said.get(theirs[0], {}), **said.get(ours[0], {})}
         ours.extend(theirs)
         for member in theirs:
@@ -128,6 +153,7 @@ def decisions_from_pair_scores(
     rules: JoiningRules,
     listed_threshold: float | None = None,
     include_singletons: bool = False,
+    questions: list[OpenQuestion] | None = None,
 ) -> dict[str, MergeDecision]:
     """Join the entities whose pair scores, in [0, 1], reach ``threshold``, as far as ``rules`` allow.
 
@@ -138,6 +164,7 @@ def decisions_from_pair_scores(
     A group's canonical member has the longest current name (ties broken alphabetically),
     and each member's confidence is its weakest accepted pair within the group (1.0 with
     none). ``include_singletons`` also emits a decision for an entity that joined no other.
+    The pairs of ``pair_scores`` that were left open are added to ``questions``.
     """
 
     by_id = {entity.candidate_id: entity for entity in entities}
@@ -146,12 +173,23 @@ def decisions_from_pair_scores(
     def enough(pair: Pair) -> float:
         return threshold if listed_threshold is None or not any(item in listed for item in pair) else min(threshold, listed_threshold)
 
-    possible = {pair: score for pair, score in pair_scores.items()
-                if score >= enough(pair) - (rules.margin if listed else 0.0) and not known_different(*pair, listed)
-                and not contradict(by_id[pair[0]], by_id[pair[1]], rules)}
+    settled = {pair: same for pair, same in answered(rules.answers).items() if pair[0] in by_id and pair[1] in by_id}
+    open_pairs = {pair: score for pair, score in pair_scores.items()
+                  if in_order(*pair) not in settled and not known_different(*pair, listed)
+                  and not contradict(by_id[pair[0]], by_id[pair[1]], rules)}
+    possible = {pair: score for pair, score in open_pairs.items() if score >= enough(pair) - (rules.margin if listed else 0.0)}
+    possible |= {pair: _ANSWERED for pair, same in settled.items() if same}
     accepted = {pair: score for pair, score in unrivalled(possible, listed, rules.margin).items() if score >= enough(pair)}
-    groups = group_by_pairs(by_id, accepted, share={"complete": 1.0, "half": 0.5, "connected": 0.0}[rules.grouping], listed=listed)
+    groups = group_by_pairs(by_id, accepted, share={"complete": 1.0, "half": 0.5, "connected": 0.0}[rules.grouping],
+                            listed=_kept_apart(listed, settled))
+    if questions is not None:
+        questions += open_questions(entities, open_pairs, groups, listed=listed, settled=settled)
     group_of = {member: number for number, group in enumerate(groups) for member in group}
+    ignored = [pair for pair, same in settled.items() if (group_of[pair[0]] == group_of[pair[1]]) != same]
+    if ignored or len(settled) < len(rules.answers):
+        log.warning("%d of %d answers were not followed: %d contradict another answer or a source that lists each thing once (first: %s), "
+                    "the others are repeated or about records that are not here", len(ignored) + len(rules.answers) - len(settled),
+                    len(rules.answers), len(ignored), ignored[0] if ignored else "none")
     weakest: dict[str, float] = {}
     for (left, right), score in accepted.items():
         if group_of[left] == group_of[right]:
@@ -180,6 +218,16 @@ def decisions_from_pair_scores(
                 reason=reason,
             )
     return decisions
+
+
+def _kept_apart(listed: Listed, settled: Mapping[Pair, bool]) -> Listed:
+    """``listed``, with each pair that was answered no as one more source that lists both records."""
+
+    known = {item: dict(says) for item, says in listed.items()}
+    for number, pair in enumerate(pair for pair, same in settled.items() if not same):
+        for item in pair:
+            known.setdefault(item, {})[f"answer {number}"] = item
+    return known
 
 
 def likely_pairs(texts: Sequence[str], neighbours: int) -> dict[tuple[int, int], float]:

@@ -2,12 +2,17 @@
 
 A resolver sees every record of a split at once, as it would in a pipeline: a name, and
 the other fields as a description. Each true entity is one item.
+
+A technique with ``answered_questions: n`` in its settings is resolved twice: the first run
+lists the pairs it left open, the labels answer the first ``n``, and the second run follows
+them. It shows what somebody who knows the records adds by answering that many questions.
 """
 
 from __future__ import annotations
 
+from collections.abc import Callable
 from contextlib import AbstractContextManager
-from typing import Any
+from typing import Any, cast
 
 from knowledge_graphs.benchmarks.spec import BenchmarkSpec, TechniqueEntry
 from knowledge_graphs.benchmarks.tasks.base import (
@@ -35,6 +40,8 @@ from knowledge_graphs.domain.models import (
 SOURCE = ("entity_resolution", ("resolver",))
 LEFT_ALONE = "records_left_alone"
 """The technique that joins nothing. Joining nothing is never wrong, so a resolver has to be shown to beat it."""
+QUESTIONS = "answered_questions"
+"""The setting that says how many of a resolver's open questions the labels answer."""
 
 
 def as_batch(items: list[MatchedEntity]) -> ConstructionBatch:
@@ -57,6 +64,9 @@ def as_batch(items: list[MatchedEntity]) -> ConstructionBatch:
     return ConstructionBatch(source_records=list(sources.values()), entities=entities)
 
 
+Resolve = Callable[[ConstructionBatch], ConstructionBatch]
+
+
 def _unchanged(batch: ConstructionBatch) -> ConstructionBatch:
     return batch
 
@@ -72,9 +82,16 @@ class EntityMatching(CardTask):
         return TechniqueCheck(entry.name) if entry.registered == LEFT_ALONE else super().check(entry)
 
     def open(self, entry: TechniqueEntry, spec: BenchmarkSpec) -> AbstractContextManager[Answer]:
-        resolve = _unchanged
-        if entry.registered != LEFT_ALONE:
-            resolve = construct(variant_for(entry.registered, *SOURCE).factory, entry.config).resolve
+        config = dict(entry.config)
+        questions = int(config.pop(QUESTIONS, 0))
+
+        def resolver(answers: list[dict[str, Any]]) -> Resolve:
+            if entry.registered == LEFT_ALONE:
+                return _unchanged
+            settings = {**config, "answers": answers} if questions else config
+            return cast(Resolve, construct(variant_for(entry.registered, *SOURCE).factory, settings).resolve)
+
+        resolve = resolver([])
         resolve(as_batch([]))  # nothing to resolve, but a wrong setting shows here
 
         def run(group: Group) -> list[Scored]:
@@ -82,6 +99,10 @@ class EntityMatching(CardTask):
             error = None
             try:
                 resolved = resolve(as_batch(list(group.items)))
+                if questions:
+                    answers = [{"left": asked["left"], "right": asked["right"], "same": gold[asked["left"]] == gold[asked["right"]]}
+                               for asked in resolved.metadata["open_questions"][:questions]]
+                    resolved = resolver(answers)(as_batch(list(group.items)))
                 clusters = {entity.candidate_id: str(entity.properties.get("canonical_entity_id", entity.candidate_id))
                             for entity in resolved.entities}
             except Exception as exc:  # noqa: BLE001 - nothing was resolved, so every record stands alone

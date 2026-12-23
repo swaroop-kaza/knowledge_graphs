@@ -20,7 +20,7 @@ Last brought up to date on 2026-12-23, on an Apple M4 Pro with 48 GB of memory.
 | Area | State |
 |---|---|
 | Techniques | 115 implementations in 32 of the 52 capabilities; [techniques.md](techniques.md) has the live list |
-| Fast tests (`make test`) | 1,776 pass, in under a minute; two of them need the Wikidata copy and are skipped without it |
+| Fast tests (`make test`) | 1,789 pass, in under a minute; two of them need the Wikidata copy and are skipped without it |
 | Real tests (`make test-real`) | 34 pass, in about 30 seconds, with Ollama, the Hugging Face cache and Neo4j |
 | Notebooks | 13, stored without outputs; together they use all 115 implementations (`make notebook-check`) |
 | Benchmarks | five have a conclusion: `c2_entities`, `c1_records`, `e1_matching`, `m1_entity_type` and `s1_stores`. The last four ran twice on test data, before and after eleven faults were fixed |
@@ -55,7 +55,7 @@ Last brought up to date on 2026-12-23, on an Apple M4 Pro with 48 GB of memory.
 | The checks of business terms, claims and memory were written by the author of the code | their numbers in [governance.md](governance.md#-how-well-it-works), [questions.md](questions.md#-how-well-it-works) and [agents.md](agents.md#-how-well-the-memory-works) show that the parts work together, not how well they do on other data | Q2, T1 and G1 of the benchmark plan |
 | Most questions are still open | five of the ten benchmarks have a first conclusion, each about one part of its question | the rest of [benchmarks.md](benchmarks.md#-build-and-run-order) |
 | Local models are often wrong about types | on the test data the default model, `qwen3:1.7b` in Ollama, is right 68.2% of the time when a type fits and 81.2% when none does | a larger model helps little (`qwen3:8b`: 72.5% and 83.5%); [the M1 results](../reports/benchmarks/m1_entity_type/README.md) compare eight |
-| Resolvers join look-alikes | on the test data, `rapidfuzz_resolver`, `embedding_resolver` and `cross_encoder_resolver` join 1% to 2% of the products of Abt-Buy to another one, 6% to 9% of those of Amazon-Google, and 6% to 9% of the papers of DBLP-Scholar. `probabilistic_resolver` joins 1% to 2% of them. On DBLP-ACM none joins any. The limit is 1% | [what comes next](improvement-plan.md#what-comes-next): a second look at the uncertain pairs. [What the source of a record says](improvement-plan.md#what-the-source-of-a-record-says-2026-12-23) already cut the wrong joins of the first three to less than half where each source lists a thing once |
+| Resolvers join look-alikes | on the test data, `rapidfuzz_resolver`, `embedding_resolver` and `cross_encoder_resolver` join 1% to 2% of the products of Abt-Buy to another one, 6% to 9% of those of Amazon-Google, and 6% to 9% of the papers of DBLP-Scholar. `probabilistic_resolver` joins 1% to 2% of them. On DBLP-ACM none joins any. The limit is 1% | `probabilistic_resolver` now lists [the pairs it left open](improvement-plan.md#the-pairs-left-open-2026-12-23) and follows the answers; the test run is still to come. [What the source of a record says](improvement-plan.md#what-the-source-of-a-record-says-2026-12-23) already cut the wrong joins of the first three to less than half where each source lists a thing once |
 | spaCy's detector maps NORP to Organization | nationalities and political groups ("American", "Democrats") become organisation mentions | map NORP to its own type, then measure the change with a new version of `c2_entities` |
 
 <!-- pager -->

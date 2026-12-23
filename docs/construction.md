@@ -174,6 +174,34 @@ Two shops may list the same product. The resolvers that compare records (`rapidf
 - **Say it yourself:** `one_per_source=True` or `False` in the resolver's config. Use `False` when you link two tables and also look for duplicates inside each.
 - **`margin`:** how much better than the next best a match must be. The default is 0.02, and 0 for `probabilistic_resolver`, which then only leaves exact ties alone.
 
+### Pairs that stay open
+
+`probabilistic_resolver` joins a pair only when it is close to certain. The pairs it could not decide are in the batch's metadata under `open_questions`, the likeliest first. Whoever knows the records can answer them in a table:
+
+```python
+from pathlib import Path
+
+from knowledge_graphs.capabilities.entity_resolution.probabilistic import ProbabilisticResolver, ProbabilisticResolverConfig
+from knowledge_graphs.capabilities.entity_resolution.questions import read_answers, write_questions
+
+resolved = ProbabilisticResolver().resolve(batch)
+write_questions(Path("questions.csv"), resolved)        # one row for each open pair, with the fields of both records
+
+# Write yes or no in the column "same". An empty one stays open.
+
+answers = read_answers(Path("questions.csv"))
+resolved = ProbabilisticResolver(ProbabilisticResolverConfig(answers=answers)).resolve(batch)
+```
+
+| Answer | What it does |
+|---|---|
+| yes | joins the two records, and the groups they are in, whatever their score |
+| no | keeps them apart, also when a third record is like both, and lets the next best match win |
+
+- **Start at the top:** on [development data](improvement-plan.md#the-pairs-left-open-2026-12-23), 100 answers raised B³ F1 on the 250 products of Abt-Buy from 80.3 to 92.1, with no wrong join.
+- **Other resolvers:** `rapidfuzz_resolver`, `embedding_resolver` and `cross_encoder_resolver` follow `answers` too, but list no questions.
+- **An answer that cannot be followed** is reported in the log, for example a yes for two records of a table that lists each thing once. Set `one_per_source=False` if the table does repeat things.
+
 ## ⚙️ Configuration reference
 
 - **Every section, with comments:** [`configs/data_to_kg_complete.example.yaml`](../configs/data_to_kg_complete.example.yaml).

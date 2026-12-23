@@ -1,25 +1,24 @@
 # E1, resolvers (docs/benchmarks.md, "E1 The same entity across sources"). Written before any run; a change
 # after a run is a new version. Run: make bench BENCH=e1_matching [ARGS=--dry-run | ARGS='--split test']
 id: e1_matching
-# Version 3: in version 2 wrong joins grew with the number of records, and stricter thresholds only traded them for missed
-# ones. Now a resolver asks what the source says. Where a source lists each thing once, two of its records are never
-# joined, and of two that are about equally like a third neither is. Google Scholar repeats papers, which the resolvers
-# read from its records, so the rule is off there. probabilistic_resolver also learns from the pairs known to differ,
-# which makes 0.95 enough where it was 0.999; the other thresholds are as before. All of it was chosen on development
-# data, which now has 1,000 things (Abt-Buy 250). The test split is the one of version 2.
-version: "3"
+# Version 4: what the pairs that probabilistic_resolver leaves open are worth. The resolvers of version 3 are the same and
+# have the same settings. Two entries are new. One joins the best match from a probability of 0.5 on instead of 0.95. The
+# other gets the first 100 of its open questions answered by the labels, as somebody who knows the records would answer
+# them. A local language model was tried for the answers on development data and left out: it did no better than the lower
+# threshold (docs/improvement-plan.md, "The pairs left open"). The test split is the one of versions 2 and 3.
+version: "4"
 question: >-
   Which resolver finds the records of two sources that are the same product or paper, without joining
-  different ones, with its default settings?
+  different ones, with its default settings, and what is it worth to join its open pairs or to answer 100 of them?
 hypotheses:
   - id: H1
-    statement: On Abt-Buy and on DBLP-ACM, probabilistic_resolver keeps its over-merge rate surely below 1% and beats leaving the records alone.
+    statement: On Abt-Buy and on Amazon-Google, 100 answers add at least 2 points of B3 F1 to probabilistic_resolver, and its over-merge rate does not rise.
   - id: H2
-    statement: On Abt-Buy, Amazon-Google and DBLP-ACM, whose sources list each thing once, rapidfuzz_resolver, embedding_resolver and cross_encoder_resolver each join fewer than half as many things to another one as in version 2, and none loses more than 2 points of B3 F1.
+    statement: On Abt-Buy and on Amazon-Google, joining from 0.5 on adds more B3 F1 than the 100 answers do, but on Amazon-Google it at least doubles the over-merge rate.
   - id: H3
-    statement: On Amazon-Google, probabilistic_resolver joins fewer than 3% of the things to another one (7.1% in version 2), but not surely below 1%, because the labels miss pairs that are plainly the same product.
+    statement: On DBLP-ACM, both new entries stay within 1 point of B3 F1 of probabilistic_resolver, because few pairs are open there.
   - id: H4
-    statement: On DBLP-Scholar, probabilistic_resolver gains at least 3 points of B3 F1 over version 2 and the other three change by less than 1 point, but no resolver that beats leaving the records alone stays surely below 1%.
+    statement: On DBLP-Scholar, joining from 0.5 on raises the over-merge rate by at least 1 point for less than 1 point of B3 F1, and 100 answers do not raise it.
 task: entity_matching
 datasets:
   - {id: abt_buy, version: "1"}
@@ -37,6 +36,12 @@ techniques:
   - name: embedding_resolver
   - name: cross_encoder_resolver
   - name: probabilistic_resolver
+  - name: probabilistic_from_half
+    variant: probabilistic_resolver
+    config: {listed_threshold: 0.5}
+  - name: probabilistic_100_answers
+    variant: probabilistic_resolver
+    config: {answered_questions: 100}
 control: records_left_alone
 metric: b3_f1
 margin: 0.02
@@ -54,5 +59,6 @@ limits:
   - The true matches are the labelled candidate pairs of the DeepMatcher copies. Two records of one thing that nobody paired count as different.
   - Joined entities are not independent, because one wrong merge involves at least two of them. The intervals treat each entity as independent, so they are somewhat too narrow.
   - The thresholds, the rule about numbers and the grouping were chosen on the development split of these same four datasets. On another kind of record a resolver may do worse.
+  - The 100 answers come from the labels, so they are never wrong. A person makes mistakes, and where the labels miss a pair the answer here is a wrong no.
   - alias_table_resolver is left out, because these datasets come with no aliases. The linkers to Wikidata and DBpedia are another question.
   - With the 250 entities of the development split no resolver can meet the 1% limit, even one that never joins two entities (its upper bound is 1.5%). The test split is large enough.

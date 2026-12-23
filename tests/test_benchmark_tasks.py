@@ -99,6 +99,20 @@ def test_joining_nothing_can_be_entered_as_a_technique():
     assert scored.row == (2.0, 1.0, 2.0, 0.0, 0.0, 0.0, 1.0) and scored.error is None
 
 
+def test_the_labels_can_answer_the_first_questions_of_a_resolver():
+    """Three things under two names each, too few to learn from: every pair stays open, however unlikely it is found."""
+    names = ["canon powershot a1 kit", "nikon coolpix b2 set", "sony cybershot c3 bag"]
+    items = [_entity(n, name, f"{name.split()[0]} {name.split()[2]} camera") for n, name in enumerate(names)]
+    task, found = EntityMatching(), {}
+    for questions in (0, 1, 3):
+        entry = TechniqueEntry(name="asked", variant="probabilistic_resolver", config={"answered_questions": questions, "ask_from": 0.0})
+        with task.open(entry, _spec(task.name)) as answer:
+            scored = answer(Group("tiny", items, "tiny v1"))
+        assert not any(item.error for item in scored)
+        found[questions] = sum(item.row[2] == 2.0 and item.row[1] == 2.0 for item in scored)
+    assert found == {0: 0, 1: 1, 3: 3}
+
+
 def test_a_resolver_that_fails_leaves_every_record_alone_and_is_counted():
     task = EntityMatching()
 

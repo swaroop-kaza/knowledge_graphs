@@ -31,6 +31,7 @@ from knowledge_graphs.capabilities.entity_resolution.pairs import (
     likely_pairs,
     numbers_in,
 )
+from knowledge_graphs.capabilities.entity_resolution.questions import OpenQuestion
 from knowledge_graphs.capabilities.entity_resolution.sources import known_different, listed_once
 from knowledge_graphs.capabilities.graph_data_model.knowledge_view import RECORD_PROPERTIES
 from knowledge_graphs.core.registry import variant
@@ -60,6 +61,7 @@ class ProbabilisticResolverConfig(JoiningRules):
     margin: float = Field(default=0.0, ge=0.0, le=1.0, description="Two rivals with the same probability are both left alone; "
                           "a gap between two probabilities close to 1 says little.")
     neighbours: int = Field(default=10, ge=1, description="How many records with the most rare words in common each one is compared with.")
+    ask_from: float = Field(default=0.005, ge=0.0, le=1.0, description="A pair that was left open is listed as a question from this probability on.")
     block_by_type: bool = True
     schema_version: str = "v1"
 
@@ -77,6 +79,9 @@ class ProbabilisticResolverConfig(JoiningRules):
 )
 class ProbabilisticResolver:
     """Resolve records by all the fields they share, each weighted by what the records themselves show.
+
+    The pairs it could not decide are in the batch's metadata under ``open_questions``, the likeliest
+    first. ``answers`` in the settings takes the replies (``questions.py`` writes and reads a table).
 
     Made for records with several fields. With a name and nothing else, it joins almost nothing.
     """
@@ -102,6 +107,7 @@ class ProbabilisticResolver:
             weights[entities[0].entity_type] = dict(zip(["name", "numbers in the name", *fields], learned, strict=True))
             pair_scores |= {(entities[left].candidate_id, entities[right].candidate_id): float(chance)
                             for (left, right), chance in zip(pairs, matched, strict=True)}
+        questions: list[OpenQuestion] = []
         decisions = decisions_from_pair_scores(
             batch.entities,
             pair_scores,
@@ -110,9 +116,12 @@ class ProbabilisticResolver:
             reason="probability_of_a_match_over_all_fields",
             rules=self.config,
             listed_threshold=self.config.listed_threshold,
+            questions=questions,
         )
         resolved = apply_merge_decisions(batch, decisions, resolver_name=self.name, resolver_technique=self.technique)
-        return resolved.model_copy(update={"metadata": {**resolved.metadata, "match_weights": weights}})
+        return resolved.model_copy(update={"metadata": {
+            **resolved.metadata, "match_weights": weights,
+            "open_questions": [question.model_dump() for question in questions if question.probability >= self.config.ask_from]}})
 
 
 def comparable_fields(entities: Sequence[EntityCandidate]) -> list[str]:
