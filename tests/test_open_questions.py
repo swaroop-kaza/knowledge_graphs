@@ -171,7 +171,8 @@ def test_questions_go_out_as_a_table_and_come_back_as_answers(tmp_path: Path) ->
 
     again = ProbabilisticResolver(config.model_copy(update={"answers": answers})).resolve(shops())
     identity = {entity.candidate_id: entity.properties.get("canonical_entity_id") for entity in again.entities}
-    assert identity[first["left"]] == identity[first["right"]] is not None
+    assert identity[first["left"]] is not None
+    assert identity[first["left"]] == identity[first["right"]]
     asked = {(item["left"], item["right"]) for item in again.metadata["open_questions"]}
     assert not asked & {(answer.left, answer.right) for answer in answers}, "an answered question is not asked again"
 
