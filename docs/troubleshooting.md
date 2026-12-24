@@ -109,7 +109,8 @@ Most of these are also caught by `kg-doctor` before a run starts.
 | `fixture_sha256 mismatch: declared=..., actual=...` | an evaluation suite was edited | if the edit was intended, put the `actual=` value in `fixture_sha256` |
 | `... must resolve exactly one source node; resolved=[]` | the suite's node ids do not match the graph | the graph's ids changed (a modelling change); update the suite, then its digest |
 | `construction_profile ... Fix: pass an evaluation suite whose construction_profile is ...` | a structured suite on text, or the reverse | use `configs/graph_evaluation_suite.sample_csv.yaml` for tables, `..._text.yaml` for text |
-| `Error: command buffer exited with error status` and `Insufficient Memory`, on a Mac | the graphics chip's memory was full and it left a calculation out. The model returns wrong numbers without an error; `make bench` stops the run | do the step again with other programs that use the chip closed, or give a model in Ollama a smaller window: `sampling: {context_window: 4096}` |
+| `Error: command buffer exited with error status` and `Insufficient Memory`, on a Mac | the graphics chip's memory was full and it left a calculation out. A model then returns wrong numbers without an error. Search models are checked and need nothing from you; `make bench` stops the run; other models are not checked | do the step again with other programs that use the chip closed, or give a model in Ollama a smaller window: `sampling: {context_window: 4096}` |
+| `the graphics chip left out a calculation ... doing N items again on the CPU` | the same, noticed by the check on search models | the numbers are right. To make it fast again, do what the row above says |
 | `DBpedia Lookup unreachable` | lookup.dbpedia.org is down or blocked | use the Wikidata linker, or retry later |
 
 ## 🚦 Publication gate

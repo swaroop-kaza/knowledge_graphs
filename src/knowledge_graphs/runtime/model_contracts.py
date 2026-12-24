@@ -12,7 +12,7 @@ import functools
 import logging
 import os
 import sys
-from collections.abc import Mapping
+from collections.abc import Callable, Mapping
 from pathlib import Path
 from typing import Any, Protocol
 
@@ -328,26 +328,34 @@ def _display_name(name_or_path: str) -> str:
 
 @functools.lru_cache(maxsize=8)
 def load_sentence_transformer(name_or_path: str, device: str | None = None) -> Any:
-    """The one SentenceTransformer loader: cached per process, local files only."""
+    """The one SentenceTransformer loader: cached per process, local files only, and checked on Apple's graphics chip."""
 
     from sentence_transformers import SentenceTransformer
 
-    resolved_device = device or default_device()
-    with step(log, "load embedding model", model=_display_name(name_or_path), device=resolved_device):
-        enforce_offline_model_environment()
-        return SentenceTransformer(local_model_path(name_or_path), device=resolved_device, local_files_only=True)
+    from knowledge_graphs.runtime.checked_models import CheckedEncoder
+
+    return _load("embedding model", SentenceTransformer, CheckedEncoder, load_sentence_transformer, name_or_path, device)
 
 
 @functools.lru_cache(maxsize=8)
 def load_cross_encoder(name_or_path: str, device: str | None = None) -> Any:
-    """The one CrossEncoder loader: cached per process, local files only."""
+    """The one CrossEncoder loader: cached per process, local files only, and checked on Apple's graphics chip."""
 
     from sentence_transformers import CrossEncoder
 
-    resolved_device = device or default_device()
-    with step(log, "load cross-encoder", model=_display_name(name_or_path), device=resolved_device):
+    from knowledge_graphs.runtime.checked_models import CheckedCrossEncoder
+
+    return _load("cross-encoder", CrossEncoder, CheckedCrossEncoder, load_cross_encoder, name_or_path, device)
+
+
+def _load(what: str, model: Callable[..., Any], checked: Callable[..., Any], loader: Callable[..., Any],
+          name_or_path: str, device: str | None) -> Any:
+    device = device or default_device()
+    on_chip = device == "mps"
+    with step(log, f"load {what}", model=_display_name(name_or_path), device=device):
         enforce_offline_model_environment()
-        return CrossEncoder(local_model_path(name_or_path), device=resolved_device, local_files_only=True)
+        loaded = model(local_model_path(name_or_path), device="cpu" if on_chip else device, local_files_only=True)
+        return checked(loaded, lambda: loader(name_or_path, "cpu")) if on_chip else loaded
 
 
 __all__ = [

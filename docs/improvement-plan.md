@@ -613,7 +613,7 @@ What was changed, each with a test that failed before:
 - **Version 2** has the same hypotheses, techniques and rule. The model that answers gets a context window of 4,096 tokens instead of the 131,072 that Ollama had chosen, and so takes 5.3 GB of memory instead of 22 GB.
 - **The changes alter no result by themselves:** on the 40 development questions, all seven techniques have [exactly the same F1 as before](../reports/benchmarks/q1_graph_answers/2026-12-24_dev/changes.md).
 - **Other questions:** the test run of version 2 has 600 questions that version 1 did not use, because the numbers of version 1 have been seen.
-- **Still open:** outside the benchmarks nothing notices such wrong vectors yet. [Known problems](status.md#️-known-problems-and-limits) says what helps until then.
+- **Outside the benchmarks** nothing noticed such wrong vectors then. [The library does now](#the-library-notices-a-full-graphics-chip-2026-12-24).
 
 ### The test run of Q1, version 2 (2026-12-24)
 
@@ -656,13 +656,45 @@ By kind of question, which describes this run and is no conclusion, because 150 
 - **Finding the evidence is most of the work.** From plain passages the model scores 74 when all the evidence was found and 18 when some was missing.
 - **The run was checked before its numbers were read:** no calculation was left out, and the search by itself finds the same evidence for all 600 questions. In the invalid run `text_graph_pagerank` had seemed 19.3 points ahead instead of 5.1.
 
+### The library notices a full graphics chip (2026-12-24)
+
+- **Searching by meaning on a Mac is safe again.** When the chip leaves out a calculation, the library notices, says so, and does that batch again on the CPU. The caller gets the right numbers, only later.
+- **It covers every search model,** the encoders and the cross-encoders, because both come from one loader each.
+- **Nothing else changes.** On 1,787 paragraphs and 894 pairs the numbers are exactly the same as before, and there was no false alarm.
+
+How a batch is checked:
+
+1. **While a model loads,** the CPU works out the answers to eight known texts.
+2. **Every batch on the chip carries two of them.** When they come back right, the batch counts.
+3. **When they come back wrong,** the batch is done again on the CPU, with a warning in the log.
+
+It was tested on the real chip. A step of the model was left out at random, so that its result was memory nobody had written to:
+
+| Model | Calls with a step left out | Wrong without the check | Wrong with it | Time for many long texts |
+|---|---:|---:|---:|---|
+| `all-MiniLM-L6-v2` | 572 | 423 | 0 | 5% more |
+| `bge-m3` | 103 | 73 | 0 | 9% more |
+| `stsb-roberta-base` | 177 | 167 | 0 | 6% more |
+| `bge-reranker-v2-m3` | 96 | 82 | 0 | 9% more |
+
+Two things that looked good enough and were not:
+
+| First idea | What it missed | Now |
+|---|---|---|
+| the same known text in every batch | the memory can still hold its right answer from the batch before. This hid one wrong batch for each of the two models it was tried on | the two known texts change from batch to batch |
+| known answers may be 1% off | a step whose loss moved the known scores by 0.6% and the others by up to 16% | 0.02%, which is still about ten times what the chip and the CPU normally differ by |
+
+- **One text alone** takes 2 to 13 thousandths of a second longer, and `bge-m3` loads in 5 seconds instead of 3.
+- **Models in half precision,** such as `Qwen3-Reranker-0.6B`, differ by up to 20% between the chip and the CPU anyway. For them only a large error is noticed.
+- **Not covered:** the models that find entities and relations, and language models run by Transformers. The benchmarks stop for those too.
+- **Not tried:** a chip whose memory is really full. Forcing that would have put the whole computer at risk, so the steps were left out one at a time instead.
+
 ### What comes next
 
 | Order | Next | Why | Judged by |
 |---|---|---|---|
-| 1 | The library notices wrong vectors from a full graphics chip | the harness does now, and everyone else who searches by meaning on a Mac can still get them without an error | a test in which the chip leaves out a calculation |
-| 2 | How few tokens are enough (T1) | it uses the questions and the task of Q1 with other budgets and formats, and Q1 is now answered | [T1](benchmarks.md#t1-token-optimisation-context-graphs) |
-| 3 | A better graph from the same texts | with the right facts a graph gains almost six times as much as with the ones we extract, so this is where most is to be won | the evidence found, on the development questions of Q1, then a version 3 of it |
+| 1 | How few tokens are enough (T1) | it uses the questions and the task of Q1 with other budgets and formats, and Q1 is now answered | [T1](benchmarks.md#t1-token-optimisation-context-graphs) |
+| 2 | A better graph from the same texts | with the right facts a graph gains almost six times as much as with the ones we extract, so this is where most is to be won | the evidence found, on the development questions of Q1, then a version 3 of it |
 
 [The progress page](progress.md) follows every piece of work, this one included.
 

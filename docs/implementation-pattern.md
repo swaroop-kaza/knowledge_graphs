@@ -42,7 +42,7 @@ The one owner of each shared concern:
 | Concern | The one owner | Rule |
 |---|---|---|
 | A technique | its registered variant | the registry refuses a second variant with the same name; to change a technique, extend it |
-| Local model files | `runtime/model_contracts.py` | every loader finds its files through `local_snapshot` or `local_model_path`, so nothing downloads at run time; each model family (GLiNER, REBEL, a token classifier, a sentence encoder) is loaded in one place |
+| Local model files | `runtime/model_contracts.py` | every loader finds its files through `local_snapshot` or `local_model_path`, so nothing downloads at run time; each model family (GLiNER, REBEL, a token classifier, a sentence encoder) is loaded in one place. Search models on Apple's graphics chip come from there [with a check](improvement-plan.md#the-library-notices-a-full-graphics-chip-2026-12-24) |
 | Calling a language model | `knowledge_graphs.llm.LLM` | one client for every provider; prompts are YAML |
 | HTTP | `common/http.py` | no direct `urllib` or `requests` elsewhere |
 | Neo4j | `runtime/neo4j.py` | drivers, sessions and retries come from there |

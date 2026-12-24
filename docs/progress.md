@@ -22,7 +22,7 @@ Where every implementation and every piece of the plan stands. The atlas shows t
 
 | What | Progress | So far |
 |---|---|---|
-| Pieces of the plan | 🟩🟩🟩🟩🟩🟩⬜⬜⬜⬜ | 55 of 88 done |
+| Pieces of the plan | 🟩🟩🟩🟩🟩🟩⬜⬜⬜⬜ | 56 of 88 done |
 | Capabilities | 🟦🟦🟦🟦🟦🟦⬜⬜⬜⬜ | 32 of 52 have at least one implementation |
 | Techniques | 🟩🟦🟦⬜⬜⬜⬜⬜⬜⬜ | 68 of 196 built, 17 of them measured |
 | Implementations | 🟩🟩🟦🟦🟦🟦🟦🟦🟦🟦 | 116 built ([the list](techniques.md)), 25 of them measured |
@@ -35,7 +35,6 @@ Where every implementation and every piece of the plan stands. The atlas shows t
 | State | Piece of work | Phase | What is left |
 |---|---|---:|---|
 | 🔜&nbsp;next | [Measure how few tokens of context are enough (T1)](benchmarks.md#t1-token-optimisation-context-graphs) | 3 | uses the questions of Q1 |
-| 🔜&nbsp;next | [The library notices wrong vectors from a full graphics chip](improvement-plan.md#what-comes-next) | 3 | the benchmarks do already |
 
 ## 🛠️ The implementations
 
@@ -140,7 +139,7 @@ The ten questions of the [benchmark plan](benchmarks.md). A first answer covers 
 | [0. Remove duplicated code](#phase-0-remove-duplicated-code) | 🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩 | 14 of 14 | 0 | 0 | 0 |
 | [1. Improve what is implemented](#phase-1-improve-what-is-implemented) | 🟩🟩⬜⬜⬜⬜⬜⬜⬜⬜ | 8 of 38 | 0 | 7 | 23 |
 | [2. Build what is missing](#phase-2-build-what-is-missing) | 🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩 | 10 of 10 | 0 | 0 | 0 |
-| [3. Measure what is built](#phase-3-measure-what-is-built) | 🟩🟩🟩🟩🟩🟩🟩🟩🟩⬜ | 23 of 26 | 2 | 0 | 1 |
+| [3. Measure what is built](#phase-3-measure-what-is-built) | 🟩🟩🟩🟩🟩🟩🟩🟩🟩⬜ | 24 of 26 | 1 | 0 | 1 |
 
 ### Phase 0: remove duplicated code
 
@@ -219,9 +218,9 @@ The ten questions of the [benchmark plan](benchmarks.md). A first answer covers 
 | State | Piece of work | Capability | Since, or what it needs |
 |---|---|---|---|
 | 🔜&nbsp;next | [Measure how few tokens of context are enough (T1)](benchmarks.md#t1-token-optimisation-context-graphs) | [GraphRAG](../src/knowledge_graphs/capabilities/graphrag/) | uses the questions of Q1 |
-| 🔜&nbsp;next | [The library notices wrong vectors from a full graphics chip](improvement-plan.md#what-comes-next) | [GraphRAG](../src/knowledge_graphs/capabilities/graphrag/) | the benchmarks do already |
 | ✅&nbsp;done | [Measure whether a graph helps to answer questions (Q1)](improvement-plan.md#the-test-run-of-q1-version-2-2026-12-24) | [GraphRAG](../src/knowledge_graphs/capabilities/graphrag/) | 2026-12-24 |
 | ✅&nbsp;done | [The three faults behind the invalid test run of Q1 are fixed](improvement-plan.md#the-first-test-run-of-q1-was-not-valid-2026-12-24) (3 pieces) | [GraphRAG](../src/knowledge_graphs/capabilities/graphrag/) | 2026-12-24 |
+| ✅&nbsp;done | [The library notices wrong vectors from a full graphics chip](improvement-plan.md#the-library-notices-a-full-graphics-chip-2026-12-24) | [GraphRAG](../src/knowledge_graphs/capabilities/graphrag/) | 2026-12-24 |
 | ✅&nbsp;done | [First measurements of files, matching, local models and stores](improvement-plan.md#the-test-runs-of-version-1-2026-12-23) |  | 2026-12-23 |
 | ✅&nbsp;done | [The eleven faults they found are fixed](improvement-plan.md#what-the-fixes-changed-2026-12-23) (11 pieces) |  | 2026-12-23 |
 | ✅&nbsp;done | [The fixes are measured again on test data](improvement-plan.md#the-test-runs-of-version-2-2026-12-23) |  | 2026-12-23 |
