@@ -158,11 +158,11 @@ Not implemented yet in this layer: Symbolic reasoning & rules, Rule mining & lea
 |---|---|---|---|---|---|
 | **[GraphRAG](../src/knowledge_graphs/capabilities/graphrag/)** | | | | | |
 | [`community_retriever`](../src/knowledge_graphs/capabilities/graphrag/communities.py) | Community-summary GraphRAG (global search) | hybrid | any | nothing | not yet |
-| [`hybrid_retriever`](../src/knowledge_graphs/capabilities/graphrag/retrievers.py) | Hybrid vector + graph retrieval | hybrid | any | nothing | not yet |
+| [`hybrid_retriever`](../src/knowledge_graphs/capabilities/graphrag/retrievers.py) | Hybrid vector + graph retrieval | hybrid | any | nothing | [q1_graph_answers](../reports/benchmarks/q1_graph_answers/2026-12-24_test_2/report.md) |
 | [`neo4j_vector_store_adapter`](../src/knowledge_graphs/capabilities/graphrag/vector_store.py) | Hybrid vector + graph retrieval | embedding | any | `neo4j`, `hf:sentence-transformers/all-MiniLM-L6-v2` | not yet |
-| [`passage_retriever`](../src/knowledge_graphs/capabilities/graphrag/retrievers.py) | Hybrid vector + graph retrieval | embedding | any | nothing | not yet |
-| [`neighbourhood_retriever`](../src/knowledge_graphs/capabilities/graphrag/retrievers.py) | Local subgraph / neighbourhood retrieval | hybrid | any | nothing | not yet |
-| [`pagerank_retriever`](../src/knowledge_graphs/capabilities/graphrag/retrievers.py) | Personalised-PageRank retrieval (HippoRAG) | hybrid | any | nothing | not yet |
+| [`passage_retriever`](../src/knowledge_graphs/capabilities/graphrag/retrievers.py) | Hybrid vector + graph retrieval | embedding | any | nothing | [q1_graph_answers](../reports/benchmarks/q1_graph_answers/2026-12-24_test_2/report.md) |
+| [`neighbourhood_retriever`](../src/knowledge_graphs/capabilities/graphrag/retrievers.py) | Local subgraph / neighbourhood retrieval | hybrid | any | nothing | [q1_graph_answers](../reports/benchmarks/q1_graph_answers/2026-12-24_test_2/report.md) |
+| [`pagerank_retriever`](../src/knowledge_graphs/capabilities/graphrag/retrievers.py) | Personalised-PageRank retrieval (HippoRAG) | hybrid | any | nothing | [q1_graph_answers](../reports/benchmarks/q1_graph_answers/2026-12-24_test_2/report.md) |
 | **[KG question answering & text-to-query](../src/knowledge_graphs/capabilities/kgqa/)** | | | | | |
 | [`retrieval_answerer`](../src/knowledge_graphs/capabilities/kgqa/retrieval.py) | Retrieval-based KGQA | llm | any | `ollama` | not yet |
 | [`text_to_query_answerer`](../src/knowledge_graphs/capabilities/kgqa/text_to_query.py) | Text-to-SPARQL / text-to-Cypher | llm | any | `ollama` | not yet |

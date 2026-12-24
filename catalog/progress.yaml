@@ -91,9 +91,10 @@ phases:
       - {what: A resolver lists the pairs it left open and follows the answers, area: entity_resolution, state: done, date: 2026-12-23, see: docs/improvement-plan.md#the-test-run-of-e1-version-4-2026-12-23}
       - {what: A type that is not on the list is read as none of these, area: llm_kg_construction, state: done, date: 2026-12-23, see: docs/improvement-plan.md#the-test-run-of-m1-version-3-2026-12-23}
       - {what: "Measure how few tokens of context are enough (T1)", area: graphrag, state: next, note: uses the questions of Q1, see: docs/benchmarks.md#t1-token-optimisation-context-graphs}
-      - {what: Measure whether a graph helps to answer questions (Q1), area: graphrag, state: now, note: "the first test run was not valid, version 2 is ready for its own", see: docs/improvement-plan.md#the-first-test-run-of-q1-was-not-valid-2026-12-24}
+      - {what: Measure whether a graph helps to answer questions (Q1), area: graphrag, state: done, date: 2026-12-24, see: docs/improvement-plan.md#the-test-run-of-q1-version-2-2026-12-24}
       - {what: The three faults behind the invalid test run of Q1 are fixed, count: 3, area: graphrag, state: done, date: 2026-12-24, see: docs/improvement-plan.md#the-first-test-run-of-q1-was-not-valid-2026-12-24}
       - {what: The library notices wrong vectors from a full graphics chip, area: graphrag, state: next, note: the benchmarks do already, see: docs/improvement-plan.md#what-comes-next}
+      - {what: A better graph from the same texts, area: relation_extraction, state: open, note: Q1 shows that this is where most is to be won, see: docs/improvement-plan.md#what-comes-next}
       - {what: The three faults that preparing Q1 found are fixed, count: 3, area: graphrag, state: done, date: 2026-12-23, see: docs/improvement-plan.md#does-a-graph-help-to-answer-2026-12-23}
 
 # The ten questions of docs/benchmarks.md. One with a benchmark is answered when that has a valid test run; the others say here
@@ -105,7 +106,7 @@ questions:
   M1: {benchmark: m1_entity_type}
   S1: {benchmark: s1_stores}
   Q1: {benchmark: q1_graph_answers}
-  T1: {state: next, needs: a valid test run of Q1}
+  T1: {state: next}
   Q2: {state: open}
   G1: {state: open}
   L1: {state: waiting, needs: datasets to download}

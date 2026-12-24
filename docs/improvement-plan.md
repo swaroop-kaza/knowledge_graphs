@@ -546,7 +546,7 @@ Right answers on the test data:
 
 ### Does a graph help to answer? (2026-12-23)
 
-This prepares benchmark [Q1](benchmarks.md#q1-does-a-knowledge-graph-help-an-llm-answer) on development questions. The conclusion comes from a valid test run, which has not happened yet: [the first one was not valid](#the-first-test-run-of-q1-was-not-valid-2026-12-24).
+This prepares benchmark [Q1](benchmarks.md#q1-does-a-knowledge-graph-help-an-llm-answer) on development questions. The conclusion comes from [the test run of version 2](#the-test-run-of-q1-version-2-2026-12-24); [the first test run was not valid](#the-first-test-run-of-q1-was-not-valid-2026-12-24).
 
 - **The questions:** 2WikiMultiHopQA has 12,576 questions about Wikipedia texts. Every one needs more than one text, such as "Who is the spouse of the director of film Confidentially Connie?".
 - **The comparison:** one model answers every question. What changes is what it reads: nothing, the passages closest in meaning (the control), or what was found through a graph. All may fill the same 500 tokens.
@@ -615,13 +615,54 @@ What was changed, each with a test that failed before:
 - **Other questions:** the test run of version 2 has 600 questions that version 1 did not use, because the numbers of version 1 have been seen.
 - **Still open:** outside the benchmarks nothing notices such wrong vectors yet. [Known problems](status.md#️-known-problems-and-limits) says what helps until then.
 
+### The test run of Q1, version 2 (2026-12-24)
+
+- **A graph helps a lot when its facts are right,** and all four hypotheses hold. With the dataset's own facts the model scores almost twice as high as with plain passages, and reads fewer tokens.
+- **The graph we can build helps a little, and only with one search.** `pagerank_retriever` is 5.1 points ahead of plain passages, which is just significant. The other two searches through the same graph make no real difference.
+- **What holds the graph back is how well it is built,** more than how it is searched.
+
+[600 questions](../reports/benchmarks/q1_graph_answers/2026-12-24_test_2/report.md) that no version had used. The spec was committed before the run:
+
+| What the model reads | Technique | Answer F1 | Against plain passages | Evidence found | Tokens |
+|---|---|---:|---|---:|---:|
+| the dataset's own facts, which nobody has in practice | `gold_graph_neighbourhood` | 64.9 | 🟢 +29.7 [25.5, 33.9] | 84% | 347 |
+| **the graph built from the texts** | **`text_graph_pagerank`** | **40.4** | 🟢 **+5.1** [1.1, 9.0] | 66% | 497 |
+| the graph built from the texts | `text_graph_neighbourhood` | 35.8 | ⚪ +0.6 [−3.2, 4.3] | 62% | 484 |
+| the closest passages, the control | `passages` | 35.2 | – | 61% | 466 |
+| the graph built from the texts, and passages by meaning and by words | `text_graph_hybrid` | 34.1 | ⚪ −1.1 [−4.6, 2.4] | 65% | 497 |
+| passages by meaning and by words | `passages_and_words` | 31.9 | 🟡 −3.3 [−6.4, −0.4] | 60% | 471 |
+| nothing | `model_alone` | 20.3 | 🔴 −14.9 [−19.0, −11.0] | – | 0 |
+
+🟢 better · 🔴 worse · ⚪ no real difference (inside ±5 points) · 🟡 too close to call. In brackets, the 95% interval of the difference.
+
+| Hypothesis | Holds | Why |
+|---|---|---|
+| H1: a graph of the dataset's own facts beats the closest passages | yes | by 29.7 points |
+| H2: at least one search through the graph built from the texts beats them | yes, just | `text_graph_pagerank`, by 5.1 points. Its p-value after Holm is 0.046, and the limit is 0.05 |
+| H3: the gain with the dataset's own facts is at least twice the best gain with the graph built from the texts | yes | 29.7 against 5.1 points, almost six times as much |
+| H4: the model alone does worse than with the closest passages | yes | by 14.9 points |
+
+By kind of question, which describes this run and is no conclusion, because 150 questions of a kind are too few:
+
+| Kind of question | Example of what it takes | Plain passages | `text_graph_pagerank` | The dataset's own facts |
+|---|---|---:|---:|---:|
+| compositional | the birthplace of the director of a film | 9.1 | 16.0 | 63.8 |
+| inference | a grandfather, from two facts about parents | 25.2 | 28.8 | 40.7 |
+| comparison | which of two people was born first | 81.5 | 73.2 | 91.0 |
+| bridge and comparison | which of two films has the older director | 25.0 | 43.5 | 64.3 |
+
+- **Where a graph seems to help:** with questions that go through something they do not name. Most of the gain comes from questions that do this twice, for two films and their directors. Where the question names everything, as in a plain comparison, passages did at least as well.
+- **What it costs:** building the graph took 9.6 minutes for about 4,000 paragraphs, and the passages alone were ready in 1.3 minutes. A question takes about as long either way (1.4 to 1.7 seconds).
+- **Finding the evidence is most of the work.** From plain passages the model scores 74 when all the evidence was found and 18 when some was missing.
+- **The run was checked before its numbers were read:** no calculation was left out, and the search by itself finds the same evidence for all 600 questions. In the invalid run `text_graph_pagerank` had seemed 19.3 points ahead instead of 5.1.
+
 ### What comes next
 
 | Order | Next | Why | Judged by |
 |---|---|---|---|
-| 1 | The test run of Q1, version 2: does a graph help to answer questions? | the retrievers were built in Phase 2, and no valid measurement says yet whether they help. The spec and the data are ready | [Q1](benchmarks.md#q1-does-a-knowledge-graph-help-an-llm-answer) |
-| 2 | The library notices wrong vectors from a full graphics chip | the harness does now, and everyone else who searches by meaning on a Mac can still get them without an error | a test in which the chip leaves out a calculation |
-| 3 | How few tokens are enough (T1) | it uses the same questions and the same task with other budgets and formats, so Q1 comes first | [T1](benchmarks.md#t1-token-optimisation-context-graphs) |
+| 1 | The library notices wrong vectors from a full graphics chip | the harness does now, and everyone else who searches by meaning on a Mac can still get them without an error | a test in which the chip leaves out a calculation |
+| 2 | How few tokens are enough (T1) | it uses the questions and the task of Q1 with other budgets and formats, and Q1 is now answered | [T1](benchmarks.md#t1-token-optimisation-context-graphs) |
+| 3 | A better graph from the same texts | with the right facts a graph gains almost six times as much as with the ones we extract, so this is where most is to be won | the evidence found, on the development questions of Q1, then a version 3 of it |
 
 [The progress page](progress.md) follows every piece of work, this one included.
 

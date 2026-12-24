@@ -110,7 +110,17 @@ A `KnowledgeIndex` holds the facts of the view and passages of text. Every retri
 - **Cut documents first:** `sentence_chunker` makes passages that end at a sentence and remember their place in the document.
 - **`write_context`** numbers what was found, stops at a token limit, and says what each number stands for. It writes facts as sentences, triples, a table or JSON.
 - **Summaries are checked:** a community summary that holds a name or number its facts do not have is replaced by the facts themselves.
-- **Which one is best is not measured yet.** That is question [Q1](benchmarks.md#q1-does-a-knowledge-graph-help-an-llm-answer) of the benchmark plan.
+- **Which one to use:** measured on 600 questions that need more than one text, with a graph built from those texts by `gliner_relation_extractor` and `llama3.1:8b` reading 500 tokens ([Q1](improvement-plan.md#the-test-run-of-q1-version-2-2026-12-24)):
+
+| Retriever | Against the closest passages, in points of answer F1 |
+|---|---|
+| `pagerank_retriever` | 🟢 5.1 better, the only one that helps |
+| `neighbourhood_retriever` | ⚪ no real difference |
+| `hybrid_retriever` with the graph | ⚪ no real difference |
+| `hybrid_retriever` without a graph | 🟡 3.3 behind, too close to call |
+| `community_retriever` | not measured: it is made for questions about a whole collection |
+
+- **The facts matter more than the search:** with a graph of the right facts, `neighbourhood_retriever` was 29.7 points better. Questions that one text answers have not been measured.
 
 ## 📚 Let a model read what was found
 

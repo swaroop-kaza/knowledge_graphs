@@ -26,11 +26,10 @@ The research describes thousands of methods, but most are variations of the same
 
 <!-- progress -->
 
-[The progress page](../../docs/progress.md) has every piece of work and every capability. In short: **68 of 196 techniques are built, 14 of them measured** on test data, and **5 of 10 questions** have a first answer.
+[The progress page](../../docs/progress.md) has every piece of work and every capability. In short: **68 of 196 techniques are built, 17 of them measured** on test data, and **6 of 10 questions** have a first answer.
 
 | State | Piece of work | Phase | What is left |
 |---|---|---:|---|
-| 🚧&nbsp;under&nbsp;way | [Measure whether a graph helps to answer questions (Q1)](../../docs/improvement-plan.md#the-first-test-run-of-q1-was-not-valid-2026-12-24) | 3 | the first test run was not valid, version 2 is ready for its own |
 | 🔜&nbsp;next | [Measure how few tokens of context are enough (T1)](../../docs/benchmarks.md#t1-token-optimisation-context-graphs) | 3 | uses the questions of Q1 |
 | 🔜&nbsp;next | [The library notices wrong vectors from a full graphics chip](../../docs/improvement-plan.md#what-comes-next) | 3 | the benchmarks do already |
 
@@ -39,7 +38,7 @@ The research describes thousands of methods, but most are variations of the same
 | [0. Remove duplicated code](../../docs/progress.md#phase-0-remove-duplicated-code) | 🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩 | 14 of 14 | 0 | 0 | 0 |
 | [1. Improve what is implemented](../../docs/progress.md#phase-1-improve-what-is-implemented) | 🟩🟩⬜⬜⬜⬜⬜⬜⬜⬜ | 8 of 38 | 0 | 7 | 23 |
 | [2. Build what is missing](../../docs/progress.md#phase-2-build-what-is-missing) | 🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩 | 10 of 10 | 0 | 0 | 0 |
-| [3. Measure what is built](../../docs/progress.md#phase-3-measure-what-is-built) | 🟩🟩🟩🟩🟩🟩🟩🟩🟩⬜ | 22 of 25 | 3 | 0 | 0 |
+| [3. Measure what is built](../../docs/progress.md#phase-3-measure-what-is-built) | 🟩🟩🟩🟩🟩🟩🟩🟩🟩⬜ | 23 of 26 | 2 | 0 | 1 |
 
 🟩 measured, or done · 🟦 built, not measured yet · ⬜ not there yet
 
@@ -50,11 +49,11 @@ The research describes thousands of methods, but most are variations of the same
 | 🔗 Integrate & curate | 🟩🟦🟦🟦⬜⬜⬜⬜⬜⬜ | 25 | 9 | 3 | 5 of 7 |
 | 🗄️ Store & query | 🟩🟩🟦🟦🟦⬜⬜⬜⬜⬜ | 16 | 8 | 4 | 3 of 4 |
 | 🧠 Reason & learn | 🟦⬜⬜⬜⬜⬜⬜⬜⬜⬜ | 34 | 3 | 0 | 2 of 9 |
-| ✨ Retrieve & generate | 🟦🟦🟦🟦⬜⬜⬜⬜⬜⬜ | 28 | 10 | 0 | 5 of 8 |
+| ✨ Retrieve & generate | 🟩🟦🟦🟦⬜⬜⬜⬜⬜⬜ | 28 | 10 | 3 | 5 of 8 |
 | 🧰 Apply | ⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜ | 14 | 0 | 0 | 0 of 5 |
 | 📊 Evaluate | 🟦🟦🟦🟦⬜⬜⬜⬜⬜⬜ | 13 | 5 | 0 | 3 of 3 |
 | 🏛️ Operate & govern | 🟦🟦🟦🟦🟦🟦⬜⬜⬜⬜ | 10 | 6 | 0 | 3 of 3 |
-| **All layers** | 🟩🟦🟦⬜⬜⬜⬜⬜⬜⬜ | 196 | 68 | 14 | 32 of 52 |
+| **All layers** | 🟩🟦🟦⬜⬜⬜⬜⬜⬜⬜ | 196 | 68 | 17 | 32 of 52 |
 
 <!-- /progress -->
 

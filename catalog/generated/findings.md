@@ -506,6 +506,24 @@ Which local model and provider should say what type an entity has, both when the
 
 Higher is better. [Report](../../reports/benchmarks/m1_entity_type/2026-12-23_test_3/report.md) · [Conclusion and limits](../../reports/benchmarks/m1_entity_type/2026-12-23_test_3/conclusion.md) · [Every run](../../reports/benchmarks/m1_entity_type/README.md)
 
+### 🏁 q1_graph_answers v2, measured 2026-12-24
+
+Does a language model answer questions that need more than one text better when it reads what was found through a knowledge graph than when it reads the passages closest in meaning, if both may fill the same number of tokens?
+
+> ⚠️ **Read with care:** gold_graph_neighbourhood holds the dataset's own facts, so it shows what a graph can do at best and is nothing anyone can use. Of the graphs built from the texts only text_graph_pagerank helps, and only a little: by 5.1 points, with a 95% interval from 1.1 to 9.0 and a p-value of 0.046 against a limit of 0.05.
+
+| Answer F1 | `several_steps` |
+|---|---:|
+| `passages` (control) | 35.2 |
+| `model_alone` | 20.3 |
+| `passages_and_words` | 31.9 |
+| `text_graph_neighbourhood` | 35.8 |
+| `text_graph_pagerank` | 40.4 |
+| `text_graph_hybrid` | 34.1 |
+| `gold_graph_neighbourhood` | **64.9** |
+
+Higher is better. [Report](../../reports/benchmarks/q1_graph_answers/2026-12-24_test_2/report.md) · [Conclusion and limits](../../reports/benchmarks/q1_graph_answers/2026-12-24_test_2/conclusion.md) · [Every run](../../reports/benchmarks/q1_graph_answers/README.md)
+
 ### 🏁 s1_stores v2, measured 2026-12-23
 
 Which graph store answers which kind of request fastest on one machine, at 10,000 and 100,000 edges, when each is written and asked the way this library does it?

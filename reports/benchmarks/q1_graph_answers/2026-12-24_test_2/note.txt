@@ -1,0 +1,2 @@
+gold_graph_neighbourhood holds the dataset's own facts, so it shows what a graph can do at best and is nothing anyone can use.
+Of the graphs built from the texts only text_graph_pagerank helps, and only a little: by 5.1 points, with a 95% interval from 1.1 to 9.0 and a p-value of 0.046 against a limit of 0.05.
