@@ -11,6 +11,8 @@ Written by `make bench BENCH=q1_graph_answers`, one row per run, by date. The sp
 | Run | Spec | Split | Items | Decision | Files |
 |---|---|---|---|---|---|
 | 2026-12-23_dev | v1 | dev | 40 | better than passages: gold_graph_neighbourhood; too close to call: model_alone, passages_and_words, text_graph_neighbourhood, text_graph_pagerank, text_graph_hybrid | [report](2026-12-23_dev/report.md) |
+| 2026-12-24_dev | v2 | dev | 40 | better than passages: gold_graph_neighbourhood; too close to call: model_alone, passages_and_words, text_graph_neighbourhood, text_graph_pagerank, text_graph_hybrid | [report](2026-12-24_dev/report.md) · [changes](2026-12-24_dev/changes.md) |
+| 2026-12-24_test | v1 | test | 600 | ❌ not valid, decides nothing: The graphics chip ran out of memory while the first technique was answering, and returned wrong search vectors without an error. Repeated with nothing else on the chip, the closest passages differ for 193 of the 600 questions, and hold 61% of the evidence instead of the 39% measured here. The control finds its passages by these vectors alone, so the lead of the others is probably too large. Version 2 repeats the test with 600 other questions. | [report](2026-12-24_test/report.md) |
 
 <!-- pager -->
 

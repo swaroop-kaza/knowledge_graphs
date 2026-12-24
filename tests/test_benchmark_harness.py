@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import ast
 import json
+import os
 import re
 from pathlib import Path
 
@@ -12,7 +13,14 @@ import yaml
 
 from knowledge_graphs.benchmarks.analysis import analyse
 from knowledge_graphs.benchmarks.compare import NotComparable, write_comparison
-from knowledge_graphs.benchmarks.report import head_to_head, read_note, read_results, write_indexes
+from knowledge_graphs.benchmarks.report import (
+    earlier_test_runs,
+    head_to_head,
+    read_note,
+    read_results,
+    valid_test_runs,
+    write_indexes,
+)
 from knowledge_graphs.benchmarks.runner import RunRefused, dry_run, run
 from knowledge_graphs.benchmarks.spec import BenchmarkSpec, TechniqueEntry, load_spec
 from knowledge_graphs.benchmarks.tasks import TASKS, TechniqueCheck
@@ -26,6 +34,7 @@ from knowledge_graphs.capabilities.evaluation_metrics.operational_metrics import
 from knowledge_graphs.common.files import file_digest
 from knowledge_graphs.core import discover
 from knowledge_graphs.llm import LLM
+from knowledge_graphs.runtime.gpu_watch import GpuCalculationLost, gpu_watch
 
 ROOT = Path(__file__).resolve().parents[1]
 HARNESS = ROOT / "src" / "knowledge_graphs" / "benchmarks"
@@ -237,6 +246,44 @@ def test_a_run_scores_every_item_counts_failures_and_records_everything(tiny_roo
     assert not (out / "conclusion.md").exists()
 
 
+def test_a_run_whose_gpu_gave_up_on_a_calculation_is_stopped_and_records_nothing(tiny_root: Path, monkeypatch: pytest.MonkeyPatch,
+                                                                                capfd: pytest.CaptureFixture[str]):
+    """The system only prints a line, below Python, and the model goes on with numbers that mean nothing."""
+
+    monkeypatch.setattr("knowledge_graphs.runtime.gpu_watch.APPLE", True)
+    said = b"Error: command buffer exited with error status.\n\tInsufficient Memory (00000008:kIOGPUCommandBufferCallbackErrorOutOfMemory)\n"
+
+    def predictor(name: str, config: object):
+        def predict(text: str) -> list[tuple[int, int, str]]:
+            if name == "partial":
+                os.write(2, said)
+            return [(0, 3, "Person")]
+
+        return predict
+
+    with pytest.raises(GpuCalculationLost, match="nothing was recorded"):
+        run(_spec(["partial", "right"]), "test", tiny_root, iterations=500, task=EntitySpans(predictor))
+    assert not (tiny_root / "reports").exists()  # and so the test split is still unused
+    assert "Insufficient Memory" in capfd.readouterr().err  # what is printed still reaches the reader
+    assert run(_spec(["partial", "right"]), "test", tiny_root, iterations=500, task=EntitySpans(_predictor)).exists()
+
+
+@pytest.mark.parametrize("descriptor", [1, 2])
+def test_the_gpu_watch_notices_the_line_however_it_arrives(descriptor: int, monkeypatch: pytest.MonkeyPatch,
+                                                          capfd: pytest.CaptureFixture[str]):
+    monkeypatch.setattr("knowledge_graphs.runtime.gpu_watch.APPLE", True)
+    with gpu_watch() as check:
+        os.write(descriptor, b"command buffer committed\n")
+        check()
+    with pytest.raises(GpuCalculationLost), gpu_watch():
+        os.write(descriptor, b"Error: command buffer exi")  # in two pieces, and after the last check
+        os.write(descriptor, b"ted with error status.\n")
+    os.write(descriptor, b"after\n")
+    shown = capfd.readouterr()
+    assert (shown.out, shown.err)[descriptor - 1] == (
+        "command buffer committed\nError: command buffer exited with error status.\nafter\n")
+
+
 def test_a_spec_whose_dataset_holds_another_kind_of_item_is_refused_before_anything_runs(tiny_root: Path):
     path = tiny_root / "benchmarks" / "datasets.yaml"
     cards = yaml.safe_load(path.read_text(encoding="utf-8"))
@@ -336,6 +383,30 @@ def test_a_note_written_after_a_run_stands_beside_its_decision(tmp_path: Path):
     (folder / "note.txt").write_text("It won only\nbecause nobody else ran.\n")
     write_indexes(tmp_path)
     assert all("a is ahead<br>⚠️ It won only because nobody else ran. |" in page.read_text() for page in pages)
+
+
+def test_a_run_that_measured_wrongly_stays_listed_and_decides_nothing(tmp_path: Path):
+    bench = tmp_path / "reports" / "benchmarks" / "x1"
+    for name, version, ahead in (("2026-12-22_test", "1", "a"), ("2026-12-23_test", "2", "b")):
+        (bench / name).mkdir(parents=True)
+        decision = {"outcome": "best", "named": ahead, "statement": f"{ahead} is ahead"}
+        (bench / name / "run.json").write_text(json.dumps({"split": "test", "spec_version": version, "techniques": {},
+                                                           "groups": [{"name": "g", "items": 3, "source": "g v1"}]}))
+        (bench / name / "results.json").write_text(json.dumps({"groups": [{"group": "g", "techniques": [], "decision": decision}]}))
+    assert [folder.name for folder in valid_test_runs(bench)] == ["2026-12-22_test", "2026-12-23_test"]
+
+    (bench / "2026-12-23_test" / "not_valid.txt").write_text("The memory\nwas full.\n")
+    write_indexes(tmp_path)
+    assert [folder.name for folder in valid_test_runs(bench)] == ["2026-12-22_test"]
+    runs = (bench / "README.md").read_text()
+    assert "| ❌ not valid, decides nothing: The memory was full. |" in runs and "b is ahead" not in runs
+    assert "| 2 | v1: a is ahead |" in (bench.parent / "README.md").read_text()  # the last run that counts
+
+    (bench / "2026-12-22_test" / "not_valid.txt").write_text("So was this one.")
+    write_indexes(tmp_path)
+    assert "| 2 | no valid test run yet |" in (bench.parent / "README.md").read_text()
+    # The version has still used its test split.
+    assert earlier_test_runs(_spec(["a", "b"], id="x1", version="2", control="a"), tmp_path) == ["reports/benchmarks/x1/2026-12-23_test"]
 
 
 def test_results_from_before_benchmarks_had_groups_still_read(tmp_path: Path):

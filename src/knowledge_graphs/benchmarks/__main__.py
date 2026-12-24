@@ -13,6 +13,7 @@ from knowledge_graphs.benchmarks.spec import BENCHMARKS, load_spec
 from knowledge_graphs.benchmarks.tasks import task_for
 from knowledge_graphs.capabilities.benchmark_datasets import load_cards
 from knowledge_graphs.capabilities.evaluation_metrics.statistics import BOOTSTRAP_RESAMPLES
+from knowledge_graphs.runtime.gpu_watch import GpuCalculationLost
 from knowledge_graphs.runtime.logs import add_logging_arguments, configure_logging_from_args
 
 
@@ -72,6 +73,9 @@ def main(argv: list[str] | None = None) -> int:
         out = run(spec, args.split, root, iterations=args.iterations)
     except RunRefused as exc:
         print(f"run refused:\n{exc}", file=sys.stderr)
+        return 1
+    except GpuCalculationLost as exc:
+        print(f"run stopped: {exc}", file=sys.stderr)
         return 1
     print(f"benchmark-ok: {spec.id} v{spec.version} {args.split} -> {out.relative_to(root)}")
     return 0

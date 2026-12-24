@@ -323,6 +323,29 @@ def test_each_technique_reads_what_it_found_and_the_model_alone_reads_nothing(mo
     assert "Passages:" not in _Reader.read[0] and "Mira Voss spouse Tomas Reyes" in _Reader.read[0]
 
 
+def test_nothing_is_encoded_once_the_questions_are_being_answered(monkeypatch: pytest.MonkeyPatch, tmp_path: Path):
+    """Beside a language model that fills the GPU, an encoder can return wrong vectors without an error."""
+
+    task, spec, groups = _questions(monkeypatch, tmp_path)
+    encoded: list[str] = []
+
+    class Counting(_Words):
+        def encode(self, texts: list[str]) -> list[list[float]]:
+            encoded.extend(texts)
+            return super().encode(texts)
+
+    monkeypatch.setattr(task, "_encoder", lambda _: Counting())
+    for variant, graph in (("passage_retriever", "none"), ("hybrid_retriever", "none"), ("neighbourhood_retriever", "gold"),
+                           ("pagerank_retriever", "gold"), ("hybrid_retriever", "gold")):
+        entry = TechniqueEntry(name=variant, variant=variant, config={
+            "reader": {"provider": "ollama", "model": "m"}, "encoder": "e", "max_tokens": 100, "graph": graph})
+        with task.open(entry, spec) as answer:
+            before = len(encoded)
+            answer(groups[0])
+        assert encoded[before:] == [], variant
+    assert SPOUSE.question in encoded and len(encoded) == len(set(encoded))
+
+
 def test_a_graph_is_built_from_the_texts_once_for_every_technique_that_uses_it(monkeypatch: pytest.MonkeyPatch, tmp_path: Path):
     task, spec, groups = _questions(monkeypatch, tmp_path)
     graph = {"extractor": "dependency_pattern_relation_extractor"}

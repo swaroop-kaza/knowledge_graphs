@@ -11,7 +11,7 @@ import gc
 import logging
 import subprocess
 import time
-from collections.abc import Sequence
+from collections.abc import Callable, Sequence
 from dataclasses import dataclass, field
 from datetime import date
 from pathlib import Path
@@ -30,6 +30,7 @@ from knowledge_graphs.benchmarks.tasks import BenchmarkTask, Group, Scored, Tech
 from knowledge_graphs.benchmarks.tasks.base import Split
 from knowledge_graphs.capabilities.benchmark_datasets import load_cards
 from knowledge_graphs.capabilities.evaluation_metrics.statistics import BOOTSTRAP_RESAMPLES
+from knowledge_graphs.runtime.gpu_watch import gpu_watch
 from knowledge_graphs.runtime.logs import step
 
 log = logging.getLogger("knowledge_graphs.benchmarks")
@@ -73,7 +74,10 @@ def run(
     iterations: int = BOOTSTRAP_RESAMPLES,
     task: BenchmarkTask | None = None,
 ) -> Path:
-    """Run ``spec`` on ``split`` and return the folder its results were written to."""
+    """Run ``spec`` on ``split`` and return the folder its results were written to.
+
+    A run in which the graphics chip left out a calculation is stopped, and nothing of it is recorded.
+    """
 
     task = task or task_for(spec.task)
     check = dry_run(spec, root, task=task)
@@ -91,10 +95,11 @@ def run(
     started = time.perf_counter()
     techniques: dict[str, dict[str, Any]] = {}
     scored: dict[str, dict[str, list[Scored]]] = {group.name: {} for group in groups}
-    for entry in spec.techniques:
-        techniques[entry.name], results = _run_technique(task, entry, spec, groups)
-        for name, items in results.items():
-            scored[name][entry.name] = items
+    with gpu_watch() as check_gpu:
+        for entry in spec.techniques:
+            techniques[entry.name], results = _run_technique(task, entry, spec, groups, check_gpu)
+            for name, items in results.items():
+                scored[name][entry.name] = items
     seconds = round(time.perf_counter() - started, 3)
 
     analyses = []
@@ -153,13 +158,14 @@ def _not_ready_for_the_test_split(spec: BenchmarkSpec, root: Path) -> list[str]:
 
 
 def _run_technique(
-    task: BenchmarkTask, entry: TechniqueEntry, spec: BenchmarkSpec, groups: Sequence[Group]
+    task: BenchmarkTask, entry: TechniqueEntry, spec: BenchmarkSpec, groups: Sequence[Group], check_gpu: Callable[[], None]
 ) -> tuple[dict[str, Any], dict[str, list[Scored]]]:
     timing: dict[str, Any] = {}
     results: dict[str, list[Scored]] = {}
     load_started = time.perf_counter()
     with task.open(entry, spec) as answer:
         load_seconds = round(time.perf_counter() - load_started, 3)
+        check_gpu()
         for group in groups:
             if entry.groups is not None and group.name not in entry.groups:
                 continue
@@ -171,6 +177,7 @@ def _run_technique(
                     raise ValueError(f"{task.name} returned {len(items)} results for {len(group.items)} items")
                 failures = sum(1 for item in items if item.error)
                 running["failures"] = failures
+            check_gpu()
             results[group.name] = items
             timing[group.name] = {"seconds": round(seconds, 3), "cost": round(task.cost(group, seconds), 4),
                                   "failures": failures}

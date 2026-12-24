@@ -46,6 +46,13 @@ def earlier_test_runs(spec: BenchmarkSpec, root: Path) -> list[str]:
     return found
 
 
+def valid_test_runs(benchmark: Path) -> list[Path]:
+    """The folders of a benchmark's test runs, oldest first, without those that measured wrongly."""
+
+    return [run.parent for run in sorted(benchmark.glob("*/run.json"))
+            if json.loads(run.read_text(encoding="utf-8")).get("split") == "test" and not why_not_valid(run.parent)]
+
+
 def read_results(folder: Path) -> tuple[dict[str, Any], list[dict[str, Any]]]:
     """A run's record, and its results per group with each technique's ``cost``.
 
@@ -318,7 +325,20 @@ def read_note(folder: Path) -> str:
     says so beside the decision, and nothing in the results is changed.
     """
 
-    path = folder / "note.txt"
+    return _written(folder / "note.txt")
+
+
+def why_not_valid(folder: Path) -> str:
+    """Why a run measured wrongly, written by hand after it; empty for every sound run.
+
+    Such a run stays on record and has used its test split, but it decides nothing: a
+    conclusion needs a test run of a newer spec version.
+    """
+
+    return _written(folder / "not_valid.txt")
+
+
+def _written(path: Path) -> str:
     return " ".join(path.read_text(encoding="utf-8").split()) if path.exists() else ""
 
 
@@ -328,7 +348,7 @@ def write_indexes(root: Path) -> None:
     base = root / RESULTS
     summary = []
     for bench in sorted(path for path in base.iterdir() if path.is_dir()):
-        rows, latest_test = [], "no test run yet"
+        rows, latest_test = [], "no valid test run yet" if any(map(why_not_valid, bench.glob("*/"))) else "no test run yet"
         for record_path in sorted(bench.glob("*/run.json")):
             record, groups = read_results(record_path.parent)
             folder = record_path.parent.name
@@ -337,9 +357,9 @@ def write_indexes(root: Path) -> None:
                 files += f" · [conclusion]({folder}/conclusion.md)"
             if (record_path.parent / "changes.md").exists():
                 files += f" · [changes]({folder}/changes.md)"
-            note = read_note(record_path.parent)
-            decision = _decisions(groups) + (f"<br>⚠️ {note}" if note else "")
-            if record["split"] == "test":
+            note, fault = read_note(record_path.parent), why_not_valid(record_path.parent)
+            decision = f"❌ not valid, decides nothing: {fault}" if fault else _decisions(groups) + (f"<br>⚠️ {note}" if note else "")
+            if record["split"] == "test" and not fault:
                 latest_test = f"v{record['spec_version']}: {decision}"
             rows.append(f"| {folder} | v{record['spec_version']} | {record['split']} | "
                         f"{sum(group['items'] for group in groups)} | {decision} | {files} |")
@@ -370,5 +390,5 @@ def write_indexes(root: Path) -> None:
 
 __all__ = [
     "RESULTS", "earlier_test_runs", "head_to_head", "mark", "new_folder", "read_note", "read_results", "signed_difference",
-    "write_indexes", "write_run",
+    "valid_test_runs", "why_not_valid", "write_indexes", "write_run",
 ]

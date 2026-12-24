@@ -108,15 +108,15 @@ def load_plan(root: Path) -> Plan:
 def measured_in(root: Path, variants: Sequence[Any]) -> dict[str, dict[str, Path]]:
     """For each implementation, the benchmarks that measured it on test data, with the latest such run of each."""
 
+    from knowledge_graphs.benchmarks.report import valid_test_runs
+
     known = {variant.name for variant in variants}
     found: dict[str, dict[str, Path]] = {}
-    for run in sorted((root / "reports/benchmarks").glob("*/*/run.json")):
-        if json.loads(run.read_text(encoding="utf-8")).get("split") != "test":
-            continue
-        for entry in yaml.safe_load((run.parent / "spec.yaml").read_text(encoding="utf-8"))["techniques"]:
+    for folder in (run for benchmark in sorted((root / "reports/benchmarks").glob("*/")) for run in valid_test_runs(benchmark)):
+        for entry in yaml.safe_load((folder / "spec.yaml").read_text(encoding="utf-8"))["techniques"]:
             name = entry.get("variant") or entry["name"]
             if name in known:
-                found.setdefault(name, {})[run.parent.parent.name] = run.parent.relative_to(root)
+                found.setdefault(name, {})[folder.parent.name] = folder.relative_to(root)
     return found
 
 
@@ -197,12 +197,13 @@ class Progress:
         self.questions = [self._question(root, key, title) for key, title in titles.items()]
 
     def _question(self, root: Path, key: str, title: str) -> dict[str, Any]:
+        from knowledge_graphs.benchmarks.report import valid_test_runs
+
         question = self.plan.questions[key]
         runs = []
-        for run in sorted((root / "reports/benchmarks" / str(question.benchmark)).glob("*/run.json")):
-            record = json.loads(run.read_text(encoding="utf-8"))
-            if record.get("split") == "test":
-                runs.append((record["spec_version"], record["run_date"], run.parent.relative_to(root)))
+        for folder in valid_test_runs(root / "reports/benchmarks" / str(question.benchmark)):
+            record = json.loads((folder / "run.json").read_text(encoding="utf-8"))
+            runs.append((record["spec_version"], record["run_date"], folder.relative_to(root)))
         spec = root / "benchmarks" / str(question.benchmark) / "spec.yaml"
         version = str(yaml.safe_load(spec.read_text(encoding="utf-8"))["version"]) if question.benchmark else None
         return {"id": key, "title": title, "benchmark": question.benchmark, "needs": question.needs,

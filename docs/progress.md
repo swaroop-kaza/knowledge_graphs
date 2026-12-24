@@ -22,7 +22,7 @@ Where every implementation and every piece of the plan stands. The atlas shows t
 
 | What | Progress | So far |
 |---|---|---|
-| Pieces of the plan | 🟩🟩🟩🟩🟩🟩⬜⬜⬜⬜ | 51 of 83 done |
+| Pieces of the plan | 🟩🟩🟩🟩🟩🟩⬜⬜⬜⬜ | 54 of 87 done |
 | Capabilities | 🟦🟦🟦🟦🟦🟦⬜⬜⬜⬜ | 32 of 52 have at least one implementation |
 | Techniques | 🟩🟦🟦⬜⬜⬜⬜⬜⬜⬜ | 68 of 196 built, 14 of them measured |
 | Implementations | 🟩🟩🟦🟦🟦🟦🟦🟦🟦🟦 | 116 built ([the list](techniques.md)), 21 of them measured |
@@ -34,8 +34,9 @@ Where every implementation and every piece of the plan stands. The atlas shows t
 
 | State | Piece of work | Phase | What is left |
 |---|---|---:|---|
-| 🚧&nbsp;under&nbsp;way | [Measure whether a graph helps to answer questions (Q1)](improvement-plan.md#does-a-graph-help-to-answer-2026-12-23) | 3 | ready for its test run |
+| 🚧&nbsp;under&nbsp;way | [Measure whether a graph helps to answer questions (Q1)](improvement-plan.md#the-first-test-run-of-q1-was-not-valid-2026-12-24) | 3 | the first test run was not valid, version 2 is ready for its own |
 | 🔜&nbsp;next | [Measure how few tokens of context are enough (T1)](benchmarks.md#t1-token-optimisation-context-graphs) | 3 | uses the questions of Q1 |
+| 🔜&nbsp;next | [The library notices wrong vectors from a full graphics chip](improvement-plan.md#what-comes-next) | 3 | the benchmarks do already |
 
 ## 🛠️ The implementations
 
@@ -128,7 +129,7 @@ The ten questions of the [benchmark plan](benchmarks.md). A first answer covers 
 | [M1](benchmarks.md#m1-best-local-model-and-provider) | Best local model and provider | ✅&nbsp;first&nbsp;answer | [m1_entity_type v3, 2026-12-23](../reports/benchmarks/m1_entity_type/2026-12-23_test_3/conclusion.md) | 3 |  |
 | [Q1](benchmarks.md#q1-does-a-knowledge-graph-help-an-llm-answer) | Does a knowledge graph help an LLM answer? | 🚧&nbsp;under&nbsp;way | – | – |  |
 | [Q2](benchmarks.md#q2-the-semantic-layer) | The semantic layer | ⏳&nbsp;not&nbsp;started | – | – |  |
-| [T1](benchmarks.md#t1-token-optimisation-context-graphs) | Token optimisation: context graphs | 🔜&nbsp;next | – | – | the test run of Q1 |
+| [T1](benchmarks.md#t1-token-optimisation-context-graphs) | Token optimisation: context graphs | 🔜&nbsp;next | – | – | a valid test run of Q1 |
 | [G1](benchmarks.md#g1-the-harness-layer-a-governance-graph) | The harness layer: a governance graph | ⏳&nbsp;not&nbsp;started | – | – |  |
 | [S1](benchmarks.md#s1-graph-stores) | Graph stores | ✅&nbsp;first&nbsp;answer | [s1_stores v2, 2026-12-23](../reports/benchmarks/s1_stores/2026-12-23_test_2/conclusion.md) | 2 |  |
 | [L1](benchmarks.md#l1-learning-on-the-graph) | Learning on the graph | 🔒&nbsp;waiting | – | – | datasets to download |
@@ -140,7 +141,7 @@ The ten questions of the [benchmark plan](benchmarks.md). A first answer covers 
 | [0. Remove duplicated code](#phase-0-remove-duplicated-code) | 🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩 | 14 of 14 | 0 | 0 | 0 |
 | [1. Improve what is implemented](#phase-1-improve-what-is-implemented) | 🟩🟩⬜⬜⬜⬜⬜⬜⬜⬜ | 8 of 38 | 0 | 7 | 23 |
 | [2. Build what is missing](#phase-2-build-what-is-missing) | 🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩 | 10 of 10 | 0 | 0 | 0 |
-| [3. Measure what is built](#phase-3-measure-what-is-built) | 🟩🟩🟩🟩🟩🟩🟩🟩🟩⬜ | 19 of 21 | 2 | 0 | 0 |
+| [3. Measure what is built](#phase-3-measure-what-is-built) | 🟩🟩🟩🟩🟩🟩🟩🟩🟩⬜ | 22 of 25 | 3 | 0 | 0 |
 
 ### Phase 0: remove duplicated code
 
@@ -218,8 +219,10 @@ The ten questions of the [benchmark plan](benchmarks.md). A first answer covers 
 
 | State | Piece of work | Capability | Since, or what it needs |
 |---|---|---|---|
-| 🚧&nbsp;under&nbsp;way | [Measure whether a graph helps to answer questions (Q1)](improvement-plan.md#does-a-graph-help-to-answer-2026-12-23) | [GraphRAG](../src/knowledge_graphs/capabilities/graphrag/) | ready for its test run |
+| 🚧&nbsp;under&nbsp;way | [Measure whether a graph helps to answer questions (Q1)](improvement-plan.md#the-first-test-run-of-q1-was-not-valid-2026-12-24) | [GraphRAG](../src/knowledge_graphs/capabilities/graphrag/) | the first test run was not valid, version 2 is ready for its own |
 | 🔜&nbsp;next | [Measure how few tokens of context are enough (T1)](benchmarks.md#t1-token-optimisation-context-graphs) | [GraphRAG](../src/knowledge_graphs/capabilities/graphrag/) | uses the questions of Q1 |
+| 🔜&nbsp;next | [The library notices wrong vectors from a full graphics chip](improvement-plan.md#what-comes-next) | [GraphRAG](../src/knowledge_graphs/capabilities/graphrag/) | the benchmarks do already |
+| ✅&nbsp;done | [The three faults behind the invalid test run of Q1 are fixed](improvement-plan.md#the-first-test-run-of-q1-was-not-valid-2026-12-24) (3 pieces) | [GraphRAG](../src/knowledge_graphs/capabilities/graphrag/) | 2026-12-24 |
 | ✅&nbsp;done | [First measurements of files, matching, local models and stores](improvement-plan.md#the-test-runs-of-version-1-2026-12-23) |  | 2026-12-23 |
 | ✅&nbsp;done | [The eleven faults they found are fixed](improvement-plan.md#what-the-fixes-changed-2026-12-23) (11 pieces) |  | 2026-12-23 |
 | ✅&nbsp;done | [The fixes are measured again on test data](improvement-plan.md#the-test-runs-of-version-2-2026-12-23) |  | 2026-12-23 |

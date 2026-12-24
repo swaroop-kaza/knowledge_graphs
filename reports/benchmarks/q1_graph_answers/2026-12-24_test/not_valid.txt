@@ -1,0 +1,3 @@
+The graphics chip ran out of memory while the first technique was answering, and returned wrong search vectors without an error.
+Repeated with nothing else on the chip, the closest passages differ for 193 of the 600 questions, and hold 61% of the evidence instead of the 39% measured here.
+The control finds its passages by these vectors alone, so the lead of the others is probably too large. Version 2 repeats the test with 600 other questions.

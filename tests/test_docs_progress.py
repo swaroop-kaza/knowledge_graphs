@@ -58,10 +58,12 @@ def test_a_line_can_stand_for_several_pieces():
     assert (phase.total("done"), phase.total("open"), phase.total()) == (14, 1, 15)
 
 
-def test_only_a_test_run_measures_an_implementation(tmp_path):
+def test_only_a_valid_test_run_measures_an_implementation(tmp_path):
     _run(tmp_path, "2026-12-22_dev", "dev", [{"name": "neural"}])
     _run(tmp_path, "2026-12-22_test", "test", [{"name": "exact"}, {"name": "nothing_registered"}])
     _run(tmp_path, "2026-12-23_test", "test", [{"name": "exact_strict", "variant": "exact"}])
+    _run(tmp_path, "2026-12-24_test", "test", [{"name": "neural"}])
+    (tmp_path / "reports/benchmarks/e1/2026-12-24_test/not_valid.txt").write_text("The memory was full.", encoding="utf-8")
     measured = measured_in(tmp_path, VARIANTS)
     assert measured == {"exact": {"e1": Path("reports/benchmarks/e1/2026-12-23_test")}}  # the latest run, by either name
 

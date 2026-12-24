@@ -374,17 +374,19 @@ def render_page(source: Path, text: str, sections: dict[Path, str]) -> dict[str,
 
 
 def measured_results(sections: dict[Path, str]) -> list[dict[str, Any]]:
-    """The latest test run of every benchmark, for the Findings page: one entry each, one decision per group."""
+    """The latest valid test run of every benchmark, for the Findings page: one entry each, one decision per group."""
 
-    from knowledge_graphs.benchmarks.report import RESULTS, read_note, read_results, shown
+    from knowledge_graphs.benchmarks.report import (
+        RESULTS,
+        read_note,
+        read_results,
+        shown,
+        valid_test_runs,
+    )
 
     found = []
     for benchmark in sorted(path for path in (ROOT / RESULTS).glob("*") if path.is_dir()):
-        tests = [
-            run.parent for run in sorted(benchmark.glob("*/run.json"))
-            if json.loads(run.read_text(encoding="utf-8")).get("split") == "test"
-        ]
-        if not tests:
+        if not (tests := valid_test_runs(benchmark)):
             continue
         folder = tests[-1]
         record, groups = read_results(folder)

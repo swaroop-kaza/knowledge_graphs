@@ -169,6 +169,7 @@ class QuestionAnswering(CardTask):
         self._model, self._encoder = model, encoder
         self._vectors: dict[str, _Vectors] = {}
         self._pool = Pool((), {}, ())
+        self._questions: list[str] = []
         self._indexes: dict[str, KnowledgeIndex] = {}
 
     def check(self, entry: TechniqueEntry) -> TechniqueCheck:
@@ -194,7 +195,8 @@ class QuestionAnswering(CardTask):
         asked = [item for kind in KINDS for item in spec.chosen([item for item in usable if item.kind == kind], split)]
         card = load_cards(root)[spec.data[0].id, spec.data[0].version]
         everything = [item for item in load_items(card, root) if isinstance(item, QuestionItem)]
-        self._pool, self._indexes = Pool.of(asked, everything), {}
+        self._pool, self._indexes, self._vectors = Pool.of(asked, everything), {}, {}
+        self._questions = [item.question for item in asked]
         return [Group("several_steps", asked, questions.source)]
 
     def open(self, entry: TechniqueEntry, spec: BenchmarkSpec) -> AbstractContextManager[Answer]:
@@ -263,8 +265,10 @@ class QuestionAnswering(CardTask):
                 made = self._graph(graph)
                 if encoder not in self._vectors:
                     self._vectors[encoder] = _Vectors(self._encoder(encoder))
+                    self._vectors[encoder].encode(self._questions)
                 index = KnowledgeIndex(made, map(Passage.from_source, self._pool.sources), encoder=self._vectors[encoder])
-                # Everything is encoded before the first question, so no question pays for it.
+                # Everything is encoded before the first question, the questions too. No question pays for it, and the
+                # encoder does not run beside the model that answers, where full GPU memory would spoil its vectors.
                 index.closest("warm-up", {**index.passage_texts, **{key: fact.sentence() for key, fact in index.facts.items()}})
                 index.seeds("")  # and so are the entities, which are compared when a question names none
                 built.update(entities=len(index.graph.nodes), facts=len(index.facts))

@@ -546,7 +546,7 @@ Right answers on the test data:
 
 ### Does a graph help to answer? (2026-12-23)
 
-This prepares benchmark [Q1](benchmarks.md#q1-does-a-knowledge-graph-help-an-llm-answer) on development questions. The conclusion comes from its test run, which has not happened yet.
+This prepares benchmark [Q1](benchmarks.md#q1-does-a-knowledge-graph-help-an-llm-answer) on development questions. The conclusion comes from a valid test run, which has not happened yet: [the first one was not valid](#the-first-test-run-of-q1-was-not-valid-2026-12-24).
 
 - **The questions:** 2WikiMultiHopQA has 12,576 questions about Wikipedia texts. Every one needs more than one text, such as "Who is the spouse of the director of film Confidentially Connie?".
 - **The comparison:** one model answers every question. What changes is what it reads: nothing, the passages closest in meaning (the control), or what was found through a graph. All may fill the same 500 tokens.
@@ -585,12 +585,43 @@ What was chosen on development questions, and why:
 - **Whether the graph we can build helps is open.** Its searches are 1 point behind to 7 points ahead of the plain passages, with intervals about 30 points wide.
 - **The model often gives up.** From plain passages it says for 16 of the 40 questions that the text does not hold the answer.
 
+### The first test run of Q1 was not valid (2026-12-24)
+
+[The test run of version 1](../reports/benchmarks/q1_graph_answers/2026-12-24_test/report.md) answered all 600 questions and reported no failure. Its numbers must not be used:
+
+1. **Two models shared the graphics chip.** The one that answers held 22 GB of its memory, and the encoder 6 GB.
+2. **Its memory ran full** when another program on the computer used the chip too.
+3. **The system left calculations out.** It printed a line about each, and no error reached Python.
+4. **The search went on with wrong vectors,** and the harness recorded the answers as if nothing had happened.
+
+| What was checked | Result |
+|---|---|
+| The log of the run | the line "Insufficient Memory" 70 times, all while the first technique, `passages`, was answering |
+| The same search again, with nothing else on the chip | other passages for 193 of the 600 questions. They hold 61% of the evidence, and the run had found 39% |
+| Who was hurt | every technique that searches by meaning, because each question is encoded once for all. `passages` is the control and has nothing else to search by, so the graphs probably looked better than they are |
+| The answers of the model in Ollama | not affected: 4,175 replies, none of them an error |
+| The logs of the twelve earlier test runs | the line is in none of them |
+
+What was changed, each with a test that failed before:
+
+| # | Fault | Now |
+|---|---|---|
+| 15 | the harness did not notice that the graphics chip had left out calculations | it reads along with what the system prints, stops the run and records nothing |
+| 16 | questions were encoded one by one, beside the model that answers | all are encoded together before the first one is asked |
+| 17 | a run that measured wrongly could not be told from a sound one | a `not_valid.txt` in its folder says why. The run stays listed, and counts nowhere |
+
+- **Version 2** has the same hypotheses, techniques and rule. The model that answers gets a context window of 4,096 tokens instead of the 131,072 that Ollama had chosen, and so takes 5.3 GB of memory instead of 22 GB.
+- **The changes alter no result by themselves:** on the 40 development questions, all seven techniques have [exactly the same F1 as before](../reports/benchmarks/q1_graph_answers/2026-12-24_dev/changes.md).
+- **Other questions:** the test run of version 2 has 600 questions that version 1 did not use, because the numbers of version 1 have been seen.
+- **Still open:** outside the benchmarks nothing notices such wrong vectors yet. [Known problems](status.md#️-known-problems-and-limits) says what helps until then.
+
 ### What comes next
 
 | Order | Next | Why | Judged by |
 |---|---|---|---|
-| 1 | The test run of Q1: does a graph help to answer questions? | the retrievers were built in Phase 2, and no measurement says yet whether they help. The spec and the data are ready | [Q1](benchmarks.md#q1-does-a-knowledge-graph-help-an-llm-answer) |
-| 2 | How few tokens are enough (T1) | it uses the same questions and the same task with other budgets and formats, so Q1 comes first | [T1](benchmarks.md#t1-token-optimisation-context-graphs) |
+| 1 | The test run of Q1, version 2: does a graph help to answer questions? | the retrievers were built in Phase 2, and no valid measurement says yet whether they help. The spec and the data are ready | [Q1](benchmarks.md#q1-does-a-knowledge-graph-help-an-llm-answer) |
+| 2 | The library notices wrong vectors from a full graphics chip | the harness does now, and everyone else who searches by meaning on a Mac can still get them without an error | a test in which the chip leaves out a calculation |
+| 3 | How few tokens are enough (T1) | it uses the same questions and the same task with other budgets and formats, so Q1 comes first | [T1](benchmarks.md#t1-token-optimisation-context-graphs) |
 
 [The progress page](progress.md) follows every piece of work, this one included.
 

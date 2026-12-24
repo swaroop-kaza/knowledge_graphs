@@ -63,6 +63,7 @@ The plan for measuring the library and drawing conclusions about knowledge-graph
 | Controls always run | every comparison includes the simplest baseline (for example plain chunk retrieval in Q1, exact matching in E1, raw text-to-SQL in Q2). A technique is never compared only with other complex techniques |
 | Cost beside quality | every saving in time, calls or tokens is reported next to what it cost in accuracy or retained content. A representation can always be made cheaper by dropping content |
 | Failures count | an item a technique fails on (crash, timeout, invalid answer) scores zero and is counted; failed items are never dropped |
+| A broken measurement is not a result | on a Mac, a full graphics chip makes a model return wrong numbers without an error. The harness reads along with what the system prints about it, stops the run and records nothing |
 | Nothing tuned on test | test splits are not looked at while prompts, thresholds or settings are chosen |
 | The run is recorded | machine (chip, memory, OS), Python and package versions, git commit, model ids with their digest or revision, prompt refs (`task@version/family`) with resolved sampling settings, seeds, config hash, wall time, peak memory and, for LLMs, calls and tokens in and out |
 
@@ -291,11 +292,12 @@ A spec names its **kind of task**, and the task says what one item is, how a tec
 | What | Where |
 |---|---|
 | Each run | `reports/benchmarks/<id>/<run-date>_<split>/`, as described in [The harness](#-the-harness) |
-| The current conclusion per question | the latest test run in [`reports/benchmarks/`](../reports/benchmarks/README.md), which the atlas shows on its Findings page |
+| The current conclusion per question | the latest valid test run in [`reports/benchmarks/`](../reports/benchmarks/README.md), which the atlas shows on its Findings page |
 | What the research literature concludes | `catalog/conclusions.yaml`, also on the atlas's Findings page, but kept apart: the atlas can show "the literature says X; on this machine we measured Y", and one is never presented as the other |
 
 - **Replacing a conclusion:** only a newer run of a newer spec version can.
 - **When a rule turns out to be poor:** the decision stands, because the rule was written first. A `note.txt` in the run's folder says how to read it, and is shown beside the decision in the index and on the Findings page.
+- **When a run measured wrongly:** it decides nothing. A `not_valid.txt` in its folder says what went wrong and stands in the index in place of the decision. The run has used its test split all the same, so repeating it takes a new spec version.
 - **Nothing is lost:** the old run stays in `reports/benchmarks/`, so the change can be traced.
 
 <!-- pager -->
